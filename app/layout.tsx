@@ -1,11 +1,36 @@
 import type { Metadata } from 'next';
-import { Archivo, Bodoni_Moda, Source_Sans_3, JetBrains_Mono } from 'next/font/google';
+import {
+  Advent_Pro,
+  Archivo,
+  Bodoni_Moda,
+  Dancing_Script,
+  Fredoka,
+  JetBrains_Mono,
+  Poppins,
+  Source_Sans_3,
+} from 'next/font/google';
 import './globals.css';
 import { DemoProvider } from '@/lib/demo-store';
 
+const poppins = Poppins({
+  subsets: ['latin'],
+  weight: ['300', '400', '500', '600', '700', '800'],
+  style: ['normal', 'italic'],
+  variable: '--font-poppins',
+  display: 'swap',
+});
+
+const adventPro = Advent_Pro({
+  subsets: ['latin'],
+  weight: ['300', '400', '500', '600', '700'],
+  variable: '--font-advent',
+  display: 'swap',
+});
+
 const archivo = Archivo({
   subsets: ['latin'],
-  weight: ['500', '600', '700'],
+  weight: ['300', '400', '500', '600', '700', '800', '900'],
+  style: ['normal', 'italic'],
   variable: '--font-archivo',
   display: 'swap',
 });
@@ -20,8 +45,23 @@ const bodoniModa = Bodoni_Moda({
 
 const sourceSans3 = Source_Sans_3({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
+  weight: ['300', '400', '500', '600', '700'],
+  style: ['normal', 'italic'],
   variable: '--font-source-sans',
+  display: 'swap',
+});
+
+const dancingScript = Dancing_Script({
+  subsets: ['latin'],
+  weight: ['600', '700'],
+  variable: '--font-script',
+  display: 'swap',
+});
+
+const fredoka = Fredoka({
+  subsets: ['latin'],
+  weight: ['600', '700'],
+  variable: '--font-decaf',
   display: 'swap',
 });
 
@@ -54,7 +94,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="es"
-      className={`${archivo.variable} ${bodoniModa.variable} ${sourceSans3.variable} ${jetbrainsMono.variable}`}
+      className={`${poppins.variable} ${adventPro.variable} ${archivo.variable} ${bodoniModa.variable} ${sourceSans3.variable} ${dancingScript.variable} ${fredoka.variable} ${jetbrainsMono.variable}`}
     >
       <body suppressHydrationWarning className="min-h-screen flex flex-col antialiased">
         <DemoProvider>{children}</DemoProvider>

@@ -1,130 +1,142 @@
 'use client';
 
-import React, { useMemo } from 'react';
+import React, { useLayoutEffect, useMemo, useRef, useState } from 'react';
 import Image from 'next/image';
 import { BagFinish, LabelConfig } from '@/lib/types';
-import { buildLabelSvg } from '@/lib/label-svg';
-import { ASSETS } from '@/lib/links';
+import {
+  OFFICIAL_CARD_QUAD,
+  OFFICIAL_MOCKUP_ASSETS,
+  OFFICIAL_MOCKUP_WIDTH,
+  resolveAllowedBagFinish,
+  toCssMatrix3d,
+} from '@/lib/mockup-warp';
+import { LabelHtmlArtboard } from '@/components/shared/LabelHtmlArtboard';
 
 interface StudioBagMockupProps {
   labelConfig: LabelConfig;
   finish: BagFinish;
   size?: 'sm' | 'md' | 'lg';
   className?: string;
+  priority?: boolean;
+  /** Permite forzar vista previa del empaque solo cuando se prueba explícitamente en admin */
+  allowRedOverride?: boolean;
 }
 
-const FINISH_META: Record<
-  BagFinish,
-  {
-    name: string;
-    photoSrc: string;
-    grommetX: number;
-    grommetY: number;
-  }
-> = {
-  'azul-petroleo': {
-    name: 'Azul petróleo',
-    photoSrc: ASSETS.generated.bagAzul,
-    grommetX: 84,
-    grommetY: 102,
-  },
-  transparente: {
-    name: 'Transparente',
-    photoSrc: ASSETS.generated.bagTransparente,
-    grommetX: 83,
-    grommetY: 123,
-  },
-  'navidad-rojo': {
-    name: 'Edición Navidad',
-    photoSrc: ASSETS.generated.bagNavidad,
-    grommetX: 94,
-    grommetY: 114,
-  },
+const DEFAULT_WIDTH_BY_SIZE: Record<'sm' | 'md' | 'lg', number> = {
+  sm: 200,
+  md: 270,
+  lg: 540,
 };
 
 /**
- * Empaque fotográfico de estudio generado + capa superior de etiqueta SVG independiente.
- * La etiqueta muestra únicamente datos sanitizados del catálogo (sin CREATOR ni FARM).
+ * Empaque oficial de estudio (PNG transparentes 1426x1103) con mapeo proyectivo exacto
+ * (`matrix3d`) sobre el cuadrilátero de la tarjeta blanca colgante.
+ * Reglas de marca:
+ * - Rojo Navidad: exclusivo PAPAYO Christmas Edition / Navidad.
+ * - Transparente: exclusivo Blend Ancestros.
+ * - Azul petróleo: resto del catálogo.
  */
 export function StudioBagMockup({
   labelConfig,
   finish,
   size = 'md',
   className = '',
+  priority = false,
+  allowRedOverride = false,
 }: StudioBagMockupProps) {
-  const meta = FINISH_META[finish];
-  const labelSvgMarkup = useMemo(() => buildLabelSvg(labelConfig), [labelConfig]);
+  const stageRef = useRef<HTMLDivElement | null>(null);
+  const [stageWidth, setStageWidth] = useState<number>(DEFAULT_WIDTH_BY_SIZE[size]);
 
-  const dimensions =
+  const effectiveFinish = useMemo(() => {
+    if (allowRedOverride) return finish;
+    return resolveAllowedBagFinish(finish, {
+      templateStyle: labelConfig.templateStyle,
+      edition: labelConfig.edition,
+      commercialName: labelConfig.commercialReference,
+    }).finish;
+  }, [allowRedOverride, finish, labelConfig.commercialReference, labelConfig.edition, labelConfig.templateStyle]);
+
+  const asset = OFFICIAL_MOCKUP_ASSETS[effectiveFinish];
+
+  useLayoutEffect(() => {
+    const el = stageRef.current;
+    if (!el) return;
+    const updateWidth = () => {
+      const w = el.getBoundingClientRect().width;
+      if (w > 0) setStageWidth(w);
+    };
+    updateWidth();
+    const ro = new ResizeObserver(updateWidth);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
+  const srcW = 300;
+  const srcH = Math.round((srcW * (labelConfig.heightMm || 95)) / (labelConfig.widthMm || 60));
+  const scale = stageWidth / OFFICIAL_MOCKUP_WIDTH;
+
+  const matrix3dCss = useMemo(
+    () => toCssMatrix3d(srcW, srcH, OFFICIAL_CARD_QUAD, scale),
+    [srcW, srcH, scale]
+  );
+
+  const sizeClass =
     size === 'sm'
-      ? 'w-40 sm:w-44 aspect-[3/4]'
+      ? 'w-full max-w-[230px] aspect-[1426/1103]'
       : size === 'lg'
-        ? 'w-64 sm:w-72 aspect-[3/4]'
-        : 'w-48 sm:w-52 aspect-[3/4]';
+        ? 'w-full max-w-[560px] aspect-[1426/1103]'
+        : 'w-full max-w-[300px] aspect-[1426/1103]';
 
   const imgSizes =
     size === 'sm'
-      ? '176px'
+      ? '(max-width: 640px) 46vw, 230px'
       : size === 'lg'
-        ? '(max-width: 640px) 256px, 288px'
-        : '208px';
-
-  const holeX = 140;
-  const holeY = 147;
-  const ctrlX = Math.round((meta.grommetX + holeX) / 2 + 12);
-  const ctrlY = Math.round((meta.grommetY + holeY) / 2 - 4);
-  const cordPath = `M${meta.grommetX} ${meta.grommetY} Q${ctrlX} ${ctrlY} ${holeX} ${holeY}`;
+        ? '(max-width: 768px) 92vw, 560px'
+        : '(max-width: 640px) 85vw, 300px';
 
   return (
     <div
-      className={`relative select-none flex items-center justify-center rounded-xl overflow-hidden ${dimensions} ${className}`}
+      ref={stageRef}
+      className={`relative select-none overflow-hidden ${sizeClass} ${className}`}
       data-testid="studio-bag-mockup"
-      data-finish={finish}
+      data-finish={effectiveFinish}
     >
-      {/* Capa 1: Fotografía de estudio limpia del empaque */}
+      {/* Capa 1: Mockup fotográfico oficial (1426x1103 PNG transparente) */}
       <Image
-        src={meta.photoSrc}
-        alt={`Empaque ${meta.name} para ${labelConfig.commercialReference}`}
+        src={asset.src}
+        alt={`Empaque oficial ${asset.name} para ${labelConfig.commercialReference}`}
         fill
+        priority={priority}
         sizes={imgSizes}
-        className="object-cover"
+        className="object-contain"
         referrerPolicy="no-referrer"
       />
 
-      {/* Capa 2: Etiqueta SVG independiente superpuesta */}
+      {/* Capa 2: Etiqueta HTML/SVG fiel al PDF proyectada exactamente sobre las 4 esquinas de la tarjeta blanca */}
       <div
-        className="absolute left-[10%] top-[34%] w-[44%] aspect-[60/95] -rotate-[6deg] origin-top-right rounded-[3px] overflow-hidden bg-white shadow-[0_10px_22px_rgba(0,0,0,0.22)] ring-1 ring-black/10 transition-transform duration-300"
+        className="pointer-events-none absolute inset-0 overflow-hidden"
         aria-hidden="true"
       >
         <div
-          className="w-full h-full [&>svg]:w-full [&>svg]:h-full [&>svg]:block"
-          dangerouslySetInnerHTML={{ __html: labelSvgMarkup }}
-        />
+          style={{
+            width: `${srcW}px`,
+            height: `${srcH}px`,
+            transformOrigin: '0 0',
+            transform: matrix3dCss,
+            // Muesca en esquina superior derecha para que el ojal metálico y el cordón reales permanezcan visibles encima
+            clipPath:
+              'polygon(0% 0%, 82% 0%, 82% 13%, 100% 13%, 100% 100%, 0% 100%)',
+          }}
+          className="absolute top-0 left-0 overflow-hidden rounded-[2px] mix-blend-multiply opacity-[0.96]"
+        >
+          <LabelHtmlArtboard
+            config={labelConfig}
+            editable={false}
+            artboardHostWidth={srcW}
+            className="w-full h-full"
+          />
+        </div>
       </div>
-
-      {/* Capa 3: Cordón trenzado conectando el ojal metálico real con la perforación de la etiqueta */}
-      <svg
-        viewBox="0 0 300 400"
-        className="pointer-events-none absolute inset-0 w-full h-full"
-        aria-hidden="true"
-      >
-        <path
-          d={cordPath}
-          fill="none"
-          stroke="#5F564B"
-          strokeWidth="3.8"
-          strokeLinecap="round"
-        />
-        <path
-          d={cordPath}
-          fill="none"
-          stroke="#DED6C8"
-          strokeWidth="1.4"
-          strokeDasharray="2 3"
-          strokeLinecap="round"
-        />
-        <circle cx={holeX} cy={holeY} r="2.2" fill="#2A2927" />
-      </svg>
     </div>
   );
 }

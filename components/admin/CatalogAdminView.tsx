@@ -6,6 +6,7 @@ import {
   AlertTriangle,
   Eye,
   EyeOff,
+  Image as ImageIcon,
   Plus,
   Search,
   Tag,
@@ -13,6 +14,7 @@ import {
 import { useDemoStore } from '@/lib/demo-store';
 import { ROUTES } from '@/lib/links';
 import { formatStockDisplay, getInventoryStatusLabel } from '@/lib/catalog-logic';
+import { isChristmasEdition, isTransparentBlendEdition, resolveAllowedBagFinish } from '@/lib/mockup-warp';
 import { ALMAS_SERVICES, MAGIA_I_TRAINING, MEDITATION_KIT, SHARED_EVENTS } from '@/lib/data/shared';
 import { BagFinish, LabelTemplateStyle } from '@/lib/types';
 
@@ -20,6 +22,7 @@ export function CatalogAdminView() {
   const router = useRouter();
   const {
     adminCoffees,
+    labelDrafts,
     loadCoffeeIntoLabelEditor,
     createNewCoffeeWithLabel,
   } = useDemoStore();
@@ -29,7 +32,7 @@ export function CatalogAdminView() {
   const [showInternalPdfCols, setShowInternalPdfCols] = useState(false);
   const [showCreateForm, setShowCreateForm] = useState(false);
 
-  // Nuevo producto + generación automática de etiqueta
+  // Nuevo producto + generación automática de etiqueta y mockup
   const [newName, setNewName] = useState('');
   const [newVariety, setNewVariety] = useState('');
   const [newProcess, setNewProcess] = useState('');
@@ -41,6 +44,18 @@ export function CatalogAdminView() {
   const [newTemplate, setNewTemplate] = useState<LabelTemplateStyle>('editorial');
   const [newBag, setNewBag] = useState<BagFinish>('azul-petroleo');
   const [createdBanner, setCreatedBanner] = useState<string | null>(null);
+
+  const allowRedBagForNewProduct = isChristmasEdition({
+    templateStyle: newTemplate,
+    edition: newEdition,
+    commercialName: newName,
+  });
+
+  const allowTransparentBagForNewProduct = isTransparentBlendEdition({
+    templateStyle: newTemplate,
+    edition: newEdition,
+    commercialName: newName,
+  });
 
   const filteredCoffees = adminCoffees.filter((c) => {
     const q = search.trim().toLowerCase();
@@ -54,6 +69,12 @@ export function CatalogAdminView() {
   const handleCreateProduct = (e: React.FormEvent) => {
     e.preventDefault();
     if (!newName.trim() || !newVariety.trim()) return;
+    const effectiveBag = resolveAllowedBagFinish(newBag, {
+      templateStyle: newTemplate,
+      edition: newEdition,
+      commercialName: newName,
+    }).finish;
+
     const created = createNewCoffeeWithLabel({
       commercialName: newName.trim(),
       variety: newVariety.trim(),
@@ -64,22 +85,29 @@ export function CatalogAdminView() {
       region: newRegion.trim() || undefined,
       country: newCountry.trim() || undefined,
       templateStyle: newTemplate,
-      recommendedBag: newBag,
+      recommendedBag: effectiveBag,
     });
     setCreatedBanner(
-      `Borrador "${created.commercialName}" agregado al catálogo local y etiqueta SVG generada automáticamente.`
+      `Producto "${created.commercialName}" creado en el catálogo con su etiqueta imprimible y mockup oficial listos.`
     );
     setNewName('');
     setNewVariety('');
     setNewProcess('');
     setNewEdition('');
     setNewNotes('');
+    setNewTemplate('editorial');
+    setNewBag('azul-petroleo');
     setShowCreateForm(false);
   };
 
   const handleOpenLabel = (coffeeId: string) => {
     loadCoffeeIntoLabelEditor(coffeeId);
     router.push(ROUTES.admin.etiquetas);
+  };
+
+  const handleOpenMockup = (coffeeId: string) => {
+    loadCoffeeIntoLabelEditor(coffeeId);
+    router.push(`${ROUTES.admin.mockups}?coffee=${encodeURIComponent(coffeeId)}`);
   };
 
   return (
@@ -140,13 +168,22 @@ export function CatalogAdminView() {
       {createdBanner && (
         <div className="bg-white border border-[#34483C]/30 rounded-xl p-4 flex flex-wrap items-center justify-between gap-3 text-xs text-[#222220]">
           <span>{createdBanner}</span>
-          <button
-            type="button"
-            onClick={() => router.push(ROUTES.admin.etiquetas)}
-            className="px-3 py-1.5 font-semibold text-white bg-[#34483C] rounded-lg"
-          >
-            Ir al editor de etiquetas
-          </button>
+          <div className="flex flex-wrap gap-2">
+            <button
+              type="button"
+              onClick={() => router.push(ROUTES.admin.etiquetas)}
+              className="px-3 py-1.5 font-semibold text-white bg-[#34483C] rounded-lg"
+            >
+              Editar / imprimir etiqueta
+            </button>
+            <button
+              type="button"
+              onClick={() => router.push(ROUTES.admin.mockups)}
+              className="px-3 py-1.5 font-semibold text-white bg-[#C24600] rounded-lg"
+            >
+              Ver / descargar mockup
+            </button>
+          </div>
         </div>
       )}
 
@@ -244,29 +281,56 @@ export function CatalogAdminView() {
                   <select
                     id="new-template"
                     value={newTemplate}
-                    onChange={(e) => setNewTemplate(e.target.value as LabelTemplateStyle)}
+                    onChange={(e) => {
+                      const nextT = e.target.value as LabelTemplateStyle;
+                      setNewTemplate(nextT);
+                      if (nextT === 'christmas') {
+                        setNewBag('navidad-rojo');
+                      } else if (nextT === 'blend') {
+                        setNewBag('transparente');
+                      } else {
+                        setNewBag(
+                          resolveAllowedBagFinish(newBag, {
+                            templateStyle: nextT,
+                            edition: newEdition,
+                            commercialName: newName,
+                          }).finish
+                        );
+                      }
+                    }}
                     className="w-full px-3 py-2 text-sm bg-[#F8F8F6] border border-[#E4E2DC] rounded-lg"
                   >
                     <option value="editorial">Editorial clásica</option>
+                    <option value="blend">Blend centrada (Ancestros)</option>
                     <option value="hidro-honey">HidroHoney</option>
                     <option value="competencia">Competencia</option>
-                    <option value="christmas">Christmas Edition</option>
+                    <option value="christmas">Christmas Edition (Navidad)</option>
                     <option value="decaf">Decaf</option>
                   </select>
                 </div>
                 <div>
                   <label htmlFor="new-bag" className="block text-xs font-semibold text-[#444444] mb-1">
-                    Empaque para mockup
+                    Empaque para mockup oficial
                   </label>
                   <select
                     id="new-bag"
-                    value={newBag}
+                    value={
+                      resolveAllowedBagFinish(newBag, {
+                        templateStyle: newTemplate,
+                        edition: newEdition,
+                        commercialName: newName,
+                      }).finish
+                    }
                     onChange={(e) => setNewBag(e.target.value as BagFinish)}
                     className="w-full px-3 py-2 text-sm bg-[#F8F8F6] border border-[#E4E2DC] rounded-lg"
                   >
                     <option value="azul-petroleo">Azul petróleo</option>
-                    <option value="transparente">Transparente</option>
-                    <option value="navidad-rojo">Edición Navidad (Rojo)</option>
+                    <option value="transparente" disabled={!allowTransparentBagForNewProduct}>
+                      Transparente {allowTransparentBagForNewProduct ? '' : '(solo Blend Ancestros)'}
+                    </option>
+                    <option value="navidad-rojo" disabled={!allowRedBagForNewProduct}>
+                      Rojo Navidad {allowRedBagForNewProduct ? '' : '(solo plantilla/edición Navidad)'}
+                    </option>
                   </select>
                 </div>
                 <div>
@@ -360,59 +424,96 @@ export function CatalogAdminView() {
                         Fuente interna PDF (bloqueada al público)
                       </th>
                     )}
-                    <th className="py-3 px-4 font-semibold text-right">Etiqueta</th>
+                    <th className="py-3 px-4 font-semibold text-right">Etiqueta y mockup</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#E4E2DC]">
-                  {filteredCoffees.map((c) => (
-                    <tr key={c.id} className="hover:bg-[#FAF9F6]">
-                      <td className="py-3 px-4 font-data text-[#5A5A56]">
-                        {c.internalSourceOnly ? `Pág. ${c.internalSourceOnly.pdfPage}` : 'Borrador'}
-                      </td>
-                      <td className="py-3 px-4">
-                        <div className="font-semibold text-[#222220]">{c.commercialName}</div>
-                        <div className="text-[11px] text-[#5A5A56] mt-0.5 max-w-xs truncate">
-                          {c.tastingNotes}
-                        </div>
-                        {c.duplicateReviewGroup && (
-                          <div className="text-[11px] text-[#C24600] font-semibold mt-0.5">
-                            En revisión de duplicidad
-                          </div>
-                        )}
-                      </td>
-                      <td className="py-3 px-4 max-w-xs">
-                        <div className="font-medium text-[#222220]">{c.variety}</div>
-                        <div className="text-[11px] text-[#5A5A56]">{c.process}</div>
-                      </td>
-                      <td className="py-3 px-4 text-[#444444]">{c.edition || 'Estándar'}</td>
-                      <td className="py-3 px-4 font-data">{c.presentation}</td>
-                      <td className="py-3 px-4">
-                        <div className="font-medium text-[#222220]">
-                          {formatStockDisplay(c.stockUnits)}
-                        </div>
-                        <div className="text-[11px] text-[#5A5A56]">
-                          {getInventoryStatusLabel(c.inventoryStatus)}
-                        </div>
-                      </td>
-                      {showInternalPdfCols && (
-                        <td className="py-3 px-4 text-[11px] text-[#8F3300] bg-[#FFF8F3]">
-                          {c.internalSourceOnly
-                            ? `${c.internalSourceOnly.creator} · ${c.internalSourceOnly.farm}`
-                            : 'Sin registro PDF'}
+                  {filteredCoffees.map((c) => {
+                    const draft = labelDrafts[c.id];
+                    const customModeTag =
+                      draft?.designMode === 'custom_image'
+                        ? 'Imagen subida'
+                        : draft?.designMode === 'canvas'
+                          ? 'Lienzo flexible'
+                          : null;
+
+                    return (
+                      <tr key={c.id} className="hover:bg-[#FAF9F6]">
+                        <td className="py-3 px-4 font-data text-[#5A5A56]">
+                          {c.internalSourceOnly ? `Pág. ${c.internalSourceOnly.pdfPage}` : 'Nuevo'}
                         </td>
-                      )}
-                      <td className="py-3 px-4 text-right">
-                        <button
-                          type="button"
-                          onClick={() => handleOpenLabel(c.id)}
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-[#34483C] bg-[#ECEAE2] hover:bg-[#E0DDD3] rounded-lg whitespace-nowrap"
-                        >
-                          <Tag className="w-3.5 h-3.5" strokeWidth={1.5} aria-hidden="true" />
-                          Editar etiqueta
-                        </button>
-                      </td>
-                    </tr>
-                  ))}
+                        <td className="py-3 px-4">
+                          <div className="flex flex-wrap items-center gap-1.5">
+                            <span className="font-semibold text-[#222220]">{c.commercialName}</span>
+                            {customModeTag && (
+                              <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-[#FFF1E8] text-[#C24600]">
+                                {customModeTag}
+                              </span>
+                            )}
+                          </div>
+                          <div className="text-[11px] text-[#5A5A56] mt-0.5 max-w-xs truncate">
+                            {c.tastingNotes}
+                          </div>
+                          {c.duplicateReviewGroup && (
+                            <div className="text-[11px] text-[#C24600] font-semibold mt-0.5">
+                              En revisión de duplicidad
+                            </div>
+                          )}
+                        </td>
+                        <td className="py-3 px-4 max-w-xs">
+                          <div className="font-medium text-[#222220]">{c.variety}</div>
+                          <div className="text-[11px] text-[#5A5A56]">{c.process}</div>
+                        </td>
+                        <td className="py-3 px-4 text-[#444444]">
+                          <div>{c.edition || 'Estándar'}</div>
+                          <div className="text-[11px] text-[#5A5A56]">
+                            Bolsa:{' '}
+                            {c.recommendedBag === 'navidad-rojo'
+                              ? 'Roja Navidad'
+                              : c.recommendedBag === 'transparente'
+                                ? 'Transparente'
+                                : 'Azul petróleo'}
+                          </div>
+                        </td>
+                        <td className="py-3 px-4 font-data">{c.presentation}</td>
+                        <td className="py-3 px-4">
+                          <div className="font-medium text-[#222220]">
+                            {formatStockDisplay(c.stockUnits)}
+                          </div>
+                          <div className="text-[11px] text-[#5A5A56]">
+                            {getInventoryStatusLabel(c.inventoryStatus)}
+                          </div>
+                        </td>
+                        {showInternalPdfCols && (
+                          <td className="py-3 px-4 text-[11px] text-[#8F3300] bg-[#FFF8F3]">
+                            {c.internalSourceOnly
+                              ? `${c.internalSourceOnly.creator} · ${c.internalSourceOnly.farm}`
+                              : 'Sin registro PDF'}
+                          </td>
+                        )}
+                        <td className="py-3 px-4 text-right">
+                          <div className="inline-flex items-center gap-1.5 justify-end">
+                            <button
+                              type="button"
+                              onClick={() => handleOpenLabel(c.id)}
+                              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold text-[#34483C] bg-[#ECEAE2] hover:bg-[#E0DDD3] rounded-lg whitespace-nowrap"
+                            >
+                              <Tag className="w-3.5 h-3.5" strokeWidth={1.5} aria-hidden="true" />
+                              Etiqueta
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => handleOpenMockup(c.id)}
+                              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold text-[#C24600] bg-[#FFF1E8] hover:bg-[#FFE3D1] rounded-lg whitespace-nowrap"
+                            >
+                              <ImageIcon className="w-3.5 h-3.5" strokeWidth={1.5} aria-hidden="true" />
+                              Mockup
+                            </button>
+                          </div>
+                        </td>
+                      </tr>
+                    );
+                  })}
                 </tbody>
               </table>
             </div>

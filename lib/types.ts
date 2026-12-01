@@ -11,6 +11,7 @@ export type InventoryStatus =
 
 export type LabelTemplateStyle =
   | 'editorial'
+  | 'blend'
   | 'hidro-honey'
   | 'competencia'
   | 'christmas'
@@ -153,6 +154,26 @@ export interface TastingModality {
   suggestedFormat: string;
 }
 
+export type LabelStripVariant = 'none' | 'hidro-pastel' | 'christmas-bokeh' | 'solid';
+
+export type LabelSpecialVariant =
+  | 'none'
+  | 'competencia-header'
+  | 'hidro-honey-script'
+  | 'decaf-ropes'
+  | 'christmas-script';
+
+export type LabelDesignMode = 'template' | 'canvas' | 'custom_image';
+
+export interface LabelVisibleSections {
+  edition?: boolean;
+  variety?: boolean;
+  process?: boolean;
+  notes?: boolean;
+  region?: boolean;
+  weight?: boolean;
+}
+
 export interface LabelConfig {
   id: string;
   linkedCoffeeId?: string;
@@ -168,6 +189,31 @@ export interface LabelConfig {
   templateStyle: LabelTemplateStyle;
   widthMm: number;
   heightMm: number;
+  /** Modo de composición: plantilla fiel al PDF, editor HTML/lienzo flexible o imagen subida */
+  designMode?: LabelDesignMode;
+  /** Controles estructurales y tipográficos del estándar HTML/SVG */
+  align?: 'left' | 'center';
+  logoAlign?: 'left' | 'center' | 'right';
+  logoScale?: number;
+  titleScale?: number;
+  titleTracking?: number;
+  titleWeight?: 'light' | 'regular' | 'bold' | 'black';
+  bodyScale?: number;
+  contentOffsetX?: number;
+  contentOffsetY?: number;
+  accentColor?: string;
+  stripVariant?: LabelStripVariant;
+  showRightStrip?: boolean;
+  specialVariant?: LabelSpecialVariant;
+  accentText?: string;
+  kickerText?: string;
+  showStars?: boolean;
+  visibleSections?: LabelVisibleSections;
+  customBadgeText?: string;
+  /** Arte predefinida subida por el administrador (PNG/JPG/SVG data URL) */
+  customArtworkDataUrl?: string;
+  customArtworkName?: string;
+  customArtworkFit?: 'cover' | 'contain';
 }
 
 export interface PendingDataItem {

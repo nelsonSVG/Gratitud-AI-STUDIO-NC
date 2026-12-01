@@ -9,8 +9,23 @@ import {
   groupDuplicateReviewCoffees,
   sanitizeCatalogForPublic,
 } from './catalog-logic';
-import { buildLabelSvg, labelConfigFromCoffee, validateLabelOverflow } from './label-svg';
+import {
+  buildLabelSvg,
+  ETIQUETA_LOGO_VIEWBOX,
+  labelConfigFromCoffee,
+  resolveEffectiveLabelStyle,
+  validateLabelOverflow,
+} from './label-svg';
 import { ASSETS } from './links';
+import {
+  applyHomography,
+  computeProjectiveMatrix,
+  isChristmasEdition,
+  isTransparentBlendEdition,
+  OFFICIAL_CARD_QUAD,
+  resolveAllowedBagFinish,
+  toCssMatrix3d,
+} from './mockup-warp';
 
 test('Catálogo base contiene exactamente los 18 cafés de Papayo Christmas.pdf', () => {
   assert.equal(INITIAL_COFFEES.length, 18);
@@ -18,7 +33,17 @@ test('Catálogo base contiene exactamente los 18 cafés de Papayo Christmas.pdf'
   assert.deepEqual(pages, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]);
 });
 
-test('Pentacle y Ombligón Decaf están marcados para revisión sin duplicar stock', () => {
+test('Regla estricta de empaques en los 18 cafés: solo Ancestros es transparente y solo PAPAYO Christmas es rojo', () => {
+  const transparentCoffees = INITIAL_COFFEES.filter((c) => c.recommendedBag === 'transparente');
+  const redCoffees = INITIAL_COFFEES.filter((c) => c.recommendedBag === 'navidad-rojo');
+  const blueCoffees = INITIAL_COFFEES.filter((c) => c.recommendedBag === 'azul-petroleo');
+
+  assert.deepEqual(transparentCoffees.map((c) => c.id), ['ancestros-blend']);
+  assert.deepEqual(redCoffees.map((c) => c.id), ['papayo-christmas-edition']);
+  assert.equal(blueCoffees.length, 16);
+});
+
+test('Pentacle y Ombligón Decaf están marcados para revisión sin duplicar stock y mantienen arquetipos fieles al PDF', () => {
   const groups = groupDuplicateReviewCoffees(INITIAL_COFFEES);
   assert.equal(groups.length, 1);
   assert.equal(groups[0].length, 2);
@@ -26,6 +51,11 @@ test('Pentacle y Ombligón Decaf están marcados para revisión sin duplicar sto
   assert.deepEqual(ids, ['ombligon-decaf', 'pentacle-ombligon-decaf']);
   assert.equal(groups[0][0].stockUnits, null);
   assert.equal(groups[0][1].stockUnits, null);
+
+  const pentacle = INITIAL_COFFEES.find((c) => c.id === 'pentacle-ombligon-decaf')!;
+  const ombligonDecaf = INITIAL_COFFEES.find((c) => c.id === 'ombligon-decaf')!;
+  assert.equal(resolveEffectiveLabelStyle(labelConfigFromCoffee(pentacle)).specialVariant, 'none');
+  assert.equal(resolveEffectiveLabelStyle(labelConfigFromCoffee(ombligonDecaf)).specialVariant, 'decaf-ropes');
 });
 
 test('La sanitización pública elimina CREATOR, FARM y valores de productor/finca', () => {
@@ -45,7 +75,7 @@ test('Inventario desconocido se muestra como Pendiente de registrar y nunca como
   assert.equal(formatStockDisplay(12), '12 unidades');
 });
 
-test('SVG de etiqueta respeta dimensiones configurables, acentos y excluye footer/proveedor', () => {
+test('SVG de etiqueta usa ETIQUETA_LOGO, fuentes del PDF y excluye footer/proveedor/sentinels', () => {
   const sudan = INITIAL_COFFEES.find((c) => c.id === 'competencia-sudan-rume');
   assert.ok(sudan);
   const config = {
@@ -58,12 +88,40 @@ test('SVG de etiqueta respeta dimensiones configurables, acentos y excluye foote
   assert.match(svg, /width="72mm"/);
   assert.match(svg, /height="112mm"/);
   assert.match(svg, /viewBox="0 0 720 1120"/);
+  assert.ok(svg.includes('M644.7272,624.10279'));
+  assert.match(svg, /Poppins/);
+  assert.match(svg, /Advent Pro/);
   assert.match(svg, /Sudán Rumé/);
   assert.match(svg, /té de rosas/);
   assert.equal(containsRestrictedSourceInfo(svg), false);
   assert.equal(svg.includes('Built by SVG'), false);
   assert.equal(svg.includes('All Rights Reserved'), false);
   assert.equal(svg.includes('<image'), false);
+
+  const ombligonDecaf = INITIAL_COFFEES.find((c) => c.id === 'ombligon-decaf')!;
+  const decafSvg = buildLabelSvg(labelConfigFromCoffee(ombligonDecaf, 'es'));
+  assert.equal(decafSvg.includes('Proceso pendiente de especificar'), false);
+  assert.equal(decafSvg.includes('Sin notas impresas'), false);
+  assert.match(decafSvg, /Decaf/);
+});
+
+test('Todos los 6 arquetipos del PDF generan SVG limpio sin información restringida', () => {
+  assert.equal(ETIQUETA_LOGO_VIEWBOX, '0 0 1694.7895 816.60985');
+  const sampleIds = [
+    'samsara-ombligon',
+    'ancestros-blend',
+    'competencia-papayo',
+    'sidra-hidrohoney',
+    'ombligon-decaf',
+    'papayo-christmas-edition',
+  ];
+  for (const id of sampleIds) {
+    const coffee = INITIAL_COFFEES.find((c) => c.id === id);
+    assert.ok(coffee, `Falta café ${id}`);
+    const svg = buildLabelSvg(labelConfigFromCoffee(coffee, 'es'));
+    assert.ok(svg.includes('M644.7272,624.10279'));
+    assert.equal(containsRestrictedSourceInfo(svg), false);
+  }
 });
 
 test('Validador detecta textos largos y desbordamiento vertical', () => {
@@ -84,7 +142,7 @@ test('Validador detecta textos largos y desbordamiento vertical', () => {
   assert.ok(overflowResult.issues.length > 0);
 });
 
-test('Validador bloquea intento de introducir CREATOR o FARM en una etiqueta', () => {
+test('Validador bloquea intento de introducir CREATOR o FARM en una etiqueta o insignia personalizada', () => {
   const base = labelConfigFromCoffee(INITIAL_COFFEES[0], 'es');
   const blocked = validateLabelOverflow({
     ...base,
@@ -92,6 +150,100 @@ test('Validador bloquea intento de introducir CREATOR o FARM en una etiqueta', (
   });
   assert.equal(blocked.isValid, false);
   assert.ok(blocked.issues.some((i) => i.field === 'security'));
+
+  const blockedBadge = validateLabelOverflow({
+    ...base,
+    designMode: 'canvas',
+    customBadgeText: 'Finca Los Cedros',
+  });
+  assert.equal(blockedBadge.isValid, false);
+  assert.ok(blockedBadge.issues.some((i) => i.field === 'security'));
+});
+
+test('Modo Lienzo flexible genera SVG centrado con insignia personalizada y color propio', () => {
+  const base = labelConfigFromCoffee(INITIAL_COFFEES[0], 'es');
+  const svg = buildLabelSvg({
+    ...base,
+    designMode: 'canvas',
+    align: 'center',
+    showRightStrip: true,
+    accentColor: '#FF6100',
+    customBadgeText: 'Microlote Modelia',
+  });
+  assert.match(svg, /MICROLOTE MODELIA/);
+  assert.match(svg, /text-anchor="middle"/);
+  assert.match(svg, /#FF6100/);
+  assert.equal(containsRestrictedSourceInfo(svg), false);
+});
+
+test('Homografía proyectiva mapea las 4 esquinas exactamente sobre la tarjeta oficial', () => {
+  const srcW = 300;
+  const srcH = 475;
+  const H = computeProjectiveMatrix(srcW, srcH, OFFICIAL_CARD_QUAD);
+  const corners = [
+    { src: { x: 0, y: 0 }, dst: OFFICIAL_CARD_QUAD.tl },
+    { src: { x: srcW, y: 0 }, dst: OFFICIAL_CARD_QUAD.tr },
+    { src: { x: srcW, y: srcH }, dst: OFFICIAL_CARD_QUAD.br },
+    { src: { x: 0, y: srcH }, dst: OFFICIAL_CARD_QUAD.bl },
+  ];
+  for (const { src, dst } of corners) {
+    const mapped = applyHomography(H, src.x, src.y);
+    assert.ok(Math.abs(mapped.x - dst.x) < 0.01);
+    assert.ok(Math.abs(mapped.y - dst.y) < 0.01);
+  }
+  const css = toCssMatrix3d(srcW, srcH, OFFICIAL_CARD_QUAD, 0.5);
+  assert.match(css, /^matrix3d\(/);
+});
+
+test('Regla de marca: empaque rojo exclusivo Navidad y empaque transparente exclusivo Blend Ancestros', () => {
+  assert.equal(
+    isChristmasEdition({ templateStyle: 'editorial', edition: '', commercialName: 'SAMSARA' }),
+    false
+  );
+  assert.equal(
+    isChristmasEdition({ templateStyle: 'christmas', edition: 'Christmas Edition', commercialName: 'PAPAYO' }),
+    true
+  );
+  assert.equal(
+    isTransparentBlendEdition({ templateStyle: 'editorial', edition: 'Blend', commercialName: 'Golden' }),
+    false
+  );
+  assert.equal(
+    isTransparentBlendEdition({ templateStyle: 'blend', edition: 'Blend', commercialName: 'Ancestros' }),
+    true
+  );
+
+  const nonChristmasAttempt = resolveAllowedBagFinish('navidad-rojo', {
+    templateStyle: 'editorial',
+    edition: '',
+    commercialName: 'SAMSARA',
+  });
+  assert.equal(nonChristmasAttempt.finish, 'azul-petroleo');
+  assert.equal(nonChristmasAttempt.wasRestricted, true);
+
+  const nonAncestrosTransparentAttempt = resolveAllowedBagFinish('transparente', {
+    templateStyle: 'editorial',
+    edition: 'Blend',
+    commercialName: 'Golden',
+  });
+  assert.equal(nonAncestrosTransparentAttempt.finish, 'azul-petroleo');
+  assert.equal(nonAncestrosTransparentAttempt.wasRestricted, true);
+
+  const ancestrosTransparentAllowed = resolveAllowedBagFinish('transparente', {
+    templateStyle: 'blend',
+    edition: 'Blend',
+    commercialName: 'Ancestros',
+  });
+  assert.equal(ancestrosTransparentAllowed.finish, 'transparente');
+  assert.equal(ancestrosTransparentAllowed.wasRestricted, false);
+
+  const christmasAllowed = resolveAllowedBagFinish('navidad-rojo', {
+    templateStyle: 'christmas',
+    edition: 'Christmas Edition',
+    commercialName: 'PAPAYO',
+  });
+  assert.equal(christmasAllowed.finish, 'navidad-rojo');
+  assert.equal(christmasAllowed.wasRestricted, false);
 });
 
 test('Editar una etiqueta no modifica el stock ni muta el producto fuente', () => {
@@ -115,6 +267,7 @@ test('Fixtures compartidos: Meditation Kit, 7 servicios de Almas, Magia I y even
   assert.ok(SHARED_EVENTS.some((e) => e.id === 'ancestral-brews-experience' && e.status === 'proximamente'));
   assert.ok(SHARED_EVENTS.every((e) => Boolean(e.imagePath) && Boolean(e.dateShortDay) && Boolean(e.dateShortMonth)));
   assert.equal(Object.values(ASSETS.generated).length, 11);
+  assert.equal(Object.values(ASSETS.mockups).length, 3);
   const filtered = filterPublicCoffees(sanitizeCatalogForPublic(INITIAL_COFFEES), 'Christmas', 'christmas');
   assert.equal(filtered.length, 1);
   assert.equal(filtered[0].id, 'papayo-christmas-edition');

@@ -5,6 +5,7 @@ import { INITIAL_COFFEES } from './data/coffees';
 import { CoffeeProduct, InventoryStatus, LabelConfig, PublicCoffeeProduct } from './types';
 import { labelConfigFromCoffee } from './label-svg';
 import { sanitizeCatalogForPublic } from './catalog-logic';
+import { resolveAllowedBagFinish } from './mockup-warp';
 
 interface DemoContextValue {
   /** Catálogo completo (uso exclusivo del panel admin local de demostración) */
@@ -18,6 +19,8 @@ interface DemoContextValue {
   setActiveLabel: React.Dispatch<React.SetStateAction<LabelConfig>>;
   loadCoffeeIntoLabelEditor: (coffeeId: string) => void;
   saveLabelDraft: (config: LabelConfig) => void;
+  /** Guarda la etiqueta y sincroniza metadatos comerciales con el catálogo público y mockups */
+  syncLabelToCoffeeProduct: (config: LabelConfig) => void;
   updateCoffeeDraft: (
     id: string,
     patch: Partial<
@@ -95,6 +98,42 @@ export function DemoProvider({ children }: { children: React.ReactNode }) {
     }));
   };
 
+  /**
+   * Guarda la etiqueta en labelDrafts y actualiza los metadatos visibles del producto
+   * vinculado para mantener catálogo, tienda, etiqueta imprimible y mockup sincronizados.
+   */
+  const syncLabelToCoffeeProduct = (config: LabelConfig) => {
+    const key = config.linkedCoffeeId || config.id;
+    setLabelDrafts((prev) => ({
+      ...prev,
+      [key]: { ...config },
+    }));
+    if (!config.linkedCoffeeId) return;
+    setAdminCoffees((prev) =>
+      prev.map((item) => {
+        if (item.id !== config.linkedCoffeeId) return item;
+        const resolvedBag = resolveAllowedBagFinish(item.recommendedBag, {
+          templateStyle: config.templateStyle,
+          edition: config.edition,
+          commercialName: config.commercialReference,
+        }).finish;
+        return {
+          ...item,
+          commercialName: config.commercialReference || item.commercialName,
+          variety: config.variety || item.variety,
+          process: config.process || item.process,
+          edition: config.edition || undefined,
+          presentation: config.weight || item.presentation,
+          tastingNotes: config.notes || item.tastingNotes,
+          region: config.region || undefined,
+          country: config.country || undefined,
+          templateStyle: config.templateStyle,
+          recommendedBag: resolvedBag,
+        };
+      })
+    );
+  };
+
   const updateCoffeeDraft: DemoContextValue['updateCoffeeDraft'] = (id, patch) => {
     setAdminCoffees((prev) =>
       prev.map((item) => {
@@ -108,9 +147,20 @@ export function DemoProvider({ children }: { children: React.ReactNode }) {
                 ? 'disponible'
                 : item.inventoryStatus
               : item.inventoryStatus);
+
+        const nextTemplate = patch.templateStyle ?? item.templateStyle;
+        const nextEdition = patch.edition !== undefined ? patch.edition : item.edition;
+        const nextName = patch.commercialName ?? item.commercialName;
+        const nextBag = resolveAllowedBagFinish(patch.recommendedBag ?? item.recommendedBag, {
+          templateStyle: nextTemplate,
+          edition: nextEdition,
+          commercialName: nextName,
+        }).finish;
+
         return {
           ...item,
           ...patch,
+          recommendedBag: nextBag,
           inventoryStatus: nextStatus,
         };
       })
@@ -123,6 +173,12 @@ export function DemoProvider({ children }: { children: React.ReactNode }) {
       .replace(/[^a-z0-9]+/g, '-')
       .replace(/^-|-$/g, '');
     const id = `borrador-${slugBase || 'cafe'}-${Date.now().toString(36)}`;
+    const resolvedBag = resolveAllowedBagFinish(input.recommendedBag, {
+      templateStyle: input.templateStyle,
+      edition: input.edition,
+      commercialName: input.commercialName,
+    }).finish;
+
     const created: CoffeeProduct = {
       id,
       commercialName: input.commercialName,
@@ -134,7 +190,7 @@ export function DemoProvider({ children }: { children: React.ReactNode }) {
       region: input.region,
       country: input.country,
       templateStyle: input.templateStyle,
-      recommendedBag: input.recommendedBag,
+      recommendedBag: resolvedBag,
       stockUnits: null,
       inventoryStatus: 'pendiente_registrar',
       priceLabel: 'Pendiente de confirmar',
@@ -172,6 +228,7 @@ export function DemoProvider({ children }: { children: React.ReactNode }) {
         setActiveLabel,
         loadCoffeeIntoLabelEditor,
         saveLabelDraft,
+        syncLabelToCoffeeProduct,
         updateCoffeeDraft,
         createNewCoffeeWithLabel,
         resetDemoState,

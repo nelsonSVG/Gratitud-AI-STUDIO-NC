@@ -47,6 +47,7 @@ export const SVG_PARTNER_URL = 'https://svgvisual.com';
 export const ASSETS = {
   logos: {
     gratitud: '/assets/aistudio/GRATITUD_1_79d495e9.svg',
+    etiqueta: '/assets/aistudio/ETIQUETA_LOGO_75b55813.svg',
     almas: '/assets/aistudio/ALMAS_1_363cccd7.svg',
     simbolo: '/assets/aistudio/SIMBOLO_3_585aa869.svg',
   },
@@ -63,6 +64,11 @@ export const ASSETS = {
   flyers: {
     sesiones2027: '/assets/aistudio/SESIONES_FELIPE_e257c482.jpeg',
     ritualSolsticio: '/assets/aistudio/RITUAL_DEL_SOLSTICIO_245e42b7.jpeg',
+  },
+  mockups: {
+    azul: '/assets/aistudio/gratitud_azul_32f18d1f.png',
+    transparente: '/assets/aistudio/gratitud_transparente_257da25d.png',
+    navidad: '/assets/aistudio/gratitud_rojo_512a6761.png',
   },
   generated: {
     gratitudHeroPour: '/assets/generated/gratitud_hero_pour.jpg',

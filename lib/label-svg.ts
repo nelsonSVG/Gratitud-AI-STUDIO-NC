@@ -1,4 +1,9 @@
-import { CoffeeProduct, LabelConfig, PublicCoffeeProduct } from './types';
+import {
+  CoffeeProduct,
+  LabelConfig,
+  LabelTemplateStyle,
+  PublicCoffeeProduct,
+} from './types';
 import { containsRestrictedSourceInfo } from './catalog-logic';
 
 export interface LabelOverflowIssue {
@@ -13,20 +18,25 @@ export interface LabelValidationResult {
   maxSafeLines: number;
 }
 
+export const ETIQUETA_LOGO_VIEWBOX = '0 0 1694.7895 816.60985';
+export const ETIQUETA_LOGO_WIDTH = 1694.7895;
+export const ETIQUETA_LOGO_HEIGHT = 816.60985;
+
 /**
- * Paths exactos del logotipo oficial GRATITUD_1_79d495e9.svg (viewBox 0 0 1694.7895 557.73293).
- * Embebidos directamente en el SVG exportable para garantizar fidelidad vectorial sin redibujo
- * y exportación 100% autónoma a SVG/PNG.
+ * Paths vectoriales exactos del logotipo oficial de etiquetas
+ * (/public/assets/aistudio/ETIQUETA_LOGO_75b55813.svg, viewBox 0 0 1694.7895 816.60985),
+ * con COFFEE y el símbolo φ proporcionalmente más grandes bajo GRATITUD.
+ * No redibujar ni alterar los trazos.
  */
-const GRATITUD_LOGO_PATHS = `
+export const ETIQUETA_LOGO_PATHS = `
   <g>
     <g>
-      <path d="M1229.9187,472.9283l3.433,21.01651c-6.60179,2.55879-13.20359,4.37637-19.80361,5.4545-4.31253.8086-8.62507,1.2129-12.9376,1.2129-2.15272,0-4.3746-.13477-6.6674-.4043-6.46525-.53907-12.1556-2.1208-17.07281-4.74521-4.91898-2.62795-8.8946-6.80572-11.9304-12.5333-3.03225-5.72581-4.5466-12.83298-4.5466-21.3215v-64.87241c0-10.23695,1.44874-17.98248,4.348-23.23661,2.89748-5.25767,7.30932-9.70497,13.2355-13.3419,6.06095-3.36562,13.27097-5.0502,21.6265-5.0502h2.6244c9.43367.40253,18.12434,2.6244,26.0738,6.6674l-6.2631,20.20791c-6.19927-2.28749-13.00498-3.433-20.4136-3.433-5.6602,0-10.24227,1.54982-13.7462,4.6459-3.50039,3.09786-5.24881,7.00609-5.24881,11.7247v66.28392c0,2.4258.26953,4.61576.8086,6.5681.53907,1.95412,1.41328,3.53762,2.6244,4.7523,1.20935,1.21113,2.42048,2.28926,3.63161,3.2344,1.21467.94159,2.90103,1.54627,5.0573,1.8158s3.97384.50715,5.4545.7093c1.48421.1986,3.5394.09753,6.1638-.305,2.62795-.40607,4.68314-.7093,6.1638-.9079,1.48421-.20215,3.60678-.64014,6.3695-1.3122,2.76094-.67561,4.68137-1.14906,5.7595-1.4186s2.8301-.73944,5.2559-1.4115Z" fill="#444444"/>
-      <path d="M1331.55545,396.33119v64.87241c0,13.60966-4.14585,23.61254-12.434,30.01041-8.2846,6.39787-18.22187,9.5968-29.8118,9.5968-11.58639,0-21.58926-3.19893-30.01041-9.5968-8.4176-6.39787-12.62551-16.40075-12.62551-30.01041v-65.07102c0-13.87742,3.80538-24.38745,11.4197-31.52831,7.61254-7.13909,18.0871-10.7104,31.42191-10.7104,13.33835,0,23.67992,3.77347,31.0247,11.3204,7.34301,7.54339,11.0154,17.9151,11.0154,31.11691ZM1309.32605,456.962v-53.35341c0-8.62507-1.31575-15.0584-3.9437-19.3-2.62972-4.24515-8.05408-6.3695-16.2713-6.3695-8.21899,0-13.64335,2.05519-16.2713,6.1638-2.6244,4.11038-3.93661,10.54372-3.93661,19.3v53.96341c0,6.46525,1.64912,11.55092,4.9509,15.257,3.30001,3.70254,8.38568,5.55381,15.257,5.55381,6.33049,0,11.28139-1.95234,14.8527-5.8588,3.57486-3.90469,5.36229-9.02405,5.36229-15.35631Z" fill="#444444"/>
-      <path d="M1596.33758,498.59071h-67.09961v-141.46244h67.50391v22.22941h-45.27451v35.76991h27.691l-6.2631,21.21511h-21.4279v42.04011h44.87021v20.20791Z" fill="#444444"/>
-      <path d="M1690.29277,498.59071h-67.09961v-141.46244h67.50391v22.22941h-45.27451v35.76991h27.691l-6.2631,21.21511h-21.4279v42.04011h44.87021v20.20791Z" fill="#444444"/>
+      <path d="M644.7272,624.10279l7.79294,47.7076c-14.98611,5.80848-29.97223,9.93439-44.95431,12.38176-9.78948,1.83553-19.57896,2.75329-29.36843,2.75329-4.88669,0-9.93036-.30592-15.13505-.91776-14.67617-1.22368-27.59329-4.81423-38.75538-10.77165-11.16612-5.96546-20.1908-15.44902-27.08208-28.45067-6.88323-12.99763-10.32081-29.13094-10.32081-48.39995v-147.2608c0-23.23793,3.28865-40.82035,9.86998-52.74725,6.57731-11.93495,16.5922-22.03035,30.04468-30.2862,13.7584-7.63998,30.12519-11.46399,49.0923-11.46399h5.95741c21.41448.91374,41.14237,5.95741,59.1877,15.13505l-14.21728,45.87208c-14.07237-5.19261-29.52139-7.79294-46.33901-7.79294-12.84869,0-23.25001,3.51809-31.20396,10.54623-7.9459,7.03216-11.91483,15.90388-11.91483,26.61514v150.46492c0,5.50658.61184,10.4778,1.83553,14.90963,1.22368,4.43586,3.20815,8.03043,5.95741,10.78775,2.74524,2.74927,5.49451,5.19663,8.24377,7.34211,2.75732,2.13742,6.58536,3.51004,11.4801,4.12189s9.02065,1.15123,12.38176,1.61011c3.36916.45083,8.03446.22139,13.99187-.69235,5.96546-.92179,10.63076-1.61011,13.99187-2.06094,3.36916-.45888,8.18742-1.45313,14.4588-2.97871,6.26736-1.53363,10.62674-2.60838,13.07411-3.22022,2.44737-.61184,6.42435-1.67854,11.93093-3.20412Z" fill="#444444"/>
+      <path d="M875.44328,450.22685v147.2608c0,30.89401-9.4111,53.60061-28.22526,68.12382-18.8061,14.52321-41.36377,21.78481-67.67299,21.78481-26.30117,0-49.00777-7.2616-68.12382-21.78481-19.108-14.52321-28.65999-37.2298-28.65999-68.12382v-147.71163c0-31.50183,8.63825-55.35966,25.9228-71.56946,17.28052-16.20577,41.05784-24.31268,71.32794-24.31268,30.27815,0,53.75357,8.56579,70.42628,25.69738,16.66868,17.12354,25.00503,40.66739,25.00503,70.63559ZM824.98239,587.85918v-121.11259c0-19.57896-2.98676-34.18267-8.95222-43.81113-5.96949-9.63652-18.28282-14.4588-36.93596-14.4588-18.65717,0-30.9705,4.6653-36.93596,13.99187-5.95741,9.3306-8.93612,23.93431-8.93612,43.81113v122.49729c0,14.67617,3.74351,26.22067,11.23858,34.6335,7.49104,8.40478,19.03554,12.60717,34.6335,12.60717,14.37025,0,25.60882-4.43183,33.71574-13.29952,8.11496-8.86366,12.17244-20.48464,12.17244-34.85891Z" fill="#444444"/>
+      <path d="M1476.50041,682.35663h-152.31655v-321.12064h153.23431v50.4609h-102.77342v81.19792h62.85875l-14.21728,48.15844h-48.64147v95.43131h101.85566v45.87208Z" fill="#444444"/>
+      <path d="M1689.7793,682.35663h-152.31655v-321.12064h153.23431v50.4609h-102.77342v81.19792h62.85875l-14.21728,48.15844h-48.64147v95.43131h101.85566v45.87208Z" fill="#444444"/>
     </g>
-    <path d="M1413.42258,353.91254v5.31442c-21.74531,5.60878-32.61708,26.17133-32.61708,61.69121,0,38.47234,13.52809,61.10249,40.58604,67.89048v-85.74883c0-12.49606.78732-21.59636,2.36196-27.30266,1.57287-5.80561,5.01828-10.87354,10.33093-15.20203,5.41195-4.42779,11.90557-6.64258,19.48088-6.64258,13.28338,0,25.58261,6.24892,36.89769,18.74498,11.41261,12.49606,17.12069,28.77978,17.12069,48.85114,0,18.79286-5.85526,35.56953-17.564,50.32825-11.60944,14.75872-29.17344,23.171-52.68844,25.23683v60.65918h-15.9397v-60.65918c-20.46503-1.7697-36.89769-9.39643-49.29445-22.87487-12.29923-13.57951-18.44885-31.19139-18.44885-52.8374,0-19.48088,5.60878-35.3727,16.82455-47.67193,11.21755-12.39676,25.53296-18.98969,42.94978-19.77701ZM1437.33125,488.80865c30.99279-4.62462,46.48918-24.64634,46.48918-60.06869,0-16.33159-3.34434-30.00863-10.0348-41.02936-6.59293-11.11825-14.36506-16.67737-23.31995-16.67737-3.24681,0-6.00066,1.18098-8.2651,3.54294-2.16336,2.26266-3.54117,4.96863-4.13166,8.11614-.49119,3.14928-.73767,9.34855-.73767,18.5978v87.51853Z" fill="#ff6100"/>
+    <path d="M1061.2822,353.93625v12.06376c-49.36199,12.73196-74.04098,59.40909-74.04098,140.03945,0,87.33245,30.70885,138.70306,92.13058,154.11183v-194.65041c0-28.36614,1.78722-49.02387,5.36167-61.97722,3.57042-13.17876,11.39154-24.68301,23.45127-34.50872,12.28515-10.05112,27.02572-15.07869,44.22171-15.07869,30.15336,0,58.0727,14.18508,83.758,42.55122,25.90669,28.36614,38.86407,65.33028,38.86407,110.89241,0,42.65991-13.29147,80.74307-39.87039,114.24546-26.3535,33.5024-66.22389,52.59832-119.60311,57.28777v137.69674h-36.18323v-137.69674c-46.45574-4.01723-83.758-21.32995-111.89873-51.9261-27.91933-30.82559-41.879-70.80465-41.879-119.94123,0-44.22171,12.73196-80.29626,38.19185-108.2156,25.46391-28.14072,57.95999-43.10671,97.49628-44.89393ZM1115.55503,660.15129c70.35382-10.49793,105.53074-55.94735,105.53074-136.35632,0-37.07282-7.59168-68.11979-22.77905-93.1369-14.96599-25.2385-32.60878-37.85775-52.93644-37.85775-7.37029,0-13.62154,2.68084-18.76182,8.04251-4.91084,5.13626-8.03848,11.27883-9.3789,18.4237-1.115,7.1489-1.67452,21.22127-1.67452,42.21712v198.66764Z" fill="#ff6100"/>
     <g>
       <path d="M179.15454,309.05542h-45.33125l-2.61731-3.48975c-15.11337,5.23462-28.19106,7.85193-39.23128,7.85193-25.57375,0-47.29601-7.26499-65.17032-21.79673C8.93361,277.09089,0,255.43957,0,226.67043V89.79715C0,52.59801,12.63969,26.29723,37.91908,10.89482,50.99854,3.63161,66.54636,0,84.56253,0h5.66729c20.34267.87066,39.08588,5.66552,56.23316,14.38457l-14.38457,43.1537c-13.95012-5.2293-27.17321-7.84484-39.67105-7.84484-13.95012,0-24.84672,2.54461-32.69155,7.63205-7.84484,5.08389-11.76726,14.6009-11.76726,28.54925v141.66813c0,13.95012,3.70431,23.68701,11.1147,29.2089,7.40862,5.51834,18.23251,8.27751,32.47167,8.27751,26.44618,0,39.67105-12.35066,39.67105-37.05374v-3.92242h-24.84672l-15.257-45.77101h88.05228v130.77331Z" fill="#444444"/>
       <path d="M442.44107,309.05542h-48.821l-29.2089-85.0023h-63.63824v85.0023h-47.94856V3.92242h103.30929c28.18751,0,49.54448,9.955,64.07091,29.86145,14.52997,19.90291,21.79673,44.52974,21.79673,73.8805,0,14.24271-.36529,25.57729-1.09232,34.00376-.72348,8.42646-3.70076,19.32483-8.93006,32.69155-5.23107,13.3685-13.07769,24.5559-23.54161,33.56399l34.00376,101.13174ZM300.77293,178.28211h44.02614c9.00809,0,16.63482-1.74133,22.88196-5.22753,6.25069-3.48975,10.82744-7.34124,13.73201-11.55447,2.90812-4.21323,5.23107-10.16779,6.9724-17.86722,1.74487-7.70298,2.69001-13.73379,2.83719-18.0942.14541-4.35864.21988-10.31674.21988-17.87432,0-22.37481-4.50759-37.1956-13.51922-44.45881-9.00809-7.26676-22.95644-10.90191-41.8415-10.90191h-35.30887v125.97846Z" fill="#444444"/>
@@ -34,11 +44,14 @@ const GRATITUD_LOGO_PATHS = `
       <path d="M802.49686,309.05542h-47.94856V52.30365h-62.77289V3.92242h175.23212v48.38123h-64.51067v256.75177Z" fill="#444444"/>
       <path d="M981.65001,309.05542h-47.94856V50.99854l-27.02426-.87244V3.92242h74.97282v305.133Z" fill="#444444"/>
       <path d="M1140.32182,309.05542h-47.94856V52.30365h-62.77289V3.92242h175.23212v48.38123h-64.51067v256.75177Z" fill="#444444"/>
-      <path d="M1385.73752,208.79612V3.48265h47.94856v224.49289c0,15.40241-2.68824,28.76914-8.06472,40.10372-5.37648,11.33459-12.64324,20.05541-21.79673,26.15892-9.15527,6.09996-18.81768,10.60401-28.98902,13.51213-10.17134,2.9028-21.0697,4.35509-32.69155,4.35509-11.62362,0-22.59469-1.45229-32.91144-4.35509-10.31852-2.90812-20.05541-7.41217-29.2089-13.51213-9.14995-6.10351-16.41316-14.82433-21.78964-26.15892-5.37648-11.33459-8.06472-24.70131-8.06472-40.10372V3.48265h47.94856v205.31346c0,19.76105,2.97905,34.07469,8.93716,42.94091,5.95811,8.86268,17.50903,13.29225,34.65631,13.29225,17.43455,0,29.13088-4.42957,35.08898-13.29225,5.95811-8.86623,8.93716-23.17987,8.93716-42.94091Z" fill="#444444"/>
+      <path d="M1385.73752,208.79612V3.48265h47.94856v224.49289c0,15.40241-2.68824,28.76914-8.06472,40.10372s-12.64324,20.05541-21.79673,26.15892c-9.15527,6.09996-18.81768,10.60401-28.98902,13.51213-10.17134,2.9028-21.0697,4.35509-32.69155,4.35509-11.62362,0-22.59469-1.45229-32.91144-4.35509-10.31852-2.90812-20.05541-7.41217-29.2089-13.51213-9.14995-6.10351-16.41316-14.82433-21.78964-26.15892s-8.06472-24.70131-8.06472-40.10372V3.48265h47.94856v205.31346c0,19.76105,2.97905,34.07469,8.93716,42.94091,5.95811,8.86268,17.50903,13.29225,34.65631,13.29225,17.43455,0,29.13088-4.42957,35.08898-13.29225,5.95811-8.86623,8.93716-23.17987,8.93716-42.94091Z" fill="#444444"/>
       <path d="M1602.37504,309.05542h-90.6625V3.48265h81.94522c32.84051,0,57.90356,9.01163,75.1927,27.03136,17.29269,18.01617,25.93904,41.99045,25.93904,71.92284v119.43873c0,58.1199-30.80482,87.17984-92.41446,87.17984ZM1646.84094,226.23067V98.07466c0-15.98226-3.9969-27.67859-11.98714-35.08898-7.99202-7.40862-20.26997-11.1147-36.83386-11.1147h-38.35885v213.1583h35.74154c7.26676,0,13.37027-.36174,18.30699-1.08523,4.94026-.72703,10.24404-2.25557,15.90956-4.58207,5.66907-2.3265,9.955-6.24892,12.85958-11.76726,2.90812-5.52189,4.36218-12.64324,4.36218-21.36406Z" fill="#444444"/>
     </g>
   </g>
 `;
+
+const ETIQUETA_STANDALONE_SVG = `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="${ETIQUETA_LOGO_VIEWBOX}">${ETIQUETA_LOGO_PATHS}</svg>`;
 
 export function escapeXml(value: string): string {
   return value
@@ -73,18 +86,173 @@ export function wrapTextLines(text: string, maxCharsPerLine: number): string[] {
   return lines;
 }
 
+export function getArchetypeDefaults(
+  templateStyle: LabelTemplateStyle,
+  coffeeId?: string
+): Partial<LabelConfig> {
+  if (templateStyle === 'decaf' && coffeeId === 'pentacle-ombligon-decaf') {
+    return {
+      align: 'left',
+      logoAlign: 'left',
+      logoScale: 1,
+      titleScale: 1,
+      titleTracking: 0.24,
+      titleWeight: 'light',
+      bodyScale: 1,
+      stripVariant: 'none',
+      showRightStrip: false,
+      specialVariant: 'none',
+      accentText: '',
+      kickerText: '',
+      accentColor: '#34483C',
+      showStars: false,
+    };
+  }
+
+  switch (templateStyle) {
+    case 'blend':
+      return {
+        align: 'center',
+        logoAlign: 'right',
+        logoScale: 0.9,
+        titleScale: 1,
+        titleTracking: 0.28,
+        titleWeight: 'bold',
+        bodyScale: 1,
+        stripVariant: 'none',
+        showRightStrip: false,
+        specialVariant: 'none',
+        accentText: '',
+        kickerText: 'Blend',
+        accentColor: '#444444',
+        showStars: false,
+      };
+    case 'competencia':
+      return {
+        align: 'center',
+        logoAlign: 'right',
+        logoScale: 0.88,
+        titleScale: 1,
+        titleTracking: 0.22,
+        titleWeight: 'bold',
+        bodyScale: 1,
+        stripVariant: 'none',
+        showRightStrip: false,
+        specialVariant: 'competencia-header',
+        accentText: 'COMPETENCIA',
+        kickerText: 'Limited Edition',
+        accentColor: '#111111',
+        showStars: false,
+      };
+    case 'hidro-honey':
+      return {
+        align: 'left',
+        logoAlign: 'left',
+        logoScale: 0.94,
+        titleScale: 1.05,
+        titleTracking: 0.01,
+        titleWeight: 'black',
+        bodyScale: 1,
+        stripVariant: 'hidro-pastel',
+        showRightStrip: true,
+        specialVariant: 'hidro-honey-script',
+        accentText: 'Honey',
+        kickerText: 'Hidro',
+        accentColor: '#FF6100',
+        showStars: false,
+      };
+    case 'decaf':
+      return {
+        align: 'center',
+        logoAlign: 'center',
+        logoScale: 0.96,
+        titleScale: 1.15,
+        titleTracking: 0.01,
+        titleWeight: 'black',
+        bodyScale: 1,
+        stripVariant: 'none',
+        showRightStrip: false,
+        specialVariant: 'decaf-ropes',
+        accentText: 'Decaf',
+        kickerText: '',
+        accentColor: '#5B8DF0',
+        showStars: false,
+      };
+    case 'christmas':
+      return {
+        align: 'left',
+        logoAlign: 'left',
+        logoScale: 0.95,
+        titleScale: 1.1,
+        titleTracking: 0.02,
+        titleWeight: 'black',
+        bodyScale: 1,
+        stripVariant: 'christmas-bokeh',
+        showRightStrip: true,
+        specialVariant: 'christmas-script',
+        accentText: 'Christmas Edition',
+        kickerText: '',
+        accentColor: '#B5121B',
+        showStars: true,
+      };
+    case 'editorial':
+    default:
+      return {
+        align: 'left',
+        logoAlign: 'left',
+        logoScale: 1,
+        titleScale: 1,
+        titleTracking: 0.28,
+        titleWeight: 'light',
+        bodyScale: 1,
+        stripVariant: 'none',
+        showRightStrip: false,
+        specialVariant: 'none',
+        accentText: '',
+        kickerText: '',
+        accentColor: '#34483C',
+        showStars: false,
+      };
+  }
+}
+
+export function cleanPublicProcessValue(process: string): string {
+  const t = process.trim();
+  if (/proceso pendiente de especificar/i.test(t)) return '';
+  return t;
+}
+
+export function cleanPublicNotesValue(notes: string): string {
+  const t = notes.trim();
+  if (/sin notas impresas/i.test(t)) return '';
+  return t;
+}
+
 export function labelConfigFromCoffee(
   coffee: CoffeeProduct | PublicCoffeeProduct,
   language: 'es' | 'en' = 'es'
 ): LabelConfig {
+  const defaults = getArchetypeDefaults(coffee.templateStyle, coffee.id);
+  const cleanProcess = cleanPublicProcessValue(coffee.process);
+  const cleanNotes = cleanPublicNotesValue(coffee.tastingNotes);
+
   return {
     id: `label-${coffee.id}`,
     linkedCoffeeId: coffee.id,
-    commercialReference: coffee.commercialName,
+    commercialReference:
+      coffee.templateStyle === 'hidro-honey'
+        ? coffee.variety
+        : coffee.templateStyle === 'decaf' && coffee.id === 'ombligon-decaf'
+          ? 'OMBLIGÓN'
+          : coffee.templateStyle === 'christmas'
+            ? coffee.variety
+            : coffee.templateStyle === 'competencia'
+              ? coffee.variety
+              : coffee.commercialName,
     variety: coffee.variety,
-    process: coffee.process,
+    process: cleanProcess,
     edition: coffee.edition ?? '',
-    notes: coffee.tastingNotes,
+    notes: cleanNotes,
     region: coffee.region ?? '',
     country: coffee.country ?? '',
     weight: coffee.presentation,
@@ -92,6 +260,74 @@ export function labelConfigFromCoffee(
     templateStyle: coffee.templateStyle,
     widthMm: 60,
     heightMm: 95,
+    designMode: 'template',
+    contentOffsetX: 0,
+    contentOffsetY: 0,
+    customBadgeText: '',
+    customArtworkFit: 'cover',
+    visibleSections: {
+      edition: true,
+      variety: true,
+      process: true,
+      notes: true,
+      region: true,
+      weight: true,
+    },
+    ...defaults,
+  };
+}
+
+/**
+ * Resuelve los flags visuales efectivos respetando tanto el modo Plantilla fiel al PDF
+ * como los ajustes granulares del Editor HTML / Lienzo flexible.
+ */
+export function resolveEffectiveLabelStyle(config: LabelConfig) {
+  const defaults = getArchetypeDefaults(config.templateStyle, config.linkedCoffeeId);
+  const specialVariant = config.specialVariant ?? defaults.specialVariant ?? 'none';
+  const stripVariant =
+    config.showRightStrip === false
+      ? 'none'
+      : (config.stripVariant ?? defaults.stripVariant ?? 'none');
+  const hasRightStrip = stripVariant !== 'none';
+  const logoAlign = config.logoAlign ?? defaults.logoAlign ?? 'left';
+  const contentAlign =
+    config.align ??
+    defaults.align ??
+    (config.templateStyle === 'blend' ||
+    config.templateStyle === 'competencia' ||
+    specialVariant === 'decaf-ropes'
+      ? 'center'
+      : 'left');
+  const titleTracking = config.titleTracking ?? defaults.titleTracking ?? 0.26;
+  const titleWeight = config.titleWeight ?? defaults.titleWeight ?? 'light';
+  const accentColor = config.accentColor ?? defaults.accentColor ?? '#34483C';
+  const accentText =
+    config.accentText !== undefined ? config.accentText : defaults.accentText ?? '';
+  const kickerText =
+    config.kickerText !== undefined ? config.kickerText : defaults.kickerText ?? '';
+  const showStars = config.showStars ?? defaults.showStars ?? false;
+  const visible = {
+    edition: config.visibleSections?.edition ?? true,
+    variety: config.visibleSections?.variety ?? true,
+    process: config.visibleSections?.process ?? true,
+    notes: config.visibleSections?.notes ?? true,
+    region: config.visibleSections?.region ?? true,
+    weight: config.visibleSections?.weight ?? true,
+  };
+
+  return {
+    specialVariant,
+    stripVariant,
+    hasRightStrip,
+    logoAlign,
+    contentAlign,
+    titleTracking,
+    titleWeight,
+    accentColor,
+    accentText,
+    kickerText,
+    showStars,
+    visible,
   };
 }
 
@@ -117,6 +353,9 @@ export function validateLabelOverflow(config: LabelConfig): LabelValidationResul
     config.notes,
     config.region,
     config.country,
+    config.accentText ?? '',
+    config.kickerText ?? '',
+    config.customBadgeText ?? '',
   ].join(' ');
 
   if (containsRestrictedSourceInfo(combinedText)) {
@@ -127,30 +366,30 @@ export function validateLabelOverflow(config: LabelConfig): LabelValidationResul
     });
   }
 
-  // Factor de ancho útil en viewBox (10 unidades = 1 mm)
+  const eff = resolveEffectiveLabelStyle(config);
   const vbW = Math.max(400, config.widthMm * 10);
   const vbH = Math.max(600, config.heightMm * 10);
-  const isAccentStrip =
-    config.templateStyle === 'hidro-honey' || config.templateStyle === 'christmas';
-  const usableWidthUnits = isAccentStrip ? vbW * 0.72 - 76 : vbW - 88;
+  const usableWidthUnits = eff.hasRightStrip ? vbW * 0.66 - 68 : vbW - 84;
 
-  const charsTitle = Math.max(10, Math.floor(usableWidthUnits / 24));
-  const charsBody = Math.max(16, Math.floor(usableWidthUnits / 14.5));
+  const titleScale = config.titleScale ?? 1;
+  const bodyScale = config.bodyScale ?? 1;
+  const charsTitle = Math.max(8, Math.floor(usableWidthUnits / (24 * titleScale)));
+  const charsBody = Math.max(14, Math.floor(usableWidthUnits / (14.5 * bodyScale)));
   const charsNotes = Math.max(18, Math.floor(usableWidthUnits / 12.8));
 
   const titleLines = wrapTextLines(config.commercialReference, charsTitle);
   const editionLines = wrapTextLines(config.edition, charsBody);
   const varietyLines = wrapTextLines(config.variety, charsBody);
-  const processLines = wrapTextLines(config.process.replace(/·/g, '\n'), charsBody).flatMap(
-    (seg) => wrapTextLines(seg, charsBody)
-  );
-  const notesLines = wrapTextLines(config.notes, charsNotes);
+  const processLines = wrapTextLines(
+    cleanPublicProcessValue(config.process).replace(/·/g, '\n'),
+    charsBody
+  ).flatMap((seg) => wrapTextLines(seg, charsBody));
+  const notesLines = wrapTextLines(cleanPublicNotesValue(config.notes), charsNotes);
   const regionLines = wrapTextLines(
     [config.region, config.country].filter(Boolean).join(', '),
     charsNotes
   );
 
-  // Check overly long unbroken words that exceed usable width
   const checkLongWord = (field: keyof LabelConfig, text: string, maxChars: number, label: string) => {
     for (const word of text.split(/\s+/)) {
       if (word.length > maxChars) {
@@ -165,19 +404,18 @@ export function validateLabelOverflow(config: LabelConfig): LabelValidationResul
 
   checkLongWord('commercialReference', config.commercialReference, charsTitle + 2, 'Referencia comercial');
   checkLongWord('variety', config.variety, charsBody + 2, 'Variedad');
-  checkLongWord('process', config.process, charsBody + 2, 'Proceso');
-  checkLongWord('notes', config.notes, charsNotes + 2, 'Notas de cata');
+  checkLongWord('process', cleanPublicProcessValue(config.process), charsBody + 2, 'Proceso');
+  checkLongWord('notes', cleanPublicNotesValue(config.notes), charsNotes + 2, 'Notas de cata');
 
-  // Vertical space budget (logo top ~ 195u, bottom footer ~ 115u)
-  const availableVerticalUnits = vbH - 315;
+  const availableVerticalUnits = vbH - 300;
   const estimatedVerticalUnits =
     titleLines.length * 46 +
-    (editionLines.length > 0 ? editionLines.length * 28 + 14 : 0) +
-    varietyLines.length * 32 +
+    (editionLines.length > 0 ? editionLines.length * 26 + 10 : 0) +
+    varietyLines.length * 30 +
     processLines.length * 26 +
     notesLines.length * 24 +
     regionLines.length * 22 +
-    56;
+    48;
 
   const estimatedLinesUsed =
     titleLines.length +
@@ -204,184 +442,921 @@ export function validateLabelOverflow(config: LabelConfig): LabelValidationResul
   };
 }
 
+function getTitleWeightNumber(weight: LabelConfig['titleWeight']): number {
+  switch (weight) {
+    case 'light':
+      return 300;
+    case 'regular':
+      return 400;
+    case 'bold':
+      return 700;
+    case 'black':
+      return 900;
+    default:
+      return 300;
+  }
+}
+
 /**
- * Construye una etiqueta SVG real, autónoma y lista para impresión o exportación PNG.
- * NO incluye controles del panel, footer de sitio ni bloques CREATOR/FARM.
+ * Construye el SVG vectorial autónomo fiel a las 18 etiquetas originales del PDF,
+ * usando ETIQUETA_LOGO_75b55813.svg y omitiendo CREATOR y FARM.
  */
 export function buildLabelSvg(config: LabelConfig): string {
   const vbW = Math.round(config.widthMm * 10);
   const vbH = Math.round(config.heightMm * 10);
-  const padX = 46;
-  const isStrip =
-    config.templateStyle === 'hidro-honey' || config.templateStyle === 'christmas';
-  const stripWidth = isStrip ? Math.round(vbW * 0.24) : 0;
-  const contentWidth = vbW - padX * 2 - stripWidth;
+  const eff = resolveEffectiveLabelStyle(config);
+
+  const offsetX = Math.round((config.contentOffsetX ?? 0) * 10);
+  const offsetY = Math.round((config.contentOffsetY ?? 0) * 10);
+  const logoScaleUser = Math.max(0.7, Math.min(1.25, config.logoScale ?? 1));
+  const titleScale = Math.max(0.75, Math.min(1.3, config.titleScale ?? 1));
+  const bodyScale = Math.max(0.8, Math.min(1.25, config.bodyScale ?? 1));
+
+  const padX = 44;
+  const stripWidth = eff.hasRightStrip
+    ? Math.round(vbW * (eff.stripVariant === 'christmas-bokeh' ? 0.35 : 0.33))
+    : 0;
+  const usableW = vbW - padX * 2 - (eff.hasRightStrip ? stripWidth - 14 : 0);
+
+  // Stacked logo (1694.79 x 816.61)
+  const baseLogoRatio = eff.logoAlign === 'right' ? 0.56 : eff.logoAlign === 'center' ? 0.66 : 0.68;
+  const maxLogoW = Math.min((vbW - padX * 2) * baseLogoRatio * logoScaleUser, vbW - padX * 1.4);
+  const logoScale = maxLogoW / ETIQUETA_LOGO_WIDTH;
+  const logoH = ETIQUETA_LOGO_HEIGHT * logoScale;
+  const logoX =
+    (eff.logoAlign === 'right'
+      ? vbW - padX - maxLogoW
+      : eff.logoAlign === 'center'
+        ? (vbW - maxLogoW) / 2
+        : padX) + offsetX;
+  const logoY = 38 + offsetY;
 
   const isEs = config.language === 'es';
-  const labels = {
-    region: isEs ? 'REGIÓN' : 'REGION',
-    varietyFallback: isEs ? 'Especialidad' : 'Specialty',
-    decafBadge: 'DECAF',
-  };
+  const regionLabel = isEs ? 'REGIÓN' : 'REGION';
 
-  // Logo scale fitted cleanly inside content area
-  const maxLogoW = Math.min(contentWidth * 0.78, 360);
-  const logoScale = maxLogoW / 1694.7895;
-  const logoH = 557.73293 * logoScale;
-  const logoX = padX;
-  const logoY = 38;
+  const anchorAttr = eff.contentAlign === 'center' ? 'middle' : 'start';
+  const textX =
+    (eff.contentAlign === 'center'
+      ? eff.hasRightStrip
+        ? padX + usableW / 2
+        : vbW / 2
+      : padX) + offsetX;
 
-  // Typography line wrapping
-  const charsTitle = Math.max(10, Math.floor(contentWidth / 24));
-  const charsBody = Math.max(16, Math.floor(contentWidth / 14.5));
-  const charsNotes = Math.max(18, Math.floor(contentWidth / 12.8));
+  const charsTitle = Math.max(7, Math.floor(usableW / (26 * titleScale)));
+  const charsBody = Math.max(13, Math.floor(usableW / (14 * bodyScale)));
+  const charsNotes = Math.max(15, Math.floor(usableW / (12.5 * bodyScale)));
 
-  const titleLines = wrapTextLines(config.commercialReference || 'GRATITUD', charsTitle);
-  const editionLines = wrapTextLines(config.edition, charsBody);
-  const varietyLines = wrapTextLines(config.variety || labels.varietyFallback, charsBody);
+  const cleanProcess = cleanPublicProcessValue(config.process);
+  const cleanNotes = cleanPublicNotesValue(config.notes);
 
-  // Split process on '·' for clean editorial lines
-  const rawProcessSegments = config.process
+  const rawProcessSegments = cleanProcess
     .split('·')
     .map((s) => s.trim())
     .filter(Boolean);
   const processLines = rawProcessSegments.flatMap((seg) => wrapTextLines(seg, charsBody));
-  const notesLines = wrapTextLines(config.notes, charsNotes);
-  const locationText = [config.region, config.country].filter(Boolean).join(', ');
-  const locationLines = wrapTextLines(locationText, charsNotes);
+  const rawVarietySegments = (config.variety || '')
+    .split('·')
+    .map((s) => s.trim())
+    .filter(Boolean);
+  const varietyLines =
+    rawVarietySegments.length > 1
+      ? rawVarietySegments
+      : wrapTextLines(config.variety, charsBody);
+  const notesLines = wrapTextLines(cleanNotes, charsNotes);
+  const locationLines = [config.region, config.country].filter(Boolean);
 
-  // Strip accent definitions
+  // Strip SVG definitions
   let defsXml = '';
   let stripXml = '';
-  if (config.templateStyle === 'hidro-honey') {
-    defsXml = `
-      <linearGradient id="hidroStrip" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stop-color="#D8CBE8"/>
-        <stop offset="55%" stop-color="#E7C2B0"/>
-        <stop offset="100%" stop-color="#FF6100" stop-opacity="0.72"/>
-      </linearGradient>`;
-    stripXml = `<rect x="${vbW - stripWidth}" y="0" width="${stripWidth}" height="${vbH}" fill="url(#hidroStrip)"/>`;
-  } else if (config.templateStyle === 'christmas') {
-    defsXml = `
-      <linearGradient id="christmasStrip" x1="0%" y1="0%" x2="0%" y2="100%">
-        <stop offset="0%" stop-color="#9B1C1C"/>
-        <stop offset="52%" stop-color="#C24600"/>
-        <stop offset="100%" stop-color="#1E4A3B"/>
-      </linearGradient>`;
-    stripXml = `
-      <rect x="${vbW - stripWidth}" y="0" width="${stripWidth}" height="${vbH}" fill="url(#christmasStrip)"/>
-      <path d="M${vbW - stripWidth * 0.5} 56 L${vbW - stripWidth * 0.5 + 4} 68 L${vbW - stripWidth * 0.5 + 16} 72 L${vbW - stripWidth * 0.5 + 4} 76 L${vbW - stripWidth * 0.5} 88 L${vbW - stripWidth * 0.5 - 4} 76 L${vbW - stripWidth * 0.5 - 16} 72 L${vbW - stripWidth * 0.5 - 4} 68 Z" fill="#FAF7F2" opacity="0.9"/>
-    `;
+  const stripX = vbW - stripWidth;
+  if (eff.hasRightStrip) {
+    if (eff.stripVariant === 'hidro-pastel') {
+      defsXml = `
+        <linearGradient id="hidroStrip" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#D7CBFA"/>
+          <stop offset="38%" stop-color="#EAC6E3"/>
+          <stop offset="72%" stop-color="#D8D9FB"/>
+          <stop offset="100%" stop-color="#C4F1F4"/>
+        </linearGradient>
+        <radialGradient id="hidroGlow" cx="90%" cy="35%" r="75%">
+          <stop offset="0%" stop-color="#BFF1F3" stop-opacity="0.85"/>
+          <stop offset="100%" stop-color="#E7C8ED" stop-opacity="0"/>
+        </radialGradient>`;
+      stripXml = `
+        <rect x="${stripX}" y="22" width="${stripWidth}" height="${vbH - 22}" fill="url(#hidroStrip)"/>
+        <rect x="${stripX}" y="22" width="${stripWidth}" height="${vbH - 22}" fill="url(#hidroGlow)"/>`;
+    } else if (eff.stripVariant === 'christmas-bokeh') {
+      defsXml = `
+        <linearGradient id="xmasStrip" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#A61C24"/>
+          <stop offset="48%" stop-color="#C96452"/>
+          <stop offset="100%" stop-color="#144F42"/>
+        </linearGradient>
+        <radialGradient id="xmasTealTop" cx="95%" cy="8%" r="48%">
+          <stop offset="0%" stop-color="#185B57" stop-opacity="0.92"/>
+          <stop offset="100%" stop-color="#185B57" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="xmasCoralMid" cx="22%" cy="48%" r="55%">
+          <stop offset="0%" stop-color="#F1987D" stop-opacity="0.72"/>
+          <stop offset="100%" stop-color="#F1987D" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="xmasRubyLow" cx="15%" cy="94%" r="46%">
+          <stop offset="0%" stop-color="#C9242B" stop-opacity="0.85"/>
+          <stop offset="100%" stop-color="#C9242B" stop-opacity="0"/>
+        </radialGradient>`;
+      stripXml = `
+        <rect x="${stripX}" y="22" width="${stripWidth}" height="${vbH - 22}" fill="url(#xmasStrip)"/>
+        <rect x="${stripX}" y="22" width="${stripWidth}" height="${vbH - 22}" fill="url(#xmasTealTop)"/>
+        <rect x="${stripX}" y="22" width="${stripWidth}" height="${vbH - 22}" fill="url(#xmasCoralMid)"/>
+        <rect x="${stripX}" y="22" width="${stripWidth}" height="${vbH - 22}" fill="url(#xmasRubyLow)"/>`;
+    } else {
+      stripXml = `<rect x="${stripX}" y="22" width="${stripWidth}" height="${vbH - 22}" fill="${escapeXml(eff.accentColor)}"/>`;
+    }
   }
 
-  let y = Math.round(logoY + logoH + 46);
+  if (eff.showStars && eff.hasRightStrip) {
+    const s1x = vbW - Math.round(stripWidth * 0.24);
+    const s2x = vbW - Math.round(stripWidth * 0.28);
+    const s2y = vbH - 180;
+    stripXml += `
+      <g fill="#F0CF8E" opacity="0.9">
+        <path d="M${s1x} 52 L${s1x + 2.5} 72 L${s1x + 20} 74.5 L${s1x + 2.5} 77 L${s1x} 97 L${s1x - 2.5} 77 L${s1x - 20} 74.5 L${s1x - 2.5} 72 Z"/>
+        <path d="M${s2x} ${s2y - 22} L${s2x + 2.5} ${s2y - 2.5} L${s2x + 20} ${s2y} L${s2x + 2.5} ${s2y + 2.5} L${s2x} ${s2y + 22} L${s2x - 2.5} ${s2y + 2.5} L${s2x - 20} ${s2y} L${s2x - 2.5} ${s2y - 2.5} Z"/>
+      </g>`;
+  }
+
   const textBlocks: string[] = [];
+  let y = Math.round(logoY + logoH + 54);
 
-  // Optional Edition / Limited kicker
-  if (config.templateStyle === 'competencia') {
+  // Custom badge if set in flexible editor
+  const badgeText = (config.customBadgeText ?? '').trim();
+  if (badgeText) {
+    const badgeW = Math.min(usableW, Math.max(120, badgeText.length * 12 + 30));
+    const badgeX = eff.contentAlign === 'center' ? textX - badgeW / 2 : padX + offsetX;
     textBlocks.push(
-      `<text x="${padX}" y="${y}" font-family="'Archivo', 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="500" letter-spacing="1.5" fill="#444444">${escapeXml(config.edition || 'Limited Edition')}</text>`
+      `<rect x="${badgeX}" y="${y - 26}" width="${badgeW}" height="26" rx="4" fill="${escapeXml(eff.accentColor)}"/>` +
+        `<text x="${badgeX + badgeW / 2}" y="${y - 8}" text-anchor="middle" font-family="'Archivo', Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="1.4" fill="#FFFFFF">${escapeXml(badgeText.toUpperCase())}</text>`
     );
-    y += 30;
-  } else if (editionLines.length > 0) {
-    const editionColor = config.templateStyle === 'christmas' ? '#9B1C1C' : '#C24600';
-    for (const line of editionLines) {
+    y += 22;
+  }
+
+  if (eff.specialVariant === 'competencia-header') {
+    if (eff.visible.edition && (eff.kickerText || config.edition)) {
       textBlocks.push(
-        `<text x="${padX}" y="${y}" font-family="'Archivo', 'Helvetica Neue', Arial, sans-serif" font-size="21" font-weight="600" letter-spacing="1.8" fill="${editionColor}">${escapeXml(line.toUpperCase())}</text>`
+        `<text x="${vbW / 2 + offsetX}" y="${y}" text-anchor="middle" font-family="'Poppins', Arial, sans-serif" font-size="${Math.round(30 * titleScale)}" font-weight="400" letter-spacing="1" fill="#111111">${escapeXml(eff.kickerText || 'Limited Edition')}</text>`
       );
-      y += 26;
+      y += Math.round(52 * titleScale);
     }
-    y += 8;
-  }
-
-  // Commercial Reference Title
-  for (const line of titleLines) {
     textBlocks.push(
-      `<text x="${padX}" y="${y}" font-family="'Archivo', 'Helvetica Neue', Arial, sans-serif" font-size="38" font-weight="700" letter-spacing="2.2" fill="#222220">${escapeXml(line)}</text>`
+      `<text x="${padX + offsetX}" y="${y}" text-anchor="start" font-family="'Poppins', Arial, sans-serif" font-size="${Math.round(20 * bodyScale)}" font-weight="400" fill="#111111">Café de</text>`
     );
-    y += 44;
-  }
-
-  y += 10;
-
-  // Variety
-  for (const line of varietyLines) {
+    y += Math.round(42 * titleScale);
+    const compText = (eff.accentText || 'COMPETENCIA').toUpperCase();
     textBlocks.push(
-      `<text x="${padX}" y="${y}" font-family="'Archivo', 'Helvetica Neue', Arial, sans-serif" font-size="25" font-weight="700" font-style="italic" fill="#222220">${escapeXml(line)}</text>`
+      `<text x="${vbW / 2 + offsetX}" y="${y}" text-anchor="middle" font-family="'Advent Pro', 'Archivo', Arial, sans-serif" font-size="${Math.round(48 * titleScale)}" font-weight="700" letter-spacing="8.5" fill="#111111">${escapeXml(compText)}</text>`
     );
-    y += 30;
-  }
+    y += Math.round(74 * titleScale);
 
-  // Process lines
-  y += 4;
-  for (const line of processLines) {
-    textBlocks.push(
-      `<text x="${padX}" y="${y}" font-family="'Source Sans 3', 'Helvetica Neue', Arial, sans-serif" font-size="21" font-weight="600" fill="#444444">${escapeXml(line)}</text>`
-    );
-    y += 25;
-  }
-
-  // Tasting notes
-  if (notesLines.length > 0) {
-    y += 14;
-    for (const line of notesLines) {
+    if (eff.visible.variety) {
+      const heroVar = config.commercialReference || config.variety;
       textBlocks.push(
-        `<text x="${padX}" y="${y}" font-family="'Source Sans 3', Georgia, serif" font-size="20" font-style="italic" fill="#333330">${escapeXml(line)}</text>`
+        `<text x="${vbW / 2 + offsetX}" y="${y}" text-anchor="middle" font-family="'Poppins', Arial, sans-serif" font-size="${Math.round(40 * bodyScale)}" font-weight="700" font-style="italic" fill="#0F0F0F">${escapeXml(heroVar)}</text>`
       );
-      y += 24;
+      y += Math.round(42 * bodyScale);
     }
-  }
-
-  // Decaf marker when applicable
-  if (config.templateStyle === 'decaf') {
-    y += 8;
+    if (eff.visible.process && processLines.length > 0) {
+      for (const line of processLines) {
+        textBlocks.push(
+          `<text x="${vbW / 2 + offsetX}" y="${y}" text-anchor="middle" font-family="'Poppins', Arial, sans-serif" font-size="${Math.round(19 * bodyScale)}" font-weight="400" fill="#111111">${escapeXml(line)}</text>`
+        );
+        y += Math.round(25 * bodyScale);
+      }
+    }
+    if (eff.visible.notes && notesLines.length > 0) {
+      y += 42;
+      for (const line of notesLines) {
+        textBlocks.push(
+          `<text x="${vbW / 2 + offsetX}" y="${y}" text-anchor="middle" font-family="'Poppins', Arial, sans-serif" font-size="${Math.round(18 * bodyScale)}" font-style="italic" fill="#1A1A1A">${escapeXml(line)}</text>`
+        );
+        y += Math.round(24 * bodyScale);
+      }
+    }
+  } else if (eff.specialVariant === 'hidro-honey-script') {
+    const heroName = (config.commercialReference || config.variety || 'SIDRA').toUpperCase();
     textBlocks.push(
-      `<rect x="${padX}" y="${y - 20}" width="92" height="28" rx="4" fill="#34483C"/>` +
-        `<text x="${padX + 46}" y="${y}" text-anchor="middle" font-family="'Archivo', Arial, sans-serif" font-size="16" font-weight="700" letter-spacing="2" fill="#FFFFFF">${labels.decafBadge}</text>`
+      `<text x="${padX + offsetX}" y="${y + 24}" text-anchor="start" font-family="'Poppins', Arial, sans-serif" font-size="${Math.round(62 * titleScale)}" font-weight="800" letter-spacing="0.5" fill="#0A0A0A">${escapeXml(heroName)}</text>`
     );
+    y += Math.round(86 * titleScale);
+    const scriptWord = eff.accentText || 'Honey';
+    const prefixWord = eff.kickerText || 'Hidro';
+    textBlocks.push(
+      `<text x="${padX + 104 + offsetX}" y="${y}" text-anchor="start" font-family="'Poppins', Arial, sans-serif" font-size="${Math.round(50 * bodyScale)}" font-weight="300" fill="#111111">${escapeXml(prefixWord)}</text>` +
+        `<text x="${padX + 228 + offsetX}" y="${y + 2}" text-anchor="start" font-family="'Fredoka', 'Poppins', Arial, sans-serif" font-size="${Math.round(56 * bodyScale)}" font-weight="700" fill="${escapeXml(eff.accentColor)}">${escapeXml(scriptWord)}</text>`
+    );
+    y += 88;
+    if (eff.visible.notes && notesLines.length > 0) {
+      for (const line of notesLines) {
+        textBlocks.push(
+          `<text x="${padX + offsetX}" y="${y}" text-anchor="start" font-family="'Poppins', Arial, sans-serif" font-size="${Math.round(21 * bodyScale)}" font-style="italic" fill="#1A1A1A">${escapeXml(line)}</text>`
+        );
+        y += Math.round(28 * bodyScale);
+      }
+    }
+  } else if (eff.specialVariant === 'decaf-ropes') {
+    const heroName = (config.commercialReference || config.variety || 'OMBLIGÓN').toUpperCase();
+    y += 18;
+    textBlocks.push(
+      `<text x="${vbW / 2 + offsetX}" y="${y}" text-anchor="middle" font-family="'Poppins', Arial, sans-serif" font-size="${Math.round(66 * titleScale)}" font-weight="800" letter-spacing="0.4" fill="#090909">${escapeXml(heroName)}</text>`
+    );
+    const ropeYTop = y - 10;
+    const ropeYBot = y + 66;
+    const decafY = y + 124;
+    const lx = padX + 58 + offsetX;
+    const rx = vbW - padX - 66 + offsetX;
+    textBlocks.push(
+      `<g>
+        <path d="M${lx} ${ropeYTop} C${lx - 4} ${ropeYTop + 26}, ${lx + 6} ${ropeYBot - 22}, ${lx} ${ropeYBot}" stroke="#B38B62" stroke-width="11" stroke-linecap="round" fill="none"/>
+        <path d="M${lx} ${ropeYTop} C${lx - 4} ${ropeYTop + 26}, ${lx + 6} ${ropeYBot - 22}, ${lx} ${ropeYBot}" stroke="#D8BE9E" stroke-width="5" stroke-dasharray="6 5" stroke-linecap="round" fill="none"/>
+        <ellipse cx="${lx}" cy="${ropeYBot - 6}" rx="11" ry="8" fill="#8C6743"/>
+        <path d="M${rx} ${ropeYTop} C${rx + 4} ${ropeYTop + 26}, ${rx - 6} ${ropeYBot - 22}, ${rx} ${ropeYBot}" stroke="#B38B62" stroke-width="11" stroke-linecap="round" fill="none"/>
+        <path d="M${rx} ${ropeYTop} C${rx + 4} ${ropeYTop + 26}, ${rx - 6} ${ropeYBot - 22}, ${rx} ${ropeYBot}" stroke="#D8BE9E" stroke-width="5" stroke-dasharray="6 5" stroke-linecap="round" fill="none"/>
+        <ellipse cx="${rx}" cy="${ropeYBot - 6}" rx="11" ry="8" fill="#8C6743"/>
+        <text x="${vbW / 2 + offsetX}" y="${decafY}" transform="rotate(-4 ${vbW / 2 + offsetX} ${decafY})" text-anchor="middle" font-family="'Fredoka', 'Poppins', Arial, sans-serif" font-size="${Math.round(92 * bodyScale)}" font-weight="700" fill="${escapeXml(eff.accentColor)}">${escapeXml(eff.accentText || 'Decaf')}</text>
+        <circle cx="${lx}" cy="${ropeYBot + 10}" r="4.5" fill="#1F2937"/>
+        <circle cx="${rx}" cy="${ropeYBot + 4}" r="4.5" fill="#1F2937"/>
+      </g>`
+    );
+  } else if (eff.specialVariant === 'christmas-script') {
+    const heroName = (config.commercialReference || config.variety || 'PAPAYO').toUpperCase();
+    textBlocks.push(
+      `<text x="${padX - 10 + offsetX}" y="${y + 18}" text-anchor="start" font-family="'Poppins', Arial, sans-serif" font-size="${Math.round(66 * titleScale)}" font-weight="800" letter-spacing="0.4" fill="#090909">${escapeXml(heroName)}</text>`
+    );
+    y += Math.round(74 * titleScale);
+    textBlocks.push(
+      `<text x="${padX + 148 + offsetX}" y="${y}" text-anchor="start" font-family="'Dancing Script', 'Brush Script MT', cursive" font-size="${Math.round(48 * bodyScale)}" font-weight="700" fill="${escapeXml(eff.accentColor)}">${escapeXml(eff.accentText || 'Christmas Edition')}</text>`
+    );
+    y += 40;
+    const panelW = stripX - padX + 26;
+    const panelH = 174;
+    textBlocks.push(`<rect x="${padX - 24}" y="${y}" width="${panelW}" height="${panelH}" fill="#FFFFFF"/>`);
+    const panelCenterX = padX - 24 + panelW / 2 + offsetX;
+    let py = y + 36;
+    if (eff.visible.process && processLines.length > 0) {
+      for (const line of processLines) {
+        textBlocks.push(
+          `<text x="${panelCenterX}" y="${py}" text-anchor="middle" font-family="'Poppins', Arial, sans-serif" font-size="${Math.round(21 * bodyScale)}" font-weight="700" fill="#111111">${escapeXml(line)}</text>`
+        );
+        py += 28;
+      }
+      py += 16;
+    }
+    if (eff.visible.notes && notesLines.length > 0) {
+      for (const line of notesLines) {
+        textBlocks.push(
+          `<text x="${panelCenterX}" y="${py}" text-anchor="middle" font-family="'Poppins', Arial, sans-serif" font-size="${Math.round(19.5 * bodyScale)}" font-style="italic" fill="#1A1A1A">${escapeXml(line)}</text>`
+        );
+        py += 26;
+      }
+    }
+  } else if (config.templateStyle === 'blend') {
+    if (eff.visible.edition && (eff.kickerText || config.edition)) {
+      textBlocks.push(
+        `<text x="${vbW / 2 + offsetX}" y="${y}" text-anchor="middle" font-family="'Poppins', Arial, sans-serif" font-size="${Math.round(32 * bodyScale)}" font-weight="400" fill="#111111">${escapeXml(eff.kickerText || config.edition)}</text>`
+      );
+      y += Math.round(52 * titleScale);
+    }
+    const letterSpacingPx = (eff.titleTracking * 42).toFixed(1);
+    textBlocks.push(
+      `<text x="${vbW / 2 + offsetX}" y="${y}" text-anchor="middle" font-family="'Advent Pro', 'Archivo', Arial, sans-serif" font-size="${Math.round(52 * titleScale)}" font-weight="700" letter-spacing="${letterSpacingPx}" fill="#111111">${escapeXml(config.commercialReference)}</text>`
+    );
+    y += Math.round(68 * titleScale);
+    if (eff.visible.variety) {
+      for (const line of varietyLines) {
+        textBlocks.push(
+          `<text x="${vbW / 2 + offsetX}" y="${y}" text-anchor="middle" font-family="'Poppins', Arial, sans-serif" font-size="${Math.round(26 * bodyScale)}" font-weight="700" font-style="italic" fill="#0F0F0F">${escapeXml(line)}</text>`
+        );
+        y += Math.round(35 * bodyScale);
+      }
+    }
+    if (eff.visible.process && processLines.length > 0) {
+      y += 14;
+      for (const line of processLines) {
+        textBlocks.push(
+          `<text x="${vbW / 2 + offsetX}" y="${y}" text-anchor="middle" font-family="'Poppins', Arial, sans-serif" font-size="${Math.round(19 * bodyScale)}" font-weight="400" fill="#1A1A1A">${escapeXml(line)}</text>`
+        );
+        y += Math.round(25 * bodyScale);
+      }
+    }
+    if (eff.visible.notes && notesLines.length > 0) {
+      y += 42;
+      for (const line of notesLines) {
+        textBlocks.push(
+          `<text x="${vbW / 2 + offsetX}" y="${y}" text-anchor="middle" font-family="'Poppins', Arial, sans-serif" font-size="${Math.round(18 * bodyScale)}" font-style="italic" fill="#1A1A1A">${escapeXml(line)}</text>`
+        );
+        y += Math.round(24 * bodyScale);
+      }
+    }
+  } else {
+    if (eff.visible.edition && config.edition && config.edition.toUpperCase() !== 'DECAF') {
+      textBlocks.push(
+        `<text x="${textX}" y="${y - 26}" text-anchor="${anchorAttr}" font-family="'Poppins', Arial, sans-serif" font-size="${Math.round(17 * bodyScale)}" font-weight="600" letter-spacing="2" fill="${escapeXml(eff.accentColor)}">${escapeXml(config.edition.toUpperCase())}</text>`
+      );
+      y += 8;
+    }
+
+    const titleFontSize = Math.round(48 * titleScale);
+    const letterSpacingPx = (eff.titleTracking * 36).toFixed(1);
+    const titleX = eff.contentAlign === 'center' ? textX : padX + 24 + offsetX;
+    const titleLines = wrapTextLines(config.commercialReference || 'GRATITUD', charsTitle);
+    for (const line of titleLines) {
+      textBlocks.push(
+        `<text x="${titleX}" y="${y}" text-anchor="${anchorAttr}" font-family="'Advent Pro', 'Archivo', Arial, sans-serif" font-size="${titleFontSize}" font-weight="${getTitleWeightNumber(eff.titleWeight)}" letter-spacing="${letterSpacingPx}" fill="#111111">${escapeXml(line)}</text>`
+      );
+      y += Math.round(48 * titleScale);
+    }
+
+    y += 12;
+
+    if (eff.visible.variety) {
+      for (const line of varietyLines) {
+        textBlocks.push(
+          `<text x="${textX}" y="${y}" text-anchor="${anchorAttr}" font-family="'Poppins', Arial, sans-serif" font-size="${Math.round(24 * bodyScale)}" font-weight="700" font-style="italic" fill="#0F0F0F">${escapeXml(line)}</text>`
+        );
+        y += Math.round(32 * bodyScale);
+      }
+    }
+
+    if (config.edition.toUpperCase() === 'DECAF') {
+      textBlocks.push(
+        `<text x="${textX}" y="${y}" text-anchor="${anchorAttr}" font-family="'Poppins', Arial, sans-serif" font-size="${Math.round(24 * bodyScale)}" font-weight="700" font-style="italic" fill="#0F0F0F">DECAF</text>`
+      );
+      y += Math.round(32 * bodyScale);
+    }
+
+    if (eff.visible.process && processLines.length > 0) {
+      for (const line of processLines) {
+        textBlocks.push(
+          `<text x="${textX}" y="${y}" text-anchor="${anchorAttr}" font-family="'Poppins', Arial, sans-serif" font-size="${Math.round(23.5 * bodyScale)}" font-weight="700" font-style="italic" fill="#0F0F0F">${escapeXml(line)}</text>`
+        );
+        y += Math.round(31 * bodyScale);
+      }
+    }
+
+    if (eff.visible.notes && notesLines.length > 0) {
+      y += 22;
+      for (const line of notesLines) {
+        textBlocks.push(
+          `<text x="${textX}" y="${y}" text-anchor="${anchorAttr}" font-family="'Poppins', Arial, sans-serif" font-size="${Math.round(20 * bodyScale)}" font-style="italic" fill="#1F1F1D">${escapeXml(line)}</text>`
+        );
+        y += Math.round(26 * bodyScale);
+      }
+    }
   }
 
   // Bottom Metadata (Region & Weight — strictly NO CREATOR / NO FARM)
-  const footerBaseline = vbH - 44;
-  const regionStartY = footerBaseline - Math.max(0, locationLines.length - 1) * 22 - 22;
-
+  const footerBaseline = vbH - 42;
   const bottomXml: string[] = [];
-  bottomXml.push(
-    `<line x1="${padX}" y1="${regionStartY - 24}" x2="${padX + contentWidth}" y2="${regionStartY - 24}" stroke="#444444" stroke-opacity="0.18" stroke-width="1.5"/>`
-  );
 
-  if (locationLines.length > 0) {
+  if (eff.visible.region && locationLines.length > 0) {
+    const regionStartY = footerBaseline - Math.max(0, locationLines.length - 1) * 24 - 26;
     bottomXml.push(
-      `<text x="${padX}" y="${regionStartY}" font-family="'Archivo', Arial, sans-serif" font-size="16" font-weight="600" letter-spacing="1.6" fill="#555552">${labels.region}</text>`
+      `<text x="${padX}" y="${regionStartY}" font-family="'Poppins', Arial, sans-serif" font-size="18" font-weight="400" letter-spacing="0.6" fill="#1F1F1D">${regionLabel}</text>`
     );
-    let locY = regionStartY + 22;
+    let locY = regionStartY + 24;
     for (const line of locationLines) {
       bottomXml.push(
-        `<text x="${padX}" y="${locY}" font-family="'Source Sans 3', Arial, sans-serif" font-size="19" font-weight="700" fill="#222220">${escapeXml(line)}</text>`
+        `<text x="${padX}" y="${locY}" font-family="'Poppins', Arial, sans-serif" font-size="21" font-weight="700" fill="#111111">${escapeXml(line)}</text>`
       );
-      locY += 22;
+      locY += 24;
     }
   }
 
-  // Weight right-aligned
-  const weightX = padX + contentWidth;
-  bottomXml.push(
-    `<text x="${weightX}" y="${footerBaseline}" text-anchor="end" font-family="'Archivo', Arial, sans-serif" font-size="26" font-weight="700" fill="#222220">${escapeXml(config.weight || '250g')}</text>`
-  );
-
-  // Subtle corner hole punch guide (for hanging cord) when width/height represent hang tag
-  const grommetXml = `<circle cx="${vbW - stripWidth - 26}" cy="34" r="7" fill="none" stroke="#444444" stroke-opacity="0.22" stroke-width="1.5"/>`;
+  if (eff.visible.weight) {
+    bottomXml.push(
+      `<text x="${vbW - padX}" y="${footerBaseline}" text-anchor="end" font-family="'Poppins', Arial, sans-serif" font-size="25" font-weight="400" fill="#111111">${escapeXml(config.weight || '250g')}</text>`
+    );
+  }
 
   return `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="${config.widthMm}mm" height="${config.heightMm}mm" viewBox="0 0 ${vbW} ${vbH}" role="img" aria-label="Etiqueta ${escapeXml(config.commercialReference)}">
   <defs>${defsXml}</defs>
   <rect x="0" y="0" width="${vbW}" height="${vbH}" fill="#FFFFFF"/>
   ${stripXml}
-  ${grommetXml}
   <g transform="translate(${logoX}, ${logoY}) scale(${logoScale.toFixed(6)})">
-    ${GRATITUD_LOGO_PATHS}
+    ${ETIQUETA_LOGO_PATHS}
   </g>
   ${textBlocks.join('\n  ')}
   ${bottomXml.join('\n  ')}
 </svg>`;
+}
+
+/**
+ * Rasteriza el SVG vectorial a un Canvas 2D con resolución objetivo para exportación PNG / mockups.
+ */
+async function loadLogoImage(): Promise<HTMLImageElement> {
+  const blob = new Blob([ETIQUETA_STANDALONE_SVG], { type: 'image/svg+xml;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  try {
+    const img = new window.Image();
+    img.decoding = 'async';
+    await new Promise<void>((resolve, reject) => {
+      img.onload = () => resolve();
+      img.onerror = () => reject(new Error('No fue posible cargar ETIQUETA_LOGO'));
+      img.src = url;
+    });
+    return img;
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+}
+
+/**
+ * Dibuja la etiqueta directamente en Canvas 2D usando las fuentes web ya cargadas
+ * (`document.fonts`) + el logotipo SVG vectorial exacto, garantizando 100% fidelidad tipográfica
+ * en descargas PNG y en el compositor proyectivo de mockups oficiales.
+ */
+export async function drawLabelToCanvas2D(
+  ctx: CanvasRenderingContext2D,
+  config: LabelConfig,
+  widthPx: number,
+  heightPx: number
+): Promise<void> {
+  if (typeof document !== 'undefined' && 'fonts' in document) {
+    await document.fonts.ready;
+  }
+
+  const vbW = Math.round(config.widthMm * 10);
+  const vbH = Math.round(config.heightMm * 10);
+  const sx = widthPx / vbW;
+  const sy = heightPx / vbH;
+
+  ctx.save();
+  ctx.fillStyle = '#FFFFFF';
+  ctx.fillRect(0, 0, widthPx, heightPx);
+  ctx.scale(sx, sy);
+
+  const eff = resolveEffectiveLabelStyle(config);
+  const offsetX = (config.contentOffsetX ?? 0) * 10;
+  const offsetY = (config.contentOffsetY ?? 0) * 10;
+  const logoScaleUser = Math.max(0.7, Math.min(1.25, config.logoScale ?? 1));
+  const titleScale = Math.max(0.75, Math.min(1.3, config.titleScale ?? 1));
+  const bodyScale = Math.max(0.8, Math.min(1.25, config.bodyScale ?? 1));
+
+  const padX = 44;
+  const stripWidth = eff.hasRightStrip
+    ? Math.round(vbW * (eff.stripVariant === 'christmas-bokeh' ? 0.35 : 0.33))
+    : 0;
+  const stripX = vbW - stripWidth;
+  const usableW = vbW - padX * 2 - (eff.hasRightStrip ? stripWidth - 14 : 0);
+
+  // Resolve CSS font family strings computed on <html> (exact PDF fonts)
+  const cs = typeof document !== 'undefined' ? getComputedStyle(document.documentElement) : null;
+  const poppinsFamily = cs?.getPropertyValue('--font-poppins').trim() || 'Poppins, Arial, sans-serif';
+  const adventFamily = cs?.getPropertyValue('--font-advent').trim() || 'Advent Pro, Archivo, Arial, sans-serif';
+  const scriptFamily = cs?.getPropertyValue('--font-script').trim() || 'Dancing Script, cursive';
+  const decafFamily = cs?.getPropertyValue('--font-decaf').trim() || 'Fredoka, Poppins, sans-serif';
+
+  // 1. Right decorative strip
+  if (eff.hasRightStrip) {
+    if (eff.stripVariant === 'hidro-pastel') {
+      const g = ctx.createLinearGradient(stripX, 22, vbW, vbH);
+      g.addColorStop(0, '#D7CBFA');
+      g.addColorStop(0.38, '#EAC6E3');
+      g.addColorStop(0.72, '#D8D9FB');
+      g.addColorStop(1, '#C4F1F4');
+      ctx.fillStyle = g;
+      ctx.fillRect(stripX, 22, stripWidth, vbH - 22);
+
+      const glow = ctx.createRadialGradient(vbW - 10, vbH * 0.34, 10, vbW - 10, vbH * 0.34, stripWidth * 1.4);
+      glow.addColorStop(0, 'rgba(191, 241, 243, 0.85)');
+      glow.addColorStop(1, 'rgba(191, 241, 243, 0)');
+      ctx.fillStyle = glow;
+      ctx.fillRect(stripX, 22, stripWidth, vbH - 22);
+    } else if (eff.stripVariant === 'christmas-bokeh') {
+      const g = ctx.createLinearGradient(stripX, 22, vbW, vbH);
+      g.addColorStop(0, '#A61C24');
+      g.addColorStop(0.48, '#C96452');
+      g.addColorStop(1, '#144F42');
+      ctx.fillStyle = g;
+      ctx.fillRect(stripX, 22, stripWidth, vbH - 22);
+
+      const tealTop = ctx.createRadialGradient(vbW - 8, 80, 10, vbW - 8, 80, stripWidth * 0.9);
+      tealTop.addColorStop(0, 'rgba(24, 91, 87, 0.92)');
+      tealTop.addColorStop(1, 'rgba(24, 91, 87, 0)');
+      ctx.fillStyle = tealTop;
+      ctx.fillRect(stripX, 22, stripWidth, vbH - 22);
+
+      const coral = ctx.createRadialGradient(stripX + stripWidth * 0.25, vbH * 0.5, 10, stripX + stripWidth * 0.25, vbH * 0.5, stripWidth * 0.95);
+      coral.addColorStop(0, 'rgba(241, 152, 125, 0.72)');
+      coral.addColorStop(1, 'rgba(241, 152, 125, 0)');
+      ctx.fillStyle = coral;
+      ctx.fillRect(stripX, 22, stripWidth, vbH - 22);
+    } else {
+      ctx.fillStyle = eff.accentColor;
+      ctx.fillRect(stripX, 22, stripWidth, vbH - 22);
+    }
+  }
+
+  // Stars
+  const drawStar = (cx: number, cy: number, r: number) => {
+    ctx.save();
+    ctx.fillStyle = 'rgba(240, 207, 142, 0.92)';
+    ctx.beginPath();
+    ctx.moveTo(cx, cy - r);
+    ctx.lineTo(cx + 2.5, cy - 2.5);
+    ctx.lineTo(cx + r * 0.85, cy);
+    ctx.lineTo(cx + 2.5, cy + 2.5);
+    ctx.lineTo(cx, cy + r);
+    ctx.lineTo(cx - 2.5, cy + 2.5);
+    ctx.lineTo(cx - r * 0.85, cy);
+    ctx.lineTo(cx - 2.5, cy - 2.5);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  };
+  if (eff.showStars && eff.hasRightStrip) {
+    drawStar(vbW - stripWidth * 0.24, 74, 22);
+    drawStar(vbW - stripWidth * 0.28, vbH - 180, 22);
+  }
+
+  // 2. Stacked ETIQUETA_LOGO
+  const baseLogoRatio = eff.logoAlign === 'right' ? 0.56 : eff.logoAlign === 'center' ? 0.66 : 0.68;
+  const maxLogoW = Math.min((vbW - padX * 2) * baseLogoRatio * logoScaleUser, vbW - padX * 1.4);
+  const logoH = (ETIQUETA_LOGO_HEIGHT / ETIQUETA_LOGO_WIDTH) * maxLogoW;
+  const logoX =
+    (eff.logoAlign === 'right'
+      ? vbW - padX - maxLogoW
+      : eff.logoAlign === 'center'
+        ? (vbW - maxLogoW) / 2
+        : padX) + offsetX;
+  const logoY = 38 + offsetY;
+
+  const logoImg = await loadLogoImage();
+  ctx.drawImage(logoImg, logoX, logoY, maxLogoW, logoH);
+
+  // Helper to draw tracked text on Canvas 2D
+  const drawTrackedText = (
+    text: string,
+    x: number,
+    yPos: number,
+    align: CanvasTextAlign,
+    letterSpacingPx: number
+  ) => {
+    if (letterSpacingPx <= 0.1) {
+      ctx.textAlign = align;
+      ctx.fillText(text, x, yPos);
+      return;
+    }
+    const chars = Array.from(text);
+    const widths = chars.map((ch) => ctx.measureText(ch).width);
+    const totalW = widths.reduce((a, b) => a + b, 0) + letterSpacingPx * Math.max(0, chars.length - 1);
+    let curX = align === 'center' ? x - totalW / 2 : align === 'right' ? x - totalW : x;
+    ctx.textAlign = 'left';
+    chars.forEach((ch, idx) => {
+      ctx.fillText(ch, curX, yPos);
+      curX += widths[idx] + letterSpacingPx;
+    });
+  };
+
+  let y = Math.round(logoY + logoH + 54);
+
+  const badgeText = (config.customBadgeText ?? '').trim();
+  if (badgeText) {
+    const badgeW = Math.min(usableW, Math.max(120, badgeText.length * 12 + 30));
+    const badgeX =
+      eff.contentAlign === 'center' ? (eff.hasRightStrip ? padX + usableW / 2 : vbW / 2) - badgeW / 2 : padX + offsetX;
+    ctx.fillStyle = eff.accentColor;
+    ctx.fillRect(badgeX, y - 26, badgeW, 26);
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = `700 13px ${poppinsFamily}`;
+    drawTrackedText(badgeText.toUpperCase(), badgeX + badgeW / 2, y - 8, 'center', 1.4);
+    y += 22;
+  }
+
+  const charsTitle = Math.max(7, Math.floor(usableW / (26 * titleScale)));
+  const charsBody = Math.max(13, Math.floor(usableW / (14 * bodyScale)));
+  const charsNotes = Math.max(15, Math.floor(usableW / (12.5 * bodyScale)));
+
+  const cleanProcess = cleanPublicProcessValue(config.process);
+  const cleanNotes = cleanPublicNotesValue(config.notes);
+  const processLines = cleanProcess
+    .split('·')
+    .map((s) => s.trim())
+    .filter(Boolean)
+    .flatMap((seg) => wrapTextLines(seg, charsBody));
+  const rawVarSegs = (config.variety || '').split('·').map((s) => s.trim()).filter(Boolean);
+  const varietyLines = rawVarSegs.length > 1 ? rawVarSegs : wrapTextLines(config.variety, charsBody);
+  const notesLines = wrapTextLines(cleanNotes, charsNotes);
+  const locationLines = [config.region, config.country].filter(Boolean);
+
+  if (eff.specialVariant === 'competencia-header') {
+    if (eff.visible.edition && (eff.kickerText || config.edition)) {
+      ctx.fillStyle = '#111111';
+      ctx.font = `400 ${Math.round(30 * titleScale)}px ${poppinsFamily}`;
+      drawTrackedText(eff.kickerText || 'Limited Edition', vbW / 2 + offsetX, y, 'center', 1);
+      y += Math.round(52 * titleScale);
+    }
+    ctx.fillStyle = '#111111';
+    ctx.font = `400 ${Math.round(20 * bodyScale)}px ${poppinsFamily}`;
+    drawTrackedText('Café de', padX + offsetX, y, 'left', 0);
+    y += Math.round(42 * titleScale);
+    ctx.font = `700 ${Math.round(48 * titleScale)}px ${adventFamily}`;
+    drawTrackedText((eff.accentText || 'COMPETENCIA').toUpperCase(), vbW / 2 + offsetX, y, 'center', 8.5);
+    y += Math.round(74 * titleScale);
+
+    if (eff.visible.variety) {
+      ctx.font = `italic 700 ${Math.round(40 * bodyScale)}px ${poppinsFamily}`;
+      drawTrackedText(config.commercialReference || config.variety, vbW / 2 + offsetX, y, 'center', 0);
+      y += Math.round(42 * bodyScale);
+    }
+    if (eff.visible.process) {
+      ctx.font = `400 ${Math.round(19 * bodyScale)}px ${poppinsFamily}`;
+      for (const line of processLines) {
+        drawTrackedText(line, vbW / 2 + offsetX, y, 'center', 0);
+        y += Math.round(25 * bodyScale);
+      }
+    }
+    if (eff.visible.notes && notesLines.length > 0) {
+      y += 42;
+      ctx.fillStyle = '#1A1A1A';
+      ctx.font = `italic 400 ${Math.round(18 * bodyScale)}px ${poppinsFamily}`;
+      for (const line of notesLines) {
+        drawTrackedText(line, vbW / 2 + offsetX, y, 'center', 0);
+        y += Math.round(24 * bodyScale);
+      }
+    }
+  } else if (eff.specialVariant === 'hidro-honey-script') {
+    const heroName = (config.commercialReference || config.variety || 'SIDRA').toUpperCase();
+    ctx.fillStyle = '#0A0A0A';
+    ctx.font = `800 ${Math.round(62 * titleScale)}px ${poppinsFamily}`;
+    drawTrackedText(heroName, padX + offsetX, y + 24, 'left', 0.5);
+    y += Math.round(86 * titleScale);
+
+    ctx.fillStyle = '#111111';
+    ctx.font = `300 ${Math.round(50 * bodyScale)}px ${poppinsFamily}`;
+    drawTrackedText(eff.kickerText || 'Hidro', padX + 104 + offsetX, y, 'left', 0);
+
+    ctx.fillStyle = eff.accentColor;
+    ctx.font = `700 ${Math.round(56 * bodyScale)}px ${decafFamily}`;
+    drawTrackedText(eff.accentText || 'Honey', padX + 228 + offsetX, y + 2, 'left', 0);
+
+    y += 88;
+    if (eff.visible.notes && notesLines.length > 0) {
+      ctx.fillStyle = '#1A1A1A';
+      ctx.font = `italic 400 ${Math.round(21 * bodyScale)}px ${poppinsFamily}`;
+      for (const line of notesLines) {
+        drawTrackedText(line, padX + offsetX, y, 'left', 0);
+        y += Math.round(28 * bodyScale);
+      }
+    }
+  } else if (eff.specialVariant === 'decaf-ropes') {
+    const heroName = (config.commercialReference || config.variety || 'OMBLIGÓN').toUpperCase();
+    y += 18;
+    ctx.fillStyle = '#090909';
+    ctx.font = `800 ${Math.round(66 * titleScale)}px ${poppinsFamily}`;
+    drawTrackedText(heroName, vbW / 2 + offsetX, y, 'center', 0.4);
+
+    const ropeYTop = y - 10;
+    const ropeYBot = y + 66;
+    const decafY = y + 124;
+    const lx = padX + 58 + offsetX;
+    const rx = vbW - padX - 66 + offsetX;
+
+    const drawRope = (xPos: number) => {
+      ctx.strokeStyle = '#B38B62';
+      ctx.lineWidth = 11;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(xPos, ropeYTop);
+      ctx.bezierCurveTo(xPos - 4, ropeYTop + 26, xPos + 6, ropeYBot - 22, xPos, ropeYBot);
+      ctx.stroke();
+      ctx.setLineDash([6, 5]);
+      ctx.strokeStyle = '#D8BE9E';
+      ctx.lineWidth = 5;
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = '#8C6743';
+      ctx.beginPath();
+      ctx.ellipse(xPos, ropeYBot - 6, 11, 8, 0, 0, Math.PI * 2);
+      ctx.fill();
+    };
+    drawRope(lx);
+    drawRope(rx);
+
+    ctx.save();
+    ctx.translate(vbW / 2 + offsetX, decafY);
+    ctx.rotate((-4 * Math.PI) / 180);
+    ctx.fillStyle = eff.accentColor;
+    ctx.font = `700 ${Math.round(92 * bodyScale)}px ${decafFamily}`;
+    ctx.textAlign = 'center';
+    ctx.fillText(eff.accentText || 'Decaf', 0, 0);
+    ctx.restore();
+
+    ctx.fillStyle = '#1F2937';
+    ctx.beginPath();
+    ctx.arc(lx, ropeYBot + 10, 4.5, 0, Math.PI * 2);
+    ctx.arc(rx, ropeYBot + 4, 4.5, 0, Math.PI * 2);
+    ctx.fill();
+  } else if (eff.specialVariant === 'christmas-script') {
+    const heroName = (config.commercialReference || config.variety || 'PAPAYO').toUpperCase();
+    ctx.fillStyle = '#090909';
+    ctx.font = `800 ${Math.round(66 * titleScale)}px ${poppinsFamily}`;
+    drawTrackedText(heroName, padX - 10 + offsetX, y + 18, 'left', 0.4);
+    y += Math.round(74 * titleScale);
+
+    ctx.fillStyle = eff.accentColor;
+    ctx.font = `700 ${Math.round(48 * bodyScale)}px ${scriptFamily}`;
+    drawTrackedText(eff.accentText || 'Christmas Edition', padX + 148 + offsetX, y, 'left', 0);
+    y += 40;
+
+    const panelW = stripX - padX + 26;
+    const panelH = 174;
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fillRect(padX - 24, y, panelW, panelH);
+
+    const panelCenterX = padX - 24 + panelW / 2 + offsetX;
+    let py = y + 36;
+    if (eff.visible.process && processLines.length > 0) {
+      ctx.fillStyle = '#111111';
+      ctx.font = `700 ${Math.round(21 * bodyScale)}px ${poppinsFamily}`;
+      for (const line of processLines) {
+        drawTrackedText(line, panelCenterX, py, 'center', 0);
+        py += 28;
+      }
+      py += 16;
+    }
+    if (eff.visible.notes && notesLines.length > 0) {
+      ctx.fillStyle = '#1A1A1A';
+      ctx.font = `italic 400 ${Math.round(19.5 * bodyScale)}px ${poppinsFamily}`;
+      for (const line of notesLines) {
+        drawTrackedText(line, panelCenterX, py, 'center', 0);
+        py += 26;
+      }
+    }
+  } else if (config.templateStyle === 'blend') {
+    if (eff.visible.edition && (eff.kickerText || config.edition)) {
+      ctx.fillStyle = '#111111';
+      ctx.font = `400 ${Math.round(32 * bodyScale)}px ${poppinsFamily}`;
+      drawTrackedText(eff.kickerText || config.edition, vbW / 2 + offsetX, y, 'center', 0);
+      y += Math.round(52 * titleScale);
+    }
+    ctx.fillStyle = '#111111';
+    ctx.font = `700 ${Math.round(52 * titleScale)}px ${adventFamily}`;
+    drawTrackedText(config.commercialReference, vbW / 2 + offsetX, y, 'center', eff.titleTracking * 42);
+    y += Math.round(68 * titleScale);
+
+    if (eff.visible.variety) {
+      ctx.fillStyle = '#0F0F0F';
+      ctx.font = `italic 700 ${Math.round(26 * bodyScale)}px ${poppinsFamily}`;
+      for (const line of varietyLines) {
+        drawTrackedText(line, vbW / 2 + offsetX, y, 'center', 0);
+        y += Math.round(35 * bodyScale);
+      }
+    }
+    if (eff.visible.process && processLines.length > 0) {
+      y += 14;
+      ctx.fillStyle = '#1A1A1A';
+      ctx.font = `400 ${Math.round(19 * bodyScale)}px ${poppinsFamily}`;
+      for (const line of processLines) {
+        drawTrackedText(line, vbW / 2 + offsetX, y, 'center', 0);
+        y += Math.round(25 * bodyScale);
+      }
+    }
+    if (eff.visible.notes && notesLines.length > 0) {
+      y += 42;
+      ctx.font = `italic 400 ${Math.round(18 * bodyScale)}px ${poppinsFamily}`;
+      for (const line of notesLines) {
+        drawTrackedText(line, vbW / 2 + offsetX, y, 'center', 0);
+        y += Math.round(24 * bodyScale);
+      }
+    }
+  } else {
+    const alignMode: CanvasTextAlign = eff.contentAlign === 'center' ? 'center' : 'left';
+    const textX = (eff.contentAlign === 'center' ? (eff.hasRightStrip ? padX + usableW / 2 : vbW / 2) : padX) + offsetX;
+    if (eff.visible.edition && config.edition && config.edition.toUpperCase() !== 'DECAF') {
+      ctx.fillStyle = eff.accentColor;
+      ctx.font = `600 ${Math.round(17 * bodyScale)}px ${poppinsFamily}`;
+      drawTrackedText(config.edition.toUpperCase(), textX, y - 26, alignMode, 2);
+      y += 8;
+    }
+
+    const titleX = eff.contentAlign === 'center' ? textX : padX + 24 + offsetX;
+    ctx.fillStyle = '#111111';
+    ctx.font = `${getTitleWeightNumber(eff.titleWeight)} ${Math.round(48 * titleScale)}px ${adventFamily}`;
+    for (const line of wrapTextLines(config.commercialReference || 'GRATITUD', charsTitle)) {
+      drawTrackedText(line, titleX, y, alignMode, eff.titleTracking * 36);
+      y += Math.round(48 * titleScale);
+    }
+    y += 12;
+
+    if (eff.visible.variety) {
+      ctx.fillStyle = '#0F0F0F';
+      ctx.font = `italic 700 ${Math.round(24 * bodyScale)}px ${poppinsFamily}`;
+      for (const line of varietyLines) {
+        drawTrackedText(line, textX, y, alignMode, 0);
+        y += Math.round(32 * bodyScale);
+      }
+    }
+    if (config.edition.toUpperCase() === 'DECAF') {
+      ctx.fillStyle = '#0F0F0F';
+      ctx.font = `italic 700 ${Math.round(24 * bodyScale)}px ${poppinsFamily}`;
+      drawTrackedText('DECAF', textX, y, alignMode, 0);
+      y += Math.round(32 * bodyScale);
+    }
+    if (eff.visible.process && processLines.length > 0) {
+      ctx.fillStyle = '#0F0F0F';
+      ctx.font = `italic 700 ${Math.round(23.5 * bodyScale)}px ${poppinsFamily}`;
+      for (const line of processLines) {
+        drawTrackedText(line, textX, y, alignMode, 0);
+        y += Math.round(31 * bodyScale);
+      }
+    }
+    if (eff.visible.notes && notesLines.length > 0) {
+      y += 22;
+      ctx.fillStyle = '#1F1F1D';
+      ctx.font = `italic 400 ${Math.round(20 * bodyScale)}px ${poppinsFamily}`;
+      for (const line of notesLines) {
+        drawTrackedText(line, textX, y, alignMode, 0);
+        y += Math.round(26 * bodyScale);
+      }
+    }
+  }
+
+  // Bottom Metadata (Region & Weight)
+  const footerBaseline = vbH - 42;
+  const regionLabel = config.language === 'es' ? 'REGIÓN' : 'REGION';
+  if (eff.visible.region && locationLines.length > 0) {
+    const regionStartY = footerBaseline - Math.max(0, locationLines.length - 1) * 24 - 26;
+    ctx.fillStyle = '#1F1F1D';
+    ctx.font = `400 18px ${poppinsFamily}`;
+    drawTrackedText(regionLabel, padX, regionStartY, 'left', 0.6);
+    let locY = regionStartY + 24;
+    ctx.fillStyle = '#111111';
+    ctx.font = `700 21px ${poppinsFamily}`;
+    for (const line of locationLines) {
+      drawTrackedText(line, padX, locY, 'left', 0);
+      locY += 24;
+    }
+  }
+
+  if (eff.visible.weight) {
+    ctx.fillStyle = '#111111';
+    ctx.font = `400 25px ${poppinsFamily}`;
+    drawTrackedText(config.weight || '250g', vbW - padX, footerBaseline, 'right', 0);
+  }
+
+  ctx.restore();
+}
+
+/**
+ * Rasteriza la etiqueta imprimible a PNG de alta resolución en navegador (soporta plantilla fiel al PDF,
+ * editor HTML/lienzo flexible o imagen personalizada subida).
+ */
+export async function exportLabelPngBlob(
+  config: LabelConfig,
+  _svgMarkup: string,
+  pngScale: 1 | 2 | 3 = 3
+): Promise<{ blob: Blob; widthPx: number; heightPx: number }> {
+  if (typeof document !== 'undefined' && 'fonts' in document) {
+    await document.fonts.ready;
+  }
+
+  const pxPerMm = 3.7795275591 * pngScale;
+  const widthPx = Math.round(config.widthMm * pxPerMm);
+  const heightPx = Math.round(config.heightMm * pxPerMm);
+
+  const canvas = document.createElement('canvas');
+  canvas.width = widthPx;
+  canvas.height = heightPx;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) throw new Error('Canvas no disponible');
+
+  if (config.designMode === 'custom_image' && config.customArtworkDataUrl) {
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fillRect(0, 0, widthPx, heightPx);
+    const img = new window.Image();
+    img.crossOrigin = 'anonymous';
+    await new Promise<void>((resolve, reject) => {
+      img.onload = () => resolve();
+      img.onerror = () => reject(new Error('No se pudo cargar el arte personalizado'));
+      img.src = config.customArtworkDataUrl!;
+    });
+    const fit = config.customArtworkFit ?? 'cover';
+    const scale =
+      fit === 'contain'
+        ? Math.min(widthPx / img.width, heightPx / img.height)
+        : Math.max(widthPx / img.width, heightPx / img.height);
+    const drawW = img.width * scale;
+    const drawH = img.height * scale;
+    ctx.drawImage(img, (widthPx - drawW) / 2, (heightPx - drawH) / 2, drawW, drawH);
+  } else {
+    await drawLabelToCanvas2D(ctx, config, widthPx, heightPx);
+  }
+
+  const blob = await new Promise<Blob | null>((resolve) =>
+    canvas.toBlob((b) => resolve(b), 'image/png')
+  );
+  if (!blob) throw new Error('Error generando PNG');
+
+  return { blob, widthPx, heightPx };
 }

@@ -96,8 +96,8 @@ export const PENDING_DATA_LIST: PendingDataItem[] = [
   },
   {
     area: 'Catálogo & Operación',
-    item: 'Ancestral Brews Experience y composición fotográfica final de empaques',
-    reason: 'Ancestral Brews figura solo como "Próximamente"; las fotografías finales de estudio están pendientes.',
+    item: 'Ancestral Brews Experience',
+    reason: 'Ancestral Brews figura únicamente como actividad "Próximamente", sin detalle operativo confirmado.',
   },
 ];
 
@@ -109,6 +109,14 @@ export const PHOTO_INVENTORY: PhotoInventoryItem[] = [
     usage: 'Encabezados, etiquetas SVG, pies de marca e índice de revisión',
     assetPath: ASSETS.logos.gratitud,
     notes: 'Originales vectoriales aportados; respetados sin redibujo.',
+  },
+  {
+    id: 'orig-official-mockups',
+    category: 'original_aportado',
+    title: '3 Mockups oficiales de empaque PNG transparentes (azul petróleo, transparente y rojo Navidad)',
+    usage: 'Catálogo público, Home de Gratitud Coffee y compositor automático PNG 1426 × 1103 en /demo/admin/mockups',
+    assetPath: ASSETS.mockups.azul,
+    notes: 'Mapeo proyectivo automático de etiquetas sanitizadas sobre la tarjeta blanca; el empaque rojo se restringe únicamente a ediciones de Navidad.',
   },
   {
     id: 'orig-felipe-tarot',
@@ -146,7 +154,7 @@ export const PHOTO_INVENTORY: PhotoInventoryItem[] = [
     id: 'ref-bags-iphone',
     category: 'referencia_flyer',
     title: 'Fotografías iPhone de bolsas azul petróleo, transparente y roja navideña',
-    usage: 'Referencia física interna en /demo/admin/mockups (contienen textos CREATOR/FARM antiguos)',
+    usage: 'Archivo físico interno en /demo/admin/mockups (contienen textos CREATOR/FARM antiguos)',
     assetPath: ASSETS.photos.bagAzulRef,
     notes: 'No se publican en la tienda pública porque incluyen datos de proveedor retirados del catálogo.',
   },
@@ -157,14 +165,6 @@ export const PHOTO_INVENTORY: PhotoInventoryItem[] = [
     usage: 'Vistas públicas de /demo/gratitud, catas, espacio y Meditation Kit (reemplaza placeholders)',
     assetPath: ASSETS.generated.gratitudHeroPour,
     notes: 'Generado con Nano Banana; puede sustituirse en producción por sesión fotográfica en tienda.',
-  },
-  {
-    id: 'gen-bags-studio',
-    category: 'original_aportado',
-    title: 'Fotografías limpias de estudio generadas (bolsas azul petróleo, transparente y roja)',
-    usage: 'Catálogo público y /demo/admin/mockups con etiqueta SVG independiente superpuesta',
-    assetPath: ASSETS.generated.bagAzul,
-    notes: 'Base fotográfica limpia sin textos CREATOR/FARM ni fondos domésticos.',
   },
   {
     id: 'gen-almas-editorial',

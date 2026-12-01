@@ -11,8 +11,7 @@ import { BagFinish } from '@/lib/types';
 
 type FilterTab = 'all' | '250g' | '150g' | 'competencia' | 'hidro-honey' | 'decaf' | 'christmas';
 
-const FILTER_TABS: { key: FilterTab; label: string }[] = [
-  { key: 'all', label: 'Todos (18)' },
+const BASE_FILTER_TABS: { key: FilterTab; label: string }[] = [
   { key: '250g', label: '250 g' },
   { key: '150g', label: '150 g Competencia' },
   { key: 'hidro-honey', label: 'HidroHoney' },
@@ -21,10 +20,15 @@ const FILTER_TABS: { key: FilterTab; label: string }[] = [
 ];
 
 export function CoffeeCatalogView() {
-  const { publicCoffees } = useDemoStore();
+  const { publicCoffees, labelDrafts } = useDemoStore();
   const [query, setQuery] = useState('');
   const [filter, setFilter] = useState<FilterTab>('all');
   const [bagOverride, setBagOverride] = useState<BagFinish | 'auto'>('auto');
+
+  const filterTabs: { key: FilterTab; label: string }[] = [
+    { key: 'all', label: `Todos (${publicCoffees.length})` },
+    ...BASE_FILTER_TABS,
+  ];
 
   const filtered = useMemo(
     () => filterPublicCoffees(publicCoffees, query, filter),
@@ -42,14 +46,14 @@ export function CoffeeCatalogView() {
             Nuestros cafés de especialidad
           </h1>
           <p className="text-sm sm:text-base text-[#444444] mt-3 max-w-2xl leading-relaxed">
-            Selección fiel a las 18 referencias del catálogo base. Todos los productos se presentan
+            Selección fiel a las {publicCoffees.length} referencias del catálogo base. Todos los productos se presentan
             como ejemplos de portafolio mientras se confirman precios definitivos y existencias.
           </p>
 
           {/* Barra de búsqueda y filtros */}
           <div className="mt-8 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
             <div className="flex flex-wrap items-center gap-1.5 bg-[#F6F5F0] p-1 rounded-lg border border-[#444444]/12">
-              {FILTER_TABS.map((tab) => (
+              {filterTabs.map((tab) => (
                 <button
                   key={tab.key}
                   type="button"
@@ -92,7 +96,7 @@ export function CoffeeCatalogView() {
                   <option value="auto">Recomendado</option>
                   <option value="azul-petroleo">Azul petróleo</option>
                   <option value="transparente">Transparente</option>
-                  <option value="navidad-rojo">Edición Navidad</option>
+                  <option value="navidad-rojo">Rojo (solo ed. Navidad)</option>
                 </select>
               </label>
             </div>
@@ -121,19 +125,21 @@ export function CoffeeCatalogView() {
             </div>
           ) : (
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              {filtered.map((coffee) => {
+              {filtered.map((coffee, idx) => {
                 const finish = bagOverride === 'auto' ? coffee.recommendedBag : bagOverride;
+                const activeDraft = labelDrafts[coffee.id] ?? labelConfigFromCoffee(coffee, 'es');
                 return (
                   <article
                     key={coffee.id}
                     className="bg-white rounded-xl border border-[#444444]/12 p-6 flex flex-col justify-between"
                   >
                     <div>
-                      <div className="bg-[#F6F5F0] rounded-lg py-6 flex items-center justify-center mb-5">
+                      <div className="bg-[#F6F5F0] rounded-lg py-5 px-3 flex items-center justify-center mb-5">
                         <StudioBagMockup
-                          labelConfig={labelConfigFromCoffee(coffee, 'es')}
+                          labelConfig={activeDraft}
                           finish={finish}
                           size="md"
+                          priority={idx < 3}
                         />
                       </div>
 

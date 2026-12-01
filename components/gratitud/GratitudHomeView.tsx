@@ -13,11 +13,11 @@ import { StudioBagMockup } from '@/components/shared/StudioBagMockup';
 import { CoffeeRitualSunMotif, RadiantSunMotif } from '@/components/almas/SacredGeometry';
 
 export function GratitudHomeView() {
-  const { publicCoffees } = useDemoStore();
+  const { publicCoffees, labelDrafts } = useDemoStore();
   const featuredCoffees = [
     publicCoffees.find((c) => c.id === 'samsara-ombligon'),
-    publicCoffees.find((c) => c.id === 'asis-blend'),
-    publicCoffees.find((c) => c.id === 'papayo-hidrohoney-1'),
+    publicCoffees.find((c) => c.id === 'ancestros-blend'),
+    publicCoffees.find((c) => c.id === 'papayo-hidrohoney'),
     publicCoffees.find((c) => c.id === 'competencia-geisha'),
   ].filter((c): c is NonNullable<typeof c> => Boolean(c));
 
@@ -116,7 +116,7 @@ export function GratitudHomeView() {
                 href={ROUTES.gratitud.cafes}
                 className="inline-flex items-center gap-2 text-sm font-semibold text-[#C24600] hover:text-[#FF6100] transition-colors"
               >
-                Explorar las 18 referencias
+                Explorar las {publicCoffees.length} referencias
                 <ArrowRight className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
               </Link>
             </div>
@@ -131,7 +131,7 @@ export function GratitudHomeView() {
               >
                 <div className="flex justify-center">
                   <StudioBagMockup
-                    labelConfig={labelConfigFromCoffee(coffee, 'es')}
+                    labelConfig={labelDrafts[coffee.id] ?? labelConfigFromCoffee(coffee, 'es')}
                     finish={coffee.recommendedBag}
                     size="sm"
                     className="w-full"

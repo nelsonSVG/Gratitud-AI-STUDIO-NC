@@ -185,14 +185,14 @@ export default function PrototypeReviewIndexPage() {
                   icon: Boxes,
                 },
                 {
-                  title: 'Editor de Etiquetas SVG',
-                  desc: 'SVG vectorial real, dimensiones en mm, validación de desbordamiento y exportación SVG/PNG/PDF.',
+                  title: 'Estudio de Etiquetas',
+                  desc: 'Modos híbridos (plantilla oficial, lienzo flexible o imagen subida), exportación PNG/SVG/PDF y sincronización.',
                   href: ROUTES.admin.etiquetas,
                   icon: Tag,
                 },
                 {
                   title: 'Mockups de empaque',
-                  desc: 'Empaques azul petróleo, transparente y Navidad con capa SVG independiente y referencias iPhone.',
+                  desc: 'Mapeo proyectivo sobre los 3 mockups oficiales (azul, transparente y rojo solo Navidad) y descarga PNG.',
                   href: ROUTES.admin.mockups,
                   icon: ImageIcon,
                 },
