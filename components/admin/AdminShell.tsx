@@ -1,0 +1,117 @@
+'use client';
+
+import React from 'react';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import {
+  Boxes,
+  FolderKanban,
+  Image as ImageIcon,
+  Info,
+  RotateCcw,
+  Tag,
+} from 'lucide-react';
+import { ASSETS, ROUTES } from '@/lib/links';
+import { useDemoStore } from '@/lib/demo-store';
+
+const ADMIN_NAV = [
+  { label: 'Catálogo', href: ROUTES.admin.catalogo, icon: FolderKanban },
+  { label: 'Inventario', href: ROUTES.admin.inventario, icon: Boxes },
+  { label: 'Etiquetas SVG', href: ROUTES.admin.etiquetas, icon: Tag },
+  { label: 'Mockups', href: ROUTES.admin.mockups, icon: ImageIcon },
+];
+
+interface AdminShellProps {
+  title: string;
+  subtitle: string;
+  children: React.ReactNode;
+}
+
+export function AdminShell({ title, subtitle, children }: AdminShellProps) {
+  const pathname = usePathname();
+  const { resetDemoState } = useDemoStore();
+
+  return (
+    <div className="flex-1 bg-[#F8F8F6] text-[#222220] flex flex-col">
+      <div className="mx-auto max-w-[1360px] w-full px-4 sm:px-6 lg:px-8 py-6 flex-1 flex flex-col lg:flex-row gap-6">
+        {/* Sidebar de administración unificada */}
+        <aside className="lg:w-64 shrink-0 space-y-4 no-print">
+          <div className="bg-white rounded-xl border border-[#E4E2DC] p-5 space-y-4">
+            <div className="flex items-center gap-3 pb-3 border-b border-[#E4E2DC]">
+              <img
+                src={ASSETS.logos.simbolo}
+                alt="Símbolo Gratitud"
+                className="w-7 h-7 object-contain shrink-0"
+                referrerPolicy="no-referrer"
+              />
+              <div>
+                <p className="font-gratitud-display text-sm font-bold text-[#222220]">
+                  Administración unificada
+                </p>
+                <p className="text-[11px] text-[#5A5A56]">Gratitud · Almas</p>
+              </div>
+            </div>
+
+            <nav aria-label="Navegación del panel local" className="space-y-1">
+              {ADMIN_NAV.map((item) => {
+                const Icon = item.icon;
+                const active = pathname === item.href;
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    className={`flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors whitespace-nowrap ${
+                      active
+                        ? 'bg-[#34483C] text-[#F6F5F0]'
+                        : 'text-[#444444] hover:bg-[#F3F2EE] hover:text-[#222220]'
+                    }`}
+                  >
+                    <Icon className="w-4 h-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
+                    <span>{item.label}</span>
+                  </Link>
+                );
+              })}
+            </nav>
+
+            <div className="pt-3 border-t border-[#E4E2DC] space-y-2">
+              <button
+                type="button"
+                onClick={resetDemoState}
+                className="w-full flex items-center justify-center gap-2 px-3 py-2 text-xs font-semibold text-[#444444] bg-[#F3F2EE] hover:bg-[#E7E5DE] rounded-lg transition-colors"
+              >
+                <RotateCcw className="w-3.5 h-3.5" strokeWidth={1.5} aria-hidden="true" />
+                Restablecer borradores
+              </button>
+            </div>
+          </div>
+
+          <div className="bg-white rounded-xl border border-[#E4E2DC] p-4 text-xs text-[#5A5A56] space-y-2">
+            <p className="font-semibold text-[#222220] flex items-center gap-1.5">
+              <Info className="w-3.5 h-3.5 text-[#C24600] shrink-0" strokeWidth={1.5} aria-hidden="true" />
+              Entorno de demostración local
+            </p>
+            <p className="leading-relaxed">
+              Este panel no está conectado a servidor ni guarda datos personales. No simula
+              autenticación ni sincronización con producción.
+            </p>
+          </div>
+        </aside>
+
+        {/* Contenido principal */}
+        <main className="flex-1 min-w-0 space-y-6">
+          <div className="bg-white rounded-xl border border-[#E4E2DC] px-6 py-5 no-print">
+            <p className="text-xs font-semibold tracking-wider uppercase text-[#C24600]">
+              Panel local unificado · Felipe Trujillo
+            </p>
+            <h1 className="font-gratitud-display text-2xl sm:text-3xl font-bold text-[#222220] mt-1">
+              {title}
+            </h1>
+            <p className="text-sm text-[#5A5A56] mt-1">{subtitle}</p>
+          </div>
+
+          {children}
+        </main>
+      </div>
+    </div>
+  );
+}

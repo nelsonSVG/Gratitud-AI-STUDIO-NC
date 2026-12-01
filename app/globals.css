@@ -1,0 +1,103 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+:root {
+  /* Brand Core */
+  --brand-gray: #444444;
+  --brand-orange: #FF6100;
+  --brand-orange-accessible: #C24600;
+  --brand-orange-soft: #FFF1E8;
+
+  /* Gratitud Coffee Tokens */
+  --gratitud-canvas: #F6F5F0;
+  --gratitud-surface: #FFFFFF;
+  --gratitud-surface-muted: #ECEAE2;
+  --gratitud-ink: #2C2C2A;
+  --gratitud-charcoal: #444444;
+  --gratitud-green: #34483C;
+  --gratitud-green-hover: #27372D;
+  --gratitud-accent: #C24600;
+  --gratitud-accent-bright: #FF6100;
+  --gratitud-border: rgba(68, 68, 68, 0.14);
+
+  /* Almas en Gratitud Tokens */
+  --almas-canvas: #FAF7F2;
+  --almas-surface: #FFFFFF;
+  --almas-night: #29251F;
+  --almas-night-soft: #363129;
+  --almas-ink: #29251F;
+  --almas-charcoal: #444444;
+  --almas-gold: #C6A56D;
+  --almas-gold-accessible: #856632;
+  --almas-accent: #C24600;
+  --almas-border: rgba(41, 37, 31, 0.14);
+
+  /* Admin Workspace Tokens */
+  --admin-canvas: #F8F8F6;
+  --admin-surface: #FFFFFF;
+  --admin-border: #E4E2DC;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-source-sans), ui-sans-serif, system-ui, sans-serif;
+    color: var(--gratitud-ink);
+    background-color: var(--gratitud-canvas);
+  }
+
+  body {
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--brand-orange-accessible);
+    outline-offset: 2px;
+  }
+}
+
+.font-gratitud-display {
+  font-family: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+}
+
+.font-almas-display {
+  font-family: var(--font-bodoni), Georgia, serif;
+}
+
+.font-reading {
+  font-family: var(--font-source-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+.font-data {
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  .print-only-label {
+    margin: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+}
