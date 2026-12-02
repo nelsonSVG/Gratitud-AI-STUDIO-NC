@@ -35,6 +35,7 @@ export const ROUTES = {
 } as const;
 
 export const WHATSAPP_NUMBER = '573184796097';
+export const WHATSAPP_DISPLAY = '318 479 6097';
 export const WHATSAPP_BASE = `https://wa.me/${WHATSAPP_NUMBER}`;
 
 export function buildWhatsAppUrl(contextMessage: string): string {
@@ -55,6 +56,11 @@ export const ASSETS = {
     felipeTarot: '/assets/aistudio/FELIPE_TRUJILLO_08614275.jpeg',
     felipePortrait: '/assets/aistudio/Felipe_Trujillo_a8cd5d0a.png',
     espacioInterior: '/assets/aistudio/ESPACIO_DE_ESPERIENCIAS_HOLISTICAS_GRATITUD_2bb07f2a.jpeg',
+    barraOrigamiWide: '/assets/aistudio/IMG_1292_e65b1f7b.jpeg',
+    estanteriaPosters: '/assets/aistudio/IMG_1294_f9a02a3e.jpeg',
+    rinconTarotVertical: '/assets/aistudio/IMG_1295_568dfd9f.jpeg',
+    salaHolisticaWide: '/assets/aistudio/IMG_1297_1abff181.jpeg',
+    puertaMesas: '/assets/aistudio/IMG_1299_f029a56a.jpeg',
     bagNavidadRefA: '/assets/aistudio/IMG_1796_9bc8ad33.jpeg',
     bagNavidadRefB: '/assets/aistudio/IMG_1797_4c589dd9.jpeg',
     bagAzulRef: '/assets/aistudio/IMG_1790_2762d4af.jpeg',

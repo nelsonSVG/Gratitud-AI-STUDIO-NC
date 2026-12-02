@@ -2,5 +2,5 @@
   "name": "Gratitud Coffee & Almas en Gratitud — Prototipo",
   "description": "Prototipo navegable unificado para Gratitud Coffee, Almas en Gratitud y su panel local de catálogo, inventario, etiquetas SVG y mockups.",
   "requestFramePermissions": [],
-  "majorCapabilities": []
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

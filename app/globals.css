@@ -2,52 +2,52 @@
 @import "tw-animate-css";
 
 :root {
-  /* Brand Core */
+  /* Light Minimalist Holistic Tokens */
+  --color-canvas: #F6F5F0;
+  --color-canvas-almas: #FAF7F2;
+  --color-surface: #FFFFFF;
+  --color-surface-soft: #ECEAE2;
+  --color-ink: #222220;
+  --color-ink-muted: #5A5A56;
+  --color-border-dashed: #D6D1C7;
+
+  /* Brand Colors Preserved */
   --brand-gray: #444444;
+  --brand-pine: #34483C;
+  --brand-pine-hover: #26362C;
   --brand-orange: #FF6100;
   --brand-orange-accessible: #C24600;
   --brand-orange-soft: #FFF1E8;
-
-  /* Gratitud Coffee Tokens */
-  --gratitud-canvas: #F6F5F0;
-  --gratitud-surface: #FFFFFF;
-  --gratitud-surface-muted: #ECEAE2;
-  --gratitud-ink: #2C2C2A;
-  --gratitud-charcoal: #444444;
-  --gratitud-green: #34483C;
-  --gratitud-green-hover: #27372D;
-  --gratitud-accent: #C24600;
-  --gratitud-accent-bright: #FF6100;
-  --gratitud-border: rgba(68, 68, 68, 0.14);
-
-  /* Almas en Gratitud Tokens */
-  --almas-canvas: #FAF7F2;
-  --almas-surface: #FFFFFF;
+  --almas-gold: #856632;
+  --almas-gold-soft: #C6A56D;
   --almas-night: #29251F;
-  --almas-night-soft: #363129;
-  --almas-ink: #29251F;
-  --almas-charcoal: #444444;
-  --almas-gold: #C6A56D;
-  --almas-gold-accessible: #856632;
-  --almas-accent: #C24600;
-  --almas-border: rgba(41, 37, 31, 0.14);
 
-  /* Admin Workspace Tokens */
+  /* Admin Tokens */
   --admin-canvas: #F8F8F6;
   --admin-surface: #FFFFFF;
   --admin-border: #E4E2DC;
+
+  /* Radii & Rhythm */
+  --card-padding: 24px;
+  --element-gap: 18px;
+  --radius-cards: 12px;
+  --radius-buttons-outlined: 22.5px;
+  --radius-buttons-pill: 36px;
 }
 
 @layer base {
   html {
+    overflow-x: hidden;
     scroll-behavior: smooth;
-    font-family: var(--font-source-sans), ui-sans-serif, system-ui, sans-serif;
-    color: var(--gratitud-ink);
-    background-color: var(--gratitud-canvas);
+    font-family: var(--font-archivo), ui-sans-serif, system-ui, -apple-system, sans-serif;
+    color: var(--color-ink);
+    background-color: var(--color-canvas);
   }
 
   body {
     overflow-x: hidden;
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -58,16 +58,140 @@
   }
 }
 
-.font-gratitud-display {
-  font-family: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
-}
-
+/* Typographic Hierarchy (Light Minimalist Holistic + Editorial Discipline) */
+.font-gratitud-display,
 .font-almas-display {
-  font-family: var(--font-bodoni), Georgia, serif;
+  font-family: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  font-weight: 500;
+  letter-spacing: 0;
 }
 
 .font-reading {
-  font-family: var(--font-source-sans), ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.oryzo-display {
+  font-family: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  font-weight: 500;
+  text-transform: uppercase;
+  line-height: 1.0;
+  letter-spacing: 0;
+}
+
+.oryzo-heading {
+  font-family: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  font-weight: 500;
+  text-transform: uppercase;
+  line-height: 1.02;
+  letter-spacing: 0;
+}
+
+.oryzo-heading-sm {
+  font-family: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  font-weight: 500;
+  text-transform: uppercase;
+  line-height: 1.09;
+  letter-spacing: 0;
+}
+
+.oryzo-label {
+  font-family: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  font-weight: 500;
+  text-transform: uppercase;
+  line-height: 1.15;
+  letter-spacing: 0;
+}
+
+.oryzo-body-lead {
+  font-family: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  font-weight: 400;
+  text-transform: none;
+  line-height: 1.32;
+  letter-spacing: 0;
+}
+
+.oryzo-body {
+  font-family: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  font-weight: 400;
+  text-transform: none;
+  line-height: 1.45;
+  letter-spacing: 0;
+}
+
+.oryzo-legal {
+  font-family: Arial, ui-sans-serif, system-ui, sans-serif;
+  font-weight: 500;
+  text-transform: uppercase;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+}
+
+/* Primary Pill CTAs (Light Holistic Tokens · Predominant Gratitud Orange) */
+.oryzo-pill-cta {
+  border-radius: 36px;
+  background-color: #C24600;
+  color: #FFFFFF;
+  box-shadow: inset 0 0 0 1px rgba(255, 97, 0, 0.75);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0;
+  transition: background-color 150ms cubic-bezier(0.16, 1, 0.3, 1), transform 150ms ease, box-shadow 150ms ease;
+}
+
+.oryzo-pill-cta:hover {
+  background-color: #A63A00;
+  box-shadow: 0 4px 14px rgba(255, 97, 0, 0.22);
+}
+
+.almas-pill-cta {
+  border-radius: 36px;
+  background-color: #29251F;
+  color: #FAF7F2;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0;
+  transition: background-color 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.almas-pill-cta:hover {
+  background-color: #C24600;
+  color: #FFFFFF;
+}
+
+/* Outlined Ghost Buttons on Light & Dark Contrast Surfaces */
+.oryzo-ghost-btn {
+  border-radius: 22.5px;
+  border: 1px solid #C8C2B6;
+  color: #222220;
+  background-color: #FFFFFF;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0;
+  transition: border-color 150ms cubic-bezier(0.16, 1, 0.3, 1), background-color 150ms cubic-bezier(0.16, 1, 0.3, 1), color 150ms ease;
+}
+
+.oryzo-ghost-btn:hover {
+  border-color: #FF6100;
+  background-color: #FFF1E8;
+  color: #222220;
+}
+
+.oryzo-ghost-btn-dark {
+  border-radius: 22.5px;
+  border: 1px solid rgba(250, 247, 242, 0.55);
+  color: #FAF7F2;
+  background-color: transparent;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0;
+  transition: border-color 150ms cubic-bezier(0.16, 1, 0.3, 1), background-color 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.oryzo-ghost-btn-dark:hover {
+  border-color: #FAF7F2;
+  background-color: rgba(250, 247, 242, 0.1);
 }
 
 .font-data {
@@ -93,6 +217,15 @@
 
 .text-balance {
   text-wrap: balance;
+}
+
+/* Scrollbar limpio para barra horizontal de calendario en mobile */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

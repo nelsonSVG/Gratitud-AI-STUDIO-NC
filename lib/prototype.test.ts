@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { INITIAL_COFFEES } from './data/coffees';
-import { MEDITATION_KIT, SHARED_EVENTS, ALMAS_SERVICES, MAGIA_I_TRAINING } from './data/shared';
+import { MEDITATION_KIT, SHARED_EVENTS, ALMAS_SERVICES, MAGIA_I_TRAINING, TASTING_MODALITIES } from './data/shared';
 import {
   containsRestrictedSourceInfo,
   filterPublicCoffees,
@@ -260,6 +260,11 @@ test('Fixtures compartidos: Meditation Kit, 7 servicios de Almas, Magia I y even
   assert.equal(MEDITATION_KIT.contents.length, 7);
   assert.equal(ALMAS_SERVICES.length, 7);
   assert.ok(ALMAS_SERVICES.every((s) => Boolean(s.motifId)));
+  assert.equal(new Set(ALMAS_SERVICES.map((s) => s.motifId)).size, 7);
+  assert.deepEqual(
+    TASTING_MODALITIES.map((t) => t.id),
+    ['personal', 'regalo', 'familia', 'empresa']
+  );
   assert.equal(MAGIA_I_TRAINING.modulesCount, 8);
   assert.equal(MAGIA_I_TRAINING.moduleDetails?.length, 8);
   assert.equal(MAGIA_I_TRAINING.classMoments?.length, 4);
@@ -268,8 +273,38 @@ test('Fixtures compartidos: Meditation Kit, 7 servicios de Almas, Magia I y even
   assert.ok(SHARED_EVENTS.every((e) => Boolean(e.imagePath) && Boolean(e.dateShortDay) && Boolean(e.dateShortMonth)));
   assert.equal(Object.values(ASSETS.generated).length, 11);
   assert.equal(Object.values(ASSETS.mockups).length, 3);
+  const venuePhotos = [
+    ASSETS.photos.barraOrigamiWide,
+    ASSETS.photos.estanteriaPosters,
+    ASSETS.photos.rinconTarotVertical,
+    ASSETS.photos.salaHolisticaWide,
+    ASSETS.photos.puertaMesas,
+  ];
+  assert.equal(venuePhotos.length, 5);
+  assert.ok(venuePhotos.every((src) => src.startsWith('/assets/aistudio/IMG_129')));
+  assert.equal(Object.values(ASSETS.photos).some((src) => src.includes('IMG_1293')), false);
   const filtered = filterPublicCoffees(sanitizeCatalogForPublic(INITIAL_COFFEES), 'Christmas', 'christmas');
   assert.equal(filtered.length, 1);
   assert.equal(filtered[0].id, 'papayo-christmas-edition');
 });
+
+import {
+  buildConciergeSystemPrompt,
+  CHAT_SHORTCUTS,
+  WHATSAPP_ESCALATION_MARKER,
+} from './chatbot-knowledge';
+
+test('System prompt del chatbot contiene el ecosistema completo y excluye productor/finca', () => {
+  const prompt = buildConciergeSystemPrompt();
+  assert.ok(CHAT_SHORTCUTS.length >= 6);
+  assert.equal(containsRestrictedSourceInfo(prompt), false);
+  assert.ok(prompt.includes('SAMSARA'));
+  assert.ok(prompt.includes('PAPAYO'));
+  assert.ok(prompt.includes('Meditation Kit'));
+  assert.ok(prompt.includes('Magia I'));
+  assert.ok(prompt.includes('Solsticio'));
+  assert.ok(prompt.includes('318 479 6097'));
+  assert.ok(prompt.includes(WHATSAPP_ESCALATION_MARKER));
+});
+
 

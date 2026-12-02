@@ -11,6 +11,7 @@ import {
 } from 'next/font/google';
 import './globals.css';
 import { DemoProvider } from '@/lib/demo-store';
+import { ConciergeChatWidget } from '@/components/shared/ConciergeChatWidget';
 
 const poppins = Poppins({
   subsets: ['latin'],
@@ -97,7 +98,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       className={`${poppins.variable} ${adventPro.variable} ${archivo.variable} ${bodoniModa.variable} ${sourceSans3.variable} ${dancingScript.variable} ${fredoka.variable} ${jetbrainsMono.variable}`}
     >
       <body suppressHydrationWarning className="min-h-screen flex flex-col antialiased">
-        <DemoProvider>{children}</DemoProvider>
+        <DemoProvider>
+          {children}
+          <ConciergeChatWidget />
+        </DemoProvider>
       </body>
     </html>
   );

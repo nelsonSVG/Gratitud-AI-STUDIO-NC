@@ -11,49 +11,57 @@ interface PrototypeNavStripProps {
 
 export function PrototypeNavStrip({ activeContext }: PrototypeNavStripProps) {
   return (
-    <div className="bg-[#242422] text-[#E6E3DC] text-xs border-b border-white/10 no-print">
-      <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8 h-9 flex items-center justify-between gap-3">
-        <div className="hidden sm:flex items-center gap-2 whitespace-nowrap shrink-0 text-[#B8B4AC]">
-          <Layers className="w-3.5 h-3.5 text-[#FF6100]" strokeWidth={1.5} aria-hidden="true" />
+    <div className="bg-[#ECEAE2] text-[#5A5A56] text-[11px] font-medium uppercase border-b border-dashed border-[#D6D1C7] no-print">
+      <div className="w-full px-5 sm:px-8 lg:px-12 h-8 flex items-center justify-between gap-4">
+        <div className="hidden sm:flex items-center gap-2 whitespace-nowrap shrink-0 text-[#5A5A56]">
+          <Layers className="w-3.5 h-3.5 text-[#C24600]" strokeWidth={1.5} aria-hidden="true" />
           <span>Prototipo de revisión</span>
         </div>
         <nav
           aria-label="Selector de entornos del prototipo"
-          className="flex items-center justify-between sm:justify-end w-full sm:w-auto gap-2.5 sm:gap-4 whitespace-nowrap"
+          className="flex items-center justify-between sm:justify-end w-full sm:w-auto gap-3 sm:gap-5 whitespace-nowrap"
         >
           <Link
             href={ROUTES.index}
-            className={`transition-colors hover:text-white ${
-              activeContext === 'index' ? 'text-white font-semibold underline underline-offset-4' : 'text-[#C8C4BC]'
+            className={`py-0.5 transition-colors hover:text-[#222220] ${
+              activeContext === 'index'
+                ? 'text-[#222220] border-b border-dashed border-[#C24600]'
+                : 'text-[#5A5A56]'
             }`}
           >
             Índice
           </Link>
-          <span aria-hidden="true" className="text-white/25">·</span>
+          <span aria-hidden="true" className="text-[#C8C2B6]">/</span>
           <Link
             href={ROUTES.gratitud.home}
-            className={`transition-colors hover:text-white ${
-              activeContext === 'gratitud' ? 'text-[#FF8533] font-semibold underline underline-offset-4' : 'text-[#C8C4BC]'
+            className={`py-0.5 transition-colors hover:text-[#222220] ${
+              activeContext === 'gratitud'
+                ? 'text-[#222220] border-b border-dashed border-[#C24600]'
+                : 'text-[#5A5A56]'
             }`}
           >
             <span className="sm:hidden">Gratitud</span>
             <span className="hidden sm:inline">Gratitud Coffee</span>
           </Link>
-          <span aria-hidden="true" className="text-white/25">·</span>
+          <span aria-hidden="true" className="text-[#C8C2B6]">/</span>
           <Link
             href={ROUTES.almas.home}
-            className={`transition-colors hover:text-white ${
-              activeContext === 'almas' ? 'text-[#C6A56D] font-semibold underline underline-offset-4' : 'text-[#C8C4BC]'
+            className={`py-0.5 transition-colors hover:text-[#222220] ${
+              activeContext === 'almas'
+                ? 'text-[#222220] border-b border-dashed border-[#856632]'
+                : 'text-[#5A5A56]'
             }`}
           >
             <span className="sm:hidden">Almas</span>
             <span className="hidden sm:inline">Almas en Gratitud</span>
           </Link>
-          <span aria-hidden="true" className="text-white/25">·</span>
+          <span aria-hidden="true" className="text-[#C8C2B6]">/</span>
           <Link
             href={ROUTES.admin.catalogo}
-            className={`transition-colors hover:text-white ${
-              activeContext === 'admin' ? 'text-white font-semibold underline underline-offset-4' : 'text-[#C8C4BC]'
+            className={`py-0.5 transition-colors hover:text-[#222220] ${
+              activeContext === 'admin'
+                ? 'text-[#222220] border-b border-dashed border-[#34483C]'
+                : 'text-[#5A5A56]'
             }`}
           >
             <span className="sm:hidden">Admin</span>

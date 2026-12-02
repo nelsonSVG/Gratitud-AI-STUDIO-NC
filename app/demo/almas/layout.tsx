@@ -16,7 +16,7 @@ export default function AlmasLayout({ children }: { children: React.ReactNode })
       <PrototypeNavStrip activeContext="almas" />
       <AlmasHeader />
       {children}
-      <BrandFooter brandName="Almas en Gratitud" brandId="almas" variant="dark" />
+      <BrandFooter brandName="Almas en Gratitud" brandId="almas" variant="light" />
     </div>
   );
 }
