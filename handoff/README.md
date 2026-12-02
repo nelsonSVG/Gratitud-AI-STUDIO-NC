@@ -1,8 +1,8 @@
 # Handoff de la aplicación
 
-Actualizado: 2 de diciembre de 2026. Base inspeccionada: `60ff2f5`, rama `feat/produccion`, directorio `/Users/user/Documents/SVG DEVS/GRATITUD`.
+Actualizado: 2 de diciembre de 2026. Directorio `/Users/user/Documents/SVG DEVS/GRATITUD`. Rama de trabajo vigente: `main`. Por instrucción del usuario, por ahora se desarrolla directamente allí, sin crear nuevas ramas. La integración visual partió de `60ff2f5` y llegó a `4588e4d`.
 
-La dirección visual aprobada está integrada parcialmente en local: home de Gratitud, ilustraciones compartidas, cierre lunar y ajustes puntuales de Almas. El usuario autorizó versionar y subir esta entrega a `feat/produccion`. No se fusiona con `main` ni se despliega. La producción anterior no incluye esta sesión.
+La dirección visual aprobada está integrada parcialmente: home de Gratitud, ilustraciones compartidas, cierre lunar y ajustes puntuales de Almas. El usuario autorizó primero el push a `feat/produccion` y después su integración en `main`, realizada sin conflictos por fast-forward. No se ejecutó un despliegue manual ni se verificó una nueva versión productiva.
 
 ## Leer primero
 
@@ -59,7 +59,8 @@ Fuentes transversales: `lib/links.ts` (rutas y activos), `lib/visual-assets.ts` 
 - Navegador local: home de Gratitud y Almas a 390 y 1440 px, sin desbordamiento horizontal. Imágenes de ambas decodificadas sin fallos, retrato original presente y etiquetas P06/P07 visibles solo en desarrollo. Se comprobó que el crédito queda último. Las seis rutas comerciales públicas consultadas respondieron 200.
 - La inspección de diseño automática solo señaló el Arial preexistente en `.oryzo-legal`; no se cambió porque pertenece a la tipografía legal/etiquetas fuera del alcance.
 - Un intento de captura que cambió `loading` antes de terminar la hidratación provocó un aviso de la herramienta; una navegación nueva sin esa mutación quedó sin errores de consola. No se añadió un parche para ocultarlo.
-- Sin credenciales consultadas, cambios de base de datos, pagos o despliegue. Entrega de código autorizada por el usuario en `feat/produccion`; verificar su sincronización con `git status -sb` y el remoto antes de continuar.
+- Sin credenciales consultadas, cambios de base de datos, pagos o despliegue manual. Entrega de código autorizada por el usuario e integrada en `main`. Verificar su sincronización con `git status -sb` y el remoto antes de continuar.
+- Regla operativa posterior: trabajar directamente en `main` por ahora. No crear nuevas ramas de desarrollo; no borrar las históricas sin autorización.
 
 ## Siguiente trabajo
 

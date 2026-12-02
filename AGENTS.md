@@ -2,6 +2,8 @@
 
 Antes de trabajar, lee `handoff/README.md` y `handoff/sistema-visual.md`. Contrasta sus afirmaciones con los archivos actuales. La integración visual parte de `60ff2f5`, rama `feat/produccion`, y permanece local. El estado de verificación vigente está en el handoff, no se deduce de la existencia de componentes.
 
+- Rama de trabajo vigente: `main`, por instrucción del usuario. Por ahora no crear nuevas ramas de desarrollo. `feat/produccion` es histórica; sus cambios ya se integraron en `main`. No borrar ramas existentes sin autorización.
+
 - La autoridad visual es la aprobación del usuario y los originales de marca, no una composición generada completa. Consulta la jerarquía y las exclusiones de `handoff/sistema-visual.md`.
 - Conserva exactamente `StudioBagMockup`, sus fuentes, etiquetas y reglas actuales. No copies bolsas, colores de empaque, locales ni personas de las composiciones.
 - Gratitud y Almas comparten lenguaje gráfico, sin borrar ofertas ni sustituir fotografías reales por escenas inventadas.
