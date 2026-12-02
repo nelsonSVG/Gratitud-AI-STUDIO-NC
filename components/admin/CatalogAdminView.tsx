@@ -11,7 +11,7 @@ import {
   Search,
   Tag,
 } from 'lucide-react';
-import { useDemoStore } from '@/lib/demo-store';
+import { useCatalogStore } from '@/lib/catalog-store';
 import { ROUTES } from '@/lib/links';
 import { formatStockDisplay, getInventoryStatusLabel } from '@/lib/catalog-logic';
 import { isChristmasEdition, isTransparentBlendEdition, resolveAllowedBagFinish } from '@/lib/mockup-warp';
@@ -25,7 +25,7 @@ export function CatalogAdminView() {
     labelDrafts,
     loadCoffeeIntoLabelEditor,
     createNewCoffeeWithLabel,
-  } = useDemoStore();
+  } = useCatalogStore();
 
   const [activeTab, setActiveTab] = useState<'gratitud' | 'almas'>('gratitud');
   const [search, setSearch] = useState('');

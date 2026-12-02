@@ -53,7 +53,7 @@ export function SpaceView() {
                   <MapPin className="w-4 h-4 text-[#C24600] shrink-0 mt-0.5" strokeWidth={1.5} aria-hidden="true" />
                   <span className="oryzo-body text-sm text-[#5A5A56]">
                     <span className="oryzo-label text-xs text-[#222220] mr-2">Ubicación:</span>
-                    Modelia, Bogotá · Dirección exacta pendiente de confirmar
+                    Modelia, Bogotá · Escríbenos para conocer la ubicación exacta
                   </span>
                 </p>
                 <div className="border-t border-dashed border-[#D6D1C7]" />

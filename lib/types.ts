@@ -39,7 +39,7 @@ export interface CoffeeProduct {
   templateStyle: LabelTemplateStyle;
   /** Empaque recomendado para mockup de estudio */
   recommendedBag: BagFinish;
-  /** Estado de inventario en prototipo (null = pendiente de registrar) */
+  /** Estado de inventario (null = pendiente de registrar) */
   stockUnits: number | null;
   inventoryStatus: InventoryStatus;
   /** Precio confirmado o pendiente */
@@ -47,7 +47,7 @@ export interface CoffeeProduct {
   /** Si pertenece a un grupo de posible duplicado para revisión (Pentacle / Ombligón Decaf) */
   duplicateReviewGroup?: string;
   duplicateReviewNote?: string;
-  /** Indica si fue creado como borrador dentro del prototipo admin */
+  /** Indica si fue creado como borrador dentro del panel de administración */
   isDraft?: boolean;
 }
 
@@ -207,17 +207,3 @@ export interface LabelConfig {
   customArtworkFit?: 'cover' | 'contain';
 }
 
-export interface PendingDataItem {
-  area: 'Gratitud Coffee' | 'Almas en Gratitud' | 'Catálogo & Operación';
-  item: string;
-  reason: string;
-}
-
-export interface PhotoInventoryItem {
-  id: string;
-  category: 'original_aportado' | 'referencia_flyer' | 'placeholder_necesario';
-  title: string;
-  usage: string;
-  assetPath?: string;
-  notes: string;
-}

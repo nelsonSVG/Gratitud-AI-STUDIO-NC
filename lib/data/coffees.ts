@@ -20,7 +20,7 @@ export const INITIAL_COFFEES: CoffeeProduct[] = [
     recommendedBag: 'azul-petroleo',
     stockUnits: null,
     inventoryStatus: 'pendiente_registrar',
-    priceLabel: 'Pendiente de confirmar',
+    priceLabel: 'Precio por consulta',
   },
   {
     id: 'dharma-geisha',
@@ -35,7 +35,7 @@ export const INITIAL_COFFEES: CoffeeProduct[] = [
     recommendedBag: 'azul-petroleo',
     stockUnits: null,
     inventoryStatus: 'pendiente_registrar',
-    priceLabel: 'Pendiente de confirmar',
+    priceLabel: 'Precio por consulta',
   },
   {
     id: 'sacred-typica-mejorado',
@@ -50,7 +50,7 @@ export const INITIAL_COFFEES: CoffeeProduct[] = [
     recommendedBag: 'azul-petroleo',
     stockUnits: null,
     inventoryStatus: 'pendiente_registrar',
-    priceLabel: 'Pendiente de confirmar',
+    priceLabel: 'Precio por consulta',
   },
   {
     id: 'hermetic-bourbon-sidra',
@@ -65,7 +65,7 @@ export const INITIAL_COFFEES: CoffeeProduct[] = [
     recommendedBag: 'azul-petroleo',
     stockUnits: null,
     inventoryStatus: 'pendiente_registrar',
-    priceLabel: 'Pendiente de confirmar',
+    priceLabel: 'Precio por consulta',
   },
   {
     id: 'anubis-bourbon-amarillo',
@@ -80,7 +80,7 @@ export const INITIAL_COFFEES: CoffeeProduct[] = [
     recommendedBag: 'azul-petroleo',
     stockUnits: null,
     inventoryStatus: 'pendiente_registrar',
-    priceLabel: 'Pendiente de confirmar',
+    priceLabel: 'Precio por consulta',
   },
   {
     id: 'golden-blend',
@@ -95,7 +95,7 @@ export const INITIAL_COFFEES: CoffeeProduct[] = [
     recommendedBag: 'azul-petroleo',
     stockUnits: null,
     inventoryStatus: 'pendiente_registrar',
-    priceLabel: 'Pendiente de confirmar',
+    priceLabel: 'Precio por consulta',
   },
   {
     id: 'asis-blend',
@@ -110,7 +110,7 @@ export const INITIAL_COFFEES: CoffeeProduct[] = [
     recommendedBag: 'azul-petroleo',
     stockUnits: null,
     inventoryStatus: 'pendiente_registrar',
-    priceLabel: 'Pendiente de confirmar',
+    priceLabel: 'Precio por consulta',
   },
   {
     id: 'pentacle-ombligon-decaf',
@@ -126,7 +126,7 @@ export const INITIAL_COFFEES: CoffeeProduct[] = [
     recommendedBag: 'azul-petroleo',
     stockUnits: null,
     inventoryStatus: 'en_revision',
-    priceLabel: 'Pendiente de confirmar',
+    priceLabel: 'Precio por consulta',
     duplicateReviewGroup: 'ombligon-decaf-pair',
     duplicateReviewNote:
       'Posible mismo producto que "OMBLIGÓN Decaf" (pág. 17). Marcado para revisión sin duplicar stock automáticamente.',
@@ -143,7 +143,7 @@ export const INITIAL_COFFEES: CoffeeProduct[] = [
     recommendedBag: 'transparente',
     stockUnits: null,
     inventoryStatus: 'pendiente_registrar',
-    priceLabel: 'Pendiente de confirmar',
+    priceLabel: 'Precio por consulta',
   },
   {
     id: 'competencia-papayo',
@@ -157,7 +157,7 @@ export const INITIAL_COFFEES: CoffeeProduct[] = [
     recommendedBag: 'azul-petroleo',
     stockUnits: null,
     inventoryStatus: 'edicion_limitada',
-    priceLabel: 'Pendiente de confirmar',
+    priceLabel: 'Precio por consulta',
   },
   {
     id: 'competencia-bourbon-aji',
@@ -171,7 +171,7 @@ export const INITIAL_COFFEES: CoffeeProduct[] = [
     recommendedBag: 'azul-petroleo',
     stockUnits: null,
     inventoryStatus: 'edicion_limitada',
-    priceLabel: 'Pendiente de confirmar',
+    priceLabel: 'Precio por consulta',
   },
   {
     id: 'competencia-sudan-rume',
@@ -185,7 +185,7 @@ export const INITIAL_COFFEES: CoffeeProduct[] = [
     recommendedBag: 'azul-petroleo',
     stockUnits: null,
     inventoryStatus: 'edicion_limitada',
-    priceLabel: 'Pendiente de confirmar',
+    priceLabel: 'Precio por consulta',
   },
   {
     id: 'competencia-geisha',
@@ -199,7 +199,7 @@ export const INITIAL_COFFEES: CoffeeProduct[] = [
     recommendedBag: 'azul-petroleo',
     stockUnits: null,
     inventoryStatus: 'edicion_limitada',
-    priceLabel: 'Pendiente de confirmar',
+    priceLabel: 'Precio por consulta',
   },
   {
     id: 'competencia-sl28',
@@ -213,7 +213,7 @@ export const INITIAL_COFFEES: CoffeeProduct[] = [
     recommendedBag: 'azul-petroleo',
     stockUnits: null,
     inventoryStatus: 'edicion_limitada',
-    priceLabel: 'Pendiente de confirmar',
+    priceLabel: 'Precio por consulta',
   },
   {
     id: 'sidra-hidrohoney',
@@ -228,7 +228,7 @@ export const INITIAL_COFFEES: CoffeeProduct[] = [
     recommendedBag: 'azul-petroleo',
     stockUnits: null,
     inventoryStatus: 'pendiente_registrar',
-    priceLabel: 'Pendiente de confirmar',
+    priceLabel: 'Precio por consulta',
   },
   {
     id: 'papayo-hidrohoney',
@@ -243,7 +243,7 @@ export const INITIAL_COFFEES: CoffeeProduct[] = [
     recommendedBag: 'azul-petroleo',
     stockUnits: null,
     inventoryStatus: 'pendiente_registrar',
-    priceLabel: 'Pendiente de confirmar',
+    priceLabel: 'Precio por consulta',
   },
   {
     id: 'ombligon-decaf',
@@ -259,7 +259,7 @@ export const INITIAL_COFFEES: CoffeeProduct[] = [
     recommendedBag: 'azul-petroleo',
     stockUnits: null,
     inventoryStatus: 'en_revision',
-    priceLabel: 'Pendiente de confirmar',
+    priceLabel: 'Precio por consulta',
     duplicateReviewGroup: 'ombligon-decaf-pair',
     duplicateReviewNote:
       'Posible mismo producto que "Pentacle" (pág. 8). Marcado para revisión sin duplicar stock automáticamente.',
@@ -278,6 +278,6 @@ export const INITIAL_COFFEES: CoffeeProduct[] = [
     recommendedBag: 'navidad-rojo',
     stockUnits: null,
     inventoryStatus: 'pendiente_registrar',
-    priceLabel: 'Pendiente de confirmar',
+    priceLabel: 'Precio por consulta',
   },
 ];

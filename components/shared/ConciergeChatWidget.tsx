@@ -29,8 +29,8 @@ export function ConciergeChatWidget() {
   const feedRef = useRef<HTMLDivElement>(null);
   const nextIdRef = useRef(1);
 
-  const isHidden = pathname?.startsWith('/demo/admin');
-  const isAlmasContext = pathname?.startsWith('/demo/almas');
+  const isHidden = pathname?.startsWith('/admin');
+  const isAlmasContext = pathname?.startsWith('/almas');
 
   useEffect(() => {
     if (feedRef.current) {

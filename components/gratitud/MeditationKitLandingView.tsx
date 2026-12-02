@@ -98,8 +98,8 @@ export function MeditationKitLandingView() {
                 Siete elementos para acompañar el ritual
               </h2>
               <p className="oryzo-body text-sm sm:text-base text-[#5A5A56]">
-                Composición documentada del prototipo anterior, leída directamente del objeto único
-                de producto de Gratitud Coffee mientras se confirma su versión comercial final.
+                Composición del kit de Gratitud Coffee. Escríbenos para confirmar disponibilidad,
+                precio y versión comercial vigente.
               </p>
             </div>
             <div className="lg:col-span-7 grid sm:grid-cols-2 gap-[18px]">

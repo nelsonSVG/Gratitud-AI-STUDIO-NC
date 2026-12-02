@@ -10,7 +10,7 @@ import {
   Lock,
   Pencil,
 } from 'lucide-react';
-import { useDemoStore } from '@/lib/demo-store';
+import { useCatalogStore } from '@/lib/catalog-store';
 import { buildLabelSvg, exportLabelPngBlob, labelConfigFromCoffee } from '@/lib/label-svg';
 import { BagFinish } from '@/lib/types';
 import { ASSETS, ROUTES } from '@/lib/links';
@@ -40,7 +40,7 @@ function triggerDownload(blob: Blob, filename: string) {
 }
 
 export function MockupsStudioView() {
-  const { adminCoffees, activeLabel, labelDrafts, loadCoffeeIntoLabelEditor } = useDemoStore();
+  const { adminCoffees, activeLabel, labelDrafts, loadCoffeeIntoLabelEditor } = useCatalogStore();
   const urlSearch = useSyncExternalStore(subscribeNoop, getClientSearch, getServerSearch);
 
   const urlCoffeeMatch = useMemo(() => {

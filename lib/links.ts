@@ -1,6 +1,6 @@
 /**
- * Mapa centralizado de rutas locales del prototipo y futuros dominios de producción.
- * Permite separar ambos sitios en producción sin reescribir enlaces internos.
+ * Mapa centralizado de rutas públicas y dominios de producción.
+ * Permite separar ambos sitios sin reescribir enlaces internos.
  */
 export const PRODUCTION_DOMAINS = {
   gratitud: 'https://gratitud.shop',
@@ -8,29 +8,29 @@ export const PRODUCTION_DOMAINS = {
 } as const;
 
 export const ROUTES = {
-  index: '/',
   gratitud: {
-    home: '/demo/gratitud',
-    cafes: '/demo/gratitud/cafes',
-    catas: '/demo/gratitud/catas',
-    espacio: '/demo/gratitud/espacio',
-    agenda: '/demo/gratitud/agenda',
-    meditationKitProduct: '/demo/gratitud/productos/meditation-kit',
-    meditationKitLanding: '/demo/gratitud/meditation-kit',
+    home: '/',
+    cafes: '/cafes',
+    catas: '/catas',
+    espacio: '/espacio',
+    agenda: '/agenda',
+    meditationKitProduct: '/productos/meditation-kit',
+    meditationKitLanding: '/meditation-kit',
   },
   almas: {
-    home: '/demo/almas',
-    felipe: '/demo/almas/felipe',
-    servicios: '/demo/almas/servicios',
-    experiencias: '/demo/almas/experiencias',
-    formacion: '/demo/almas/formacion',
-    podcast: '/demo/almas/podcast',
+    home: '/almas',
+    felipe: '/almas/felipe',
+    servicios: '/almas/servicios',
+    experiencias: '/almas/experiencias',
+    formacion: '/almas/formacion',
+    podcast: '/almas/podcast',
   },
   admin: {
-    catalogo: '/demo/admin/catalogo',
-    inventario: '/demo/admin/inventario',
-    etiquetas: '/demo/admin/etiquetas',
-    mockups: '/demo/admin/mockups',
+    home: '/admin',
+    catalogo: '/admin/catalogo',
+    inventario: '/admin/inventario',
+    etiquetas: '/admin/etiquetas',
+    mockups: '/admin/mockups',
   },
 } as const;
 

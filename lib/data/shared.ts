@@ -9,19 +9,18 @@ import { ASSETS } from '../links';
 
 /**
  * Objeto único y centralizado del Meditation Kit.
- * Tanto la ficha normal (/demo/gratitud/productos/meditation-kit),
- * como la landing dedicada (/demo/gratitud/meditation-kit),
- * como su presentación contextual en Almas (/demo/almas) leen este mismo objeto.
+ * La ficha (/productos/meditation-kit), la landing (/meditation-kit)
+ * y su presentación contextual en Almas (/almas) leen este mismo objeto.
  */
 export const MEDITATION_KIT: MeditationKitProduct = {
   id: 'meditation-kit',
   brandOwner: 'gratitud',
   name: 'Meditation Kit',
   subtitle: 'Un ritual cotidiano alrededor del café de especialidad y la presencia.',
-  commercialStatus: 'Contenido documentado del prototipo anterior · Pendiente de validación comercial',
-  priceStatus: 'Precio por confirmar',
-  availabilityStatus: 'Disponibilidad por confirmar',
-  shippingStatus: 'Condiciones de entrega y envío por confirmar',
+  commercialStatus: 'Producto de Gratitud Coffee · Disponible por consulta',
+  priceStatus: 'Precio por consulta',
+  availabilityStatus: 'Disponibilidad por consulta',
+  shippingStatus: 'Entrega y envío por coordinar',
   contents: [
     'Café de especialidad 250 g (selección Gratitud Coffee)',
     'Salvia blanca',
@@ -52,7 +51,7 @@ export const MEDITATION_KIT: MeditationKitProduct = {
     {
       question: '¿El Meditation Kit ya tiene precio o compra en línea habilitada?',
       answer:
-        'No. Este prototipo presenta la composición documentada del kit mientras se confirman su precio definitivo, disponibilidad y empaque comercial.',
+        'El kit se ofrece por consulta mientras confirmamos precio, disponibilidad y empaque comercial. Escríbenos por WhatsApp y te compartimos la información vigente.',
     },
     {
       question: '¿Qué marca comercializa el Meditation Kit?',

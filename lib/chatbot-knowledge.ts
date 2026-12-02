@@ -1,5 +1,5 @@
 import { INITIAL_COFFEES } from './data/coffees';
-import { FELIPE_PROFILE, PENDING_DATA_LIST } from './data/brands';
+import { FELIPE_PROFILE } from './data/brands';
 import {
   ALMAS_SERVICES,
   MAGIA_I_TRAINING,
@@ -84,9 +84,6 @@ export function buildConciergeSystemPrompt(): string {
     .map((m) => `  - ${m.number}: ${m.title} — ${m.summary} (Enfoque: ${m.focus})`)
     .join('\n');
 
-  const pendingLines = PENDING_DATA_LIST.map((p) => `- [${p.area}] ${p.item}: ${p.reason}`).join(
-    '\n'
-  );
 
   return `Eres el asistente de servicio al cliente oficial de Gratitud Coffee y Almas en Gratitud.
 Tu tono es cálido, sereno, holístico, claro y honesto, en español natural de Colombia.
@@ -109,12 +106,12 @@ DATOS VERIFICADOS DE GRATITUD
 ========================================
 
 1. MARCAS Y CONTACTO
-- Gratitud Coffee (futuro dominio: ${PRODUCTION_DOMAINS.gratitud}): Café colombiano de especialidad, ritual cotidiano, catas en 4 modalidades, Meditation Kit y espacio físico en Modelia, Bogotá (dirección exacta y horarios pendientes de confirmar).
-- Almas en Gratitud (futuro dominio: ${PRODUCTION_DOMAINS.almas}): Proyecto personal de Felipe Trujillo orientado al acompañamiento espiritual, simbolismo, constelaciones, lecturas terapéuticas de tarot, formación y rituales.
+- Gratitud Coffee (sitio oficial: ${PRODUCTION_DOMAINS.gratitud}): Café colombiano de especialidad, ritual cotidiano, catas en 4 modalidades, Meditation Kit y espacio físico en Modelia, Bogotá (dirección exacta y horarios pendientes de confirmar).
+- Almas en Gratitud (sitio oficial: ${PRODUCTION_DOMAINS.almas}): Proyecto personal de Felipe Trujillo orientado al acompañamiento espiritual, simbolismo, constelaciones, lecturas terapéuticas de tarot, formación y rituales.
 - Canal oficial de atención y WhatsApp directo de Felipe: +${WHATSAPP_NUMBER} (${WHATSAPP_DISPLAY}).
 
 2. CATÁLOGO OFICIAL DE 18 CAFÉS DE ESPECIALIDAD (GRATITUD COFFEE)
-Nota de empaques oficiales: Solo Ancestros (Blend) usa empaque transparente; solo PAPAYO Christmas Edition usa empaque rojo navideño; los otros 16 cafés usan bolsa azul petróleo oficial. Pentacle y OMBLIGÓN Decaf están marcados como posible revisión de diseño entre etiquetas Decaf sin duplicar inventario.
+Nota de empaques oficiales: Solo Ancestros (Blend) usa empaque transparente; solo PAPAYO Christmas Edition usa empaque rojo navideño; los otros 16 cafés usan bolsa azul petróleo oficial.
 ${coffeeLines}
 
 3. MEDITATION KIT (PRODUCTO COMERCIAL DE GRATITUD COFFEE)
@@ -147,6 +144,5 @@ ${moduleLines}
 8. PODCAST ALMAS EN GRATITUD
 - Estado actual: Aún no hay episodios publicados ni grabaciones en vivo disponibles; la sección está en preparación.
 
-9. DATOS PENDIENTES DE CONFIRMAR (NO INVENTAR)
-${pendingLines}`;
+`;
 }

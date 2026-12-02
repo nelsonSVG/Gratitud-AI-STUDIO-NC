@@ -2,12 +2,12 @@
 
 import React from 'react';
 import { AlertCircle } from 'lucide-react';
-import { useDemoStore } from '@/lib/demo-store';
+import { useCatalogStore } from '@/lib/catalog-store';
 import { formatStockDisplay, getInventoryStatusLabel } from '@/lib/catalog-logic';
 import { InventoryStatus } from '@/lib/types';
 
 export function InventoryAdminView() {
-  const { adminCoffees, updateCoffeeDraft } = useDemoStore();
+  const { adminCoffees, updateCoffeeDraft } = useCatalogStore();
 
   const pendingCount = adminCoffees.filter((c) => c.stockUnits === null).length;
   const outCount = adminCoffees.filter((c) => c.inventoryStatus === 'agotado').length;

@@ -5,7 +5,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowRight, Calendar, Coffee, Gift, Globe, MapPin } from 'lucide-react';
 import { ASSETS, ROUTES, buildWhatsAppUrl } from '@/lib/links';
-import { useDemoStore } from '@/lib/demo-store';
+import { useCatalogStore } from '@/lib/catalog-store';
 import { labelConfigFromCoffee } from '@/lib/label-svg';
 import { MEDITATION_KIT, SHARED_EVENTS, TASTING_MODALITIES } from '@/lib/data/shared';
 import { StudioBagMockup } from '@/components/shared/StudioBagMockup';
@@ -20,7 +20,7 @@ import {
 } from '@/components/shared/HolisticLineArt';
 
 export function GratitudHomeView() {
-  const { publicCoffees, labelDrafts } = useDemoStore();
+  const { publicCoffees, labelDrafts } = useCatalogStore();
   const flagshipCoffee =
     publicCoffees.find((c) => c.id === 'samsara-ombligon') ?? publicCoffees[0];
 
@@ -90,7 +90,7 @@ export function GratitudHomeView() {
                   </p>
                   <p className="oryzo-body text-xs text-[#5A5A56]">
                     {publicCoffees.length} referencias de especialidad, barra de filtrados y agenda
-                    compartida. Dirección y horarios por confirmar.
+                    compartida. Escríbenos para coordinar tu visita.
                   </p>
                 </div>
 
@@ -163,7 +163,7 @@ export function GratitudHomeView() {
                   <CoffeeSunMandalaArt className="w-24 h-24" />
                 </HolisticPlate>
                 <span className="oryzo-label text-xs text-[#C24600] block">
-                  Nuestros cafés · Catálogo base
+                  Nuestros cafés
                 </span>
                 <h2 className="oryzo-heading text-[2rem] sm:text-[2.45rem] text-[#222220] text-balance">
                   No es solo una taza. Es origen y ritual.
@@ -189,8 +189,8 @@ export function GratitudHomeView() {
               <div className="lg:col-span-4 space-y-5">
                 <p className="oryzo-body-lead text-lg sm:text-[21px] text-[#5A5A56]">
                   Variedades seleccionadas y procesos de beneficio que resaltan su carácter en taza.
-                  Dieciocho referencias documentadas entre microlotes de Huila, Quindío, Tolima y
-                  Antioquia.
+                  Dieciocho referencias de especialidad, con variedades y procesos que resaltan su
+                  carácter en taza.
                 </p>
                 <div>
                   <Link
@@ -209,7 +209,7 @@ export function GratitudHomeView() {
           <div className="pt-12 space-y-6">
             <div className="flex flex-wrap items-center justify-between gap-4">
               <p className="oryzo-label text-xs text-[#5A5A56]">
-                Selección representativa · Bolsa azul, transparente y edición Navidad
+                Selección de cafés · Bolsa azul, transparente y edición Navidad
               </p>
               <Link
                 href={ROUTES.gratitud.cafes}

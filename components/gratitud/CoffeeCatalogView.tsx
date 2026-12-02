@@ -2,7 +2,7 @@
 
 import React, { useMemo, useState } from 'react';
 import { AlertCircle, Globe, MessageCircle, Search } from 'lucide-react';
-import { useDemoStore } from '@/lib/demo-store';
+import { useCatalogStore } from '@/lib/catalog-store';
 import { filterPublicCoffees } from '@/lib/catalog-logic';
 import { labelConfigFromCoffee } from '@/lib/label-svg';
 import { buildWhatsAppUrl } from '@/lib/links';
@@ -26,7 +26,7 @@ const BASE_FILTER_TABS: { key: FilterTab; label: string }[] = [
 ];
 
 export function CoffeeCatalogView() {
-  const { publicCoffees, labelDrafts } = useDemoStore();
+  const { publicCoffees, labelDrafts } = useCatalogStore();
   const [query, setQuery] = useState('');
   const [filter, setFilter] = useState<FilterTab>('all');
   const [bagOverride, setBagOverride] = useState<BagFinish | 'auto'>('auto');
@@ -50,15 +50,14 @@ export function CoffeeCatalogView() {
             <div className="grid lg:grid-cols-12 gap-8 items-center">
               <div className="lg:col-span-8 space-y-4 max-w-3xl">
                 <p className="oryzo-label text-xs text-[#C24600]">
-                  Catálogo demostrativo · Gratitud Coffee
+                  Cafés de especialidad · Gratitud Coffee
                 </p>
                 <h1 className="oryzo-display text-4xl sm:text-5xl lg:text-[3.4rem] text-[#222220] text-balance">
                   Nuestros cafés de especialidad
                 </h1>
                 <p className="oryzo-body-lead text-base sm:text-xl text-[#5A5A56]">
-                  Selección fiel a las {publicCoffees.length} referencias del catálogo base. Todos los
-                  productos se presentan como ejemplos de portafolio mientras se confirman precios
-                  definitivos y existencias.
+                  Nuestro catálogo reúne {publicCoffees.length} referencias de especialidad.
+                  Escríbenos para confirmar precio, molienda y disponibilidad de cada café.
                 </p>
               </div>
               <div className="lg:col-span-4 flex lg:justify-end">

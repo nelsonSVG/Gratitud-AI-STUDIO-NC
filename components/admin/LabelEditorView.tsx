@@ -19,7 +19,7 @@ import {
   Sparkles,
   Trash2,
 } from 'lucide-react';
-import { useDemoStore } from '@/lib/demo-store';
+import { useCatalogStore } from '@/lib/catalog-store';
 import {
   buildLabelSvg,
   exportLabelPngBlob,
@@ -85,7 +85,7 @@ export function LabelEditorView() {
     setActiveLabel,
     loadCoffeeIntoLabelEditor,
     syncLabelToCoffeeProduct,
-  } = useDemoStore();
+  } = useCatalogStore();
 
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const [pngScale, setPngScale] = useState<1 | 2 | 3>(3);

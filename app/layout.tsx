@@ -10,7 +10,7 @@ import {
   Source_Sans_3,
 } from 'next/font/google';
 import './globals.css';
-import { DemoProvider } from '@/lib/demo-store';
+import { CatalogProvider } from '@/lib/catalog-store';
 import { ConciergeChatWidget } from '@/components/shared/ConciergeChatWidget';
 
 const poppins = Poppins({
@@ -74,21 +74,29 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: 'Gratitud Coffee & Almas en Gratitud — Prototipo Navegable',
+  metadataBase: new URL('https://www.gratitud.shop'),
+  title: {
+    default: 'Gratitud Coffee · Café de especialidad en Modelia, Bogotá',
+    template: '%s · Gratitud Coffee',
+  },
   description:
-    'Prototipo frontend navegable para Gratitud Coffee (Modelia, Bogotá), Almas en Gratitud (Felipe Trujillo) y su panel unificado de catálogo, inventario, etiquetas SVG y mockups.',
+    'Cafés de especialidad, catas guiadas, espacio en Modelia y Meditation Kit.',
+  applicationName: 'Gratitud Coffee',
+  alternates: { canonical: '/' },
   openGraph: {
-    title: 'Gratitud Coffee & Almas en Gratitud — Prototipo Navegable',
-    description:
-      'Prototipo frontend navegable para Gratitud Coffee y Almas en Gratitud.',
+    title: 'Gratitud Coffee · Café de especialidad en Modelia, Bogotá',
+    description: 'Cafés de especialidad, catas guiadas, espacio en Modelia y Meditation Kit.',
+    url: 'https://www.gratitud.shop',
+    siteName: 'Gratitud Coffee',
+    locale: 'es_CO',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Gratitud Coffee & Almas en Gratitud — Prototipo Navegable',
-    description:
-      'Prototipo frontend navegable para Gratitud Coffee y Almas en Gratitud.',
+    title: 'Gratitud Coffee · Café de especialidad en Modelia, Bogotá',
+    description: 'Cafés de especialidad, catas guiadas, espacio en Modelia y Meditation Kit.',
   },
+  robots: { index: true, follow: true },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -98,10 +106,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       className={`${poppins.variable} ${adventPro.variable} ${archivo.variable} ${bodoniModa.variable} ${sourceSans3.variable} ${dancingScript.variable} ${fredoka.variable} ${jetbrainsMono.variable}`}
     >
       <body suppressHydrationWarning className="min-h-screen flex flex-col antialiased">
-        <DemoProvider>
+        <CatalogProvider>
           {children}
           <ConciergeChatWidget />
-        </DemoProvider>
+        </CatalogProvider>
       </body>
     </html>
   );

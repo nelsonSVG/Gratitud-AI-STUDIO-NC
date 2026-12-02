@@ -7,12 +7,12 @@ import { labelConfigFromCoffee } from './label-svg';
 import { sanitizeCatalogForPublic } from './catalog-logic';
 import { resolveAllowedBagFinish } from './mockup-warp';
 
-interface DemoContextValue {
-  /** Catálogo completo (uso exclusivo del panel admin local de demostración) */
+interface CatalogContextValue {
+  /** Catálogo completo (uso exclusivo del panel de administración) */
   adminCoffees: CoffeeProduct[];
   /** Catálogo sanitizado sin CREATOR/FARM para vistas públicas de Gratitud Coffee */
   publicCoffees: PublicCoffeeProduct[];
-  /** Borradores de etiquetas guardados en sesión de demostración */
+  /** Borradores de etiquetas guardados en la sesión de administración */
   labelDrafts: Record<string, LabelConfig>;
   /** Etiqueta activa en el editor y previsualizador de mockups */
   activeLabel: LabelConfig;
@@ -54,12 +54,12 @@ interface DemoContextValue {
     templateStyle: CoffeeProduct['templateStyle'];
     recommendedBag: CoffeeProduct['recommendedBag'];
   }) => CoffeeProduct;
-  resetDemoState: () => void;
+  resetCatalogState: () => void;
 }
 
-const DemoContext = createContext<DemoContextValue | null>(null);
+const CatalogContext = createContext<CatalogContextValue | null>(null);
 
-export function DemoProvider({ children }: { children: React.ReactNode }) {
+export function CatalogProvider({ children }: { children: React.ReactNode }) {
   const [adminCoffees, setAdminCoffees] = useState<CoffeeProduct[]>(INITIAL_COFFEES);
   const [labelDrafts, setLabelDrafts] = useState<Record<string, LabelConfig>>(() => {
     const initial: Record<string, LabelConfig> = {};
@@ -134,7 +134,7 @@ export function DemoProvider({ children }: { children: React.ReactNode }) {
     );
   };
 
-  const updateCoffeeDraft: DemoContextValue['updateCoffeeDraft'] = (id, patch) => {
+  const updateCoffeeDraft: CatalogContextValue['updateCoffeeDraft'] = (id, patch) => {
     setAdminCoffees((prev) =>
       prev.map((item) => {
         if (item.id !== id) return item;
@@ -167,7 +167,7 @@ export function DemoProvider({ children }: { children: React.ReactNode }) {
     );
   };
 
-  const createNewCoffeeWithLabel: DemoContextValue['createNewCoffeeWithLabel'] = (input) => {
+  const createNewCoffeeWithLabel: CatalogContextValue['createNewCoffeeWithLabel'] = (input) => {
     const slugBase = input.commercialName
       .toLowerCase()
       .replace(/[^a-z0-9]+/g, '-')
@@ -193,7 +193,7 @@ export function DemoProvider({ children }: { children: React.ReactNode }) {
       recommendedBag: resolvedBag,
       stockUnits: null,
       inventoryStatus: 'pendiente_registrar',
-      priceLabel: 'Pendiente de confirmar',
+      priceLabel: 'Precio por consulta',
       isDraft: true,
     };
 
@@ -208,7 +208,7 @@ export function DemoProvider({ children }: { children: React.ReactNode }) {
     return created;
   };
 
-  const resetDemoState = () => {
+  const resetCatalogState = () => {
     setAdminCoffees(INITIAL_COFFEES);
     const resetDrafts: Record<string, LabelConfig> = {};
     for (const coffee of INITIAL_COFFEES) {
@@ -219,7 +219,7 @@ export function DemoProvider({ children }: { children: React.ReactNode }) {
   };
 
   return (
-    <DemoContext.Provider
+    <CatalogContext.Provider
       value={{
         adminCoffees,
         publicCoffees,
@@ -231,18 +231,18 @@ export function DemoProvider({ children }: { children: React.ReactNode }) {
         syncLabelToCoffeeProduct,
         updateCoffeeDraft,
         createNewCoffeeWithLabel,
-        resetDemoState,
+        resetCatalogState,
       }}
     >
       {children}
-    </DemoContext.Provider>
+    </CatalogContext.Provider>
   );
 }
 
-export function useDemoStore(): DemoContextValue {
-  const ctx = useContext(DemoContext);
+export function useCatalogStore(): CatalogContextValue {
+  const ctx = useContext(CatalogContext);
   if (!ctx) {
-    throw new Error('useDemoStore debe usarse dentro de DemoProvider');
+    throw new Error('useCatalogStore debe usarse dentro de CatalogProvider');
   }
   return ctx;
 }

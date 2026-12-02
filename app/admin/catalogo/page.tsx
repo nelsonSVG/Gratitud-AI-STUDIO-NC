@@ -6,7 +6,7 @@ export default function AdminCatalogPage() {
   return (
     <AdminShell
       title="Catálogo unificado"
-      subtitle="Gestión demostrativa de las 18 referencias de Papayo Christmas.pdf, revisión de duplicidades y elementos de Almas en Gratitud."
+      subtitle="Gestión de las 18 referencias del catálogo, revisión de duplicidades y elementos de Almas en Gratitud."
     >
       <CatalogAdminView />
     </AdminShell>

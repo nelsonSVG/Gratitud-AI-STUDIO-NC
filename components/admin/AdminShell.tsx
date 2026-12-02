@@ -1,18 +1,19 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import {
   Boxes,
   FolderKanban,
   Image as ImageIcon,
   Info,
+  LogOut,
   RotateCcw,
   Tag,
 } from 'lucide-react';
 import { ASSETS, ROUTES } from '@/lib/links';
-import { useDemoStore } from '@/lib/demo-store';
+import { useCatalogStore } from '@/lib/catalog-store';
 
 const ADMIN_NAV = [
   { label: 'Catálogo', href: ROUTES.admin.catalogo, icon: FolderKanban },
@@ -29,7 +30,16 @@ interface AdminShellProps {
 
 export function AdminShell({ title, subtitle, children }: AdminShellProps) {
   const pathname = usePathname();
-  const { resetDemoState } = useDemoStore();
+  const router = useRouter();
+  const [loggingOut, setLoggingOut] = useState(false);
+  const { resetCatalogState } = useCatalogStore();
+
+  async function handleLogout() {
+    setLoggingOut(true);
+    await fetch('/api/admin/logout', { method: 'POST' });
+    router.replace('/admin/login');
+    router.refresh();
+  }
 
   return (
     <div className="flex-1 bg-[#F8F8F6] text-[#222220] flex flex-col">
@@ -76,11 +86,20 @@ export function AdminShell({ title, subtitle, children }: AdminShellProps) {
             <div className="pt-3 border-t border-[#E4E2DC] space-y-2">
               <button
                 type="button"
-                onClick={resetDemoState}
+                onClick={resetCatalogState}
                 className="w-full flex items-center justify-center gap-2 px-3 py-2 text-xs font-semibold text-[#444444] bg-[#F3F2EE] hover:bg-[#E7E5DE] rounded-lg transition-colors"
               >
                 <RotateCcw className="w-3.5 h-3.5" strokeWidth={1.5} aria-hidden="true" />
                 Restablecer borradores
+              </button>
+              <button
+                type="button"
+                onClick={handleLogout}
+                disabled={loggingOut}
+                className="w-full flex items-center justify-center gap-2 px-3 py-2 text-xs font-semibold text-[#8F3300] bg-[#FFF1E8] hover:bg-[#FFE4D3] disabled:opacity-60 rounded-lg transition-colors"
+              >
+                <LogOut className="w-3.5 h-3.5" strokeWidth={1.5} aria-hidden="true" />
+                {loggingOut ? 'Saliendo…' : 'Cerrar sesión'}
               </button>
             </div>
           </div>
@@ -88,11 +107,11 @@ export function AdminShell({ title, subtitle, children }: AdminShellProps) {
           <div className="bg-white rounded-xl border border-[#E4E2DC] p-4 text-xs text-[#5A5A56] space-y-2">
             <p className="font-semibold text-[#222220] flex items-center gap-1.5">
               <Info className="w-3.5 h-3.5 text-[#C24600] shrink-0" strokeWidth={1.5} aria-hidden="true" />
-              Entorno de demostración local
+              Entorno de administración
             </p>
             <p className="leading-relaxed">
-              Este panel no está conectado a servidor ni guarda datos personales. No simula
-              autenticación ni sincronización con producción.
+              Este panel es una base de administración. Todavía no está conectado a servidor
+              ni guarda datos personales.
             </p>
           </div>
         </aside>

@@ -6,7 +6,7 @@ export default function AdminInventoryPage() {
   return (
     <AdminShell
       title="Inventario local (borrador)"
-      subtitle="Control demostrativo de existencias y disponibilidad. Las referencias sin registro muestran Pendiente de registrar."
+      subtitle="Control de existencias y disponibilidad. Las referencias sin registro muestran Pendiente de registrar."
     >
       <InventoryAdminView />
     </AdminShell>

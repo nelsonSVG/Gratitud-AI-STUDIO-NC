@@ -15,18 +15,9 @@ export function TastingsView() {
   const [selectedModality, setSelectedModality] = useState<TastingModality['id']>('personal');
   const [participants, setParticipants] = useState('2');
   const [notes, setNotes] = useState('');
-  const [previewSummary, setPreviewSummary] = useState<string | null>(null);
 
   const activeModality =
     TASTING_MODALITIES.find((m) => m.id === selectedModality) ?? TASTING_MODALITIES[0];
-
-  const handlePreviewSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    const count = Math.max(1, Number.parseInt(participants || '1', 10) || 1);
-    setPreviewSummary(
-      `Vista previa de consulta preparada (sin envío automático ni reserva confirmada): Modalidad ${activeModality.title} para ${count} ${count === 1 ? 'participante' : 'participantes'}.`
-    );
-  };
 
   return (
     <GsapScrollScope>
@@ -99,7 +90,6 @@ export function TastingsView() {
                       data-gsap-reveal
                       onClick={() => {
                         setSelectedModality(mod.id);
-                        setPreviewSummary(null);
                       }}
                       className={`text-left p-6 rounded-[12px] border transition-all flex flex-col justify-between ${
                         isSelected
@@ -162,11 +152,11 @@ export function TastingsView() {
               </div>
             </div>
 
-            {/* Simulador demostrativo transparente */}
+            {/* Solicitud de cata */}
             <div className="lg:col-span-5 rounded-[12px] border border-dashed border-[#D6D1C7] bg-white p-6 sm:p-8 space-y-6">
               <div>
                 <h2 className="oryzo-heading-sm text-2xl text-[#222220]">
-                  Simulador de consulta de cata
+                  Solicita tu cata
                 </h2>
                 <p className="oryzo-label text-xs text-[#5A5A56] mt-2">
                   Modalidad seleccionada:{' '}
@@ -182,14 +172,14 @@ export function TastingsView() {
                 />
                 <p className="oryzo-body text-xs text-[#5A5A56]">
                   <span className="oryzo-label text-[11px] text-[#222220] mr-1.5">
-                    Formulario demostrativo:
+                    Solicitud por WhatsApp:
                   </span>
-                  esta vista no envía datos a un servidor, no confirma disponibilidad, no reserva fecha
-                  ni procesa pagos.
+                  completa la modalidad y el número de participantes. La disponibilidad y el valor
+                  se confirman con el equipo.
                 </p>
               </div>
 
-              <form onSubmit={handlePreviewSubmit} className="space-y-5">
+              <div className="space-y-5">
                 <div>
                   <label
                     htmlFor="tasting-modality"
@@ -253,32 +243,20 @@ export function TastingsView() {
                   />
                 </div>
 
-                <div className="flex flex-col sm:flex-row gap-3 pt-2">
-                  <button
-                    type="submit"
-                    className="oryzo-ghost-btn flex-1 px-4 py-3 text-xs text-center"
-                  >
-                    Preparar resumen local
-                  </button>
+                <div className="pt-2">
                   <a
                     href={buildWhatsAppUrl(
                       `Hola Gratitud Coffee, quiero consultar sobre una cata modalidad ${activeModality.title} para ${participants || '1'} participantes.${notes ? ` Contexto: ${notes}` : ''}`
                     )}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="oryzo-pill-cta flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 text-xs whitespace-nowrap"
+                    className="oryzo-pill-cta w-full inline-flex items-center justify-center gap-2 px-4 py-3 text-xs"
                   >
                     <MessageCircle className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
                     Consultar por WhatsApp
                   </a>
                 </div>
-              </form>
-
-              {previewSummary && (
-                <div className="p-4 rounded-[12px] bg-[#F6F5F0] border border-dashed border-[#34483C]/40 oryzo-body text-xs text-[#222220]">
-                  {previewSummary}
-                </div>
-              )}
+              </div>
             </div>
           </div>
         </section>
