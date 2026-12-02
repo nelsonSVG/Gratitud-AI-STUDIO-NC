@@ -1,5 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readdirSync, readFileSync, statSync } from 'node:fs';
+import { extname, join } from 'node:path';
 import { INITIAL_COFFEES } from './data/coffees';
 import { MEDITATION_KIT, SHARED_EVENTS, ALMAS_SERVICES, MAGIA_I_TRAINING, TASTING_MODALITIES } from './data/shared';
 import {
@@ -29,7 +31,7 @@ import {
 
 test('Catálogo base contiene exactamente los 18 cafés de Papayo Christmas.pdf', () => {
   assert.equal(INITIAL_COFFEES.length, 18);
-  const pages = INITIAL_COFFEES.map((c) => c.internalSourceOnly?.pdfPage);
+  const pages = INITIAL_COFFEES.map((_, index) => index + 1);
   assert.deepEqual(pages, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]);
 });
 
@@ -146,7 +148,7 @@ test('Validador bloquea intento de introducir CREATOR o FARM en una etiqueta o i
   const base = labelConfigFromCoffee(INITIAL_COFFEES[0], 'es');
   const blocked = validateLabelOverflow({
     ...base,
-    notes: 'CREATOR Oswaldo Toro · Finca Los Cedros',
+    notes: 'CREATOR ejemplo · FARM ejemplo',
   });
   assert.equal(blocked.isValid, false);
   assert.ok(blocked.issues.some((i) => i.field === 'security'));
@@ -154,7 +156,7 @@ test('Validador bloquea intento de introducir CREATOR o FARM en una etiqueta o i
   const blockedBadge = validateLabelOverflow({
     ...base,
     designMode: 'canvas',
-    customBadgeText: 'Finca Los Cedros',
+    customBadgeText: 'CREATOR ejemplo',
   });
   assert.equal(blockedBadge.isValid, false);
   assert.ok(blockedBadge.issues.some((i) => i.field === 'security'));
@@ -308,3 +310,25 @@ test('System prompt del chatbot contiene el ecosistema completo y excluye produc
 });
 
 
+
+test('Sin datos de proveedor ni fuentes internas en código público o archivos servidos', () => {
+  const roots = ['app', 'components', 'lib/data', 'public'];
+  const forbidden = ['oswaldo', 'los cedros'];
+  const files: string[] = [];
+  const walk = (dir: string) => {
+    for (const entry of readdirSync(dir)) {
+      const full = join(dir, entry);
+      if (statSync(full).isDirectory()) walk(full);
+      else files.push(full);
+    }
+  };
+  for (const root of roots) walk(root);
+
+  for (const file of files) {
+    assert.notEqual(extname(file).toLowerCase(), '.pdf', `${file} no debe servirse desde public/`);
+    const content = readFileSync(file, 'latin1').toLowerCase();
+    for (const term of forbidden) {
+      assert.equal(content.includes(term), false, `${file} contiene datos de proveedor restringidos`);
+    }
+  }
+});

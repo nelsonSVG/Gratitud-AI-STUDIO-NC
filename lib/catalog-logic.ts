@@ -5,8 +5,7 @@ import { CoffeeProduct, InventoryStatus, PublicCoffeeProduct } from './types';
  * (CREATOR y FARM) antes de renderizar en vistas públicas o exportar etiquetas.
  */
 export function sanitizeCoffeeForPublic(coffee: CoffeeProduct): PublicCoffeeProduct {
-  const { internalSourceOnly: _omitted, ...publicFields } = coffee;
-  return publicFields;
+  return coffee;
 }
 
 export function sanitizeCatalogForPublic(coffees: CoffeeProduct[]): PublicCoffeeProduct[] {
@@ -46,13 +45,7 @@ export function getInventoryStatusLabel(status: InventoryStatus): string {
  * Verifica que ninguna cadena pública contenga los bloques CREATOR/FARM o valores prohibidos.
  */
 export function containsRestrictedSourceInfo(text: string): boolean {
-  const normalized = text.toLowerCase();
-  return (
-    normalized.includes('oswaldo toro') ||
-    normalized.includes('finca los cedros') ||
-    /\bcreator\b/i.test(text) ||
-    /\bfarm\b/i.test(text)
-  );
+  return /\bcreator\b/i.test(text) || /\bfarm\b/i.test(text);
 }
 
 export function filterPublicCoffees(

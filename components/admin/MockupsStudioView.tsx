@@ -2,7 +2,6 @@
 
 import React, { useMemo, useState, useSyncExternalStore } from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
 import {
   CheckCircle2,
   Download,
@@ -352,60 +351,6 @@ export function MockupsStudioView() {
         </section>
       </div>
 
-      {/* Estado de mockups oficiales vs referencias iPhone */}
-      <section className="bg-white rounded-xl border border-[#E4E2DC] p-6 space-y-4">
-        <div className="flex items-start gap-3">
-          <CheckCircle2 className="w-5 h-5 text-[#34483C] shrink-0 mt-0.5" strokeWidth={1.5} aria-hidden="true" />
-          <div className="space-y-1 text-xs text-[#444444]">
-            <h3 className="font-gratitud-display text-base font-bold text-[#222220]">
-              Mockups oficiales activos + archivo físico de referencia iPhone
-            </h3>
-            <p className="leading-relaxed">
-              Los 3 empaques oficiales de estudio (`gratitud_azul`, `gratitud_transparente` y
-              `gratitud_rojo` exclusivo para Navidad) ya alimentan tanto la tienda pública como este
-              compositor automático. Las fotografías reales anteriores tomadas con iPhone se conservan
-              abajo únicamente como registro interno (contienen textos CREATOR/FARM bloqueados en web).
-            </p>
-          </div>
-        </div>
-
-        <div className="grid sm:grid-cols-3 gap-4 pt-2">
-          {[
-            {
-              src: ASSETS.photos.bagAzulRef,
-              title: 'Archivo físico · Azul petróleo',
-              caption: 'Foto iPhone original (solo referencia interna)',
-            },
-            {
-              src: ASSETS.photos.bagTransparenteRefA,
-              title: 'Archivo físico · Transparente',
-              caption: 'Foto iPhone original (solo referencia interna)',
-            },
-            {
-              src: ASSETS.photos.bagNavidadRefA,
-              title: 'Archivo físico · Edición Navidad',
-              caption: 'Foto iPhone original (solo referencia interna)',
-            },
-          ].map((ref) => (
-            <figure key={ref.title} className="rounded-lg border border-[#E4E2DC] overflow-hidden bg-[#F8F8F6]">
-              <div className="relative aspect-[4/3] w-full">
-                <Image
-                  src={ref.src}
-                  alt={ref.title}
-                  fill
-                  sizes="(max-width: 640px) 100vw, 360px"
-                  className="object-cover"
-                  referrerPolicy="no-referrer"
-                />
-              </div>
-              <figcaption className="p-3 text-xs">
-                <p className="font-semibold text-[#222220]">{ref.title}</p>
-                <p className="text-[11px] text-[#5A5A56]">{ref.caption}</p>
-              </figcaption>
-            </figure>
-          ))}
-        </div>
-      </section>
     </div>
   );
 }

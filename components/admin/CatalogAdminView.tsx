@@ -29,7 +29,6 @@ export function CatalogAdminView() {
 
   const [activeTab, setActiveTab] = useState<'gratitud' | 'almas'>('gratitud');
   const [search, setSearch] = useState('');
-  const [showInternalPdfCols, setShowInternalPdfCols] = useState(false);
   const [showCreateForm, setShowCreateForm] = useState(false);
 
   // Nuevo producto + generación automática de etiqueta y mockup
@@ -141,18 +140,6 @@ export function CatalogAdminView() {
 
         {activeTab === 'gratitud' && (
           <div className="flex flex-wrap items-center gap-2">
-            <button
-              type="button"
-              onClick={() => setShowInternalPdfCols((v) => !v)}
-              className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-[#444444] bg-white border border-[#E4E2DC] hover:bg-[#F3F2EE] rounded-lg transition-colors"
-            >
-              {showInternalPdfCols ? (
-                <EyeOff className="w-3.5 h-3.5" strokeWidth={1.5} aria-hidden="true" />
-              ) : (
-                <Eye className="w-3.5 h-3.5" strokeWidth={1.5} aria-hidden="true" />
-              )}
-              {showInternalPdfCols ? 'Ocultar fuente interna PDF' : 'Ver fuente interna PDF'}
-            </button>
             <button
               type="button"
               onClick={() => setShowCreateForm((v) => !v)}
@@ -405,7 +392,7 @@ export function CatalogAdminView() {
                 />
               </div>
               <p className="text-xs text-[#5A5A56]">
-                Fuente: Papayo Christmas.pdf (18 páginas) · Salida pública sanitizada
+                Fuente: catálogo interno de 18 referencias · Salida pública sanitizada
               </p>
             </div>
 
@@ -413,17 +400,11 @@ export function CatalogAdminView() {
               <table className="w-full text-left border-collapse text-xs">
                 <thead>
                   <tr className="border-b border-[#E4E2DC] bg-[#F8F8F6] text-[#5A5A56]">
-                    <th className="py-3 px-4 font-semibold">PDF</th>
                     <th className="py-3 px-4 font-semibold">Referencia comercial</th>
                     <th className="py-3 px-4 font-semibold">Variedad y proceso</th>
                     <th className="py-3 px-4 font-semibold">Edición</th>
                     <th className="py-3 px-4 font-semibold">Peso</th>
                     <th className="py-3 px-4 font-semibold">Inventario</th>
-                    {showInternalPdfCols && (
-                      <th className="py-3 px-4 font-semibold text-[#8F3300]">
-                        Fuente interna PDF (bloqueada al público)
-                      </th>
-                    )}
                     <th className="py-3 px-4 font-semibold text-right">Etiqueta y mockup</th>
                   </tr>
                 </thead>
@@ -439,9 +420,6 @@ export function CatalogAdminView() {
 
                     return (
                       <tr key={c.id} className="hover:bg-[#FAF9F6]">
-                        <td className="py-3 px-4 font-data text-[#5A5A56]">
-                          {c.internalSourceOnly ? `Pág. ${c.internalSourceOnly.pdfPage}` : 'Nuevo'}
-                        </td>
                         <td className="py-3 px-4">
                           <div className="flex flex-wrap items-center gap-1.5">
                             <span className="font-semibold text-[#222220]">{c.commercialName}</span>
@@ -484,13 +462,6 @@ export function CatalogAdminView() {
                             {getInventoryStatusLabel(c.inventoryStatus)}
                           </div>
                         </td>
-                        {showInternalPdfCols && (
-                          <td className="py-3 px-4 text-[11px] text-[#8F3300] bg-[#FFF8F3]">
-                            {c.internalSourceOnly
-                              ? `${c.internalSourceOnly.creator} · ${c.internalSourceOnly.farm}`
-                              : 'Sin registro PDF'}
-                          </td>
-                        )}
                         <td className="py-3 px-4 text-right">
                           <div className="inline-flex items-center gap-1.5 justify-end">
                             <button

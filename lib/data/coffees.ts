@@ -3,8 +3,8 @@ import { CoffeeProduct } from '../types';
 /**
  * Fuente única del catálogo de cafés: las 18 páginas de "Papayo Christmas.pdf".
  * No se crean cafés adicionales ni se completan campos desde fotos antiguas.
- * Los campos `internalSourceOnly` (CREATOR / FARM) se conservan únicamente para
- * trazabilidad interna del PDF y se eliminan de toda salida pública y etiqueta.
+ * Sin datos de proveedor ni finca: las fuentes internas viven fuera de `public/`.
+ * El catálogo público conserva únicamente región y país.
  */
 export const INITIAL_COFFEES: CoffeeProduct[] = [
   {
@@ -21,12 +21,6 @@ export const INITIAL_COFFEES: CoffeeProduct[] = [
     stockUnits: null,
     inventoryStatus: 'pendiente_registrar',
     priceLabel: 'Pendiente de confirmar',
-    internalSourceOnly: {
-      creator: 'Oswaldo Toro',
-      farm: 'Finca Los Cedros',
-      pdfPage: 1,
-      pdfFile: 'Papayo Christmas.pdf',
-    },
   },
   {
     id: 'dharma-geisha',
@@ -42,12 +36,6 @@ export const INITIAL_COFFEES: CoffeeProduct[] = [
     stockUnits: null,
     inventoryStatus: 'pendiente_registrar',
     priceLabel: 'Pendiente de confirmar',
-    internalSourceOnly: {
-      creator: 'Oswaldo Toro',
-      farm: 'Finca Los Cedros',
-      pdfPage: 2,
-      pdfFile: 'Papayo Christmas.pdf',
-    },
   },
   {
     id: 'sacred-typica-mejorado',
@@ -63,12 +51,6 @@ export const INITIAL_COFFEES: CoffeeProduct[] = [
     stockUnits: null,
     inventoryStatus: 'pendiente_registrar',
     priceLabel: 'Pendiente de confirmar',
-    internalSourceOnly: {
-      creator: 'Oswaldo Toro',
-      farm: 'Finca Los Cedros',
-      pdfPage: 3,
-      pdfFile: 'Papayo Christmas.pdf',
-    },
   },
   {
     id: 'hermetic-bourbon-sidra',
@@ -84,12 +66,6 @@ export const INITIAL_COFFEES: CoffeeProduct[] = [
     stockUnits: null,
     inventoryStatus: 'pendiente_registrar',
     priceLabel: 'Pendiente de confirmar',
-    internalSourceOnly: {
-      creator: 'Oswaldo Toro',
-      farm: 'Finca Los Cedros',
-      pdfPage: 4,
-      pdfFile: 'Papayo Christmas.pdf',
-    },
   },
   {
     id: 'anubis-bourbon-amarillo',
@@ -105,12 +81,6 @@ export const INITIAL_COFFEES: CoffeeProduct[] = [
     stockUnits: null,
     inventoryStatus: 'pendiente_registrar',
     priceLabel: 'Pendiente de confirmar',
-    internalSourceOnly: {
-      creator: 'Oswaldo Toro',
-      farm: 'Finca Los Cedros',
-      pdfPage: 5,
-      pdfFile: 'Papayo Christmas.pdf',
-    },
   },
   {
     id: 'golden-blend',
@@ -126,12 +96,6 @@ export const INITIAL_COFFEES: CoffeeProduct[] = [
     stockUnits: null,
     inventoryStatus: 'pendiente_registrar',
     priceLabel: 'Pendiente de confirmar',
-    internalSourceOnly: {
-      creator: 'Oswaldo Toro',
-      farm: 'Finca Los Cedros',
-      pdfPage: 6,
-      pdfFile: 'Papayo Christmas.pdf',
-    },
   },
   {
     id: 'asis-blend',
@@ -147,12 +111,6 @@ export const INITIAL_COFFEES: CoffeeProduct[] = [
     stockUnits: null,
     inventoryStatus: 'pendiente_registrar',
     priceLabel: 'Pendiente de confirmar',
-    internalSourceOnly: {
-      creator: 'Oswaldo Toro',
-      farm: 'Finca Los Cedros',
-      pdfPage: 7,
-      pdfFile: 'Papayo Christmas.pdf',
-    },
   },
   {
     id: 'pentacle-ombligon-decaf',
@@ -172,12 +130,6 @@ export const INITIAL_COFFEES: CoffeeProduct[] = [
     duplicateReviewGroup: 'ombligon-decaf-pair',
     duplicateReviewNote:
       'Posible mismo producto que "OMBLIGÓN Decaf" (pág. 17). Marcado para revisión sin duplicar stock automáticamente.',
-    internalSourceOnly: {
-      creator: 'Oswaldo Toro',
-      farm: 'Finca Los Cedros',
-      pdfPage: 8,
-      pdfFile: 'Papayo Christmas.pdf',
-    },
   },
   {
     id: 'ancestros-blend',
@@ -192,12 +144,6 @@ export const INITIAL_COFFEES: CoffeeProduct[] = [
     stockUnits: null,
     inventoryStatus: 'pendiente_registrar',
     priceLabel: 'Pendiente de confirmar',
-    internalSourceOnly: {
-      creator: 'No especificado en pág. 9',
-      farm: 'No especificado en pág. 9',
-      pdfPage: 9,
-      pdfFile: 'Papayo Christmas.pdf',
-    },
   },
   {
     id: 'competencia-papayo',
@@ -212,12 +158,6 @@ export const INITIAL_COFFEES: CoffeeProduct[] = [
     stockUnits: null,
     inventoryStatus: 'edicion_limitada',
     priceLabel: 'Pendiente de confirmar',
-    internalSourceOnly: {
-      creator: 'No especificado en pág. 10',
-      farm: 'No especificado en pág. 10',
-      pdfPage: 10,
-      pdfFile: 'Papayo Christmas.pdf',
-    },
   },
   {
     id: 'competencia-bourbon-aji',
@@ -232,12 +172,6 @@ export const INITIAL_COFFEES: CoffeeProduct[] = [
     stockUnits: null,
     inventoryStatus: 'edicion_limitada',
     priceLabel: 'Pendiente de confirmar',
-    internalSourceOnly: {
-      creator: 'No especificado en pág. 11',
-      farm: 'No especificado en pág. 11',
-      pdfPage: 11,
-      pdfFile: 'Papayo Christmas.pdf',
-    },
   },
   {
     id: 'competencia-sudan-rume',
@@ -252,12 +186,6 @@ export const INITIAL_COFFEES: CoffeeProduct[] = [
     stockUnits: null,
     inventoryStatus: 'edicion_limitada',
     priceLabel: 'Pendiente de confirmar',
-    internalSourceOnly: {
-      creator: 'No especificado en pág. 12',
-      farm: 'No especificado en pág. 12',
-      pdfPage: 12,
-      pdfFile: 'Papayo Christmas.pdf',
-    },
   },
   {
     id: 'competencia-geisha',
@@ -272,12 +200,6 @@ export const INITIAL_COFFEES: CoffeeProduct[] = [
     stockUnits: null,
     inventoryStatus: 'edicion_limitada',
     priceLabel: 'Pendiente de confirmar',
-    internalSourceOnly: {
-      creator: 'No especificado en pág. 13',
-      farm: 'No especificado en pág. 13',
-      pdfPage: 13,
-      pdfFile: 'Papayo Christmas.pdf',
-    },
   },
   {
     id: 'competencia-sl28',
@@ -292,12 +214,6 @@ export const INITIAL_COFFEES: CoffeeProduct[] = [
     stockUnits: null,
     inventoryStatus: 'edicion_limitada',
     priceLabel: 'Pendiente de confirmar',
-    internalSourceOnly: {
-      creator: 'No especificado en pág. 14',
-      farm: 'No especificado en pág. 14',
-      pdfPage: 14,
-      pdfFile: 'Papayo Christmas.pdf',
-    },
   },
   {
     id: 'sidra-hidrohoney',
@@ -313,12 +229,6 @@ export const INITIAL_COFFEES: CoffeeProduct[] = [
     stockUnits: null,
     inventoryStatus: 'pendiente_registrar',
     priceLabel: 'Pendiente de confirmar',
-    internalSourceOnly: {
-      creator: 'Oswaldo Toro',
-      farm: 'Finca Los Cedros',
-      pdfPage: 15,
-      pdfFile: 'Papayo Christmas.pdf',
-    },
   },
   {
     id: 'papayo-hidrohoney',
@@ -334,12 +244,6 @@ export const INITIAL_COFFEES: CoffeeProduct[] = [
     stockUnits: null,
     inventoryStatus: 'pendiente_registrar',
     priceLabel: 'Pendiente de confirmar',
-    internalSourceOnly: {
-      creator: 'Oswaldo Toro',
-      farm: 'Finca Los Cedros',
-      pdfPage: 16,
-      pdfFile: 'Papayo Christmas.pdf',
-    },
   },
   {
     id: 'ombligon-decaf',
@@ -359,12 +263,6 @@ export const INITIAL_COFFEES: CoffeeProduct[] = [
     duplicateReviewGroup: 'ombligon-decaf-pair',
     duplicateReviewNote:
       'Posible mismo producto que "Pentacle" (pág. 8). Marcado para revisión sin duplicar stock automáticamente.',
-    internalSourceOnly: {
-      creator: 'Oswaldo Toro',
-      farm: 'Finca Los Cedros',
-      pdfPage: 17,
-      pdfFile: 'Papayo Christmas.pdf',
-    },
   },
   {
     id: 'papayo-christmas-edition',
@@ -381,11 +279,5 @@ export const INITIAL_COFFEES: CoffeeProduct[] = [
     stockUnits: null,
     inventoryStatus: 'pendiente_registrar',
     priceLabel: 'Pendiente de confirmar',
-    internalSourceOnly: {
-      creator: 'Oswaldo Toro',
-      farm: 'Finca Los Cedros',
-      pdfPage: 18,
-      pdfFile: 'Papayo Christmas.pdf',
-    },
   },
 ];

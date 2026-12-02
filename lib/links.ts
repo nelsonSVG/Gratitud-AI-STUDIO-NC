@@ -61,11 +61,6 @@ export const ASSETS = {
     rinconTarotVertical: '/assets/aistudio/IMG_1295_568dfd9f.jpeg',
     salaHolisticaWide: '/assets/aistudio/IMG_1297_1abff181.jpeg',
     puertaMesas: '/assets/aistudio/IMG_1299_f029a56a.jpeg',
-    bagNavidadRefA: '/assets/aistudio/IMG_1796_9bc8ad33.jpeg',
-    bagNavidadRefB: '/assets/aistudio/IMG_1797_4c589dd9.jpeg',
-    bagAzulRef: '/assets/aistudio/IMG_1790_2762d4af.jpeg',
-    bagTransparenteRefA: '/assets/aistudio/IMG_1791_d165f0c3.jpeg',
-    bagTransparenteRefB: '/assets/aistudio/IMG_1793_b487e31a.jpeg',
   },
   flyers: {
     sesiones2027: '/assets/aistudio/SESIONES_FELIPE_e257c482.jpeg',
@@ -89,5 +84,4 @@ export const ASSETS = {
     almasSesionesEspiritual: '/assets/generated/almas_sesiones_espiritual.jpg',
     almasMagiaCirculo: '/assets/generated/almas_magia_circulo.jpg',
   },
-  sourcePdf: '/assets/aistudio/Papayo_Christmas_781ce5d0.pdf',
 } as const;

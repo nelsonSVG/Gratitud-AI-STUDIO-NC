@@ -17,13 +17,6 @@ export type LabelTemplateStyle =
   | 'christmas'
   | 'decaf';
 
-export interface InternalCoffeeSource {
-  creator: string;
-  farm: string;
-  pdfPage: number;
-  pdfFile: string;
-}
-
 export interface CoffeeProduct {
   id: string;
   /** Nombre comercial en la etiqueta (ej. SAMSARA, DHARMA, Papayo) */
@@ -56,11 +49,9 @@ export interface CoffeeProduct {
   duplicateReviewNote?: string;
   /** Indica si fue creado como borrador dentro del prototipo admin */
   isDraft?: boolean;
-  /** Metadatos estrictamente internos provenientes del PDF (nunca renderizar en salidas públicas) */
-  internalSourceOnly?: InternalCoffeeSource;
 }
 
-export interface PublicCoffeeProduct extends Omit<CoffeeProduct, 'internalSourceOnly'> {}
+export type PublicCoffeeProduct = CoffeeProduct;
 
 export interface MeditationKitProduct {
   id: 'meditation-kit';

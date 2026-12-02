@@ -159,14 +159,6 @@ export const PHOTO_INVENTORY: PhotoInventoryItem[] = [
     notes: 'Uso estrictamente referencial; no copiados como composición completa.',
   },
   {
-    id: 'ref-bags-iphone',
-    category: 'referencia_flyer',
-    title: 'Fotografías iPhone de bolsas azul petróleo, transparente y roja navideña',
-    usage: 'Archivo físico interno en /demo/admin/mockups (contienen textos CREATOR/FARM antiguos)',
-    assetPath: ASSETS.photos.bagAzulRef,
-    notes: 'No se publican en la tienda pública porque incluyen datos de proveedor retirados del catálogo.',
-  },
-  {
     id: 'gen-gratitud-editorial',
     category: 'original_aportado',
     title: 'Fotografía editorial generada para Gratitud Coffee (hero, catas, origen y Meditation Kit)',
