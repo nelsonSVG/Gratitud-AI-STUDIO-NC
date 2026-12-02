@@ -2,6 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 import { Instagram, Lock, MapPin, MessageCircle } from 'lucide-react';
 import { BrandId } from '@/lib/types';
+import { VisualArtwork } from '@/components/shared/VisualArtwork';
 import {
   ASSETS,
   PRODUCTION_DOMAINS,
@@ -91,15 +92,10 @@ export function BrandFooter({ brandName, brandId, variant = 'light' }: BrandFoot
 
   return (
     <footer className="mt-16 px-5 pb-10 sm:px-8 lg:px-12">
+      <VisualArtwork name="lunarMountains" className="visual-footer-landscape" />
       <div
         className={`relative overflow-hidden rounded-[26px] border px-6 py-8 sm:px-10 sm:py-10 ${copy.surface}`}
       >
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -right-24 -top-32 h-72 w-72 rounded-full blur-3xl"
-          style={{ backgroundColor: copy.accent, opacity: 0.1 }}
-        />
-
         <div className="relative">
           <div className="flex flex-col gap-9 xl:flex-row xl:items-start xl:justify-between">
             <div className="max-w-sm space-y-3">

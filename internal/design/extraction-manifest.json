@@ -1,0 +1,175 @@
+{
+  "prepared": "2026-12-02",
+  "authority": "User approved the botanical engraving language, not generated packaging or fabricated venues.",
+  "sources": [
+    {
+      "name": "01-cartel-vivo.png",
+      "original": "Cartel vivo_ café y gratitud.png",
+      "sha256": "57028702f4b9895cfcd74373305f251c2bf7c5a45512d9dfe51be37cc7d71321"
+    },
+    {
+      "name": "02-luz-y-sombra.png",
+      "original": "Gratitud Coffee_ café, luz y sombra.png",
+      "sha256": "dc584de69cf075a9d77f992d9ebefed752ea013252fad143bba23fdf80f176d2"
+    },
+    {
+      "name": "03-atlas-simbolos.png",
+      "original": "Gratitud Coffee_ atlas de símbolos.png",
+      "sha256": "15c17d452b68ded98d33bf54719de388d9c66d76a8d365f5eaddcd6cb444a35c"
+    },
+    {
+      "name": "04-ritual-abierto.png",
+      "original": "Ritual abierto en Gratitud Coffee.png",
+      "sha256": "ebc81106ab4cbb79b977d95d3f147744c5cf6a35675931a3f4d9310f1f9992d0"
+    }
+  ],
+  "assets": [
+    {
+      "id": "solar-coffee",
+      "source": "03-atlas-simbolos.png",
+      "crop": {
+        "left": 305,
+        "top": 70,
+        "width": 480,
+        "height": 478
+      },
+      "status": "extracted-reference",
+      "processing": "Alpha isolated from orange or dark ink; recolored #FF6100. Raster, not vector. No AI upscaling.",
+      "cleanedRegions": [
+        [
+          205,
+          285,
+          65,
+          65
+        ]
+      ],
+      "erasedModelLogo": true,
+      "sha256": "4eced78ba937d46acb6bb753c00e472fe01da823be0b306aa1c065446fa8e268"
+    },
+    {
+      "id": "lunar-mountains",
+      "source": "03-atlas-simbolos.png",
+      "crop": {
+        "left": 60,
+        "top": 1608,
+        "width": 330,
+        "height": 188
+      },
+      "status": "extracted-reference",
+      "processing": "Alpha isolated from orange or dark ink; recolored #FF6100. Raster, not vector. No AI upscaling.",
+      "cleanedRegions": [],
+      "erasedModelLogo": false,
+      "sha256": "c743bdaeea69a33e63b3af1467b262a0e9f1c1f54d925197c52ec764702f3e32"
+    },
+    {
+      "id": "botanical-sun",
+      "source": "04-ritual-abierto.png",
+      "crop": {
+        "left": 35,
+        "top": 950,
+        "width": 325,
+        "height": 320
+      },
+      "status": "extracted-reference",
+      "processing": "Alpha isolated from orange or dark ink; recolored #FF6100. Raster, not vector. No AI upscaling.",
+      "cleanedRegions": [],
+      "erasedModelLogo": false,
+      "sha256": "45cf3237136969b3403e12ac46c3a6e24710f6d43a450fb1881d4e04744c33f1"
+    },
+    {
+      "id": "meditation",
+      "source": "01-cartel-vivo.png",
+      "crop": {
+        "left": 650,
+        "top": 1575,
+        "width": 140,
+        "height": 150
+      },
+      "status": "extracted-reference",
+      "processing": "Alpha isolated from orange or dark ink; recolored #FF6100. Raster, not vector. No AI upscaling.",
+      "cleanedRegions": [
+        [
+          0,
+          0,
+          40,
+          20
+        ]
+      ],
+      "erasedModelLogo": false,
+      "sha256": "6433cbf98cc826c461edbc0fa214e2df0b19115d3ad396b59dcc3875695d2c31"
+    },
+    {
+      "id": "tarot-pair",
+      "source": "02-luz-y-sombra.png",
+      "crop": {
+        "left": 90,
+        "top": 1668,
+        "width": 180,
+        "height": 145
+      },
+      "status": "extracted-reference",
+      "processing": "Alpha isolated from orange or dark ink; recolored #FF6100. Raster, not vector. No AI upscaling.",
+      "cleanedRegions": [],
+      "erasedModelLogo": false,
+      "sha256": "1ae89dd4336822a62d44205dc942692ae4e68e2b102eb17d98a59bf6a9c888e5"
+    },
+    {
+      "id": "coffee-branch",
+      "source": "01-cartel-vivo.png",
+      "crop": {
+        "left": 625,
+        "top": 1080,
+        "width": 168,
+        "height": 240
+      },
+      "status": "extracted-reference",
+      "processing": "Alpha isolated from orange or dark ink; recolored #FF6100. Raster, not vector. No AI upscaling.",
+      "cleanedRegions": [
+        [
+          0,
+          130,
+          30,
+          55
+        ]
+      ],
+      "erasedModelLogo": false,
+      "sha256": "6ad64eaeaa43143a90d22ebbdb433d7c5c8a977b1cf4861084f198d72c4bb79c"
+    },
+    {
+      "id": "coffee-pour",
+      "source": "03-atlas-simbolos.png",
+      "crop": {
+        "left": 18,
+        "top": 985,
+        "width": 397,
+        "height": 212
+      },
+      "status": "conceptual-reference",
+      "sha256": "41ae7e99030a281c4c3b1b839f077761213298a3dbc809b97e62349619cff87d"
+    },
+    {
+      "id": "ritual-still-life",
+      "source": "03-atlas-simbolos.png",
+      "crop": {
+        "left": 18,
+        "top": 1422,
+        "width": 397,
+        "height": 176
+      },
+      "status": "conceptual-reference",
+      "sha256": "b32a7ad6c2656dd2f39f243774088a8e9ba26229f1f9822e62c12d1552de6fe5"
+    },
+    {
+      "id": "venue-bar",
+      "source": "public/assets/aistudio/IMG_1292_e65b1f7b.jpeg",
+      "status": "supplied-real-photo",
+      "sha256": "5b866678ad9afcd18799d50299fb3ef72e1532102166c874609096feec9eeedc"
+    },
+    {
+      "id": "venue-room",
+      "source": "public/assets/aistudio/IMG_1297_1abff181.jpeg",
+      "status": "supplied-real-photo",
+      "sha256": "2eef5b152410589723b6a7d32f48708566ddd5ec95438d08c3565ff8b2139de5"
+    }
+  ]
+}

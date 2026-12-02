@@ -8,7 +8,7 @@
     "start": "next start",
     "lint": "eslint .",
     "clean": "next clean",
-    "test": "tsx --test lib/prototype.test.ts"
+    "test": "tsx --test lib/*.test.ts"
   },
   "dependencies": {
     "@google/genai": "^3.6.1",

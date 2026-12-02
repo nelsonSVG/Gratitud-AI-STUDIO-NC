@@ -8,6 +8,8 @@ import { ASSETS, ROUTES, buildWhatsAppUrl } from '@/lib/links';
 import { FELIPE_PROFILE } from '@/lib/data/brands';
 import { ALMAS_SERVICES, MAGIA_I_TRAINING, MEDITATION_KIT, SHARED_EVENTS } from '@/lib/data/shared';
 import { GsapScrollScope } from '@/components/shared/GsapParallaxLayer';
+import { VisualArtwork } from '@/components/shared/VisualArtwork';
+import { VISUAL_PHOTOS } from '@/lib/visual-assets';
 import {
   HolisticMotifIcon,
   LunarCycleMotif,
@@ -19,10 +21,8 @@ import {
   AlmasServiceIllustration,
   AstrolabeCycle2027Art,
   HolisticPlate,
-  MagiaAlchemyArt,
   MeditationKitAltarArt,
   PhilosophySymbolArt,
-  PodcastVoiceAuraArt,
   SolsticePolarityArt,
   SpaceSanctuaryArt,
 } from '@/components/shared/HolisticLineArt';
@@ -32,7 +32,7 @@ export function AlmasHomeView() {
 
   return (
     <GsapScrollScope>
-      <main className="flex-1 bg-[#FAF7F2] text-[#29251F]">
+      <main className="visual-journal visual-journal-almas flex-1">
         {/* 1. HERO LUMINOSO EN MARFIL CON PARALLAX GSAP SOBRE RETRATO */}
         <section className="relative bg-white border-b border-dashed border-[#D6D1C7] overflow-hidden">
           <div
@@ -47,9 +47,7 @@ export function AlmasHomeView() {
           <div className="w-full px-5 sm:px-8 lg:px-14 py-12 sm:py-16 lg:py-20 grid lg:grid-cols-12 gap-[18px] items-center">
             <div className="lg:col-span-7 space-y-6">
               <div className="flex items-center gap-3">
-                <HolisticPlate tone="ivory" className="p-2 rounded-[10px]">
-                  <RadiantSunMotif className="w-7 h-7 text-[#FF6100]" />
-                </HolisticPlate>
+                <RadiantSunMotif className="w-7 h-7 text-[#FF6100]" />
                 <p className="oryzo-label text-xs text-[#C24600]">
                   Almas en Gratitud · Felipe Trujillo
                 </p>
@@ -91,7 +89,7 @@ export function AlmasHomeView() {
             </div>
 
             <div className="lg:col-span-5">
-              <div className="relative aspect-[4/5] w-full max-w-md mx-auto rounded-[12px] overflow-hidden border border-dashed border-[#D6D1C7] bg-[#FAF7F2]">
+              <div className="relative aspect-[4/5] w-full max-w-md mx-auto overflow-hidden bg-[#FAF7F2]">
                 <div data-gsap-parallax="14" className="absolute inset-0 scale-110">
                   <Image
                     src={ASSETS.photos.felipeTarot}
@@ -103,17 +101,8 @@ export function AlmasHomeView() {
                     referrerPolicy="no-referrer"
                   />
                 </div>
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#29251F]/80 via-[#29251F]/25 to-transparent"
-                />
-                <div className="absolute inset-x-4 bottom-4 rounded-[12px] border border-white/25 bg-white/95 backdrop-blur-sm p-4">
-                  <p className="oryzo-heading-sm text-lg text-[#29251F]">Felipe Trujillo</p>
-                  <p className="oryzo-label text-[10px] text-[#856632] mt-1">
-                    Acompañamiento espiritual · Tarot · Constelaciones
-                  </p>
-                </div>
               </div>
+              <VisualArtwork name="tarot" className="visual-almas-hero-art" />
             </div>
           </div>
         </section>
@@ -306,17 +295,8 @@ export function AlmasHomeView() {
               data-gsap-reveal
               className="lg:col-span-6 rounded-[12px] border border-dashed border-[#D6D1C7] bg-[#FAF7F2] overflow-hidden flex flex-col justify-between"
             >
-              <div className="relative aspect-[16/9] w-full bg-[#ECEAE2] overflow-hidden">
-                <div data-gsap-parallax="10" className="absolute inset-0 scale-110">
-                  <Image
-                    src={ASSETS.generated.almasMagiaCirculo}
-                    alt="Cuaderno artesanal, pluma de latón, vela, cuarzo, astrolabio solar y taza de espresso para el curso Magia I"
-                    fill
-                    sizes="(max-width: 1024px) 100vw, 660px"
-                    className="object-cover"
-                    referrerPolicy="no-referrer"
-                  />
-                </div>
+              <div className="px-8 py-6">
+                <VisualArtwork name="formation" className="visual-art-slot" />
               </div>
 
               <div className="p-6 sm:p-8 space-y-5 flex-1 flex flex-col justify-between border-t border-dashed border-[#D6D1C7]">
@@ -331,9 +311,6 @@ export function AlmasHomeView() {
                         {MAGIA_I_TRAINING.title}: Fundamentos de la práctica mágica
                       </h2>
                     </div>
-                    <HolisticPlate tone="ivory" className="p-2.5 shrink-0">
-                      <MagiaAlchemyArt className="w-16 h-16" />
-                    </HolisticPlate>
                   </div>
                   <p className="oryzo-label text-xs text-[#29251F]/80">{MAGIA_I_TRAINING.format}</p>
                   <p className="oryzo-body text-sm sm:text-base text-[#5A5A56]">
@@ -363,8 +340,8 @@ export function AlmasHomeView() {
               <div className="relative aspect-[16/9] w-full bg-[#ECEAE2] overflow-hidden">
                 <div data-gsap-parallax="10" className="absolute inset-0 scale-110">
                   <Image
-                    src={ASSETS.photos.espacioInterior}
-                    alt="Espacio de experiencias holísticas y rituales presenciales en Gratitud Coffee"
+                    src={VISUAL_PHOTOS.room.src}
+                    alt="Espacio real de Gratitud Coffee en Modelia"
                     fill
                     sizes="(max-width: 1024px) 100vw, 660px"
                     className="object-cover"
@@ -450,13 +427,16 @@ export function AlmasHomeView() {
             >
               <div className="relative aspect-[16/10] w-full bg-[#ECEAE2]">
                 <Image
-                  src={ASSETS.generated.gratitudMeditationKit}
-                  alt="Meditation Kit de Gratitud Coffee"
+                  src={VISUAL_PHOTOS.kit.src}
+                  alt="Imagen conceptual de café y elementos de meditación"
                   fill
                   sizes="(max-width: 768px) 100vw, 440px"
                   className="object-cover"
                   referrerPolicy="no-referrer"
                 />
+                <span className="absolute bottom-2 left-3 bg-white/95 px-2 py-1 text-xs text-[#222220]">
+                  Imagen conceptual
+                </span>
               </div>
               <div className="p-6 flex-1 flex flex-col justify-between space-y-5 border-t border-dashed border-[#D6D1C7]">
                 <div className="space-y-2.5">
@@ -490,15 +470,8 @@ export function AlmasHomeView() {
               data-gsap-delay="0.08"
               className="rounded-[12px] bg-white border border-dashed border-[#D6D1C7] overflow-hidden flex flex-col justify-between"
             >
-              <div className="relative aspect-[16/10] w-full bg-[#ECEAE2]">
-                <Image
-                  src={ASSETS.generated.almasPodcastMicrofono}
-                  alt="Estudio de grabación cálido con micrófono, lámpara, cuaderno y taza de café para el Podcast de Almas en Gratitud"
-                  fill
-                  sizes="(max-width: 768px) 100vw, 440px"
-                  className="object-cover"
-                  referrerPolicy="no-referrer"
-                />
+              <div className="px-8 py-6">
+                <VisualArtwork name="podcast" className="visual-art-slot" />
               </div>
               <div className="p-6 flex-1 flex flex-col justify-between space-y-5 border-t border-dashed border-[#D6D1C7]">
                 <div className="space-y-2.5">
@@ -507,12 +480,9 @@ export function AlmasHomeView() {
                       <Headphones className="w-3.5 h-3.5" strokeWidth={1.5} aria-hidden="true" />
                       Audio y palabra
                     </p>
-                    <div className="rounded-[10px] bg-[#FFF7F1] border border-dashed border-[#FF6100]/30 p-1.5 shrink-0">
-                      <PodcastVoiceAuraArt className="w-11 h-11" />
-                    </div>
                   </div>
                   <h3 className="oryzo-heading-sm text-2xl text-[#29251F]">
-                    Podcast Almas en Gratitud
+                    Interiormente
                   </h3>
                   <p className="oryzo-body text-sm text-[#5A5A56]">
                     Un espacio editorial en preparación para compartir reflexiones sobre filosofía,
