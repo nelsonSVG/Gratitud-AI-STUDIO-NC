@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Menu, X } from 'lucide-react';
+import { Lock, Menu, X } from 'lucide-react';
 import { ASSETS, ROUTES, buildWhatsAppUrl } from '@/lib/links';
 
 const NAV_ITEMS = [
@@ -19,7 +19,7 @@ export function AlmasHeader() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-30 bg-[#FAF7F2]/92 backdrop-blur-md border-b border-dashed border-[#D6D1C7] no-print">
+    <header className="sticky top-0 z-30 bg-[#FAF7F2]/92 backdrop-blur-md border-b border-[#DED4C5] no-print">
       <div className="w-full px-5 sm:px-8 lg:px-12 h-14 sm:h-16 flex items-center justify-between gap-6">
         <Link
           href={ROUTES.almas.home}
@@ -41,7 +41,7 @@ export function AlmasHeader() {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`text-xs font-medium uppercase whitespace-nowrap shrink-0 transition-colors duration-150 py-1 border-b border-dashed ${
+                className={`text-xs font-medium uppercase whitespace-nowrap shrink-0 transition-colors duration-150 py-1 border-b ${
                   active
                     ? 'text-[#29251F] border-[#856632]'
                     : 'text-[#5A5A56] border-transparent hover:text-[#29251F] hover:border-[#D6D1C7]'
@@ -62,10 +62,18 @@ export function AlmasHeader() {
           >
             Consultar sesión
           </a>
+          <Link
+            href={ROUTES.admin.home}
+            aria-label="Acceso equipo"
+            title="Acceso equipo"
+            className="hidden sm:inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#D6D1C7] text-[#5A5A56] opacity-60 transition hover:border-[#BDB6A9] hover:text-[#29251F] hover:opacity-100"
+          >
+            <Lock className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" />
+          </Link>
           <button
             type="button"
             onClick={() => setMobileOpen((v) => !v)}
-            className="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-[12px] border border-dashed border-[#D6D1C7] text-[#29251F] hover:bg-white transition-colors"
+            className="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-[12px] border border-[#D6D1C7] text-[#29251F] hover:bg-white transition-colors"
             aria-label={mobileOpen ? 'Cerrar menú' : 'Abrir menú'}
             aria-expanded={mobileOpen}
           >
@@ -81,7 +89,7 @@ export function AlmasHeader() {
       {mobileOpen && (
         <nav
           aria-label="Menú móvil Almas en Gratitud"
-          className="md:hidden border-t border-dashed border-[#D6D1C7] bg-[#FAF7F2] px-5 py-4 space-y-1.5"
+          className="md:hidden border-t border-[#E4E0D8] bg-[#FAF7F2] px-5 py-4 space-y-1.5"
         >
           <Link
             href={ROUTES.almas.home}

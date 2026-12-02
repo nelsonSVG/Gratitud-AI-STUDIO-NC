@@ -37,7 +37,7 @@ export function GratitudHomeView() {
     <GsapScrollScope>
       <main className="flex-1 bg-[#F6F5F0] text-[#222220]">
         {/* 1. HERO LUMINOSO MINIMALISTA CON PARALLAX GSAP */}
-        <section className="relative bg-white border-b border-dashed border-[#D6D1C7] overflow-hidden">
+        <section className="relative bg-white border-b border-solid border-[#D6D1C7] overflow-hidden">
           <div
             aria-hidden="true"
             className="hidden lg:flex items-center absolute right-3 top-1/2 -translate-y-1/2 z-20 select-none [writing-mode:vertical-rl]"
@@ -50,7 +50,7 @@ export function GratitudHomeView() {
           <div className="w-full px-5 sm:px-8 lg:px-12 py-10 sm:py-14 lg:py-16 grid lg:grid-cols-12 gap-[18px] items-center">
             <div className="lg:col-span-6 space-y-6 pr-0 lg:pr-6">
               <div className="flex items-center gap-3">
-                <HolisticPlate className="p-2 rounded-[10px]">
+                <HolisticPlate className="p-2 rounded-[14px]">
                   <CoffeeRitualSunMotif className="w-7 h-7 text-[#FF6100]" />
                 </HolisticPlate>
                 <p className="oryzo-label text-[11px] sm:text-xs text-[#C24600]">
@@ -84,7 +84,7 @@ export function GratitudHomeView() {
               </div>
 
               <div className="pt-4 grid sm:grid-cols-2 gap-3 max-w-xl">
-                <div className="rounded-[12px] border border-dashed border-[#FF6100]/40 bg-[#FFF7F1] p-4 space-y-1.5">
+                <div className="rounded-[20px] border border-solid border-[#FF6100]/40 bg-[#FFF7F1] p-4 space-y-1.5">
                   <p className="oryzo-label text-[11px] text-[#C24600]">
                     Espacio en Modelia, Bogotá
                   </p>
@@ -96,7 +96,7 @@ export function GratitudHomeView() {
 
                 <Link
                   href={ROUTES.gratitud.espacio}
-                  className="group rounded-[12px] border border-dashed border-[#D6D1C7] bg-[#F6F5F0] p-3 flex items-center gap-3 hover:border-[#FF6100] hover:bg-[#FFF7F1] transition-colors"
+                  className="group rounded-[20px] border border-solid border-[#D6D1C7] bg-[#F6F5F0] p-3 flex items-center gap-3 hover:border-[#FF6100] hover:bg-[#FFF7F1] transition-colors"
                 >
                   <div className="relative w-16 h-14 rounded-[8px] overflow-hidden shrink-0 bg-[#ECEAE2]">
                     <Image
@@ -122,7 +122,7 @@ export function GratitudHomeView() {
             </div>
 
             <div className="lg:col-span-6 relative">
-              <div className="relative aspect-[4/3] lg:aspect-[5/4] w-full rounded-[12px] overflow-hidden border border-dashed border-[#D6D1C7] bg-[#ECEAE2]">
+              <div className="relative aspect-[4/3] lg:aspect-[5/4] w-full rounded-[20px] overflow-hidden border border-solid border-[#D6D1C7] bg-[#ECEAE2]">
                 <div data-gsap-parallax="14" className="absolute inset-0 scale-110">
                   <Image
                     src={ASSETS.generated.gratitudHeroPour}
@@ -152,11 +152,11 @@ export function GratitudHomeView() {
         </section>
 
         {/* 2. GALERÍA CLARA DE EMPAQUES — NUESTROS CAFÉS */}
-        <section className="w-full px-5 sm:px-8 lg:px-12 py-16 lg:py-20 border-b border-dashed border-[#D6D1C7] bg-[#F6F5F0]">
+        <section className="w-full px-5 sm:px-8 lg:px-12 py-16 lg:py-20 border-b border-solid border-[#D6D1C7] bg-[#F6F5F0]">
           {flagshipCoffee && (
             <div
               data-gsap-reveal
-              className="grid lg:grid-cols-12 gap-[18px] items-center pb-14 border-b border-dashed border-[#D6D1C7]"
+              className="grid lg:grid-cols-12 gap-[18px] items-center pb-14 border-b border-solid border-[#D6D1C7]"
             >
               <div className="lg:col-span-4 space-y-5">
                 <HolisticPlate className="inline-flex w-28 h-28">
@@ -173,7 +173,7 @@ export function GratitudHomeView() {
               <div className="lg:col-span-4 flex justify-center py-2">
                 <div
                   data-gsap-bag
-                  className="relative w-full max-w-[300px] flex items-center justify-center rounded-[12px] p-5 bg-white border border-dashed border-[#D6D1C7] shadow-sm"
+                  className="relative w-full max-w-[300px] flex items-center justify-center rounded-[20px] p-5 bg-white border border-solid border-[#D6D1C7] shadow-sm"
                 >
                   <StudioBagMockup
                     labelConfig={
@@ -225,9 +225,9 @@ export function GratitudHomeView() {
                   key={coffee.id}
                   href={ROUTES.gratitud.cafes}
                   data-gsap-bag
-                  className="group rounded-[12px] border border-dashed border-[#D6D1C7] bg-white p-6 flex flex-col justify-between transition-all duration-200 hover:border-[#FF6100] hover:-translate-y-0.5"
+                  className="group rounded-[20px] border border-solid border-[#D6D1C7] bg-white p-6 flex flex-col justify-between transition-all duration-200 hover:border-[#FF6100] hover:-translate-y-0.5"
                 >
-                  <div className="flex justify-center py-3 rounded-[10px] bg-[#F6F5F0]">
+                  <div className="flex justify-center py-3 rounded-[14px] bg-[#F6F5F0]">
                     <StudioBagMockup
                       labelConfig={labelDrafts[coffee.id] ?? labelConfigFromCoffee(coffee, 'es')}
                       finish={coffee.recommendedBag}
@@ -235,7 +235,7 @@ export function GratitudHomeView() {
                       className="w-full"
                     />
                   </div>
-                  <div className="mt-4 pt-4 border-t border-dashed border-[#D6D1C7] space-y-1.5">
+                  <div className="mt-4 pt-4 border-t border-solid border-[#D6D1C7] space-y-1.5">
                     <h3 className="oryzo-heading-sm text-base text-[#222220] group-hover:text-[#C24600] transition-colors">
                       {coffee.commercialName}
                     </h3>
@@ -250,11 +250,11 @@ export function GratitudHomeView() {
         </section>
 
         {/* 3. CATAS PARA REGALAR + ORIGEN Y PROCESOS */}
-        <section className="w-full px-5 sm:px-8 lg:px-12 py-16 lg:py-20 border-b border-dashed border-[#D6D1C7] bg-white">
+        <section className="w-full px-5 sm:px-8 lg:px-12 py-16 lg:py-20 border-b border-solid border-[#D6D1C7] bg-white">
           <div className="grid lg:grid-cols-12 gap-[18px] items-stretch">
             <article
               data-gsap-reveal
-              className="lg:col-span-6 rounded-[12px] border border-dashed border-[#D6D1C7] bg-[#F6F5F0] overflow-hidden flex flex-col justify-between"
+              className="lg:col-span-6 rounded-[20px] border border-solid border-[#D6D1C7] bg-[#F6F5F0] overflow-hidden flex flex-col justify-between"
             >
               <div className="grid sm:grid-cols-12 items-stretch flex-1">
                 <div className="sm:col-span-5 relative min-h-[240px] bg-[#ECEAE2] overflow-hidden">
@@ -285,7 +285,7 @@ export function GratitudHomeView() {
                       {TASTING_MODALITIES.map((mod) => (
                         <div
                           key={mod.id}
-                          className="rounded-[10px] bg-white border border-dashed border-[#FF6100]/30 p-2 flex flex-col items-center text-center"
+                          className="rounded-[14px] bg-white border border-solid border-[#FF6100]/30 p-2 flex flex-col items-center text-center"
                         >
                           <TastingModalityIllustration modalityId={mod.id} className="w-10 h-10" />
                           <span className="oryzo-label text-[9px] text-[#222220] mt-1">
@@ -311,13 +311,13 @@ export function GratitudHomeView() {
             <article
               data-gsap-reveal
               data-gsap-delay="0.08"
-              className="lg:col-span-6 rounded-[12px] border border-dashed border-[#D6D1C7] bg-[#F6F5F0] overflow-hidden flex flex-col justify-between"
+              className="lg:col-span-6 rounded-[20px] border border-solid border-[#D6D1C7] bg-[#F6F5F0] overflow-hidden flex flex-col justify-between"
             >
               <div className="grid sm:grid-cols-12 items-stretch flex-1">
                 <div className="sm:col-span-7 p-6 sm:p-8 flex flex-col justify-between space-y-6 order-2 sm:order-1">
                   <div className="space-y-3">
                     <div className="flex items-center gap-3">
-                      <HolisticPlate className="p-2 rounded-[10px] shrink-0">
+                      <HolisticPlate className="p-2 rounded-[14px] shrink-0">
                         <OriginMountainSunArt className="w-12 h-12" />
                       </HolisticPlate>
                       <span className="oryzo-label text-[11px] text-[#C24600] block">
@@ -366,7 +366,7 @@ export function GratitudHomeView() {
         </section>
 
         {/* 4. MEDITATION KIT — ESCAPARATE LUMINOSO 3 COLUMNAS CON ALTAR LINE-ART */}
-        <section className="w-full px-5 sm:px-8 lg:px-12 py-16 lg:py-20 border-b border-dashed border-[#D6D1C7] bg-[#F6F5F0]">
+        <section className="w-full px-5 sm:px-8 lg:px-12 py-16 lg:py-20 border-b border-solid border-[#D6D1C7] bg-[#F6F5F0]">
           <div data-gsap-reveal className="grid lg:grid-cols-12 gap-[18px] items-center">
             <div className="lg:col-span-4 space-y-5">
               <HolisticPlate className="inline-flex px-5 py-4" label="ALTAR DE 7 ELEMENTOS">
@@ -384,7 +384,7 @@ export function GratitudHomeView() {
             </div>
 
             <div className="lg:col-span-4">
-              <div className="relative aspect-[4/3] w-full rounded-[12px] overflow-hidden border border-dashed border-[#D6D1C7] bg-white">
+              <div className="relative aspect-[4/3] w-full rounded-[20px] overflow-hidden border border-solid border-[#D6D1C7] bg-white">
                 <div data-gsap-parallax="12" className="absolute inset-0 scale-110">
                   <Image
                     src={ASSETS.generated.gratitudMeditationKit}
@@ -424,7 +424,7 @@ export function GratitudHomeView() {
         </section>
 
         {/* 5. AGENDA UNIFICADA (EVENTOS + CATAS) Y EL ESPACIO EN MODELIA */}
-        <section className="w-full px-5 sm:px-8 lg:px-12 py-16 lg:py-20 border-b border-dashed border-[#D6D1C7] bg-white">
+        <section className="w-full px-5 sm:px-8 lg:px-12 py-16 lg:py-20 border-b border-solid border-[#D6D1C7] bg-white">
           <div className="grid lg:grid-cols-12 gap-[18px] items-start">
             <div data-gsap-reveal className="lg:col-span-4 space-y-5">
               <span className="oryzo-label text-xs text-[#C24600] block">
@@ -440,7 +440,7 @@ export function GratitudHomeView() {
 
               <Link
                 href={ROUTES.gratitud.espacio}
-                className="group block rounded-[12px] overflow-hidden border border-dashed border-[#D6D1C7] bg-[#F6F5F0] hover:border-[#34483C] transition-colors"
+                className="group block rounded-[20px] overflow-hidden border border-solid border-[#D6D1C7] bg-[#F6F5F0] hover:border-[#34483C] transition-colors"
               >
                 <div className="relative aspect-[16/9] w-full bg-[#ECEAE2] overflow-hidden">
                   <div data-gsap-parallax="10" className="absolute inset-0 scale-110">
@@ -481,7 +481,7 @@ export function GratitudHomeView() {
                     key={ev.id}
                     href={`${ROUTES.gratitud.agenda}?evento=${ev.id}`}
                     data-gsap-reveal
-                    className="group rounded-[12px] border border-dashed border-[#D6D1C7] bg-[#F6F5F0] overflow-hidden flex flex-col justify-between hover:border-[#34483C] transition-colors"
+                    className="group rounded-[20px] border border-solid border-[#D6D1C7] bg-[#F6F5F0] overflow-hidden flex flex-col justify-between hover:border-[#34483C] transition-colors"
                   >
                     <div className="relative aspect-[16/10] w-full bg-[#ECEAE2] overflow-hidden">
                       {ev.imagePath && (
@@ -514,7 +514,7 @@ export function GratitudHomeView() {
                           {ev.description}
                         </p>
                       </div>
-                      <p className="oryzo-label text-[10px] text-[#222220]/80 pt-2 border-t border-dashed border-[#D6D1C7]">
+                      <p className="oryzo-label text-[10px] text-[#222220]/80 pt-2 border-t border-solid border-[#D6D1C7]">
                         Organiza: {ev.organizerLabel}
                       </p>
                     </div>
@@ -530,7 +530,7 @@ export function GratitudHomeView() {
           <div className="grid lg:grid-cols-12 gap-[18px] items-stretch">
               <div
                 data-gsap-reveal
-                className="lg:col-span-7 rounded-[12px] border border-dashed border-[#D6D1C7] bg-white p-6 sm:p-8 flex flex-col justify-between space-y-6"
+                className="lg:col-span-7 rounded-[20px] border border-solid border-[#D6D1C7] bg-white p-6 sm:p-8 flex flex-col justify-between space-y-6"
               >
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-5">
                   <div className="space-y-3">
@@ -563,7 +563,7 @@ export function GratitudHomeView() {
               <div
                 data-gsap-reveal
                 data-gsap-delay="0.08"
-                className="lg:col-span-5 rounded-[12px] border border-dashed border-[#FF6100]/40 bg-[#FFF7F1] p-6 sm:p-8 flex flex-col justify-between space-y-6"
+                className="lg:col-span-5 rounded-[20px] border border-solid border-[#FF6100]/40 bg-[#FFF7F1] p-6 sm:p-8 flex flex-col justify-between space-y-6"
               >
                 <div className="space-y-3">
                   <div className="flex items-center gap-3">

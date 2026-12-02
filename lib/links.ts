@@ -31,6 +31,7 @@ export const ROUTES = {
     inventario: '/admin/inventario',
     etiquetas: '/admin/etiquetas',
     mockups: '/admin/mockups',
+    mapa: '/admin/mapa',
   },
 } as const;
 
@@ -44,6 +45,11 @@ export function buildWhatsAppUrl(contextMessage: string): string {
 }
 
 export const SVG_PARTNER_URL = 'https://svgvisual.com';
+
+export const SOCIAL = {
+  gratitudInstagram: 'https://www.instagram.com/somosgratitudcoffee/',
+  almasInstagram: 'https://www.instagram.com/almasengratitud/',
+} as const;
 
 export const ASSETS = {
   logos: {

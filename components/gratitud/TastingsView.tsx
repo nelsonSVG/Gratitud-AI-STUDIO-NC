@@ -23,11 +23,11 @@ export function TastingsView() {
     <GsapScrollScope>
       <main className="flex-1 bg-[#F6F5F0] text-[#222220]">
         {/* HERO LUMINOSO DE CATAS Y REGALOS */}
-        <section className="bg-white border-b border-dashed border-[#D6D1C7]">
+        <section className="bg-white border-b border-solid border-[#D6D1C7]">
           <div className="w-full px-5 sm:px-8 lg:px-12 py-12 lg:py-16 grid lg:grid-cols-12 gap-[18px] items-center">
             <div className="lg:col-span-7 space-y-5">
               <div className="flex items-center gap-3">
-                <HolisticPlate className="p-2 rounded-[10px]">
+                <HolisticPlate className="p-2 rounded-[14px]">
                   <CoffeeRitualSunMotif className="w-7 h-7 text-[#FF6100]" />
                 </HolisticPlate>
                 <p className="oryzo-label text-xs text-[#C24600]">
@@ -56,7 +56,7 @@ export function TastingsView() {
             </div>
 
             <div className="lg:col-span-5">
-              <div className="relative aspect-[4/3] w-full rounded-[12px] overflow-hidden border border-dashed border-[#D6D1C7] bg-[#ECEAE2]">
+              <div className="relative aspect-[4/3] w-full rounded-[20px] overflow-hidden border border-solid border-[#D6D1C7] bg-[#ECEAE2]">
                 <div data-gsap-parallax="12" className="absolute inset-0 scale-110">
                   <Image
                     src={ASSETS.generated.gratitudCatasRegalo}
@@ -91,16 +91,16 @@ export function TastingsView() {
                       onClick={() => {
                         setSelectedModality(mod.id);
                       }}
-                      className={`text-left p-6 rounded-[12px] border transition-all flex flex-col justify-between ${
+                      className={`text-left p-6 rounded-[20px] border transition-all flex flex-col justify-between ${
                         isSelected
                           ? 'bg-[#C24600] text-white border-[#FF6100] shadow-md'
-                          : 'bg-white text-[#222220] border-dashed border-[#D6D1C7] hover:border-[#FF6100]'
+                          : 'bg-white text-[#222220] border-solid border-[#D6D1C7] hover:border-[#FF6100]'
                       }`}
                     >
                       <div>
                         <div className="flex items-start justify-between gap-3 mb-4">
                           <div
-                            className={`rounded-[12px] p-2.5 border border-dashed ${
+                            className={`rounded-[20px] p-2.5 border border-solid ${
                               isSelected
                                 ? 'bg-white/10 border-white/30'
                                 : 'bg-[#FFF7F1] border-[#FF6100]/30'
@@ -138,7 +138,7 @@ export function TastingsView() {
                         </p>
                       </div>
                       <p
-                        className={`oryzo-legal text-[10px] mt-4 pt-3 border-t border-dashed ${
+                        className={`oryzo-legal text-[10px] mt-4 pt-3 border-t border-solid ${
                           isSelected
                             ? 'border-white/25 text-white/85'
                             : 'border-[#D6D1C7] text-[#5A5A56]'
@@ -153,7 +153,7 @@ export function TastingsView() {
             </div>
 
             {/* Solicitud de cata */}
-            <div className="lg:col-span-5 rounded-[12px] border border-dashed border-[#D6D1C7] bg-white p-6 sm:p-8 space-y-6">
+            <div className="lg:col-span-5 rounded-[20px] border border-solid border-[#D6D1C7] bg-white p-6 sm:p-8 space-y-6">
               <div>
                 <h2 className="oryzo-heading-sm text-2xl text-[#222220]">
                   Solicita tu cata
@@ -164,7 +164,7 @@ export function TastingsView() {
                 </p>
               </div>
 
-              <div className="p-4 rounded-[12px] bg-[#FAF7F2] border border-dashed border-[#C24600]/40 flex items-start gap-3">
+              <div className="p-4 rounded-[20px] bg-[#FAF7F2] border border-solid border-[#C24600]/40 flex items-start gap-3">
                 <Info
                   className="w-4 h-4 text-[#C24600] shrink-0 mt-0.5"
                   strokeWidth={1.5}

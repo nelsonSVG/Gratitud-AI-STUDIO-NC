@@ -30,7 +30,7 @@ export function MeditationKitPdpView() {
 
           <div className="grid lg:grid-cols-12 gap-[18px] items-start">
             <div className="lg:col-span-6 space-y-4">
-              <div className="relative aspect-[4/3] w-full rounded-[12px] overflow-hidden border border-dashed border-[#D6D1C7] bg-white">
+              <div className="relative aspect-[4/3] w-full rounded-[20px] overflow-hidden border border-solid border-[#D6D1C7] bg-white">
                 <div data-gsap-parallax="12" className="absolute inset-0 scale-110">
                   <Image
                     src={ASSETS.generated.gratitudMeditationKit}
@@ -55,7 +55,7 @@ export function MeditationKitPdpView() {
               </div>
             </div>
 
-            <div className="lg:col-span-6 rounded-[12px] border border-dashed border-[#D6D1C7] bg-white p-6 sm:p-8 space-y-6">
+            <div className="lg:col-span-6 rounded-[20px] border border-solid border-[#D6D1C7] bg-white p-6 sm:p-8 space-y-6">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div className="space-y-3">
                   <p className="oryzo-label text-xs text-[#C24600]">
@@ -73,7 +73,7 @@ export function MeditationKitPdpView() {
                 </HolisticPlate>
               </div>
 
-              <div className="p-4 rounded-[12px] bg-[#FAF7F2] border border-dashed border-[#C24600]/40 flex items-start gap-3">
+              <div className="p-4 rounded-[20px] bg-[#FAF7F2] border border-solid border-[#C24600]/40 flex items-start gap-3">
                 <Info className="w-4 h-4 text-[#C24600] shrink-0 mt-0.5" strokeWidth={1.5} aria-hidden="true" />
                 <div className="space-y-1">
                   <p className="oryzo-label text-xs text-[#222220]">
@@ -86,7 +86,7 @@ export function MeditationKitPdpView() {
                 </div>
               </div>
 
-              <div className="space-y-3 pt-2 border-t border-dashed border-[#D6D1C7]">
+              <div className="space-y-3 pt-2 border-t border-solid border-[#D6D1C7]">
                 <h2 className="oryzo-label text-xs text-[#222220]">
                   Contenido documentado del kit
                 </h2>
@@ -104,7 +104,7 @@ export function MeditationKitPdpView() {
                 </ul>
               </div>
 
-              <div className="pt-5 border-t border-dashed border-[#D6D1C7] flex flex-col sm:flex-row gap-3">
+              <div className="pt-5 border-t border-solid border-[#D6D1C7] flex flex-col sm:flex-row gap-3">
                 <a
                   href={buildWhatsAppUrl(MEDITATION_KIT.whatsappContext)}
                   target="_blank"

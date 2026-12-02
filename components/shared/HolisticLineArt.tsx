@@ -29,7 +29,7 @@ export function HolisticPlate({
 
   return (
     <div
-      className={`relative rounded-[14px] border border-dashed flex flex-col items-center justify-center p-4 overflow-hidden ${surfaceStyles} ${className}`}
+      className={`relative rounded-[14px] border border-solid flex flex-col items-center justify-center p-4 overflow-hidden ${surfaceStyles} ${className}`}
     >
       {/* Marcas astronómicas sutiles en las esquinas */}
       <span

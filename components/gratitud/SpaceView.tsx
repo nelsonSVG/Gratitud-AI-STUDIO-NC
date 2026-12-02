@@ -17,7 +17,7 @@ export function SpaceView() {
     <GsapScrollScope>
       <main className="flex-1 bg-[#F6F5F0] text-[#222220]">
         {/* HERO LUMINOSO DEL ESPACIO REAL */}
-        <section className="relative bg-white border-b border-dashed border-[#D6D1C7]">
+        <section className="relative bg-white border-b border-solid border-[#D6D1C7]">
           <div
             aria-hidden="true"
             className="hidden lg:flex items-center absolute right-3 top-1/2 -translate-y-1/2 z-10 select-none [writing-mode:vertical-rl]"
@@ -30,7 +30,7 @@ export function SpaceView() {
           <div className="w-full px-5 sm:px-8 lg:px-14 py-12 lg:py-16 grid lg:grid-cols-12 gap-[18px] items-center">
             <div className="lg:col-span-6 space-y-6">
               <div className="flex items-center gap-3">
-                <HolisticPlate className="p-2 rounded-[10px]">
+                <HolisticPlate className="p-2 rounded-[14px]">
                   <CoffeeRitualSunMotif className="w-7 h-7 text-[#FF6100]" />
                 </HolisticPlate>
                 <p className="oryzo-label text-xs text-[#C24600]">
@@ -48,7 +48,7 @@ export function SpaceView() {
                 organizadas junto a Almas en Gratitud.
               </p>
 
-              <div className="rounded-[12px] border border-dashed border-[#D6D1C7] bg-[#F6F5F0] p-6 space-y-3 max-w-xl">
+              <div className="rounded-[20px] border border-solid border-[#D6D1C7] bg-[#F6F5F0] p-6 space-y-3 max-w-xl">
                 <p className="flex items-start gap-2.5 text-sm">
                   <MapPin className="w-4 h-4 text-[#C24600] shrink-0 mt-0.5" strokeWidth={1.5} aria-hidden="true" />
                   <span className="oryzo-body text-sm text-[#5A5A56]">
@@ -56,7 +56,7 @@ export function SpaceView() {
                     Modelia, Bogotá · Escríbenos para conocer la ubicación exacta
                   </span>
                 </p>
-                <div className="border-t border-dashed border-[#D6D1C7]" />
+                <div className="border-t border-solid border-[#D6D1C7]" />
                 <p className="flex items-start gap-2.5 text-sm">
                   <Clock className="w-4 h-4 text-[#C24600] shrink-0 mt-0.5" strokeWidth={1.5} aria-hidden="true" />
                   <span className="oryzo-body text-sm text-[#5A5A56]">
@@ -68,7 +68,7 @@ export function SpaceView() {
             </div>
 
             <div className="lg:col-span-6 space-y-3">
-              <div className="relative aspect-[16/10] w-full rounded-[12px] overflow-hidden border border-dashed border-[#D6D1C7] bg-[#ECEAE2]">
+              <div className="relative aspect-[16/10] w-full rounded-[20px] overflow-hidden border border-solid border-[#D6D1C7] bg-[#ECEAE2]">
                 <div data-gsap-parallax="14" className="absolute inset-0 scale-110">
                   <Image
                     src={ASSETS.photos.barraOrigamiWide}
@@ -89,7 +89,7 @@ export function SpaceView() {
         </section>
 
         {/* RECORRIDO FOTOGRÁFICO DE 3 AMBIENTES REALES */}
-        <section className="w-full px-5 sm:px-8 lg:px-12 py-16 border-b border-dashed border-[#D6D1C7] bg-[#F6F5F0]">
+        <section className="w-full px-5 sm:px-8 lg:px-12 py-16 border-b border-solid border-[#D6D1C7] bg-[#F6F5F0]">
           <div className="space-y-8">
             <div data-gsap-reveal className="max-w-2xl space-y-2">
               <p className="oryzo-label text-xs text-[#C24600]">Recorrido por el lugar</p>
@@ -132,7 +132,7 @@ export function SpaceView() {
                   key={photo.src}
                   data-gsap-reveal
                   data-gsap-delay={`${idx * 0.08}`}
-                  className="rounded-[12px] border border-dashed border-[#D6D1C7] bg-white overflow-hidden flex flex-col"
+                  className="rounded-[20px] border border-solid border-[#D6D1C7] bg-white overflow-hidden flex flex-col"
                 >
                   <div className="relative aspect-[4/5] w-full bg-[#ECEAE2] overflow-hidden">
                     <div data-gsap-parallax="10" className="absolute inset-0 scale-110">
@@ -146,10 +146,10 @@ export function SpaceView() {
                       />
                     </div>
                   </div>
-                  <div className="p-6 space-y-2.5 flex-1 border-t border-dashed border-[#D6D1C7]">
+                  <div className="p-6 space-y-2.5 flex-1 border-t border-solid border-[#D6D1C7]">
                     <div className="flex items-center justify-between gap-3">
                       <p className="oryzo-label text-[11px] text-[#C24600]">{photo.kicker}</p>
-                      <div className="rounded-[10px] bg-[#FFF7F1] border border-dashed border-[#FF6100]/30 p-1.5 shrink-0">
+                      <div className="rounded-[14px] bg-[#FFF7F1] border border-solid border-[#FF6100]/30 p-1.5 shrink-0">
                         {photo.art}
                       </div>
                     </div>
@@ -167,7 +167,7 @@ export function SpaceView() {
           <div className="grid md:grid-cols-12 gap-[18px] items-stretch">
             <div
               data-gsap-reveal
-              className="md:col-span-6 rounded-[12px] border border-dashed border-[#D6D1C7] bg-[#F6F5F0] overflow-hidden flex flex-col justify-between"
+              className="md:col-span-6 rounded-[20px] border border-solid border-[#D6D1C7] bg-[#F6F5F0] overflow-hidden flex flex-col justify-between"
             >
               <div className="relative aspect-[16/10] w-full bg-[#ECEAE2] overflow-hidden">
                 <div data-gsap-parallax="12" className="absolute inset-0 scale-110">
@@ -181,7 +181,7 @@ export function SpaceView() {
                   />
                 </div>
               </div>
-              <div className="p-6 space-y-1.5 border-t border-dashed border-[#D6D1C7]">
+              <div className="p-6 space-y-1.5 border-t border-solid border-[#D6D1C7]">
                 <h3 className="oryzo-heading-sm text-lg text-[#222220]">
                   Salón compartido de encuentros y lectura
                 </h3>
@@ -194,7 +194,7 @@ export function SpaceView() {
             <div
               data-gsap-reveal
               data-gsap-delay="0.08"
-              className="md:col-span-6 rounded-[12px] border border-dashed border-[#D6D1C7] bg-[#F6F5F0] p-6 sm:p-8 flex flex-col justify-between space-y-6"
+              className="md:col-span-6 rounded-[20px] border border-solid border-[#D6D1C7] bg-[#F6F5F0] p-6 sm:p-8 flex flex-col justify-between space-y-6"
             >
               <div className="space-y-4">
                 <div className="flex items-center justify-between gap-4">
@@ -213,7 +213,7 @@ export function SpaceView() {
                 </p>
               </div>
 
-              <div className="flex flex-wrap items-center gap-[18px] pt-4 border-t border-dashed border-[#D6D1C7]">
+              <div className="flex flex-wrap items-center gap-[18px] pt-4 border-t border-solid border-[#D6D1C7]">
                 <Link
                   href={ROUTES.gratitud.agenda}
                   className="oryzo-label inline-flex items-center gap-2 text-xs text-[#C24600] border-b border-[#FF6100]/60 pb-1 hover:text-[#222220] hover:border-[#222220] transition-colors"

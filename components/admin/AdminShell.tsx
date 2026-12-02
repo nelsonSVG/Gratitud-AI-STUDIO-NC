@@ -9,6 +9,7 @@ import {
   Image as ImageIcon,
   Info,
   LogOut,
+  Network,
   RotateCcw,
   Tag,
 } from 'lucide-react';
@@ -20,6 +21,7 @@ const ADMIN_NAV = [
   { label: 'Inventario', href: ROUTES.admin.inventario, icon: Boxes },
   { label: 'Etiquetas SVG', href: ROUTES.admin.etiquetas, icon: Tag },
   { label: 'Mockups', href: ROUTES.admin.mockups, icon: ImageIcon },
+  { label: 'Mapa', href: ROUTES.admin.mapa, icon: Network },
 ];
 
 interface AdminShellProps {
@@ -120,7 +122,7 @@ export function AdminShell({ title, subtitle, children }: AdminShellProps) {
         <main className="flex-1 min-w-0 space-y-6">
           <div className="bg-white rounded-xl border border-[#E4E2DC] px-6 py-5 no-print">
             <p className="text-xs font-semibold tracking-wider uppercase text-[#C24600]">
-              Panel local unificado · Felipe Trujillo
+              Administración · Gratitud Coffee
             </p>
             <h1 className="font-gratitud-display text-2xl sm:text-3xl font-bold text-[#222220] mt-1">
               {title}

@@ -332,3 +332,15 @@ test('Sin datos de proveedor ni fuentes internas en código público o archivos 
     }
   }
 });
+
+test('Footer y headers mantienen el credit SVG y el acceso sutil al panel', () => {
+  const footer = readFileSync('components/shared/BrandFooter.tsx', 'utf8');
+  const gratitudHeader = readFileSync('components/gratitud/GratitudHeader.tsx', 'utf8');
+  const almasHeader = readFileSync('components/almas/AlmasHeader.tsx', 'utf8');
+
+  assert.ok(footer.includes('Built by'));
+  assert.ok(footer.includes('ROUTES.admin.home'));
+  assert.ok(footer.includes('Acceso equipo'));
+  assert.ok(gratitudHeader.includes('Acceso equipo'));
+  assert.ok(almasHeader.includes('Acceso equipo'));
+});

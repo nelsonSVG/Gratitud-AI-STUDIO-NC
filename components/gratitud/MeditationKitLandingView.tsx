@@ -17,7 +17,7 @@ export function MeditationKitLandingView() {
     <GsapScrollScope>
       <main className="flex-1 bg-[#F6F5F0] text-[#222220]">
         {/* HERO LUMINOSO EDITORIAL DEDICADO */}
-        <section className="relative bg-white border-b border-dashed border-[#D6D1C7]">
+        <section className="relative bg-white border-b border-solid border-[#D6D1C7]">
           <div
             aria-hidden="true"
             className="hidden lg:flex items-center absolute right-3 top-1/2 -translate-y-1/2 z-10 select-none [writing-mode:vertical-rl]"
@@ -47,7 +47,7 @@ export function MeditationKitLandingView() {
             </div>
 
             <div className="lg:col-span-4">
-              <div className="relative aspect-[4/3] w-full rounded-[12px] overflow-hidden border border-dashed border-[#D6D1C7] bg-[#ECEAE2]">
+              <div className="relative aspect-[4/3] w-full rounded-[20px] overflow-hidden border border-solid border-[#D6D1C7] bg-[#ECEAE2]">
                 <div data-gsap-parallax="12" className="absolute inset-0 scale-110">
                   <Image
                     src={ASSETS.generated.gratitudMeditationKit}
@@ -90,7 +90,7 @@ export function MeditationKitLandingView() {
         </section>
 
         {/* 01. CONTENIDO DEL KIT */}
-        <section className="w-full px-5 sm:px-8 lg:px-12 py-16 border-b border-dashed border-[#D6D1C7] bg-[#F6F5F0]">
+        <section className="w-full px-5 sm:px-8 lg:px-12 py-16 border-b border-solid border-[#D6D1C7] bg-[#F6F5F0]">
           <div data-gsap-reveal className="grid lg:grid-cols-12 gap-[18px] items-start">
             <div className="lg:col-span-5 space-y-3">
               <p className="oryzo-label text-xs text-[#C24600]">01. Qué incluye</p>
@@ -106,7 +106,7 @@ export function MeditationKitLandingView() {
               {MEDITATION_KIT.contents.map((item) => (
                 <div
                   key={item}
-                  className="p-5 rounded-[12px] bg-white border border-dashed border-[#D6D1C7] flex items-start gap-3"
+                  className="p-5 rounded-[20px] bg-white border border-solid border-[#D6D1C7] flex items-start gap-3"
                 >
                   <Check className="w-4 h-4 text-[#C24600] shrink-0 mt-0.5" strokeWidth={1.5} aria-hidden="true" />
                   <span className="oryzo-label text-xs text-[#222220]">{item}</span>
@@ -117,7 +117,7 @@ export function MeditationKitLandingView() {
         </section>
 
         {/* 02. FORMA DE USO */}
-        <section className="w-full px-5 sm:px-8 lg:px-12 py-16 border-b border-dashed border-[#D6D1C7] bg-white">
+        <section className="w-full px-5 sm:px-8 lg:px-12 py-16 border-b border-solid border-[#D6D1C7] bg-white">
           <div data-gsap-reveal className="max-w-2xl mb-10 space-y-2">
             <p className="oryzo-label text-xs text-[#C24600]">02. Forma de uso sugerida</p>
             <h2 className="oryzo-heading text-3xl sm:text-[2.35rem] text-[#222220] text-balance">
@@ -130,9 +130,9 @@ export function MeditationKitLandingView() {
               <article
                 key={step.title}
                 data-gsap-reveal
-                className="rounded-[12px] bg-[#F6F5F0] border border-dashed border-[#D6D1C7] p-6 space-y-4"
+                className="rounded-[20px] bg-[#F6F5F0] border border-solid border-[#D6D1C7] p-6 space-y-4"
               >
-                <div className="inline-flex rounded-[12px] bg-white border border-dashed border-[#FF6100]/35 p-2.5">
+                <div className="inline-flex rounded-[20px] bg-white border border-solid border-[#FF6100]/35 p-2.5">
                   <RitualStepIllustration stepIndex={idx} className="w-16 h-16" />
                 </div>
                 <h3 className="oryzo-heading-sm text-xl text-[#222220]">{step.title}</h3>
@@ -141,7 +141,7 @@ export function MeditationKitLandingView() {
             ))}
           </div>
 
-          <div className="mt-[18px] p-6 rounded-[12px] bg-[#FAF7F2] border border-dashed border-[#D6D1C7] flex items-center gap-4">
+          <div className="mt-[18px] p-6 rounded-[20px] bg-[#FAF7F2] border border-solid border-[#D6D1C7] flex items-center gap-4">
             <QrCode className="w-6 h-6 text-[#C24600] shrink-0" strokeWidth={1.5} aria-hidden="true" />
             <p className="oryzo-body text-sm text-[#5A5A56]">
               La guía impresa incluye acceso a audio mediante código QR para acompañar la respiración
@@ -158,7 +158,7 @@ export function MeditationKitLandingView() {
               <h2 className="oryzo-heading-sm text-2xl sm:text-3xl text-[#222220]">
                 Información pendiente y alcance actual
               </h2>
-              <div className="divide-y divide-dashed divide-[#D6D1C7] border-t border-b border-dashed border-[#D6D1C7] bg-white rounded-[12px] px-6">
+              <div className="divide-y divide-solid divide-[#D6D1C7] border-t border-b border-solid border-[#D6D1C7] bg-white rounded-[20px] px-6">
                 {MEDITATION_KIT.faqs.map((faq) => (
                   <div key={faq.question} className="py-5 space-y-2">
                     <h3 className="oryzo-label text-xs text-[#222220] flex items-center gap-2">
@@ -171,7 +171,7 @@ export function MeditationKitLandingView() {
               </div>
             </div>
 
-            <div className="lg:col-span-5 rounded-[12px] border border-dashed border-[#D6D1C7] bg-white p-6 sm:p-8 space-y-5">
+            <div className="lg:col-span-5 rounded-[20px] border border-solid border-[#D6D1C7] bg-white p-6 sm:p-8 space-y-5">
               <h2 className="oryzo-heading-sm text-2xl text-[#222220]">
                 ¿Quieres consultar sobre el Meditation Kit?
               </h2>

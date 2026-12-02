@@ -30,7 +30,7 @@
   /* Radii & Rhythm */
   --card-padding: 24px;
   --element-gap: 18px;
-  --radius-cards: 12px;
+  --radius-cards: 20px;
   --radius-buttons-outlined: 22.5px;
   --radius-buttons-pill: 36px;
 }

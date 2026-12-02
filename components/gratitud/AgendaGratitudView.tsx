@@ -64,12 +64,12 @@ export function AgendaGratitudView() {
     <GsapScrollScope>
       <main className="flex-1 bg-[#F6F5F0] text-[#222220]">
         {/* CABECERA UNIFICADA DE AGENDA, EVENTOS Y CATAS */}
-        <section className="bg-white border-b border-dashed border-[#D6D1C7]">
+        <section className="bg-white border-b border-solid border-[#D6D1C7]">
           <div className="w-full px-5 sm:px-8 lg:px-12 py-10 lg:py-14">
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
               <div className="space-y-3.5 max-w-2xl">
                 <div className="flex items-center gap-3">
-                  <HolisticPlate className="p-2 rounded-[10px]">
+                  <HolisticPlate className="p-2 rounded-[14px]">
                     <CoffeeRitualSunMotif className="w-7 h-7 text-[#FF6100]" />
                   </HolisticPlate>
                   <p className="oryzo-label text-xs text-[#C24600]">
@@ -122,7 +122,7 @@ export function AgendaGratitudView() {
           </div>
 
           {/* CALENDARIO RÁPIDO VISIBLE Y ERGONOMICO PARA MOBILE Y DESKTOP */}
-          <div className="bg-[#FAF7F2] border-t border-dashed border-[#D6D1C7]">
+          <div className="bg-[#FAF7F2] border-t border-solid border-[#D6D1C7]">
             <div className="w-full px-5 sm:px-8 lg:px-12 py-4 space-y-2.5">
               <div className="flex items-center justify-between gap-3">
                 <p className="oryzo-label text-[11px] text-[#C24600] inline-flex items-center gap-1.5">
@@ -146,7 +146,7 @@ export function AgendaGratitudView() {
                       key={ev.id}
                       type="button"
                       onClick={() => handleQuickJump(ev.id)}
-                      className={`snap-start shrink-0 min-w-[220px] md:min-w-0 text-left rounded-[12px] px-3.5 py-2.5 border transition-all flex items-center gap-3 ${
+                      className={`snap-start shrink-0 min-w-[220px] md:min-w-0 text-left rounded-[20px] px-3.5 py-2.5 border transition-all flex items-center gap-3 ${
                         isSelected
                           ? 'bg-[#C24600] text-white border-[#FF6100] shadow-sm'
                           : 'bg-white text-[#222220] border-[#D6D1C7] hover:border-[#FF6100]'
@@ -188,7 +188,7 @@ export function AgendaGratitudView() {
                 <button
                   type="button"
                   onClick={() => handleQuickJump('catas-a-la-medida', true)}
-                  className={`snap-start shrink-0 min-w-[220px] md:min-w-0 text-left rounded-[12px] px-3.5 py-2.5 border transition-all flex items-center gap-3 ${
+                  className={`snap-start shrink-0 min-w-[220px] md:min-w-0 text-left rounded-[20px] px-3.5 py-2.5 border transition-all flex items-center gap-3 ${
                     selectedQuickId === 'catas-a-la-medida'
                       ? 'bg-[#C24600] text-white border-[#C24600] shadow-sm'
                       : 'bg-white text-[#222220] border-[#D6D1C7] hover:border-[#C24600]'
@@ -246,10 +246,10 @@ export function AgendaGratitudView() {
                     key={ev.id}
                     id={`evento-${ev.id}`}
                     data-gsap-reveal
-                    className={`rounded-[12px] border bg-white overflow-hidden grid lg:grid-cols-12 items-stretch transition-colors ${
+                    className={`rounded-[20px] border bg-white overflow-hidden grid lg:grid-cols-12 items-stretch transition-colors ${
                       isFocused
                         ? 'border-[#FF6100] ring-1 ring-[#FF6100]/25'
-                        : 'border-dashed border-[#D6D1C7]'
+                        : 'border-solid border-[#D6D1C7]'
                     }`}
                   >
                     <div className="lg:col-span-4 relative min-h-[230px] bg-[#ECEAE2] overflow-hidden">
@@ -329,7 +329,7 @@ export function AgendaGratitudView() {
                           </HolisticPlate>
                         </div>
 
-                        <dl className="pt-4 border-t border-dashed border-[#D6D1C7] grid sm:grid-cols-2 gap-4">
+                        <dl className="pt-4 border-t border-solid border-[#D6D1C7] grid sm:grid-cols-2 gap-4">
                           <div className="flex items-start gap-2.5">
                             <UserCheck className="w-4 h-4 text-[#C24600] shrink-0 mt-0.5" strokeWidth={1.5} aria-hidden="true" />
                             <div>
@@ -351,7 +351,7 @@ export function AgendaGratitudView() {
                         </dl>
 
                         {isExpanded && (
-                          <div className="p-5 rounded-[12px] bg-[#F6F5F0] border border-dashed border-[#D6D1C7] space-y-2">
+                          <div className="p-5 rounded-[20px] bg-[#F6F5F0] border border-solid border-[#D6D1C7] space-y-2">
                             <p className="oryzo-label text-xs text-[#222220] flex items-center gap-1.5">
                               <Calendar className="w-3.5 h-3.5 text-[#C24600]" strokeWidth={1.5} aria-hidden="true" />
                               Estado y condiciones anunciadas
@@ -367,9 +367,9 @@ export function AgendaGratitudView() {
                         )}
                       </div>
 
-                      <div className="pt-4 border-t border-dashed border-[#D6D1C7] flex flex-wrap items-center justify-between gap-4">
+                      <div className="pt-4 border-t border-solid border-[#D6D1C7] flex flex-wrap items-center justify-between gap-4">
                         {isComingSoon ? (
-                          <span className="oryzo-label inline-flex items-center px-4 py-2 text-xs text-[#5A5A56] rounded-[12px] border border-dashed border-[#D6D1C7] bg-[#F6F5F0]">
+                          <span className="oryzo-label inline-flex items-center px-4 py-2 text-xs text-[#5A5A56] rounded-[20px] border border-solid border-[#D6D1C7] bg-[#F6F5F0]">
                             Próximamente · Sin reservas ni venta activa
                           </span>
                         ) : (
@@ -405,7 +405,7 @@ export function AgendaGratitudView() {
         {showTastingsSection && (
           <section
             id="bloque-catas-agenda"
-            className="w-full px-5 sm:px-8 lg:px-12 py-12 lg:py-16 bg-white border-t border-dashed border-[#D6D1C7]"
+            className="w-full px-5 sm:px-8 lg:px-12 py-12 lg:py-16 bg-white border-t border-solid border-[#D6D1C7]"
           >
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
               <div className="space-y-2 max-w-2xl">
@@ -434,10 +434,10 @@ export function AgendaGratitudView() {
                 <div
                   key={mod.id}
                   data-gsap-reveal
-                  className="rounded-[12px] border border-dashed border-[#D6D1C7] bg-[#F6F5F0] p-6 flex flex-col justify-between space-y-4"
+                  className="rounded-[20px] border border-solid border-[#D6D1C7] bg-[#F6F5F0] p-6 flex flex-col justify-between space-y-4"
                 >
                   <div className="space-y-3">
-                    <div className="inline-flex rounded-[12px] bg-[#FFF7F1] border border-dashed border-[#FF6100]/30 p-2">
+                    <div className="inline-flex rounded-[20px] bg-[#FFF7F1] border border-solid border-[#FF6100]/30 p-2">
                       <TastingModalityIllustration modalityId={mod.id} className="w-12 h-12" />
                     </div>
                     <p className="oryzo-label text-[10px] text-[#C24600]">Modalidad de cata</p>
@@ -445,7 +445,7 @@ export function AgendaGratitudView() {
                     <p className="oryzo-label text-[11px] text-[#34483C]">{mod.audience}</p>
                     <p className="oryzo-body text-xs sm:text-sm text-[#5A5A56]">{mod.description}</p>
                   </div>
-                  <div className="pt-3 border-t border-dashed border-[#D6D1C7] flex items-center justify-between gap-2">
+                  <div className="pt-3 border-t border-solid border-[#D6D1C7] flex items-center justify-between gap-2">
                     <span className="oryzo-legal text-[9px] text-[#5A5A56]">
                       {mod.suggestedFormat}
                     </span>

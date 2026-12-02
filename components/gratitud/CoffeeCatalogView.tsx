@@ -45,7 +45,7 @@ export function CoffeeCatalogView() {
     <GsapScrollScope>
       <main className="flex-1 bg-[#F6F5F0] text-[#222220]">
         {/* CABECERA LUMINOSA DEL CATÁLOGO */}
-        <section className="bg-white border-b border-dashed border-[#D6D1C7]">
+        <section className="bg-white border-b border-solid border-[#D6D1C7]">
           <div className="w-full px-5 sm:px-8 lg:px-12 py-12 lg:py-16">
             <div className="grid lg:grid-cols-12 gap-8 items-center">
               <div className="lg:col-span-8 space-y-4 max-w-3xl">
@@ -68,7 +68,7 @@ export function CoffeeCatalogView() {
             </div>
 
             {/* Filtros + Input underline */}
-            <div className="mt-10 pt-6 border-t border-dashed border-[#D6D1C7] flex flex-col xl:flex-row xl:items-end justify-between gap-6">
+            <div className="mt-10 pt-6 border-t border-solid border-[#D6D1C7] flex flex-col xl:flex-row xl:items-end justify-between gap-6">
               <div className="flex flex-wrap items-center gap-2">
                 {filterTabs.map((tab) => {
                   const active = filter === tab.key;
@@ -129,7 +129,7 @@ export function CoffeeCatalogView() {
         {/* GRID LUMINOSO DE REFERENCIAS CON MOCKUPS SOBRE BLANCO */}
         <section className="w-full px-5 sm:px-8 lg:px-12 py-12 lg:py-16">
           {filtered.length === 0 ? (
-            <div className="rounded-[12px] border border-dashed border-[#D6D1C7] bg-white p-12 space-y-4">
+            <div className="rounded-[20px] border border-solid border-[#D6D1C7] bg-white p-12 space-y-4">
               <h2 className="oryzo-heading-sm text-xl text-[#222220]">
                 Sin coincidencias en el catálogo
               </h2>
@@ -156,10 +156,10 @@ export function CoffeeCatalogView() {
                   <article
                     key={coffee.id}
                     data-gsap-bag
-                    className="rounded-[12px] border border-dashed border-[#D6D1C7] bg-white p-6 flex flex-col justify-between transition-colors hover:border-[#34483C]"
+                    className="rounded-[20px] border border-solid border-[#D6D1C7] bg-white p-6 flex flex-col justify-between transition-colors hover:border-[#34483C]"
                   >
                     <div>
-                      <div className="rounded-[10px] py-5 px-3 flex items-center justify-center mb-5 bg-[#F6F5F0]">
+                      <div className="rounded-[14px] py-5 px-3 flex items-center justify-center mb-5 bg-[#F6F5F0]">
                         <StudioBagMockup
                           labelConfig={activeDraft}
                           finish={finish}
@@ -181,7 +181,7 @@ export function CoffeeCatalogView() {
                         {coffee.commercialName}
                       </h2>
 
-                      <dl className="mt-4 pt-4 border-t border-dashed border-[#D6D1C7] space-y-2 text-xs">
+                      <dl className="mt-4 pt-4 border-t border-solid border-[#D6D1C7] space-y-2 text-xs">
                         <div className="flex justify-between gap-3">
                           <dt className="oryzo-label text-[11px] text-[#5A5A56]">Variedad</dt>
                           <dd className="oryzo-label text-[11px] text-[#222220] text-right">
@@ -204,13 +204,13 @@ export function CoffeeCatalogView() {
                         )}
                       </dl>
 
-                      <p className="mt-4 pt-4 border-t border-dashed border-[#D6D1C7] oryzo-body text-xs sm:text-sm text-[#5A5A56]">
+                      <p className="mt-4 pt-4 border-t border-solid border-[#D6D1C7] oryzo-body text-xs sm:text-sm text-[#5A5A56]">
                         <span className="oryzo-label text-[10px] text-[#222220] mr-2">Notas:</span>
                         {coffee.tastingNotes}
                       </p>
 
                       {coffee.duplicateReviewGroup && (
-                        <div className="mt-4 p-3 rounded-[12px] bg-[#FAF7F2] border border-dashed border-[#C24600]/40 text-xs flex items-start gap-2">
+                        <div className="mt-4 p-3 rounded-[20px] bg-[#FAF7F2] border border-solid border-[#C24600]/40 text-xs flex items-start gap-2">
                           <AlertCircle
                             className="w-4 h-4 text-[#C24600] shrink-0 mt-0.5"
                             strokeWidth={1.5}
@@ -224,7 +224,7 @@ export function CoffeeCatalogView() {
                       )}
                     </div>
 
-                    <div className="mt-6 pt-4 border-t border-dashed border-[#D6D1C7] flex items-center justify-between gap-3">
+                    <div className="mt-6 pt-4 border-t border-solid border-[#D6D1C7] flex items-center justify-between gap-3">
                       <span className="oryzo-legal text-[10px] text-[#5A5A56]">
                         {coffee.priceLabel}
                       </span>
@@ -247,7 +247,7 @@ export function CoffeeCatalogView() {
           )}
 
           {/* Solicitudes internacionales e institucionales */}
-          <div className="mt-14 rounded-[12px] border border-dashed border-[#D6D1C7] bg-white p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div className="mt-14 rounded-[20px] border border-solid border-[#D6D1C7] bg-white p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div className="flex flex-col sm:flex-row sm:items-center gap-5 max-w-2xl">
               <HolisticPlate className="p-3.5 shrink-0 self-start">
                 <OriginMountainSunArt className="w-20 h-20" />
