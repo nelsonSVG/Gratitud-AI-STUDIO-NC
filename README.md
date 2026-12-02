@@ -1,14 +1,23 @@
-# Prototipo Navegable: Gratitud Coffee & Almas en Gratitud
+# Gratitud Coffee & Almas en Gratitud: ecosistema digital
 
-Prototipo frontend en Next.js (App Router), React, TypeScript y Tailwind CSS para dos sitios independientes que conviven en fase de revisión junto a un panel local unificado de catálogo, inventario, etiquetas SVG y mockups.
+Base de trabajo en Next.js (App Router), React, TypeScript y Tailwind CSS para dos sitios independientes que conviven en fase de revisión junto a un panel unificado de catálogo, inventario, etiquetas SVG y mockups.
+
+## Estado de despliegue
+
+- Proyecto Vercel: `gratitud-ecosistema`.
+- Base de datos: Neon compartida, provisionada y conectada al proyecto; el código todavía no lee ni escribe en ella.
+- Rutas actuales: `/demo/gratitud/*` y `/demo/almas/*`. La separación por dominio está pendiente.
+- Material interno: `internal/`, fuera de `public/`. No se sirve y no debe publicarse.
+- El catálogo público no contiene nombres de finca ni de caficultor. Una prueba lo verifica.
 
 ## Comandos reales del proyecto
 
 ```bash
+npm install       # Instala dependencias
 npm run dev       # Inicia el servidor de desarrollo en el puerto 3000
+npm test          # Ejecuta las pruebas de lógica y privacidad del catálogo
 npm run build     # Compila la aplicación Next.js para producción
 npm run lint      # Ejecuta ESLint sobre el proyecto
-npx --yes tsx --test lib/prototype.test.ts  # Ejecuta las pruebas unitarias de lógica pura
 ```
 
 ## Alcance y arquitectura modular
