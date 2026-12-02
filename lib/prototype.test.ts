@@ -296,7 +296,7 @@ import {
   WHATSAPP_ESCALATION_MARKER,
 } from './chatbot-knowledge';
 
-test('System prompt del chatbot contiene el ecosistema completo y excluye productor/finca', () => {
+test('System prompt del chatbot contiene la información completa de Gratitud y excluye productor/finca', () => {
   const prompt = buildConciergeSystemPrompt();
   assert.ok(CHAT_SHORTCUTS.length >= 6);
   assert.equal(containsRestrictedSourceInfo(prompt), false);

@@ -441,7 +441,7 @@ export function AlmasHomeView() {
           </div>
         </section>
 
-        {/* 5. TRÍADA DEL ECOSISTEMA */}
+        {/* 5. TRÍADA DE GRATITUD */}
         <section className="w-full px-5 sm:px-8 lg:px-12 py-16 lg:py-20 bg-[#FAF7F2]">
           <div className="grid md:grid-cols-3 gap-[18px]">
             <div

@@ -245,7 +245,7 @@ export function ConciergeChatWidget() {
             {isLoading && (
               <div className="flex items-start">
                 <div className="rounded-2xl rounded-bl-sm bg-[#F6F5F0] border border-[#E4E0D8] px-3.5 py-2.5 text-xs text-[#5A5A56]">
-                  Consultando información del ecosistema...
+                  Consultando información de Gratitud...
                 </div>
               </div>
             )}

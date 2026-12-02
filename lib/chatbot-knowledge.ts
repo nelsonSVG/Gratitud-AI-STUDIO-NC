@@ -105,7 +105,7 @@ Siempre que el usuario pregunte por:
 debes responder de forma honesta indicando qué está confirmado o pendiente y cerrar tu respuesta con el marcador exacto ${WHATSAPP_ESCALATION_MARKER} en una línea final (el sistema renderizará automáticamente un botón directo de WhatsApp hacia Felipe).
 
 ========================================
-DATOS VERIFICADOS DEL ECOSISTEMA
+DATOS VERIFICADOS DE GRATITUD
 ========================================
 
 1. MARCAS Y CONTACTO
