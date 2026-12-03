@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, Check, HelpCircle, MessageCircle, QrCode, ShoppingBag } from 'lucide-react';
+import { ArrowRight, Check, HelpCircle, MessageCircle, ShoppingBag } from 'lucide-react';
 import { MEDITATION_KIT } from '@/lib/data/shared';
 import { ASSETS, ROUTES, buildWhatsAppUrl } from '@/lib/links';
 import { useCatalogStore } from '@/lib/catalog-store';
@@ -45,14 +45,11 @@ export function MeditationKitLandingView() {
               <EditorialHeadline
                 as="h1"
                 size="hero"
-                before="Meditation Kit:"
-                accent="despierta en presencia"
-                accentStyle="italic"
+                before="Meditation Kit"
                 accentColorClass="text-[#FF6100]"
               />
               <p className="editorial-lead text-base sm:text-xl text-[#56554E]">
-                {MEDITATION_KIT.subtitle} Una caja pensada para convertir la preparación diaria de
-                tu taza en un espacio sereno de atención plena.
+                {MEDITATION_KIT.subtitle}
               </p>
               <p className="text-xs font-medium text-[#56554E]">
                 {MEDITATION_KIT.commercialStatus} · {MEDITATION_KIT.priceStatus}
@@ -102,8 +99,8 @@ export function MeditationKitLandingView() {
               <div className="relative aspect-square w-full max-w-[520px] mx-auto lg:ml-auto rounded-[18px] overflow-hidden border border-[#DDD8CE] bg-[#EFECE3]">
                 <div data-gsap-parallax="12" className="absolute inset-0 scale-105">
                   <Image
-                    src={ASSETS.editorial.photoMeditationKit}
-                    alt="Taza de cerámica artesanal, granos de café, salvia blanca, palo santo, cuarzo y libreta bajo luz natural"
+                    src={ASSETS.kit.hero}
+                    alt="Meditation Kit de Gratitud Coffee: café de especialidad, salvia blanca, palo santo, cuenco artesanal, incienso y guía de meditación"
                     fill
                     priority
                     sizes="(max-width: 1024px) 100vw, 520px"
@@ -155,6 +152,29 @@ export function MeditationKitLandingView() {
               ))}
             </div>
           </div>
+
+          <div className="mt-12 grid sm:grid-cols-3 gap-5">
+            {[
+              { src: ASSETS.kit.abierto, alt: 'Meditation Kit abierto con sus piezas rituales' },
+              { src: ASSETS.kit.bandeja, alt: 'Bandeja del Meditation Kit con café, cuenco y elementos rituales' },
+              { src: ASSETS.kit.altar, alt: 'Altar dispuesto para el ritual de café y meditación' },
+            ].map((shot) => (
+              <div
+                key={shot.src}
+                className="relative aspect-[4/5] rounded-[16px] overflow-hidden border border-[#DDD8CE] bg-[#EFECE3]"
+              >
+                <Image
+                  src={shot.src}
+                  alt={shot.alt}
+                  fill
+                  loading="eager"
+                  sizes="(max-width: 768px) 100vw, 380px"
+                  className="object-cover"
+                  referrerPolicy="no-referrer"
+                />
+              </div>
+            ))}
+          </div>
         </EditorialSection>
 
         {/* 02. FORMA DE USO */}
@@ -173,10 +193,10 @@ export function MeditationKitLandingView() {
           <div className="grid md:grid-cols-3 gap-6">
             {MEDITATION_KIT.usageSteps.map((step, idx) => {
               const stepArtwork = [
-                ASSETS.editorial.gratitudTarotKitOrange,
-                ASSETS.editorial.catasBotanicalBranch,
-                ASSETS.editorial.lineartPodcastSoul,
-              ][idx] ?? ASSETS.editorial.lineartMeditationLarge;
+                ASSETS.kit.altar,
+                ASSETS.kit.cafe,
+                ASSETS.kit.guia,
+              ][idx] ?? ASSETS.kit.abierto;
 
               return (
                 <article
@@ -184,14 +204,14 @@ export function MeditationKitLandingView() {
                   data-gsap-reveal
                   className="rounded-[16px] bg-white border border-[#DDD8CE] overflow-hidden flex flex-col"
                 >
-                  <div className="relative h-48 w-full bg-[#FAF7F2] flex items-center justify-center p-4 border-b border-[#DDD8CE]">
+                  <div className="relative h-48 w-full bg-[#EFECE3] border-b border-[#DDD8CE]">
                     <Image
                       src={stepArtwork}
                       alt={step.title}
                       fill
                       loading="eager"
                       sizes="360px"
-                      className="object-contain p-3 engraving-knockout"
+                      className="object-cover"
                       referrerPolicy="no-referrer"
                     />
                   </div>
@@ -205,10 +225,9 @@ export function MeditationKitLandingView() {
           </div>
 
           <div className="mt-6 p-6 rounded-[16px] bg-white border border-[#DDD8CE] flex items-center gap-4">
-            <QrCode className="w-6 h-6 text-[#FF6100] shrink-0" strokeWidth={1.6} aria-hidden="true" />
             <p className="editorial-body text-sm text-[#56554E]">
-              La guía impresa incluye acceso a audio mediante código QR para acompañar la respiración
-              y la escucha mientras disfrutas tu preparación.
+              La guía de meditación acompaña el ritual paso a paso, para que la preparación de tu
+              café se convierta en un momento de atención plena.
             </p>
           </div>
         </EditorialSection>

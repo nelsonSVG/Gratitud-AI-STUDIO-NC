@@ -3,7 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowRight, Globe, MapPin, MessageCircle, Sparkles } from 'lucide-react';
+import { ArrowRight, Globe, MessageCircle, Sparkles } from 'lucide-react';
 import { ASSETS, ROUTES, buildWhatsAppUrl } from '@/lib/links';
 import { VISUAL_PHOTOS } from '@/lib/visual-assets';
 import { useCatalogStore } from '@/lib/catalog-store';
@@ -38,23 +38,25 @@ export function GratitudHomeView() {
           <div className="grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
             <div className="lg:col-span-5 space-y-6">
               <SectionKicker>
-                Modelia, Bogotá · Café de especialidad y ritual diario
+                SPECIALTY COFFEE, ANCESTRAL & HOLISTIC
               </SectionKicker>
 
               <EditorialHeadline
                 as="h1"
                 size="hero"
-                before="Cada taza es una pausa"
-                accent="para encontrarnos"
-                accentStyle="italic"
+                before="Cada taza es un ritual"
                 accentColorClass="text-[#FF6100]"
                 className="text-[#20201D]"
               />
 
               <p className="editorial-lead text-lg sm:text-xl text-[#56554E] max-w-[46ch]">
-                Microlotes colombianos de fermentación cuidada, tostión de precisión y un refugio
-                sereno en Modelia para quienes eligen el grano, la técnica de molienda y la calma
-                como parte de su práctica cotidiana.
+                Café de ultra especialidad y de competencia, donde la excelencia del grano, la
+                precisión de cada preparación y la experiencia sensorial se encuentran en un mismo
+                espacio.
+              </p>
+
+              <p className="editorial-italic text-2xl sm:text-3xl text-[#FF6100] pt-1">
+                Todo es energía
               </p>
 
               <div className="flex flex-wrap items-center gap-3.5 pt-2">
@@ -99,18 +101,15 @@ export function GratitudHomeView() {
         <EditorialSection tone="white" ariaLabelledBy="home-coffees" containerClassName="py-16 lg:py-24">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
             <div className="space-y-3 max-w-2xl">
-              <SectionKicker>Cosechas colombianas · En grano o molido</SectionKicker>
+              <SectionKicker>Cafés con procesos diferenciados</SectionKicker>
               <EditorialHeadline
                 id="home-coffees"
                 size="section"
-                before="Selección de origen"
-                accent="con carácter propio"
-                accentStyle="italic"
+                before="Cafés con procesos diferenciados"
                 accentColorClass="text-[#FF6100]"
               />
               <p className="editorial-body text-base text-[#56554E]">
-                Cada referencia permite elegir grano entero o molienda exacta para Espresso, V60,
-                Origami, Moka, AeroPress, Prensa Francesa o Cold Brew antes de confirmar tu pedido.
+                Café de especialidad para tu casa.
               </p>
             </div>
             <Link
@@ -144,7 +143,7 @@ export function GratitudHomeView() {
                   <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#FF6100]">
                     {coffee.edition || 'Especialidad'} · {coffee.presentation}
                   </p>
-                  <h3 className="editorial-subheading text-lg text-[#20201D] group-hover:text-[#FF6100] transition-colors">
+                  <h3 className="editorial-subheading text-lg uppercase tracking-tight text-[#20201D] group-hover:text-[#FF6100] transition-colors">
                     {coffee.commercialName}
                   </h3>
                   <p className="text-xs text-[#56554E]">
@@ -213,9 +212,6 @@ export function GratitudHomeView() {
                   className="w-full"
                 />
               </div>
-              <p className="text-xs sm:text-sm font-medium text-[#DFEAEE] max-w-[40ch] leading-relaxed">
-                Catas personales, regalos, familias y mesas privadas para equipos.
-              </p>
             </div>
           </div>
         </EditorialSection>
@@ -237,27 +233,23 @@ export function GratitudHomeView() {
                     />
                   </div>
                 </div>
-                <figcaption className="text-xs text-[#56554E] flex items-center gap-2">
-                  <MapPin className="w-3.5 h-3.5 text-[#FF6100]" strokeWidth={1.6} aria-hidden="true" />
-                  Barra Origami, luz natural y una sala tranquila para encontrarnos en Modelia, Bogotá.
-                </figcaption>
               </figure>
             </div>
 
             <div className="lg:col-span-6 order-1 lg:order-2 space-y-5">
-              <SectionKicker>Punto de encuentro físico · Modelia, Bogotá</SectionKicker>
+              <SectionKicker>Tienda física, Modelia Bogotá</SectionKicker>
               <EditorialHeadline
                 id="home-venue"
                 size="section"
-                before="Un lugar para hacer pausa"
-                accent="y conversar sin prisa"
-                accentStyle="italic"
+                before="Un lugar para hacer del café un ritual"
                 accentColorClass="text-[#FF6100]"
               />
               <p className="editorial-body text-base sm:text-lg text-[#56554E] max-w-[50ch]">
-                Entre métodos Origami, lecturas de extracción y una sala reservada para encuentros
-                holísticos, Gratitud Coffee abre sus puertas en Modelia para quienes buscan un refugio
-                real lejos del ruido urbano.
+                Gratitud Coffee abre sus puertas en Modelia para quienes buscan un refugio real
+                lejos del ruido urbano.
+              </p>
+              <p className="text-sm text-[#20201D]">
+                Carrera 82 # 23D-23, Modelia, Bogotá, Colombia.
               </p>
               <div className="pt-2 flex flex-wrap items-center gap-5">
                 <Link
@@ -300,15 +292,14 @@ export function GratitudHomeView() {
               <EditorialHeadline
                 id="home-kit"
                 size="section"
-                before="Meditation Kit:"
-                accent="despierta en presencia"
-                accentStyle="italic"
+                before="Meditation Kit"
                 accentColorClass="text-[#FF6100]"
               />
               <p className="editorial-body text-base sm:text-lg text-[#56554E] max-w-[48ch]">
-                Diseñado para quienes convierten los primeros veinte minutos del día en un altar
-                personal: café de especialidad 250 g, salvia blanca, palo santo, cuenco artesanal de
-                cerámica, vial sensorial, incienso y guía con meditación en audio vía QR.
+                Una experiencia que integra café de especialidad, elementos rituales y prácticas
+                meditativas. Incluye café de especialidad de 250 g, sahumerio de salvia blanca,
+                resina de copal, palo santo, cuenco artesanal de cerámica, incienso y guía de
+                meditación.
               </p>
               <div className="pt-2 flex flex-wrap items-center gap-4">
                 <Link
@@ -349,19 +340,13 @@ export function GratitudHomeView() {
           <CelestialDivider symbol="sun-moon" />
           <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-start pt-10">
             <div className="lg:col-span-5 space-y-5">
-              <SectionKicker>Encuentros y rituales en el espacio</SectionKicker>
+              <SectionKicker>Encuentros y rituales en Gratitud Coffee</SectionKicker>
               <EditorialHeadline
                 id="home-agenda"
                 size="section"
-                before="Agenda de"
-                accent="ciclos y encuentros"
-                accentStyle="italic"
+                before="Agenda de ciclos y encuentros"
                 accentColorClass="text-[#FF6100]"
               />
-              <p className="editorial-body text-base text-[#56554E]">
-                Calendario compartido entre catas de Gratitud Coffee y rituales guiados por Almas
-                en Gratitud, indicando con claridad quién organiza cada encuentro.
-              </p>
               <div className="w-full max-w-[460px] pt-1">
                 <VisualArtwork
                   name="tarot"
@@ -423,18 +408,11 @@ export function GratitudHomeView() {
         <EditorialSection tone="white" borderBottom={false} containerClassName="py-16 lg:py-20">
           <div className="grid md:grid-cols-2 gap-10 lg:gap-14 divide-y md:divide-y-0 md:divide-x divide-[#DDD8CE]">
             <div className="space-y-4">
-              <SectionKicker>Empresas y solicitudes internacionales</SectionKicker>
               <EditorialHeadline
                 size="card"
-                before="Regalos corporativos y café"
-                accent="a la medida de tu equipo"
-                accentStyle="italic"
+                before="Gratitud Coffee Corporativo"
                 accentColorClass="text-[#0D3A52]"
               />
-              <p className="editorial-body text-sm sm:text-base text-[#56554E] max-w-[48ch]">
-                Diseñamos catas privadas, lotes en grano o molido para oficinas y cotizaciones
-                institucionales o consultas del exterior bajo atención directa.
-              </p>
               <div className="pt-2 flex flex-wrap items-center gap-5">
                 <a
                   href={buildWhatsAppUrl(
@@ -461,14 +439,10 @@ export function GratitudHomeView() {
               <EditorialHeadline
                 size="card"
                 before="Almas en Gratitud:"
-                accent="filosofía, tarot y presencia"
+                accent="Espacios para conectar contigo, sanarte y expandir tu conciencia"
                 accentStyle="italic"
                 accentColorClass="text-[#856632]"
               />
-              <p className="editorial-body text-sm sm:text-base text-[#56554E] max-w-[48ch]">
-                El espacio de acompañamiento espiritual de Felipe Trujillo (teólogo y filósofo):
-                sesiones individuales, constelaciones, el programa en vivo Magia I y rituales de ciclo.
-              </p>
               <div className="pt-2 flex flex-wrap items-center gap-5">
                 <a
                   href={ROUTES.almas.home}

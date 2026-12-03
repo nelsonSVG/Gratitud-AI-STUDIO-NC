@@ -273,7 +273,8 @@ test('Fixtures compartidos: Meditation Kit, 7 servicios de Almas, Magia I y even
   assert.equal(MAGIA_I_TRAINING.moduleDetails?.length, 8);
   assert.equal(MAGIA_I_TRAINING.classMoments?.length, 4);
   assert.ok(SHARED_EVENTS.some((e) => e.id === 'ritual-solsticio-invierno' && e.organizerBrand === 'almas'));
-  assert.ok(SHARED_EVENTS.some((e) => e.id === 'ancestral-brews-experience' && e.status === 'proximamente'));
+  assert.ok(SHARED_EVENTS.some((e) => e.id === 'inauguracion-armonia' && e.organizerBrand === 'gratitud'));
+  assert.equal(SHARED_EVENTS.length, 2);
   assert.ok(SHARED_EVENTS.every((e) => Boolean(e.imagePath) && Boolean(e.dateShortDay) && Boolean(e.dateShortMonth)));
   assert.equal(Object.values(ASSETS.generated).length, 11);
   assert.equal(Object.values(ASSETS.mockups).length, 3);

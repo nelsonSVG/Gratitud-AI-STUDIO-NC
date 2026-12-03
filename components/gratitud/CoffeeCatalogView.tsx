@@ -53,14 +53,12 @@ export function CoffeeCatalogView() {
           <div className="grid lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-8 space-y-4 max-w-3xl">
               <SectionKicker>
-                Cosechas colombianas · {publicCoffees.length} microlotes de especialidad
+                Gratitud Coffee · Catálogo
               </SectionKicker>
               <EditorialHeadline
                 as="h1"
                 size="hero"
-                before="Nuestros cafés,"
-                accent="molidos para tu ritual"
-                accentStyle="italic"
+                before="Nuestros cafés de ultra especialidad y de competencia"
                 accentColorClass="text-[#FF6100]"
               />
               <p className="editorial-lead text-base sm:text-xl text-[#56554E] max-w-[54ch]">
@@ -185,7 +183,7 @@ export function CoffeeCatalogView() {
                           {coffee.edition || 'Selección de especialidad'} · {coffee.presentation}
                         </p>
                         <div className="flex items-baseline justify-between gap-2">
-                          <h2 className="editorial-subheading text-2xl text-[#20201D]">
+                          <h2 className="editorial-subheading text-2xl uppercase tracking-tight text-[#20201D]">
                             <Link
                               href={ROUTES.gratitud.coffeePdp(coffee.id)}
                               className="hover:text-[#FF6100] transition-colors"

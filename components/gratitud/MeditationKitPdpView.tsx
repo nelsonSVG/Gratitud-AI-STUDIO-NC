@@ -52,8 +52,8 @@ export function MeditationKitPdpView() {
               <div className="relative aspect-square w-full rounded-[16px] overflow-hidden border border-[#DDD8CE] bg-[#EFECE3]">
                 <div data-gsap-parallax="12" className="absolute inset-0 scale-105">
                   <Image
-                    src={ASSETS.editorial.photoMeditationKit}
-                    alt="Meditation Kit de Gratitud Coffee con café 250g, salvia blanca, palo santo, cuenco artesanal y libreta"
+                    src={ASSETS.kit.hero}
+                    alt="Meditation Kit de Gratitud Coffee: café 250 g, salvia blanca, resina de copal, palo santo, cuenco artesanal, incienso y guía de meditación"
                     fill
                     priority
                     sizes="(max-width: 1024px) 100vw, 660px"

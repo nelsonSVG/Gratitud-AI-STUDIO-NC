@@ -1,5 +1,16 @@
 # Handoff de la aplicación
 
+## Actualización de contenido de Gratitud Coffee (documento de Felipe)
+
+- Implementadas las instrucciones del documento maestro: identidad `SPECIALTY COFFEE, ANCESTRAL & HOLISTIC`, hero "Cada taza es un ritual" y "Todo es energía", catálogo "Cafés con procesos diferenciados", tienda física con dirección `Carrera 82 # 23D-23`, kit con los 7 elementos indicados, agenda reducida a dos eventos, sección corporativa simplificada y bloque de Almas con la nueva frase.
+- Nombres comerciales en MAYÚSCULA solo en la web (catálogo, fichas, home) mediante presentación; no se cambiaron los datos ni las etiquetas físicas, que siguen protegidas por la base de hashes.
+- Agenda: quedan `Ritual de Solsticio de Invierno` (lunes 21 de diciembre de 2026) e `Inauguración de Armonía` (sábado 19 de diciembre de 2026). Se retiraron los eventos 2027 y Ancestral Brews. La agenda ya no mezcla las modalidades de cata.
+- Espacio: dirección visible, mapa de Google embebido, enlaces "Cómo llegar", Waze y "Ver reseñas en Google"; se retiraron los textos bajo las fotos y el bloque "Salón compartido".
+- Meditation Kit: contenido actualizado a la lista de Felipe (incluye resina de copal, sin vial ni audio QR), fotos editoriales del kit integradas en `public/assets/gratitud/conceptos/kit-*` y registro `ASSETS.kit`. No se publicaron precios, puntaje SCA ni nombres de productor o finca.
+- Horarios de atención: siguen sin dato confirmado; la web enlaza a WhatsApp en lugar de inventarlos. Pendiente recibirlos para publicarlos.
+- Verificación: 131 pruebas, TypeScript y build correctos, lint sin errores (8 avisos preexistentes). Navegador local: home, espacio (mapa, Waze, reseñas), agenda de dos eventos, catálogo en mayúsculas, catas y kit sin imágenes rotas.
+- Pendiente de publicación en este registro; verificar tras el despliegue.
+
 ## Consolidación de carpeta y fuente del curso
 
 - Aplicación activa trasladada de `/Users/user/Documents/SVG DEVS/GRATITUD` a `/Users/user/Documents/SVG DEVS/GRATITUD COFFEE/web`, incluyendo `.git`, configuración local y todos los cambios pendientes. La carpeta hermana anterior ya no existe; no se creó enlace ni copia adicional.

@@ -41,9 +41,8 @@ const ALMAS_LINKS = [
 const BRAND_COPY = {
   gratitud: {
     logo: ASSETS.logos.gratitud,
-    tagline: 'Café para encontrarnos',
-    description:
-      'Microlotes colombianos de especialidad, catas guiadas y un refugio tranquilo en Modelia, Bogotá.',
+    tagline: 'SPECIALTY COFFEE, ANCESTRAL & HOLISTIC',
+    description: '',
     surface: 'border-[#DDD8CE] bg-white text-[#20201D]',
     rule: 'border-[#DDD8CE]',
     accentText: 'text-[#FF6100]',
@@ -145,9 +144,11 @@ export function BrandFooter({ brandName, brandId, variant = 'light' }: BrandFoot
               <p className={`editorial-italic text-base ${copy.accentText}`}>
                 {copy.tagline}
               </p>
-              <p className="editorial-body max-w-[38ch] text-xs sm:text-sm text-[#56554E]">
-                {copy.description}
-              </p>
+              {copy.description ? (
+                <p className="editorial-body max-w-[38ch] text-xs sm:text-sm text-[#56554E]">
+                  {copy.description}
+                </p>
+              ) : null}
             </div>
 
             <nav

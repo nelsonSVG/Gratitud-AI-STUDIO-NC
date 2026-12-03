@@ -145,7 +145,7 @@ export function CoffeePdpView({ slug }: { slug: string }) {
                 <EditorialHeadline
                   as="h1"
                   size="section"
-                  before={coffee.commercialName}
+                  before={coffee.commercialName.toUpperCase()}
                   accent={coffee.variety}
                   accentStyle="italic"
                   accentColorClass="text-[#FF6100]"
@@ -225,7 +225,7 @@ export function CoffeePdpView({ slug }: { slug: string }) {
                       size="sm"
                     />
                   </div>
-                  <h3 className="editorial-subheading text-lg text-[#20201D] group-hover:text-[#FF6100]">
+                  <h3 className="editorial-subheading text-lg uppercase tracking-tight text-[#20201D] group-hover:text-[#FF6100]">
                     {rel.commercialName}
                   </h3>
                   <p className="text-xs text-[#56554E]">

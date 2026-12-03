@@ -1,7 +1,7 @@
 import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, Clock, MapPin, MessageCircle } from 'lucide-react';
+import { ArrowRight, Clock, MapPin, MessageCircle, Star } from 'lucide-react';
 import { ASSETS, ROUTES, buildWhatsAppUrl } from '@/lib/links';
 import { GsapScrollScope } from '@/components/shared/GsapParallaxLayer';
 import {
@@ -11,34 +11,35 @@ import {
   SectionKicker,
 } from '@/components/shared/EditorialSystem';
 
-export function SpaceView() {
-  const realEnvironments = [
-    {
-      src: ASSETS.photos.estanteriaPosters,
-      alt: 'Pared amarilla de Gratitud Coffee con láminas de humectación y extracción, vitrina de cafés y mesa',
-      position: 'object-top',
-      kicker: 'Educación y vitrina',
-      title: 'Pared de extracción y empaques',
-      desc: 'Guías visuales de humectación y extracción junto a la vitrina de cafés y objetos de ritual.',
-    },
-    {
-      src: ASSETS.photos.puertaMesas,
-      alt: 'Mesas redondas de Gratitud Coffee frente a la puerta plegable hacia la sala interior',
-      position: 'object-center',
-      kicker: 'Zona de encuentro',
-      title: 'Mesas para conversar con calma',
-      desc: 'Ambiente luminoso con vegetación interior y acceso directo a la sala reservada para encuentros.',
-    },
-    {
-      src: ASSETS.photos.rinconTarotVertical,
-      alt: 'Rincón contemplativo del local con láminas de Tarot de Marsella, sillón gris y figura de Buda',
-      position: 'object-top',
-      kicker: 'Sala de experiencias',
-      title: 'Rincón contemplativo y arcanos',
-      desc: 'Área tranquila dispuesta para lecturas, conversaciones simbólicas y encuentros de Almas en Gratitud.',
-    },
-  ];
+const ADDRESS = 'Carrera 82 # 23D-23, Modelia, Bogotá, Colombia';
+const MAPS_DIRECTIONS =
+  'https://www.google.com/maps/dir/?api=1&destination=Carrera+82+%23+23D-23%2C+Modelia%2C+Bogot%C3%A1%2C+Colombia';
+const WAZE_DIRECTIONS =
+  'https://waze.com/ul?q=Carrera%2082%20%2323D-23%2C%20Modelia%2C%20Bogot%C3%A1&navigate=yes';
+const MAPS_EMBED =
+  'https://maps.google.com/maps?q=Carrera%2082%20%2323D-23%2C%20Modelia%2C%20Bogot%C3%A1&t=&z=16&ie=UTF8&iwloc=&output=embed';
+const MAPS_REVIEWS =
+  'https://www.google.com/maps/search/?api=1&query=Gratitud+Coffee+Modelia+Bogot%C3%A1';
 
+const REAL_ENVIRONMENTS = [
+  {
+    src: ASSETS.photos.estanteriaPosters,
+    alt: 'Pared amarilla de Gratitud Coffee con láminas de humectación y extracción, vitrina de cafés y mesa',
+    position: 'object-top',
+  },
+  {
+    src: ASSETS.photos.puertaMesas,
+    alt: 'Mesas redondas de Gratitud Coffee frente a la puerta plegable hacia la sala interior',
+    position: 'object-center',
+  },
+  {
+    src: ASSETS.photos.rinconTarotVertical,
+    alt: 'Rincón contemplativo del local con láminas de Tarot de Marsella, sillón gris y figura de Buda',
+    position: 'object-top',
+  },
+];
+
+export function SpaceView() {
   return (
     <GsapScrollScope>
       <main className="flex-1 bg-[#F8F7F2] text-[#20201D]">
@@ -46,27 +47,27 @@ export function SpaceView() {
         <EditorialSection tone="paper" containerClassName="py-12 lg:py-16">
           <div className="grid lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-6 space-y-6">
-              <SectionKicker>Modelia, Bogotá · Casa anfitriona</SectionKicker>
+              <SectionKicker>Gratitud Coffee · Modelia, Bogotá</SectionKicker>
               <EditorialHeadline
                 as="h1"
                 size="hero"
-                before="Un lugar para hacer pausa"
-                accent="y compartir saberes"
-                accentStyle="italic"
+                before="Un lugar para hacer del café un ritual y compartir saberes"
                 accentColorClass="text-[#FF6100]"
               />
               <p className="editorial-lead text-base sm:text-xl text-[#56554E] max-w-xl">
-                Gratitud Coffee nace como un punto de encuentro en Modelia donde el café de
-                especialidad convive con la conversación tranquila, la escucha y los rituales
-                organizados junto a Almas en Gratitud.
+                Gratitud Coffee nace como un espacio para el desarrollo de la espiritualidad, donde
+                el café de especialidad convive con la conciencia, el despertar interior, la escucha
+                y la energía ancestral. Un lugar donde la experiencia sensorial del café se integra
+                con prácticas de interioridad y encuentros que invitan a explorar nuevas formas de
+                conexión, organizados junto a Almas en Gratitud.
               </p>
 
-              <div className="rounded-[16px] border border-[#DDD8CE] bg-white p-5 sm:p-6 space-y-3 max-w-xl">
+              <div className="rounded-[16px] border border-[#DDD8CE] bg-white p-5 sm:p-6 space-y-4 max-w-xl">
                 <p className="flex items-start gap-2.5 text-sm">
                   <MapPin className="w-4 h-4 text-[#FF6100] shrink-0 mt-0.5" strokeWidth={1.6} aria-hidden="true" />
                   <span className="editorial-body text-sm text-[#56554E]">
-                    <span className="font-semibold text-[#20201D] mr-1.5">Ubicación:</span>
-                    Modelia, Bogotá · Escríbenos para conocer la ubicación exacta
+                    <span className="font-semibold text-[#20201D] mr-1.5">Dirección:</span>
+                    {ADDRESS}
                   </span>
                 </p>
                 <div className="border-t border-[#DDD8CE]" />
@@ -74,13 +75,59 @@ export function SpaceView() {
                   <Clock className="w-4 h-4 text-[#FF6100] shrink-0 mt-0.5" strokeWidth={1.6} aria-hidden="true" />
                   <span className="editorial-body text-sm text-[#56554E]">
                     <span className="font-semibold text-[#20201D] mr-1.5">Horarios de atención:</span>
-                    Pendientes de confirmar
+                    <a
+                      href={buildWhatsAppUrl('Hola, quisiera confirmar los horarios de atención de Gratitud Coffee en Modelia.')}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-semibold text-[#FF6100] hover:underline underline-offset-4"
+                    >
+                      Consultar por WhatsApp
+                    </a>
                   </span>
                 </p>
+
+                <div className="relative aspect-[16/9] w-full overflow-hidden rounded-[12px] border border-[#DDD8CE] bg-[#EFECE3]">
+                  <iframe
+                    title="Ubicación de Gratitud Coffee en Modelia, Bogotá"
+                    src={MAPS_EMBED}
+                    loading="lazy"
+                    referrerPolicy="no-referrer-when-downgrade"
+                    className="absolute inset-0 h-full w-full border-0"
+                  />
+                </div>
+
+                <div className="flex flex-wrap items-center gap-3">
+                  <a
+                    href={MAPS_DIRECTIONS}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="oryzo-pill-cta inline-flex items-center gap-2 px-5 py-2.5 text-xs sm:text-sm whitespace-nowrap"
+                  >
+                    <MapPin className="w-4 h-4" strokeWidth={1.6} aria-hidden="true" />
+                    Cómo llegar
+                  </a>
+                  <a
+                    href={WAZE_DIRECTIONS}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="oryzo-ghost-btn inline-flex items-center gap-2 px-4 py-2.5 text-xs sm:text-sm whitespace-nowrap"
+                  >
+                    Abrir en Waze
+                  </a>
+                  <a
+                    href={MAPS_REVIEWS}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#56554E] hover:text-[#FF6100] transition-colors"
+                  >
+                    <Star className="w-4 h-4" strokeWidth={1.6} aria-hidden="true" />
+                    Ver reseñas en Google
+                  </a>
+                </div>
               </div>
             </div>
 
-            <div className="lg:col-span-6 space-y-3">
+            <div className="lg:col-span-6">
               <div className="relative aspect-[16/10] w-full rounded-[16px] overflow-hidden border border-[#DDD8CE] bg-[#EFECE3]">
                 <div data-gsap-parallax="14" className="absolute inset-0 scale-110">
                   <Image
@@ -94,34 +141,27 @@ export function SpaceView() {
                   />
                 </div>
               </div>
-              <p className="text-xs text-[#56554E]">
-                Fotografía real de la barra de especialidad, métodos Origami y ventana de tueste en Modelia.
-              </p>
             </div>
           </div>
         </EditorialSection>
 
-        {/* RECORRIDO FOTOGRÁFICO DE 3 AMBIENTES REALES */}
+        {/* RECORRIDO FOTOGRÁFICO DE AMBIENTES REALES */}
         <EditorialSection tone="white" containerClassName="py-16 lg:py-20">
           <div className="space-y-8">
             <div data-gsap-reveal className="max-w-2xl space-y-2">
               <SectionKicker>Recorrido fotográfico real</SectionKicker>
-              <EditorialHeadline
-                size="section"
-                before="Ambientes entre barra,"
-                accent="vitrina y pausa"
-                accentStyle="italic"
-                accentColorClass="text-[#0D3A52]"
-              />
+              <p className="editorial-lead text-base sm:text-lg text-[#56554E]">
+                Nuestros ambientes son un espacio para vivir una experiencia ritual.
+              </p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
-              {realEnvironments.map((photo, idx) => (
+              {REAL_ENVIRONMENTS.map((photo, idx) => (
                 <article
                   key={photo.src}
                   data-gsap-reveal
                   data-gsap-delay={`${idx * 0.08}`}
-                  className="rounded-[16px] border border-[#DDD8CE] bg-[#F8F7F2] overflow-hidden flex flex-col"
+                  className="rounded-[16px] border border-[#DDD8CE] bg-[#F8F7F2] overflow-hidden"
                 >
                   <div className="relative aspect-[4/5] w-full bg-[#EFECE3] overflow-hidden">
                     <div data-gsap-parallax="10" className="absolute inset-0 scale-110">
@@ -135,93 +175,54 @@ export function SpaceView() {
                       />
                     </div>
                   </div>
-                  <div className="p-6 space-y-2.5 flex-1 border-t border-[#DDD8CE] bg-white">
-                    <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#FF6100]">
-                      {photo.kicker}
-                    </p>
-                    <h3 className="editorial-subheading text-lg text-[#20201D]">{photo.title}</h3>
-                    <p className="editorial-body text-sm text-[#56554E]">{photo.desc}</p>
-                  </div>
                 </article>
               ))}
             </div>
           </div>
         </EditorialSection>
 
-        {/* SALÓN COMPARTIDO Y CONVIVENCIA DE MARCAS */}
+        {/* IDENTIDAD Y CONVIVENCIA DE MARCAS */}
         <EditorialSection tone="paper" borderBottom={false} containerClassName="py-16 lg:py-20">
           <div className="mb-10">
             <CelestialDivider symbol="orbit" />
           </div>
 
-          <div className="grid md:grid-cols-12 gap-8 items-stretch">
-            <div
-              data-gsap-reveal
-              className="md:col-span-6 rounded-[16px] border border-[#DDD8CE] bg-white overflow-hidden flex flex-col justify-between"
-            >
-              <div className="relative aspect-[16/10] w-full bg-[#EFECE3] overflow-hidden">
-                <div data-gsap-parallax="12" className="absolute inset-0 scale-110">
-                  <Image
-                    src={ASSETS.photos.salaHolisticaWide}
-                    alt="Vista amplia del salón de experiencias con mural de tarot, mesas de café, cuenco tibetano y libros"
-                    fill
-                    sizes="(max-width: 768px) 100vw, 680px"
-                    className="object-cover object-center"
-                    referrerPolicy="no-referrer"
-                  />
-                </div>
-              </div>
-              <div className="p-6 space-y-1.5 border-t border-[#DDD8CE]">
-                <h3 className="editorial-subheading text-lg text-[#20201D]">
-                  Salón compartido de encuentros y lectura
-                </h3>
-                <p className="editorial-body text-sm text-[#56554E]">
-                  Mesa, libros, cuenco tibetano y mural simbólico en el espacio físico de Modelia.
-                </p>
-              </div>
+          <div
+            data-gsap-reveal
+            className="rounded-[16px] border border-[#DDD8CE] bg-white p-6 sm:p-10 flex flex-col justify-between space-y-6"
+          >
+            <div className="space-y-4 max-w-3xl">
+              <SectionKicker>Identidad del espacio</SectionKicker>
+              <EditorialHeadline
+                size="card"
+                before="Café de especialidad y encuentros de almas"
+                accentColorClass="text-[#856632]"
+              />
+              <p className="editorial-body text-sm sm:text-base text-[#56554E]">
+                Gratitud Coffee es un espacio energético donde se realizan encuentros para expandir
+                la conciencia y desarrollar la espiritualidad.
+              </p>
             </div>
 
-            <div
-              data-gsap-reveal
-              data-gsap-delay="0.08"
-              className="md:col-span-6 rounded-[16px] border border-[#DDD8CE] bg-white p-6 sm:p-8 flex flex-col justify-between space-y-6"
-            >
-              <div className="space-y-4">
-                <SectionKicker>Convivencia entre dos marcas</SectionKicker>
-                <EditorialHeadline
-                  size="card"
-                  before="Café cotidiano y encuentros de"
-                  accent="Almas en Gratitud"
-                  accentStyle="italic"
-                  accentColorClass="text-[#856632]"
-                />
-                <p className="editorial-body text-sm sm:text-base text-[#56554E]">
-                  Gratitud Coffee funciona como espacio anfitrión y tienda de café de especialidad.
-                  Cuando Almas en Gratitud convoca rituales o encuentros en esta sala, la agenda
-                  indica explícitamente qué marca organiza y cuál es el lugar.
-                </p>
-              </div>
-
-              <div className="flex flex-wrap items-center gap-5 pt-4 border-t border-[#DDD8CE]">
-                <Link
-                  href={ROUTES.gratitud.agenda}
-                  className="inline-flex items-center gap-2 text-sm font-semibold text-[#0D3A52] border-b border-[#0D3A52]/45 pb-1 hover:text-[#FF6100] hover:border-[#FF6100] transition-colors"
-                >
-                  Consultar agenda del espacio
-                  <ArrowRight className="w-4 h-4" strokeWidth={1.6} aria-hidden="true" />
-                </Link>
-                <a
-                  href={buildWhatsAppUrl(
-                    'Hola Felipe, quisiera consultar horarios y dirección confirmada del espacio Gratitud Coffee en Modelia.'
-                  )}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="oryzo-pill-cta inline-flex items-center gap-2 px-5 py-3 text-xs sm:text-sm whitespace-nowrap"
-                >
-                  <MessageCircle className="w-4 h-4" strokeWidth={1.6} aria-hidden="true" />
-                  Consultar visita por WhatsApp
-                </a>
-              </div>
+            <div className="flex flex-wrap items-center gap-5 pt-4 border-t border-[#DDD8CE]">
+              <Link
+                href={ROUTES.gratitud.agenda}
+                className="inline-flex items-center gap-2 text-sm font-semibold text-[#0D3A52] border-b border-[#0D3A52]/45 pb-1 hover:text-[#FF6100] hover:border-[#FF6100] transition-colors"
+              >
+                Consultar agenda del espacio
+                <ArrowRight className="w-4 h-4" strokeWidth={1.6} aria-hidden="true" />
+              </Link>
+              <a
+                href={buildWhatsAppUrl(
+                  'Hola, quisiera consultar por una visita al espacio de Gratitud Coffee en Modelia.'
+                )}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="oryzo-pill-cta inline-flex items-center gap-2 px-5 py-3 text-xs sm:text-sm whitespace-nowrap"
+              >
+                <MessageCircle className="w-4 h-4" strokeWidth={1.6} aria-hidden="true" />
+                Consultar visita por WhatsApp
+              </a>
             </div>
           </div>
         </EditorialSection>

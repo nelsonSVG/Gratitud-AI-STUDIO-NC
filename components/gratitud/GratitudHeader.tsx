@@ -11,7 +11,7 @@ import { OrderBagDrawer } from '@/components/shared/OrderBagDrawer';
 const NAV_ITEMS = [
   { label: 'Cafés', href: ROUTES.gratitud.cafes },
   { label: 'Catas', href: ROUTES.gratitud.catas },
-  { label: 'El espacio', href: ROUTES.gratitud.espacio },
+  { label: 'Nuestro espacio', href: ROUTES.gratitud.espacio },
   { label: 'Agenda', href: ROUTES.gratitud.agenda },
 ];
 

@@ -89,9 +89,7 @@ export function TastingsView() {
                 <SectionKicker>Elige un formato</SectionKicker>
                 <EditorialHeadline
                   size="section"
-                  before="Cuatro modalidades"
-                  accent="de encuentro"
-                  accentStyle="italic"
+                  before="Cuatro modalidades de cata"
                   accentColorClass="text-[#0D3A52]"
                 />
               </div>
