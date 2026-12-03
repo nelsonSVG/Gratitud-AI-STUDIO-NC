@@ -1,18 +1,22 @@
 'use client';
 
 import React, { useMemo, useState } from 'react';
-import { AlertCircle, Globe, MessageCircle, Search } from 'lucide-react';
+import Link from 'next/link';
+import { AlertCircle, ArrowRight, Globe, Search } from 'lucide-react';
 import { useCatalogStore } from '@/lib/catalog-store';
 import { filterPublicCoffees } from '@/lib/catalog-logic';
 import { labelConfigFromCoffee } from '@/lib/label-svg';
-import { buildWhatsAppUrl } from '@/lib/links';
+import { ROUTES, buildWhatsAppUrl } from '@/lib/links';
 import { StudioBagMockup } from '@/components/shared/StudioBagMockup';
 import { GsapScrollScope } from '@/components/shared/GsapParallaxLayer';
+import { VisualArtwork } from '@/components/shared/VisualArtwork';
+import { CoffeeOrderConfigurator } from '@/components/shared/CoffeeOrderConfigurator';
 import {
-  CoffeeSunMandalaArt,
-  HolisticPlate,
-  OriginMountainSunArt,
-} from '@/components/shared/HolisticLineArt';
+  CelestialDivider,
+  EditorialHeadline,
+  EditorialSection,
+  SectionKicker,
+} from '@/components/shared/EditorialSystem';
 import { BagFinish } from '@/lib/types';
 
 type FilterTab = 'all' | '250g' | '150g' | 'competencia' | 'hidro-honey' | 'decaf' | 'christmas';
@@ -43,97 +47,101 @@ export function CoffeeCatalogView() {
 
   return (
     <GsapScrollScope>
-      <main className="flex-1 bg-[#F6F5F0] text-[#222220]">
-        {/* CABECERA LUMINOSA DEL CATÁLOGO */}
-        <section className="bg-white border-b border-solid border-[#D6D1C7]">
-          <div className="w-full px-5 sm:px-8 lg:px-12 py-12 lg:py-16">
-            <div className="grid lg:grid-cols-12 gap-8 items-center">
-              <div className="lg:col-span-8 space-y-4 max-w-3xl">
-                <p className="oryzo-label text-xs text-[#C24600]">
-                  Cafés de especialidad · Gratitud Coffee
-                </p>
-                <h1 className="oryzo-display text-4xl sm:text-5xl lg:text-[3.4rem] text-[#222220] text-balance">
-                  Nuestros cafés de especialidad
-                </h1>
-                <p className="oryzo-body-lead text-base sm:text-xl text-[#5A5A56]">
-                  Nuestro catálogo reúne {publicCoffees.length} referencias de especialidad.
-                  Escríbenos para confirmar precio, molienda y disponibilidad de cada café.
-                </p>
-              </div>
-              <div className="lg:col-span-4 flex lg:justify-end">
-                <HolisticPlate className="w-full sm:w-auto sm:min-w-[230px] px-6 py-5" label="COSECHA Y RITUAL">
-                  <CoffeeSunMandalaArt className="w-28 h-28" />
-                </HolisticPlate>
-              </div>
+      <main className="flex-1 bg-[#F8F7F2] text-[#20201D]">
+        {/* CABECERA DEL CATÁLOGO CON ILUSTRACIÓN BOTÁNICA */}
+        <EditorialSection tone="white" containerClassName="py-12 lg:py-16">
+          <div className="grid lg:grid-cols-12 gap-8 items-center">
+            <div className="lg:col-span-8 space-y-4 max-w-3xl">
+              <SectionKicker>
+                Cosechas colombianas · {publicCoffees.length} microlotes de especialidad
+              </SectionKicker>
+              <EditorialHeadline
+                as="h1"
+                size="hero"
+                before="Nuestros cafés,"
+                accent="molidos para tu ritual"
+                accentStyle="italic"
+                accentColorClass="text-[#C24600]"
+              />
+              <p className="editorial-lead text-base sm:text-xl text-[#56554E] max-w-[54ch]">
+                Elige cada referencia en grano entero o molida exactamente para tu técnica
+                (Espresso, V60, Origami, Moka, AeroPress, Prensa Francesa o Cold Brew) y envía tu
+                solicitud directa a Felipe por WhatsApp.
+              </p>
             </div>
-
-            {/* Filtros + Input underline */}
-            <div className="mt-10 pt-6 border-t border-solid border-[#D6D1C7] flex flex-col xl:flex-row xl:items-end justify-between gap-6">
-              <div className="flex flex-wrap items-center gap-2">
-                {filterTabs.map((tab) => {
-                  const active = filter === tab.key;
-                  return (
-                    <button
-                      key={tab.key}
-                      type="button"
-                      onClick={() => setFilter(tab.key)}
-                      className={
-                        active
-                          ? 'oryzo-pill-cta px-4 py-2 text-xs whitespace-nowrap'
-                          : 'oryzo-ghost-btn px-4 py-2 text-xs whitespace-nowrap'
-                      }
-                    >
-                      {tab.label}
-                    </button>
-                  );
-                })}
-              </div>
-
-              <div className="flex flex-col sm:flex-row sm:items-end gap-5">
-                <div className="relative w-full sm:w-72">
-                  <input
-                    type="search"
-                    value={query}
-                    onChange={(e) => setQuery(e.target.value)}
-                    placeholder="Buscar variedad, nota o nombre..."
-                    aria-label="Buscar café en el catálogo"
-                    className="w-full rounded-none bg-transparent border-0 border-b border-[#D6D1C7] py-2 pr-9 text-sm text-[#222220] placeholder:text-[#5A5A56]/60 focus:outline-none focus:border-[#34483C]"
-                  />
-                  <Search
-                    className="w-4 h-4 text-[#5A5A56] absolute right-1 top-1/2 -translate-y-1/2 pointer-events-none"
-                    strokeWidth={1.5}
-                    aria-hidden="true"
-                  />
-                </div>
-
-                <label className="flex items-center gap-3 text-xs">
-                  <span className="oryzo-label text-[11px] text-[#5A5A56] whitespace-nowrap">
-                    Vista empaque
-                  </span>
-                  <select
-                    value={bagOverride}
-                    onChange={(e) => setBagOverride(e.target.value as BagFinish | 'auto')}
-                    className="rounded-none bg-white border-0 border-b border-[#D6D1C7] py-2 pr-4 text-xs oryzo-label text-[#222220] focus:outline-none focus:border-[#34483C]"
-                  >
-                    <option value="auto">RECOMENDADO</option>
-                    <option value="azul-petroleo">AZUL PETRÓLEO</option>
-                    <option value="transparente">TRANSPARENTE</option>
-                    <option value="navidad-rojo">ROJO (SOLO ED. NAVIDAD)</option>
-                  </select>
-                </label>
-              </div>
+            <div className="lg:col-span-4 flex justify-center lg:justify-end">
+              <VisualArtwork name="coffeeBranch" className="w-56 sm:w-64" />
             </div>
           </div>
-        </section>
 
-        {/* GRID LUMINOSO DE REFERENCIAS CON MOCKUPS SOBRE BLANCO */}
-        <section className="w-full px-5 sm:px-8 lg:px-12 py-12 lg:py-16">
+          {/* Barra de filtros + Buscador + Selector visual de empaque */}
+          <div className="mt-10 pt-6 border-t border-[#DDD8CE] flex flex-col xl:flex-row xl:items-end justify-between gap-6">
+            <div className="flex flex-wrap items-center gap-2" role="tablist" aria-label="Filtrar catálogo de cafés">
+              {filterTabs.map((tab) => {
+                const active = filter === tab.key;
+                return (
+                  <button
+                    key={tab.key}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    onClick={() => setFilter(tab.key)}
+                    className={
+                      active
+                        ? 'oryzo-pill-cta px-4 py-2 text-xs whitespace-nowrap'
+                        : 'oryzo-ghost-btn px-4 py-2 text-xs whitespace-nowrap'
+                    }
+                  >
+                    {tab.label}
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="flex flex-col sm:flex-row sm:items-end gap-5">
+              <div className="relative w-full sm:w-72">
+                <input
+                  type="search"
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  placeholder="Buscar variedad, nota o nombre..."
+                  aria-label="Buscar café en el catálogo"
+                  className="w-full bg-transparent border-0 border-b border-[#DDD8CE] py-2 pr-9 text-sm text-[#20201D] placeholder:text-[#56554E]/60 focus:outline-none focus:border-[#C24600]"
+                />
+                <Search
+                  className="w-4 h-4 text-[#56554E] absolute right-1 top-1/2 -translate-y-1/2 pointer-events-none"
+                  strokeWidth={1.5}
+                  aria-hidden="true"
+                />
+              </div>
+
+              <label className="flex items-center gap-3 text-xs">
+                <span className="editorial-meta text-[11px] uppercase text-[#56554E] whitespace-nowrap">
+                  Empaque
+                </span>
+                <select
+                  value={bagOverride}
+                  onChange={(e) => setBagOverride(e.target.value as BagFinish | 'auto')}
+                  className="bg-white border-0 border-b border-[#DDD8CE] py-2 pr-4 text-xs font-semibold text-[#20201D] focus:outline-none focus:border-[#C24600]"
+                >
+                  <option value="auto">Recomendado oficial</option>
+                  <option value="azul-petroleo">Azul petróleo</option>
+                  <option value="transparente">Transparente</option>
+                  <option value="navidad-rojo">Rojo (Ed. Navidad)</option>
+                </select>
+              </label>
+            </div>
+          </div>
+        </EditorialSection>
+
+        {/* GRID DE PRODUCTOS CON FICHA PROPIA + SELECTOR DE GRANO/MOLIENDA */}
+        <EditorialSection tone="paper" containerClassName="py-12 lg:py-16">
           {filtered.length === 0 ? (
-            <div className="rounded-[20px] border border-solid border-[#D6D1C7] bg-white p-12 space-y-4">
-              <h2 className="oryzo-heading-sm text-xl text-[#222220]">
+            <div className="rounded-[20px] border border-[#DDD8CE] bg-white p-12 space-y-4">
+              <h2 className="editorial-subheading text-xl text-[#20201D]">
                 Sin coincidencias en el catálogo
               </h2>
-              <p className="oryzo-body text-sm text-[#5A5A56]">
+              <p className="editorial-body text-sm text-[#56554E]">
                 No encontramos referencias que coincidan con tu búsqueda actual.
               </p>
               <button
@@ -148,7 +156,7 @@ export function CoffeeCatalogView() {
               </button>
             </div>
           ) : (
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-[18px]">
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {filtered.map((coffee, idx) => {
                 const finish = bagOverride === 'auto' ? coffee.recommendedBag : bagOverride;
                 const activeDraft = labelDrafts[coffee.id] ?? labelConfigFromCoffee(coffee, 'es');
@@ -156,89 +164,74 @@ export function CoffeeCatalogView() {
                   <article
                     key={coffee.id}
                     data-gsap-bag
-                    className="rounded-[20px] border border-solid border-[#D6D1C7] bg-white p-6 flex flex-col justify-between transition-colors hover:border-[#34483C]"
+                    className="rounded-[20px] border border-[#DDD8CE] bg-white p-6 flex flex-col justify-between transition-colors hover:border-[#C24600]/65"
                   >
-                    <div>
-                      <div className="rounded-[14px] py-5 px-3 flex items-center justify-center mb-5 bg-[#F6F5F0]">
+                    <div className="space-y-4">
+                      <Link
+                        href={ROUTES.gratitud.coffeePdp(coffee.id)}
+                        className="block rounded-[14px] py-5 px-3 bg-[#F8F7F2] flex items-center justify-center group"
+                      >
                         <StudioBagMockup
                           labelConfig={activeDraft}
                           finish={finish}
                           size="md"
                           priority={idx < 3}
+                          className="transition-transform duration-200 group-hover:-translate-y-1"
                         />
+                      </Link>
+
+                      <div className="space-y-1.5">
+                        <p className="text-[11px] font-semibold uppercase tracking-[0.05em] text-[#C24600]">
+                          {coffee.edition || 'Selección de especialidad'} · {coffee.presentation}
+                        </p>
+                        <div className="flex items-baseline justify-between gap-2">
+                          <h2 className="editorial-subheading text-2xl text-[#20201D]">
+                            <Link
+                              href={ROUTES.gratitud.coffeePdp(coffee.id)}
+                              className="hover:text-[#C24600] transition-colors"
+                            >
+                              {coffee.commercialName}
+                            </Link>
+                          </h2>
+                          <Link
+                            href={ROUTES.gratitud.coffeePdp(coffee.id)}
+                            className="inline-flex items-center gap-1 text-xs font-semibold text-[#0D3A52] hover:text-[#C24600] whitespace-nowrap"
+                          >
+                            Ver ficha
+                            <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.6} aria-hidden="true" />
+                          </Link>
+                        </div>
+                        <p className="text-xs font-semibold text-[#20201D]">{coffee.variety}</p>
+                        <p className="text-xs text-[#56554E]">{coffee.process}</p>
                       </div>
 
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="oryzo-label text-[11px] text-[#C24600]">
-                          {coffee.edition || 'Selección de especialidad'}
-                        </span>
-                        <span className="font-data oryzo-label text-xs text-[#222220]">
-                          {coffee.presentation}
-                        </span>
-                      </div>
-
-                      <h2 className="oryzo-heading-sm text-2xl text-[#222220] mt-2">
-                        {coffee.commercialName}
-                      </h2>
-
-                      <dl className="mt-4 pt-4 border-t border-solid border-[#D6D1C7] space-y-2 text-xs">
-                        <div className="flex justify-between gap-3">
-                          <dt className="oryzo-label text-[11px] text-[#5A5A56]">Variedad</dt>
-                          <dd className="oryzo-label text-[11px] text-[#222220] text-right">
-                            {coffee.variety}
-                          </dd>
-                        </div>
-                        <div className="flex justify-between gap-3">
-                          <dt className="oryzo-label text-[11px] text-[#5A5A56]">Proceso</dt>
-                          <dd className="oryzo-body text-xs text-[#222220]/90 text-right">
-                            {coffee.process}
-                          </dd>
-                        </div>
-                        {coffee.region && (
-                          <div className="flex justify-between gap-3">
-                            <dt className="oryzo-label text-[11px] text-[#5A5A56]">Región</dt>
-                            <dd className="oryzo-body text-xs text-[#222220]/90 text-right">
-                              {[coffee.region, coffee.country].filter(Boolean).join(', ')}
-                            </dd>
-                          </div>
-                        )}
-                      </dl>
-
-                      <p className="mt-4 pt-4 border-t border-solid border-[#D6D1C7] oryzo-body text-xs sm:text-sm text-[#5A5A56]">
-                        <span className="oryzo-label text-[10px] text-[#222220] mr-2">Notas:</span>
+                      <p className="text-xs sm:text-sm text-[#56554E] pt-3 border-t border-[#DDD8CE]">
+                        <span className="font-semibold text-[#20201D] mr-1.5">Notas en taza:</span>
                         {coffee.tastingNotes}
                       </p>
 
+                      {coffee.region && (
+                        <p className="text-xs text-[#56554E]">
+                          Origen: {[coffee.region, coffee.country].filter(Boolean).join(', ')}
+                        </p>
+                      )}
+
                       {coffee.duplicateReviewGroup && (
-                        <div className="mt-4 p-3 rounded-[20px] bg-[#FAF7F2] border border-solid border-[#C24600]/40 text-xs flex items-start gap-2">
+                        <div className="p-3 rounded-[12px] bg-[#FFF7F1] border border-[#C24600]/30 text-xs flex items-start gap-2">
                           <AlertCircle
                             className="w-4 h-4 text-[#C24600] shrink-0 mt-0.5"
                             strokeWidth={1.5}
                             aria-hidden="true"
                           />
-                          <span className="oryzo-body text-xs text-[#5A5A56]">
-                            Referencia en revisión editorial (posible diseño alterno con otra etiqueta
-                            Decaf).
+                          <span className="text-xs text-[#56554E]">
+                            Referencia en revisión editorial (posible diseño alterno con otra etiqueta Decaf).
                           </span>
                         </div>
                       )}
                     </div>
 
-                    <div className="mt-6 pt-4 border-t border-solid border-[#D6D1C7] flex items-center justify-between gap-3">
-                      <span className="oryzo-legal text-[10px] text-[#5A5A56]">
-                        {coffee.priceLabel}
-                      </span>
-                      <a
-                        href={buildWhatsAppUrl(
-                          `Hola Gratitud Coffee, quiero consultar disponibilidad y precio de ${coffee.commercialName} (${coffee.variety}, ${coffee.presentation}).`
-                        )}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="oryzo-pill-cta inline-flex items-center gap-1.5 px-4 py-2 text-xs whitespace-nowrap"
-                      >
-                        <MessageCircle className="w-3.5 h-3.5" strokeWidth={1.5} aria-hidden="true" />
-                        Consultar
-                      </a>
+                    <div className="mt-5">
+                      <CoffeeOrderConfigurator coffee={coffee} variant="compact" />
                     </div>
                   </article>
                 );
@@ -246,38 +239,38 @@ export function CoffeeCatalogView() {
             </div>
           )}
 
-          {/* Solicitudes internacionales e institucionales */}
-          <div className="mt-14 rounded-[20px] border border-solid border-[#D6D1C7] bg-white p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
-            <div className="flex flex-col sm:flex-row sm:items-center gap-5 max-w-2xl">
-              <HolisticPlate className="p-3.5 shrink-0 self-start">
-                <OriginMountainSunArt className="w-20 h-20" />
-              </HolisticPlate>
-              <div className="space-y-2.5">
-                <div className="inline-flex items-center gap-2 oryzo-label text-xs text-[#C24600]">
-                  <Globe className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
-                  Venta institucional y solicitudes internacionales
-                </div>
-                <h2 className="oryzo-heading-sm text-2xl text-[#222220]">
-                  Cotizaciones a medida para empresas y consultas del exterior
-                </h2>
-                <p className="oryzo-body text-sm sm:text-base text-[#5A5A56]">
-                  Las solicitudes internacionales se gestionan exclusivamente como solicitud de
-                  cotización; no implican exportación ni envío internacional garantizado desde este sitio.
+          {/* Bloque institucional / internacional */}
+          <div className="mt-16">
+            <CelestialDivider symbol="orbit" />
+            <div className="mt-10 rounded-[20px] border border-[#DDD8CE] bg-white p-6 sm:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+              <div className="space-y-2.5 max-w-2xl">
+                <SectionKicker>Oficinas, regalos corporativos y consultas del exterior</SectionKicker>
+                <EditorialHeadline
+                  size="card"
+                  before="Cotizaciones a medida y"
+                  accent="lotes institucionales"
+                  accentStyle="italic"
+                  accentColorClass="text-[#0D3A52]"
+                />
+                <p className="editorial-body text-sm sm:text-base text-[#56554E]">
+                  Coordinamos bolsas en grano o molido por volumen para equipos y eventos. Las
+                  consultas internacionales se atienden exclusivamente bajo cotización directa con Felipe.
                 </p>
               </div>
+              <a
+                href={buildWhatsAppUrl(
+                  'Hola Felipe, deseo solicitar una cotización para pedido institucional o consulta internacional de Gratitud Coffee.'
+                )}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="oryzo-pill-cta inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm whitespace-nowrap shrink-0"
+              >
+                <Globe className="w-4 h-4" strokeWidth={1.6} aria-hidden="true" />
+                Solicitar cotización
+              </a>
             </div>
-            <a
-              href={buildWhatsAppUrl(
-                'Hola Gratitud Coffee, deseo solicitar una cotización para pedido institucional o consulta internacional.'
-              )}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="oryzo-pill-cta inline-flex items-center justify-center px-6 py-3.5 text-xs whitespace-nowrap shrink-0"
-            >
-              Solicitar cotización
-            </a>
           </div>
-        </section>
+        </EditorialSection>
       </main>
     </GsapScrollScope>
   );

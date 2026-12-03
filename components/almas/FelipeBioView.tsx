@@ -5,68 +5,63 @@ import { ArrowRight, BookOpen, MessageCircle } from 'lucide-react';
 import { ASSETS, ROUTES, buildWhatsAppUrl } from '@/lib/links';
 import { FELIPE_PROFILE } from '@/lib/data/brands';
 import { GsapScrollScope } from '@/components/shared/GsapParallaxLayer';
-import { LunarCycleMotif } from './SacredGeometry';
 import {
-  AlmasServiceIllustration,
-  HolisticPlate,
-  PhilosophySymbolArt,
-} from '@/components/shared/HolisticLineArt';
+  CelestialDivider,
+  EditorialHeadline,
+  EditorialSection,
+  SectionKicker,
+} from '@/components/shared/EditorialSystem';
 
 export function FelipeBioView() {
   return (
     <GsapScrollScope>
-      <main className="flex-1 bg-[#FAF7F2] text-[#29251F]">
-        <section className="relative bg-white border-b border-dashed border-[#D6D1C7]">
-          <div
-            aria-hidden="true"
-            className="hidden lg:flex items-center absolute right-3 top-1/2 -translate-y-1/2 z-10 select-none [writing-mode:vertical-rl]"
-          >
-            <span className="oryzo-label text-[10px] tracking-[0.2em] text-[#5A5A56] whitespace-nowrap">
-              TRAYECTORIA · FELIPE TRUJILLO
-            </span>
-          </div>
-
-          <div className="w-full px-5 sm:px-8 lg:px-14 py-12 lg:py-20 grid lg:grid-cols-12 gap-[18px] items-center">
+      <main className="flex-1 bg-[#FAF7F2] text-[#26221C]">
+        <EditorialSection tone="white" containerClassName="py-12 lg:py-20">
+          <div className="grid lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-7 space-y-6">
-              <LunarCycleMotif className="w-32 h-8 text-[#856632]" />
-              <p className="oryzo-label text-xs text-[#856632]">Trayectoria · Almas en Gratitud</p>
-              <h1 className="oryzo-display text-4xl sm:text-5xl lg:text-[3.6rem] text-[#29251F] text-balance">
-                {FELIPE_PROFILE.name}
-              </h1>
-              <p className="oryzo-label text-xs sm:text-sm text-[#5A5A56]">
+              <SectionKicker brand="almas">Trayectoria · Almas en Gratitud</SectionKicker>
+              <EditorialHeadline
+                as="h1"
+                size="hero"
+                before="Felipe"
+                accent="Trujillo"
+                accentStyle="italic"
+                accentColorClass="text-[#856632]"
+              />
+              <p className="text-xs sm:text-sm font-semibold text-[#56554E]">
                 {FELIPE_PROFILE.credential}
               </p>
-              <p className="oryzo-body-lead text-base sm:text-xl text-[#5A5A56] max-w-2xl">
+              <p className="editorial-lead text-base sm:text-xl text-[#56554E] max-w-2xl">
                 Su trabajo une el rigor del pensamiento filosófico y teológico con la escucha
                 simbólica y el acompañamiento espiritual. Como anfitrión de Almas en Gratitud,
                 propone conversaciones pausadas donde las preguntas vitales se abordan con respeto,
                 profundidad y sentido práctico.
               </p>
 
-              <div className="flex flex-wrap gap-[18px] pt-2">
+              <div className="flex flex-wrap gap-4 pt-2">
                 <a
                   href={buildWhatsAppUrl(
                     'Hola Felipe, quisiera consultar sobre una sesión de acompañamiento en Almas en Gratitud.'
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="almas-pill-cta inline-flex items-center gap-2 px-6 py-3.5 text-xs whitespace-nowrap"
+                  className="almas-pill-cta inline-flex items-center gap-2 px-6 py-3.5 text-sm whitespace-nowrap"
                 >
-                  <MessageCircle className="w-4 h-4 text-[#C6A56D]" strokeWidth={1.5} aria-hidden="true" />
+                  <MessageCircle className="w-4 h-4 text-[#C6A56D]" strokeWidth={1.6} aria-hidden="true" />
                   Consultar una sesión
                 </a>
                 <Link
                   href={ROUTES.almas.servicios}
-                  className="oryzo-ghost-btn inline-flex items-center gap-2 px-5 py-2.5 text-xs whitespace-nowrap"
+                  className="oryzo-ghost-btn inline-flex items-center gap-2 px-5 py-3.5 text-sm whitespace-nowrap"
                 >
                   Ver servicios
-                  <ArrowRight className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
+                  <ArrowRight className="w-4 h-4" strokeWidth={1.6} aria-hidden="true" />
                 </Link>
               </div>
             </div>
 
             <div className="lg:col-span-5">
-              <div className="relative aspect-[4/5] w-full max-w-sm mx-auto rounded-[12px] overflow-hidden bg-[#FAF7F2] border border-dashed border-[#D6D1C7]">
+              <div className="relative aspect-[4/5] w-full max-w-sm mx-auto rounded-[16px] overflow-hidden bg-[#FAF7F2] border border-[#DFD8CC]">
                 <div data-gsap-parallax="12" className="absolute inset-0 scale-110">
                   <Image
                     src={ASSETS.photos.felipePortrait}
@@ -81,50 +76,75 @@ export function FelipeBioView() {
               </div>
             </div>
           </div>
-        </section>
+        </EditorialSection>
 
-        <section className="w-full px-5 sm:px-8 lg:px-12 py-16">
-          <div className="grid md:grid-cols-2 gap-[18px] items-stretch">
+        <EditorialSection tone="ivory" borderBottom={false} containerClassName="py-16">
+          <div className="mb-10">
+            <CelestialDivider symbol="orbit" />
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-6 items-stretch">
             <div
               data-gsap-reveal
-              className="rounded-[12px] border border-dashed border-[#D6D1C7] bg-white p-6 sm:p-8 space-y-4"
+              className="rounded-[16px] border border-[#DFD8CC] bg-white overflow-hidden flex flex-col"
             >
-              <div className="flex items-center justify-between gap-4">
-                <HolisticPlate tone="ivory" className="p-2.5">
-                  <PhilosophySymbolArt className="w-16 h-16" />
-                </HolisticPlate>
-                <BookOpen className="w-5 h-5 text-[#FF6100]" strokeWidth={1.5} aria-hidden="true" />
+              <div className="relative h-48 w-full bg-[#FAF7F2] border-b border-[#856632]/20">
+                <Image
+                  src={ASSETS.editorial.almasConstelacionesAstrolabio}
+                  alt="Grabado de astrolabio y geometría sagrada sobre formación académica y simbólica"
+                  fill
+                  loading="eager"
+                  sizes="(max-width: 768px) 100vw, 480px"
+                  className="object-contain p-4 engraving-knockout"
+                  referrerPolicy="no-referrer"
+                />
               </div>
-              <h2 className="oryzo-heading-sm text-2xl text-[#29251F]">
-                Formación académica y diálogo simbólico
-              </h2>
-              <p className="oryzo-body text-sm sm:text-base text-[#5A5A56]">
-                {FELIPE_PROFILE.credential}. Desde esa formación interdisciplinaria aborda el tarot,
-                las constelaciones y las prácticas energéticas no como dogmas cerrados, sino como
-                lenguajes simbólicos para el discernimiento personal.
-              </p>
+              <div className="p-6 sm:p-8 space-y-4">
+                <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.06em] text-[#856632]">
+                  <BookOpen className="w-4 h-4 text-[#C24600]" strokeWidth={1.6} aria-hidden="true" />
+                  <span>Filosofía y lenguaje arquetípico</span>
+                </div>
+                <h2 className="editorial-subheading text-2xl text-[#26221C]">
+                  Formación académica y diálogo simbólico
+                </h2>
+                <p className="editorial-body text-sm sm:text-base text-[#56554E]">
+                  {FELIPE_PROFILE.credential}. Desde esa formación interdisciplinaria aborda el tarot,
+                  las constelaciones y las prácticas energéticas no como dogmas cerrados, sino como
+                  lenguajes simbólicos para el discernimiento personal.
+                </p>
+              </div>
             </div>
 
             <div
               data-gsap-reveal
               data-gsap-delay="0.08"
-              className="rounded-[12px] border border-dashed border-[#D6D1C7] bg-white p-6 sm:p-8 space-y-4"
+              className="rounded-[16px] border border-[#DFD8CC] bg-white overflow-hidden flex flex-col"
             >
-              <div className="flex items-center justify-between gap-4">
-                <HolisticPlate tone="ivory" className="p-2.5">
-                  <AlmasServiceIllustration motifId="lotus" className="w-16 h-16" />
-                </HolisticPlate>
-                <p className="oryzo-label text-xs text-[#C24600]">Marco ético y alcance</p>
+              <div className="relative h-48 w-full bg-[#FAF7F2] border-b border-[#856632]/20">
+                <Image
+                  src={ASSETS.editorial.almasSanacionLotusTarot}
+                  alt="Grabado de flor de loto y cartas simbólicas sobre acompañamiento contemplativo"
+                  fill
+                  loading="eager"
+                  sizes="(max-width: 768px) 100vw, 480px"
+                  className="object-contain p-4 engraving-knockout"
+                  referrerPolicy="no-referrer"
+                />
               </div>
-              <h2 className="oryzo-heading-sm text-2xl text-[#29251F]">
-                Acompañamiento contemplativo, no clínico
-              </h2>
-              <p className="oryzo-body text-sm sm:text-base text-[#5A5A56]">
-                {FELIPE_PROFILE.disclaimer}
-              </p>
+              <div className="p-6 sm:p-8 space-y-4">
+                <span className="text-xs font-semibold uppercase tracking-[0.06em] text-[#C24600] block">
+                  Marco ético y alcance
+                </span>
+                <h2 className="editorial-subheading text-2xl text-[#26221C]">
+                  Acompañamiento contemplativo, no clínico
+                </h2>
+                <p className="editorial-body text-sm sm:text-base text-[#56554E]">
+                  {FELIPE_PROFILE.disclaimer}
+                </p>
+              </div>
             </div>
           </div>
-        </section>
+        </EditorialSection>
       </main>
     </GsapScrollScope>
   );

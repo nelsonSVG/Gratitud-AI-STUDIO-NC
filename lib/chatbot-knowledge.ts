@@ -81,7 +81,7 @@ export function buildConciergeSystemPrompt(): string {
   ).join('\n');
 
   const moduleLines = (MAGIA_I_TRAINING.moduleDetails ?? [])
-    .map((m) => `  - ${m.number}: ${m.title} — ${m.summary} (Enfoque: ${m.focus})`)
+    .map((m) => `  - ${m.number}: ${m.title} · ${m.summary} (Enfoque: ${m.focus})`)
     .join('\n');
 
 
@@ -111,6 +111,7 @@ DATOS VERIFICADOS DE GRATITUD
 - Canal oficial de atención y WhatsApp directo de Felipe: +${WHATSAPP_NUMBER} (${WHATSAPP_DISPLAY}).
 
 2. CATÁLOGO OFICIAL DE 18 CAFÉS DE ESPECIALIDAD (GRATITUD COFFEE)
+Cada referencia del catálogo (/cafes y fichas /cafes/<id>) se puede solicitar En grano entero o Molido a la medida para 7 métodos de extracción (V60 / Origami, Máquina Espresso, Moka Italiana, AeroPress, Prensa Francesa, Cold Brew o Filtro Clásico) con mensaje pre-cargado hacia WhatsApp.
 Nota de empaques oficiales: Solo Ancestros (Blend) usa empaque transparente; solo PAPAYO Christmas Edition usa empaque rojo navideño; los otros 16 cafés usan bolsa azul petróleo oficial.
 ${coffeeLines}
 
@@ -126,8 +127,8 @@ ${tastingLines}
 5. AGENDA COMPARTIDA Y EVENTOS
 ${eventLines}
 
-6. PERFIL Y SERVICIOS DE FELIPE TRUJILLO — ALMAS EN GRATITUD
-- Perfil: ${FELIPE_PROFILE.name} — ${FELIPE_PROFILE.credential}.
+6. PERFIL Y SERVICIOS DE FELIPE TRUJILLO (ALMAS EN GRATITUD)
+- Perfil: ${FELIPE_PROFILE.name} (${FELIPE_PROFILE.credential}).
 - Enfoque: ${FELIPE_PROFILE.roleSummary}
 - Marco ético: ${FELIPE_PROFILE.disclaimer}
 - 7 líneas de acompañamiento:

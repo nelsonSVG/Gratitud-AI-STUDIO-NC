@@ -33,8 +33,9 @@ export function VisualArtwork({
         height={asset.height}
         sizes="(max-width: 700px) 90vw, 640px"
         priority={priority}
+        loading="eager"
         unoptimized
-        className="h-auto w-full object-contain"
+        className="h-auto w-full object-contain engraving-knockout"
       />
     </div>
   );

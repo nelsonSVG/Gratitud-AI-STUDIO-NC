@@ -19,8 +19,8 @@ export function AlmasHeader() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-30 bg-[#FAF7F2]/92 backdrop-blur-md border-b border-[#DED4C5] no-print">
-      <div className="w-full px-5 sm:px-8 lg:px-12 h-14 sm:h-16 flex items-center justify-between gap-6">
+    <header className="sticky top-0 z-30 bg-[#FAF7F2]/94 backdrop-blur-md border-b border-[#DFD8CC] no-print">
+      <div className="mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-12 h-16 flex items-center justify-between gap-8">
         <Link
           href={ROUTES.almas.home}
           className="inline-flex items-center shrink-0"
@@ -41,10 +41,10 @@ export function AlmasHeader() {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`text-xs font-medium uppercase whitespace-nowrap shrink-0 transition-colors duration-150 py-1 border-b ${
+                className={`text-sm font-medium whitespace-nowrap shrink-0 transition-colors duration-150 py-1 border-b ${
                   active
-                    ? 'text-[#29251F] border-[#856632]'
-                    : 'text-[#5A5A56] border-transparent hover:text-[#29251F] hover:border-[#D6D1C7]'
+                    ? 'text-[#26221C] border-[#856632]'
+                    : 'text-[#5E574D] border-transparent hover:text-[#26221C] hover:border-[#DFD8CC]'
                 }`}
               >
                 {item.label}
@@ -53,7 +53,7 @@ export function AlmasHeader() {
           })}
         </nav>
 
-        <div className="flex items-center gap-3 shrink-0">
+        <div className="flex items-center gap-2.5 shrink-0">
           <a
             href={buildWhatsAppUrl('Hola Felipe, quisiera consultar sobre una sesión en Almas en Gratitud.')}
             target="_blank"
@@ -66,14 +66,14 @@ export function AlmasHeader() {
             href={ROUTES.admin.home}
             aria-label="Acceso equipo"
             title="Acceso equipo"
-            className="hidden sm:inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#D6D1C7] text-[#5A5A56] opacity-60 transition hover:border-[#BDB6A9] hover:text-[#29251F] hover:opacity-100"
+            className="hidden sm:inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#DFD8CC] text-[#5E574D] opacity-55 transition hover:border-[#26221C] hover:text-[#26221C] hover:opacity-100"
           >
-            <Lock className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" />
+            <Lock className="h-3.5 w-3.5" strokeWidth={1.8} aria-hidden="true" />
           </Link>
           <button
             type="button"
             onClick={() => setMobileOpen((v) => !v)}
-            className="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-[12px] border border-[#D6D1C7] text-[#29251F] hover:bg-white transition-colors"
+            className="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-[#DFD8CC] bg-white text-[#26221C] transition-colors"
             aria-label={mobileOpen ? 'Cerrar menú' : 'Abrir menú'}
             aria-expanded={mobileOpen}
           >
@@ -89,13 +89,13 @@ export function AlmasHeader() {
       {mobileOpen && (
         <nav
           aria-label="Menú móvil Almas en Gratitud"
-          className="md:hidden border-t border-[#E4E0D8] bg-[#FAF7F2] px-5 py-4 space-y-1.5"
+          className="md:hidden border-t border-[#DFD8CC] bg-[#FAF7F2] px-5 py-4 space-y-1.5"
         >
           <Link
             href={ROUTES.almas.home}
             onClick={() => setMobileOpen(false)}
-            className={`block px-4 py-2.5 rounded-[12px] text-xs font-medium uppercase ${
-              pathname === ROUTES.almas.home ? 'bg-white text-[#29251F]' : 'text-[#5A5A56] hover:text-[#29251F]'
+            className={`block px-4 py-2.5 rounded-[12px] text-sm font-medium ${
+              pathname === ROUTES.almas.home ? 'bg-white text-[#26221C]' : 'text-[#5E574D]'
             }`}
           >
             Inicio
@@ -107,8 +107,8 @@ export function AlmasHeader() {
                 key={item.href}
                 href={item.href}
                 onClick={() => setMobileOpen(false)}
-                className={`block px-4 py-2.5 rounded-[12px] text-xs font-medium uppercase ${
-                  active ? 'bg-white text-[#29251F]' : 'text-[#5A5A56] hover:text-[#29251F]'
+                className={`block px-4 py-2.5 rounded-[12px] text-sm font-medium ${
+                  active ? 'bg-white text-[#26221C]' : 'text-[#5E574D]'
                 }`}
               >
                 {item.label}
@@ -123,6 +123,14 @@ export function AlmasHeader() {
           >
             Consultar sesión
           </a>
+          <Link
+            href={ROUTES.admin.home}
+            onClick={() => setMobileOpen(false)}
+            className="mt-1 inline-flex items-center gap-2 px-4 py-2.5 text-xs font-medium text-[#5E574D]"
+          >
+            <Lock className="h-3.5 w-3.5" strokeWidth={1.8} aria-hidden="true" />
+            Acceso equipo
+          </Link>
         </nav>
       )}
     </header>

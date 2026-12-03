@@ -4,12 +4,13 @@ import { existsSync, readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { join } from 'node:path';
 
-test('The visual manifest distinguishes extracted references from pending artwork', async () => {
+test('The visual manifest tracks generated editorial engravings and photo classification', async () => {
   assert.ok(existsSync('lib/visual-assets.ts'), 'A typed visual asset manifest is required');
   const { VISUAL_ARTWORK, VISUAL_PHOTOS } = await import('./visual-assets');
-  assert.equal(VISUAL_ARTWORK.solarCoffee.status, 'extracted-reference');
-  assert.equal(VISUAL_ARTWORK.lunarMountains.status, 'extracted-reference');
-  assert.equal(VISUAL_ARTWORK.podcast.status, 'pending');
+  assert.equal(VISUAL_ARTWORK.solarCoffee.status, 'generated-editorial');
+  assert.equal(VISUAL_ARTWORK.lunarMountains.status, 'generated-editorial');
+  assert.equal(VISUAL_ARTWORK.almasSanacion.status, 'generated-editorial');
+  assert.equal(VISUAL_ARTWORK.podcast.status, 'generated-editorial');
   for (const art of Object.values(VISUAL_ARTWORK)) {
     assert.ok(art.prompt.endsWith('.md'));
     if (art.src) assert.ok(existsSync(join('public', art.src)));

@@ -11,6 +11,7 @@ export const ROUTES = {
   gratitud: {
     home: '/',
     cafes: '/cafes',
+    coffeePdp: (slug: string) => `/cafes/${slug}`,
     catas: '/catas',
     espacio: '/espacio',
     agenda: '/agenda',
@@ -76,6 +77,20 @@ export const ASSETS = {
     azul: '/assets/aistudio/gratitud_azul_32f18d1f.png',
     transparente: '/assets/aistudio/gratitud_transparente_257da25d.png',
     navidad: '/assets/aistudio/gratitud_rojo_512a6761.png',
+  },
+  editorial: {
+    heroSolarCoffeePhi: '/assets/visual/generated/hero_solar_coffee_phi.jpg',
+    footerLunarMountains: '/assets/visual/generated/footer_lunar_mountains_art.jpg',
+    catasBotanicalBranch: '/assets/visual/generated/catas_botanical_coffee_branch.jpg',
+    almasSanacionLotusTarot: '/assets/visual/generated/almas_sanacion_lotus_tarot.jpg',
+    almasConstelacionesAstrolabio: '/assets/visual/generated/almas_constelaciones_astrolabio.jpg',
+    almasSomaticaCuenco: '/assets/visual/generated/almas_somatica_energia_cuenco.jpg',
+    lineartMeditationLarge: '/assets/visual/generated/lineart_meditation_large.jpg',
+    lineartAgendaTarot: '/assets/visual/generated/lineart_agenda_tarot.jpg',
+    lineartPodcastSoul: '/assets/visual/generated/lineart_podcast_soul.jpg',
+    lineartAlchemyMagia: '/assets/visual/generated/lineart_alchemy_magia.jpg',
+    photoCatasPour: '/assets/visual/generated/pro_photo_catas_pour.jpg',
+    photoMeditationKit: '/assets/visual/generated/pro_photo_meditation_kit.jpg',
   },
   generated: {
     gratitudHeroPour: '/assets/generated/gratitud_hero_pour.jpg',

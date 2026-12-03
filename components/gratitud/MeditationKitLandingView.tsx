@@ -1,196 +1,281 @@
-import React from 'react';
+'use client';
+
+import React, { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, Check, HelpCircle, MessageCircle, QrCode } from 'lucide-react';
+import { ArrowRight, Check, HelpCircle, MessageCircle, QrCode, ShoppingBag } from 'lucide-react';
 import { MEDITATION_KIT } from '@/lib/data/shared';
 import { ASSETS, ROUTES, buildWhatsAppUrl } from '@/lib/links';
+import { useCatalogStore } from '@/lib/catalog-store';
 import { GsapScrollScope } from '@/components/shared/GsapParallaxLayer';
-import { RadiantSunMotif } from '@/components/almas/SacredGeometry';
 import {
-  HolisticPlate,
-  MeditationKitAltarArt,
-  RitualStepIllustration,
-} from '@/components/shared/HolisticLineArt';
+  CelestialDivider,
+  EditorialHeadline,
+  EditorialSection,
+  SectionKicker,
+} from '@/components/shared/EditorialSystem';
 
 export function MeditationKitLandingView() {
+  const { addToOrderBag, setIsBagOpen } = useCatalogStore();
+  const [added, setAdded] = useState(false);
+
+  const handleAddKit = () => {
+    addToOrderBag({
+      productType: 'meditation-kit',
+      productId: MEDITATION_KIT.id,
+      title: MEDITATION_KIT.name,
+      subtitle: 'Edición ritual de 7 elementos',
+      presentation: 'Caja ritual',
+      quantity: 1,
+    });
+    setAdded(true);
+    setIsBagOpen(true);
+    setTimeout(() => setAdded(false), 2200);
+  };
+
   return (
     <GsapScrollScope>
-      <main className="flex-1 bg-[#F6F5F0] text-[#222220]">
-        {/* HERO LUMINOSO EDITORIAL DEDICADO */}
-        <section className="relative bg-white border-b border-solid border-[#D6D1C7]">
-          <div
-            aria-hidden="true"
-            className="hidden lg:flex items-center absolute right-3 top-1/2 -translate-y-1/2 z-10 select-none [writing-mode:vertical-rl]"
-          >
-            <span className="oryzo-label text-[10px] tracking-[0.2em] text-[#5A5A56] whitespace-nowrap">
-              MEDITATION KIT · EDICIÓN RITUAL
-            </span>
-          </div>
-
-          <div className="w-full px-5 sm:px-8 lg:px-14 py-14 lg:py-20 grid lg:grid-cols-12 gap-[18px] items-center">
-            <div className="lg:col-span-4 space-y-5">
-              <HolisticPlate className="inline-flex px-5 py-4" label="RITUAL DE PRESENCIA">
-                <MeditationKitAltarArt className="w-28 h-24" />
-              </HolisticPlate>
-              <div className="flex items-center gap-2.5">
-                <RadiantSunMotif className="w-5 h-5 text-[#FF6100]" />
-                <p className="oryzo-label text-xs text-[#C24600]">
-                  Gratitud Coffee · Edición ritual
-                </p>
-              </div>
-              <h1 className="oryzo-display text-4xl sm:text-5xl lg:text-[3.4rem] text-[#222220] text-balance">
-                {MEDITATION_KIT.name}
-              </h1>
-              <p className="oryzo-legal text-[10px] text-[#5A5A56]">
+      <main className="flex-1 bg-[#F8F7F2] text-[#20201D]">
+        {/* HERO EDITORIAL DEDICADO — GRABADO GRANDE DE MEDITACIÓN + FOTO PRO */}
+        <EditorialSection tone="paper" containerClassName="py-12 lg:py-20">
+          <div className="grid lg:grid-cols-12 gap-10 items-center">
+            <div className="lg:col-span-5 space-y-6">
+              <SectionKicker>Gratitud Coffee · Edición ritual</SectionKicker>
+              <EditorialHeadline
+                as="h1"
+                size="hero"
+                before="Meditation Kit:"
+                accent="despierta en presencia"
+                accentStyle="italic"
+                accentColorClass="text-[#C24600]"
+              />
+              <p className="editorial-lead text-base sm:text-xl text-[#56554E]">
+                {MEDITATION_KIT.subtitle} Una caja pensada para convertir la preparación diaria de
+                tu taza en un espacio sereno de atención plena.
+              </p>
+              <p className="text-xs font-medium text-[#56554E]">
                 {MEDITATION_KIT.commercialStatus} · {MEDITATION_KIT.priceStatus}
               </p>
+
+              <div className="flex flex-wrap items-center gap-3.5 pt-1">
+                <a
+                  href={buildWhatsAppUrl(MEDITATION_KIT.whatsappContext)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="oryzo-pill-cta inline-flex items-center gap-2 px-6 py-3.5 text-sm whitespace-nowrap"
+                >
+                  <MessageCircle className="w-4 h-4" strokeWidth={1.6} aria-hidden="true" />
+                  {MEDITATION_KIT.ctaLabel}
+                </a>
+                <button
+                  type="button"
+                  onClick={handleAddKit}
+                  className="oryzo-ghost-btn inline-flex items-center gap-2 px-5 py-3.5 text-sm whitespace-nowrap"
+                >
+                  {added ? (
+                    <>
+                      <Check className="w-4 h-4 text-[#0D3A52]" strokeWidth={2} aria-hidden="true" />
+                      En tu pedido
+                    </>
+                  ) : (
+                    <>
+                      <ShoppingBag className="w-4 h-4" strokeWidth={1.6} aria-hidden="true" />
+                      Agregar al pedido
+                    </>
+                  )}
+                </button>
+              </div>
+
+              <div>
+                <Link
+                  href={ROUTES.gratitud.meditationKitProduct}
+                  className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#0D3A52] border-b border-[#0D3A52]/45 pb-1 hover:text-[#C24600] hover:border-[#C24600] transition-colors"
+                >
+                  Ver ficha de producto
+                  <ArrowRight className="w-4 h-4" strokeWidth={1.6} aria-hidden="true" />
+                </Link>
+              </div>
             </div>
 
-            <div className="lg:col-span-4">
-              <div className="relative aspect-[4/3] w-full rounded-[20px] overflow-hidden border border-solid border-[#D6D1C7] bg-[#ECEAE2]">
-                <div data-gsap-parallax="12" className="absolute inset-0 scale-110">
+            <div className="lg:col-span-7 grid sm:grid-cols-12 gap-6 items-center">
+              <div className="sm:col-span-6">
+                <div className="relative aspect-[4/3] w-full rounded-[16px] overflow-hidden border border-[#DDD8CE] bg-[#EFECE3]">
+                  <div data-gsap-parallax="12" className="absolute inset-0 scale-110">
+                    <Image
+                      src={ASSETS.editorial.photoMeditationKit}
+                      alt="Taza de cerámica artesanal, granos de café, salvia blanca, palo santo, cuarzo y libreta bajo luz natural"
+                      fill
+                      priority
+                      sizes="(max-width: 1024px) 100vw, 480px"
+                      className="object-cover"
+                      referrerPolicy="no-referrer"
+                    />
+                  </div>
+                </div>
+              </div>
+              <div className="sm:col-span-6 flex justify-center">
+                <div className="relative w-72 sm:w-full max-w-[320px] aspect-square">
                   <Image
-                    src={ASSETS.generated.gratitudMeditationKit}
-                    alt="Bodegón completo del Meditation Kit de Gratitud Coffee"
+                    src={ASSETS.editorial.lineartMeditationLarge}
+                    alt="Ilustración line art de meditación con rayos solares, luna creciente y hojas de cafeto"
                     fill
-                    priority
-                    sizes="(max-width: 1024px) 100vw, 480px"
-                    className="object-cover"
+                    loading="eager"
+                    sizes="320px"
+                    className="object-contain engraving-knockout"
                     referrerPolicy="no-referrer"
                   />
                 </div>
               </div>
             </div>
-
-            <div className="lg:col-span-4 space-y-6">
-              <p className="oryzo-body-lead text-lg sm:text-[21px] text-[#5A5A56]">
-                {MEDITATION_KIT.subtitle} Una caja pensada para convertir la preparación diaria de
-                tu taza en un espacio sereno de atención plena.
-              </p>
-              <div className="flex flex-wrap items-center gap-[18px]">
-                <a
-                  href={buildWhatsAppUrl(MEDITATION_KIT.whatsappContext)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="oryzo-pill-cta inline-flex items-center gap-2 px-6 py-3 text-xs whitespace-nowrap"
-                >
-                  <MessageCircle className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
-                  {MEDITATION_KIT.ctaLabel}
-                </a>
-                <Link
-                  href={ROUTES.gratitud.meditationKitProduct}
-                  className="oryzo-label inline-flex items-center gap-1.5 text-xs text-[#C24600] border-b border-[#FF6100]/60 pb-1 hover:text-[#222220] hover:border-[#222220] transition-colors"
-                >
-                  Ver ficha de producto
-                  <ArrowRight className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
-                </Link>
-              </div>
-            </div>
           </div>
-        </section>
+        </EditorialSection>
 
         {/* 01. CONTENIDO DEL KIT */}
-        <section className="w-full px-5 sm:px-8 lg:px-12 py-16 border-b border-solid border-[#D6D1C7] bg-[#F6F5F0]">
-          <div data-gsap-reveal className="grid lg:grid-cols-12 gap-[18px] items-start">
+        <EditorialSection tone="white" containerClassName="py-16 lg:py-20">
+          <div data-gsap-reveal className="grid lg:grid-cols-12 gap-10 items-start">
             <div className="lg:col-span-5 space-y-3">
-              <p className="oryzo-label text-xs text-[#C24600]">01. Qué incluye</p>
-              <h2 className="oryzo-heading text-3xl sm:text-[2.35rem] text-[#222220] text-balance">
-                Siete elementos para acompañar el ritual
-              </h2>
-              <p className="oryzo-body text-sm sm:text-base text-[#5A5A56]">
-                Composición del kit de Gratitud Coffee. Escríbenos para confirmar disponibilidad,
-                precio y versión comercial vigente.
+              <SectionKicker>01. Qué incluye</SectionKicker>
+              <EditorialHeadline
+                size="section"
+                before="Siete elementos para"
+                accent="acompañar el ritual"
+                accentStyle="italic"
+                accentColorClass="text-[#0D3A52]"
+              />
+              <p className="editorial-body text-sm sm:text-base text-[#56554E]">
+                Composición documentada del kit de Gratitud Coffee. Escríbenos para confirmar
+                disponibilidad, precio y versión comercial vigente.
               </p>
             </div>
-            <div className="lg:col-span-7 grid sm:grid-cols-2 gap-[18px]">
+            <div className="lg:col-span-7 grid sm:grid-cols-2 gap-4">
               {MEDITATION_KIT.contents.map((item) => (
                 <div
                   key={item}
-                  className="p-5 rounded-[20px] bg-white border border-solid border-[#D6D1C7] flex items-start gap-3"
+                  className="p-5 rounded-[14px] bg-[#F8F7F2] border border-[#DDD8CE] flex items-start gap-3"
                 >
-                  <Check className="w-4 h-4 text-[#C24600] shrink-0 mt-0.5" strokeWidth={1.5} aria-hidden="true" />
-                  <span className="oryzo-label text-xs text-[#222220]">{item}</span>
+                  <Check className="w-4 h-4 text-[#C24600] shrink-0 mt-0.5" strokeWidth={1.8} aria-hidden="true" />
+                  <span className="text-sm font-semibold text-[#20201D]">{item}</span>
                 </div>
               ))}
             </div>
           </div>
-        </section>
+        </EditorialSection>
 
         {/* 02. FORMA DE USO */}
-        <section className="w-full px-5 sm:px-8 lg:px-12 py-16 border-b border-solid border-[#D6D1C7] bg-white">
+        <EditorialSection tone="paper" containerClassName="py-16 lg:py-20">
           <div data-gsap-reveal className="max-w-2xl mb-10 space-y-2">
-            <p className="oryzo-label text-xs text-[#C24600]">02. Forma de uso sugerida</p>
-            <h2 className="oryzo-heading text-3xl sm:text-[2.35rem] text-[#222220] text-balance">
-              Tres momentos simples antes y durante tu taza
-            </h2>
+            <SectionKicker>02. Forma de uso sugerida</SectionKicker>
+            <EditorialHeadline
+              size="section"
+              before="Tres momentos simples"
+              accent="antes y durante tu taza"
+              accentStyle="italic"
+              accentColorClass="text-[#C24600]"
+            />
           </div>
 
-          <div className="grid md:grid-cols-3 gap-[18px]">
-            {MEDITATION_KIT.usageSteps.map((step, idx) => (
-              <article
-                key={step.title}
-                data-gsap-reveal
-                className="rounded-[20px] bg-[#F6F5F0] border border-solid border-[#D6D1C7] p-6 space-y-4"
-              >
-                <div className="inline-flex rounded-[20px] bg-white border border-solid border-[#FF6100]/35 p-2.5">
-                  <RitualStepIllustration stepIndex={idx} className="w-16 h-16" />
-                </div>
-                <h3 className="oryzo-heading-sm text-xl text-[#222220]">{step.title}</h3>
-                <p className="oryzo-body text-sm text-[#5A5A56]">{step.detail}</p>
-              </article>
-            ))}
+          <div className="grid md:grid-cols-3 gap-6">
+            {MEDITATION_KIT.usageSteps.map((step, idx) => {
+              const stepArtwork = [
+                ASSETS.editorial.almasSomaticaCuenco,
+                ASSETS.editorial.catasBotanicalBranch,
+                ASSETS.editorial.lineartPodcastSoul,
+              ][idx] ?? ASSETS.editorial.lineartMeditationLarge;
+
+              return (
+                <article
+                  key={step.title}
+                  data-gsap-reveal
+                  className="rounded-[16px] bg-white border border-[#DDD8CE] overflow-hidden flex flex-col"
+                >
+                  <div className="relative h-48 w-full bg-[#FAF7F2] flex items-center justify-center p-4 border-b border-[#DDD8CE]">
+                    <Image
+                      src={stepArtwork}
+                      alt={step.title}
+                      fill
+                      loading="eager"
+                      sizes="360px"
+                      className="object-contain p-3 engraving-knockout"
+                      referrerPolicy="no-referrer"
+                    />
+                  </div>
+                  <div className="p-6 space-y-3">
+                    <h3 className="editorial-subheading text-xl text-[#20201D]">{step.title}</h3>
+                    <p className="editorial-body text-sm text-[#56554E]">{step.detail}</p>
+                  </div>
+                </article>
+              );
+            })}
           </div>
 
-          <div className="mt-[18px] p-6 rounded-[20px] bg-[#FAF7F2] border border-solid border-[#D6D1C7] flex items-center gap-4">
-            <QrCode className="w-6 h-6 text-[#C24600] shrink-0" strokeWidth={1.5} aria-hidden="true" />
-            <p className="oryzo-body text-sm text-[#5A5A56]">
+          <div className="mt-6 p-6 rounded-[16px] bg-white border border-[#DDD8CE] flex items-center gap-4">
+            <QrCode className="w-6 h-6 text-[#C24600] shrink-0" strokeWidth={1.6} aria-hidden="true" />
+            <p className="editorial-body text-sm text-[#56554E]">
               La guía impresa incluye acceso a audio mediante código QR para acompañar la respiración
               y la escucha mientras disfrutas tu preparación.
             </p>
           </div>
-        </section>
+        </EditorialSection>
 
         {/* 03. PREGUNTAS FRECUENTES Y CONSULTA */}
-        <section className="w-full px-5 sm:px-8 lg:px-12 py-16 bg-[#F6F5F0]">
-          <div className="grid lg:grid-cols-12 gap-[18px] items-start">
+        <EditorialSection tone="white" borderBottom={false} containerClassName="py-16 lg:py-20">
+          <div className="mb-10">
+            <CelestialDivider symbol="sun-moon" />
+          </div>
+
+          <div className="grid lg:grid-cols-12 gap-8 items-start">
             <div className="lg:col-span-7 space-y-5">
-              <p className="oryzo-label text-xs text-[#C24600]">03. Preguntas frecuentes</p>
-              <h2 className="oryzo-heading-sm text-2xl sm:text-3xl text-[#222220]">
-                Información pendiente y alcance actual
-              </h2>
-              <div className="divide-y divide-solid divide-[#D6D1C7] border-t border-b border-solid border-[#D6D1C7] bg-white rounded-[20px] px-6">
+              <SectionKicker>03. Preguntas frecuentes</SectionKicker>
+              <EditorialHeadline
+                size="section"
+                before="Información actual"
+                accent="y alcance del lanzamiento"
+                accentStyle="italic"
+                accentColorClass="text-[#0D3A52]"
+              />
+              <div className="divide-y divide-[#DDD8CE] border border-[#DDD8CE] bg-[#F8F7F2] rounded-[16px] px-6">
                 {MEDITATION_KIT.faqs.map((faq) => (
                   <div key={faq.question} className="py-5 space-y-2">
-                    <h3 className="oryzo-label text-xs text-[#222220] flex items-center gap-2">
-                      <HelpCircle className="w-4 h-4 text-[#C24600] shrink-0" strokeWidth={1.5} aria-hidden="true" />
+                    <h3 className="text-sm font-semibold text-[#20201D] flex items-center gap-2">
+                      <HelpCircle className="w-4 h-4 text-[#C24600] shrink-0" strokeWidth={1.6} aria-hidden="true" />
                       {faq.question}
                     </h3>
-                    <p className="oryzo-body text-sm text-[#5A5A56] pl-6">{faq.answer}</p>
+                    <p className="editorial-body text-sm text-[#56554E] pl-6">{faq.answer}</p>
                   </div>
                 ))}
               </div>
             </div>
 
-            <div className="lg:col-span-5 rounded-[20px] border border-solid border-[#D6D1C7] bg-white p-6 sm:p-8 space-y-5">
-              <h2 className="oryzo-heading-sm text-2xl text-[#222220]">
+            <div className="lg:col-span-5 rounded-[16px] border border-[#DDD8CE] bg-[#F8F7F2] p-6 sm:p-8 space-y-5">
+              <h2 className="editorial-subheading text-2xl text-[#20201D]">
                 ¿Quieres consultar sobre el Meditation Kit?
               </h2>
-              <p className="oryzo-body text-sm sm:text-base text-[#5A5A56]">
+              <p className="editorial-body text-sm sm:text-base text-[#56554E]">
                 Escríbenos directamente para conocer fechas de lanzamiento, disponibilidad por lote o
                 cotizaciones corporativas y de regalo.
               </p>
-              <a
-                href={buildWhatsAppUrl(MEDITATION_KIT.whatsappContext)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="oryzo-pill-cta inline-flex w-full items-center justify-center gap-2 px-6 py-3.5 text-xs"
-              >
-                <MessageCircle className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
-                {MEDITATION_KIT.ctaLabel}
-              </a>
+              <div className="space-y-3">
+                <a
+                  href={buildWhatsAppUrl(MEDITATION_KIT.whatsappContext)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="oryzo-pill-cta inline-flex w-full items-center justify-center gap-2 px-6 py-3.5 text-sm"
+                >
+                  <MessageCircle className="w-4 h-4" strokeWidth={1.6} aria-hidden="true" />
+                  {MEDITATION_KIT.ctaLabel}
+                </a>
+                <button
+                  type="button"
+                  onClick={handleAddKit}
+                  className="oryzo-ghost-btn inline-flex w-full items-center justify-center gap-2 px-6 py-3 text-sm"
+                >
+                  <ShoppingBag className="w-4 h-4" strokeWidth={1.6} aria-hidden="true" />
+                  Agregar al pedido con tus cafés
+                </button>
+              </div>
             </div>
           </div>
-        </section>
+        </EditorialSection>
       </main>
     </GsapScrollScope>
   );

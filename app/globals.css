@@ -2,44 +2,41 @@
 @import "tw-animate-css";
 
 :root {
-  /* Light Minimalist Holistic Tokens */
-  --color-canvas: #F6F5F0;
+  /* Holistic Editorial Palette System (60-30-10) */
+  --color-canvas: #F8F7F2;
   --color-canvas-almas: #FAF7F2;
   --color-surface: #FFFFFF;
-  --color-surface-soft: #ECEAE2;
-  --color-ink: #222220;
-  --color-ink-muted: #5A5A56;
-  --color-border-dashed: #D6D1C7;
+  --color-surface-soft: #EFECE3;
+  --color-ink: #20201D;
+  --color-ink-muted: #56554E;
+  --color-rule: #DDD8CE;
 
-  /* Brand Colors Preserved */
-  --brand-gray: #444444;
-  --brand-pine: #34483C;
-  --brand-pine-hover: #26362C;
+  /* Brand & Engraving Tokens */
+  --brand-petrol: #0D3A52;
+  --brand-petrol-dark: #092A3C;
   --brand-orange: #FF6100;
   --brand-orange-accessible: #C24600;
+  --brand-orange-hover: #A63A00;
   --brand-orange-soft: #FFF1E8;
   --almas-gold: #856632;
   --almas-gold-soft: #C6A56D;
-  --almas-night: #29251F;
+  --almas-night: #221E19;
 
   /* Admin Tokens */
   --admin-canvas: #F8F8F6;
   --admin-surface: #FFFFFF;
   --admin-border: #E4E2DC;
 
-  /* Radii & Rhythm */
-  --card-padding: 24px;
-  --element-gap: 18px;
-  --radius-cards: 20px;
-  --radius-buttons-outlined: 22.5px;
-  --radius-buttons-pill: 36px;
+  /* Spacing & Radii */
+  --radius-cards: 16px;
+  --radius-buttons-pill: 9999px;
 }
 
 @layer base {
   html {
     overflow-x: hidden;
     scroll-behavior: smooth;
-    font-family: var(--font-archivo), ui-sans-serif, system-ui, -apple-system, sans-serif;
+    font-family: var(--font-source-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
     color: var(--color-ink);
     background-color: var(--color-canvas);
   }
@@ -58,140 +55,73 @@
   }
 }
 
-/* Typographic Hierarchy (Light Minimalist Holistic + Editorial Discipline) */
-.font-gratitud-display,
-.font-almas-display {
+/* ============================================================================
+ * UNIFIED EDITORIAL HOLISTIC TYPOGRAPHY
+ * Combinación intencional: Archivo (Display estructurado) + Bodoni Moda italic /
+ * Dancing Script (acentos poéticos ligeros) + Source Sans 3 (lectura)
+ * ========================================================================== */
+.editorial-display {
   font-family: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
-  font-weight: 500;
-  letter-spacing: 0;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.04;
+  text-wrap: balance;
 }
 
-.font-reading {
+.editorial-heading {
   font-family: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
-  font-weight: 400;
-  letter-spacing: 0;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.08;
+  text-wrap: balance;
 }
 
-.oryzo-display {
+.editorial-subheading {
   font-family: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
-  font-weight: 500;
-  text-transform: uppercase;
-  line-height: 1.0;
-  letter-spacing: 0;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.22;
 }
 
-.oryzo-heading {
-  font-family: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
-  font-weight: 500;
-  text-transform: uppercase;
-  line-height: 1.02;
-  letter-spacing: 0;
-}
-
-.oryzo-heading-sm {
-  font-family: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
-  font-weight: 500;
-  text-transform: uppercase;
-  line-height: 1.09;
-  letter-spacing: 0;
-}
-
-.oryzo-label {
-  font-family: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
-  font-weight: 500;
-  text-transform: uppercase;
-  line-height: 1.15;
-  letter-spacing: 0;
-}
-
-.oryzo-body-lead {
+.editorial-light-kicker {
   font-family: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
   font-weight: 400;
-  text-transform: none;
-  line-height: 1.32;
-  letter-spacing: 0;
+  letter-spacing: 0.04em;
+  line-height: 1.3;
 }
 
-.oryzo-body {
-  font-family: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+.editorial-italic {
+  font-family: var(--font-bodoni), Georgia, serif;
+  font-style: italic;
   font-weight: 400;
-  text-transform: none;
-  line-height: 1.45;
+  letter-spacing: -0.01em;
+}
+
+.editorial-script {
+  font-family: var(--font-script), Georgia, cursive;
+  font-weight: 600;
   letter-spacing: 0;
+  line-height: 1.1;
 }
 
-.oryzo-legal {
-  font-family: Arial, ui-sans-serif, system-ui, sans-serif;
-  font-weight: 500;
-  text-transform: uppercase;
-  line-height: 1.2;
-  letter-spacing: 0.02em;
+.editorial-lead {
+  font-family: var(--font-source-sans), ui-sans-serif, system-ui, sans-serif;
+  font-weight: 300;
+  line-height: 1.5;
+  letter-spacing: -0.005em;
 }
 
-/* Primary Pill CTAs (Light Holistic Tokens · Predominant Gratitud Orange) */
-.oryzo-pill-cta {
-  border-radius: 36px;
-  background-color: #C24600;
-  color: #FFFFFF;
-  box-shadow: inset 0 0 0 1px rgba(255, 97, 0, 0.75);
-  font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 0;
-  transition: background-color 150ms cubic-bezier(0.16, 1, 0.3, 1), transform 150ms ease, box-shadow 150ms ease;
+.editorial-body {
+  font-family: var(--font-source-sans), ui-sans-serif, system-ui, sans-serif;
+  font-weight: 400;
+  line-height: 1.6;
 }
 
-.oryzo-pill-cta:hover {
-  background-color: #A63A00;
-  box-shadow: 0 4px 14px rgba(255, 97, 0, 0.22);
-}
-
-.almas-pill-cta {
-  border-radius: 36px;
-  background-color: #29251F;
-  color: #FAF7F2;
-  font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 0;
-  transition: background-color 150ms cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.almas-pill-cta:hover {
-  background-color: #C24600;
-  color: #FFFFFF;
-}
-
-/* Outlined Ghost Buttons on Light & Dark Contrast Surfaces */
-.oryzo-ghost-btn {
-  border-radius: 22.5px;
-  border: 1px solid #C8C2B6;
-  color: #222220;
-  background-color: #FFFFFF;
-  font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 0;
-  transition: border-color 150ms cubic-bezier(0.16, 1, 0.3, 1), background-color 150ms cubic-bezier(0.16, 1, 0.3, 1), color 150ms ease;
-}
-
-.oryzo-ghost-btn:hover {
-  border-color: #FF6100;
-  background-color: #FFF1E8;
-  color: #222220;
-}
-
-.oryzo-ghost-btn-dark {
-  border-radius: 22.5px;
-  border: 1px solid rgba(250, 247, 242, 0.55);
-  color: #FAF7F2;
-  background-color: transparent;
-  font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 0;
-  transition: border-color 150ms cubic-bezier(0.16, 1, 0.3, 1), background-color 150ms cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.oryzo-ghost-btn-dark:hover {
-  border-color: #FAF7F2;
-  background-color: rgba(250, 247, 242, 0.1);
+.editorial-meta {
+  font-family: var(--font-source-sans), ui-sans-serif, system-ui, sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1.35;
 }
 
 .font-data {
@@ -199,6 +129,119 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* Legacy typography classes mapped cleanly to unified system for admin & compatibility */
+.oryzo-display {
+  font-family: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.06;
+  text-wrap: balance;
+}
+
+.oryzo-heading {
+  font-family: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+.oryzo-heading-sm {
+  font-family: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+}
+
+.oryzo-label {
+  font-family: var(--font-source-sans), ui-sans-serif, system-ui, sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1.3;
+}
+
+.oryzo-body-lead {
+  font-family: var(--font-source-sans), ui-sans-serif, system-ui, sans-serif;
+  font-weight: 300;
+  line-height: 1.5;
+}
+
+.oryzo-body {
+  font-family: var(--font-source-sans), ui-sans-serif, system-ui, sans-serif;
+  font-weight: 400;
+  line-height: 1.58;
+}
+
+.oryzo-legal {
+  font-family: var(--font-source-sans), ui-sans-serif, system-ui, sans-serif;
+  font-weight: 500;
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+
+/* Unified Button Primitives (>= 44px touch target, compositor hover <= 160ms) */
+.oryzo-pill-cta {
+  border-radius: 9999px;
+  background-color: #C24600;
+  color: #FFFFFF;
+  font-family: var(--font-source-sans), ui-sans-serif, system-ui, sans-serif;
+  font-weight: 600;
+  transition: background-color 150ms cubic-bezier(0.16, 1, 0.3, 1), transform 150ms ease, box-shadow 150ms ease;
+}
+
+.oryzo-pill-cta:hover {
+  background-color: #A63A00;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(194, 70, 0, 0.22);
+}
+
+.almas-pill-cta {
+  border-radius: 9999px;
+  background-color: #221E19;
+  color: #FAF7F2;
+  font-family: var(--font-source-sans), ui-sans-serif, system-ui, sans-serif;
+  font-weight: 600;
+  transition: background-color 150ms cubic-bezier(0.16, 1, 0.3, 1), transform 150ms ease;
+}
+
+.almas-pill-cta:hover {
+  background-color: #C24600;
+  color: #FFFFFF;
+  transform: translateY(-1px);
+}
+
+.oryzo-ghost-btn {
+  border-radius: 9999px;
+  border: 1px solid #CFC9BC;
+  color: #20201D;
+  background-color: #FFFFFF;
+  font-family: var(--font-source-sans), ui-sans-serif, system-ui, sans-serif;
+  font-weight: 600;
+  transition: border-color 150ms cubic-bezier(0.16, 1, 0.3, 1), background-color 150ms ease;
+}
+
+.oryzo-ghost-btn:hover {
+  border-color: #C24600;
+  background-color: #FFF1E8;
+  color: #20201D;
+}
+
+.oryzo-ghost-btn-dark {
+  border-radius: 9999px;
+  border: 1px solid rgba(250, 247, 242, 0.45);
+  color: #FAF7F2;
+  background-color: transparent;
+  font-family: var(--font-source-sans), ui-sans-serif, system-ui, sans-serif;
+  font-weight: 600;
+  transition: border-color 150ms cubic-bezier(0.16, 1, 0.3, 1), background-color 150ms ease;
+}
+
+.oryzo-ghost-btn-dark:hover {
+  border-color: #FAF7F2;
+  background-color: rgba(250, 247, 242, 0.12);
+}
+
+/* Protected Label Fonts for StudioBagMockup & LabelHtmlArtboard — DO NOT REMOVE */
 .font-label-poppins {
   font-family: var(--font-poppins), var(--font-archivo), ui-sans-serif, sans-serif;
 }
@@ -219,122 +262,34 @@
   text-wrap: balance;
 }
 
-/* Shared botanical engraving system. Packaging and label styles remain independent. */
-:root {
-  --visual-paper: #f9faf4;
-  --visual-ink: #23251f;
-  --visual-muted: #53574f;
-  --visual-orange: #ff6100;
-  --visual-petroleum: #124b4e;
-  --visual-rule: #d9ddd3;
-  --visual-space: clamp(3.5rem, 7vw, 7rem);
+/* Editorial Illustration Containers */
+.visual-art {
+  pointer-events: none;
 }
 
-.visual-journal {
-  background: var(--visual-paper);
-  color: var(--visual-ink);
-  font-family: var(--font-source-sans), sans-serif;
+.visual-art-pending {
+  color: var(--color-ink-muted);
+  margin: 0;
 }
-.journal-container { width: min(100% - 3rem, 1320px); margin-inline: auto; }
-.visual-journal h1, .visual-journal h2, .visual-journal h3 {
-  font-family: var(--font-archivo), sans-serif;
-  font-weight: 800;
-  text-transform: none;
-  text-wrap: balance;
-  letter-spacing: -0.035em;
-}
-.visual-journal h1 { font-size: clamp(2.6rem, 5.6vw, 5.5rem); line-height: 1.01; }
-.visual-journal h2 { font-size: clamp(2.1rem, 3.8vw, 3.65rem); line-height: 1.05; }
-.visual-journal h3 { font-size: 1.3rem; line-height: 1.2; letter-spacing: -0.02em; }
-.visual-journal p { font-size: 1.08rem; line-height: 1.55; max-width: 65ch; color: var(--visual-muted); }
-.visual-journal .journal-lead { font-size: clamp(1.2rem, 1.6vw, 1.45rem); line-height: 1.45; }
-.journal-hero {
-  display: grid; grid-template-columns: 0.9fr 1.1fr; align-items: center;
-  min-height: min(770px, 85svh); gap: 1rem; padding-block: 2rem 1rem;
-}
-.journal-hero-copy { position: relative; z-index: 1; }
-.journal-hero-copy p { margin-top: 1.75rem; max-width: 36ch; }
-.journal-hero-art { width: 100%; max-width: 650px; justify-self: end; }
-.journal-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-top: 2rem; }
-.journal-button {
-  display: inline-flex; align-items: center; justify-content: center; gap: 0.75rem;
-  min-height: 48px; padding: 0.8rem 1.4rem; border: 1px solid var(--visual-petroleum);
-  border-radius: 9px; background: var(--visual-petroleum); color: #fff;
-  font-family: var(--font-source-sans), sans-serif; font-size: 1.05rem; font-weight: 600;
-  text-transform: none; text-decoration: none;
-  transition: background-color 180ms ease, color 180ms ease, transform 180ms ease;
-}
-.journal-button:hover { background: var(--visual-ink); transform: translateY(-2px); }
-.journal-button-outline { background: transparent; color: var(--visual-petroleum); }
-.journal-button-outline:hover { color: #fff; background: var(--visual-petroleum); }
-.journal-text-link {
-  display: inline-flex; align-items: center; gap: 0.7rem; min-height: 44px;
-  font-weight: 600; color: var(--visual-petroleum); font-size: 1.08rem;
-  text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px;
-  transition: color 180ms ease;
-}
-.journal-text-link:hover { color: var(--visual-ink); }
-.journal-section { padding-block: var(--visual-space); }
-.journal-section-heading { display: flex; align-items: end; justify-content: space-between; gap: 1.5rem; margin-bottom: 2rem; }
-.journal-section-heading p { margin-top: 1rem; }
-.journal-products { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem; }
-.journal-product { min-width: 0; text-align: center; display: block; }
-.journal-product-image { display: flex; justify-content: center; padding: 1rem 0; transition: transform 200ms ease; }
-.journal-product:hover .journal-product-image { transform: translateY(-5px); }
-.journal-product h3 { margin-top: 1.25rem; }
-.journal-product p { margin-top: 0.5rem; font-size: 0.95rem; }
-.journal-editorial { display: grid; grid-template-columns: 1.08fr 1fr; align-items: center; gap: clamp(2rem, 5vw, 5rem); }
-.journal-editorial-copy > p { margin-top: 1.25rem; }
-.journal-editorial-copy > .journal-text-link, .journal-editorial-copy > .journal-button { margin-top: 1.5rem; }
-.journal-photo { position: relative; overflow: hidden; min-width: 0; margin: 0; }
-.journal-photo img { display: block; width: 100%; height: auto; aspect-ratio: 1.65; object-fit: cover; }
-.journal-photo-real img { aspect-ratio: 1.35; }
-.journal-photo figcaption { padding-top: 0.65rem; font-size: 0.8rem; line-height: 1.4; color: var(--visual-muted); }
-.journal-inline-list { display: flex; flex-wrap: wrap; gap: 0.25rem 1.4rem; margin-block: 1.25rem; list-style: none; }
-.journal-inline-list a { display: inline-flex; align-items: center; min-height: 44px; color: var(--visual-petroleum); text-decoration: underline; text-underline-offset: 4px; transition: color 180ms ease; }
-.journal-inline-list a:hover { color: var(--visual-ink); }
-.journal-location { display: flex; align-items: center; gap: 0.5rem; }
-.journal-kit-copy { position: relative; }
-.journal-small-art { width: 90px; margin: 1.5rem 0 0 auto; }
-.journal-agenda { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: clamp(2rem, 7vw, 6rem); }
-.journal-agenda > div > p { margin-block: 1.25rem; }
-.journal-event { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.5rem 0; border-bottom: 1px solid var(--visual-rule); transition: color 180ms ease; }
-.journal-event:first-child { padding-top: 0; }
-.journal-event:hover { color: var(--visual-petroleum); }
-.journal-event > svg { flex-shrink: 0; }
-.journal-event p { margin-top: 0.5rem; }
-.journal-event .journal-event-organizer { font-size: 0.88rem; }
-.journal-business-copy > p { margin-block: 1rem; }
-.journal-business-copy > a { display: flex; width: fit-content; }
-.visual-art { pointer-events: none; }
-.visual-art-pending { color: var(--visual-muted); margin: 0; }
-.visual-art-pending-space { min-height: 140px; }
-.visual-art-pending figcaption { font: 0.8rem/1.4 var(--font-source-sans), sans-serif; border-top: 1px solid var(--visual-rule); padding-top: 0.65rem; }
-.visual-footer-landscape { width: min(320px, 65vw); margin: 0 auto 2.5rem; }
-.visual-journal-almas .oryzo-display, .visual-journal-almas .oryzo-heading,
-.visual-journal-almas .oryzo-heading-sm { text-transform: none; font-weight: 800; letter-spacing: -0.03em; }
-.visual-journal-almas .oryzo-body, .visual-journal-almas .oryzo-body-lead { font-family: var(--font-source-sans), sans-serif; }
-.visual-journal-almas section { border-style: solid; }
-.visual-journal-almas .visual-almas-hero-art { width: min(250px, 65%); margin: 1.5rem auto 0; }
-.visual-art-slot { width: min(320px, 100%); margin-inline: auto; }
 
-@media (max-width: 760px) {
-  .journal-container { width: min(100% - 2.5rem, 640px); }
-  .journal-hero { grid-template-columns: 1fr; min-height: auto; padding-top: 3rem; }
-  .journal-hero-art { max-width: 440px; margin-inline: auto; }
-  .journal-hero-copy { max-width: 560px; }
-  .journal-section-heading { align-items: start; flex-direction: column; }
-  .journal-products { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 1rem; }
-  .journal-product h3 { font-size: 1.05rem; }
-  .journal-product p { font-size: 0.88rem; }
-  .journal-editorial, .journal-agenda { grid-template-columns: 1fr; }
-  .journal-editorial-reverse .journal-photo { order: -1; }
-  .journal-hero .journal-actions { gap: 0.75rem; }
-  .journal-button { padding: 0.8rem 1rem; }
+.visual-art-pending-space {
+  min-height: 120px;
 }
-@media (prefers-reduced-motion: reduce) {
-  .visual-journal *, .visual-art { transition: none !important; scroll-behavior: auto; }
-  .journal-product:hover .journal-product-image, .journal-button:hover { transform: none; }
+
+.visual-art-pending figcaption {
+  font: 0.78rem/1.4 var(--font-source-sans), sans-serif;
+  border-top: 1px solid var(--color-rule);
+  padding-top: 0.5rem;
+}
+
+.visual-footer-landscape {
+  width: min(380px, 78vw);
+  margin: 0 auto 1.75rem;
+}
+
+.engraving-knockout {
+  mix-blend-mode: multiply;
+  filter: brightness(1.06) contrast(1.14) saturate(1.06);
 }
 
 /* Scrollbar limpio para barra horizontal de calendario en mobile */

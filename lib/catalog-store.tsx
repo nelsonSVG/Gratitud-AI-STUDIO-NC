@@ -6,6 +6,7 @@ import { CoffeeProduct, InventoryStatus, LabelConfig, PublicCoffeeProduct } from
 import { labelConfigFromCoffee } from './label-svg';
 import { sanitizeCatalogForPublic } from './catalog-logic';
 import { resolveAllowedBagFinish } from './mockup-warp';
+import { OrderBagItem, buildOrderLineId } from './commerce';
 
 interface CatalogContextValue {
   /** Catálogo completo (uso exclusivo del panel de administración) */
@@ -55,6 +56,15 @@ interface CatalogContextValue {
     recommendedBag: CoffeeProduct['recommendedBag'];
   }) => CoffeeProduct;
   resetCatalogState: () => void;
+  /** Carrito / bolsa de solicitud de productos con configuración de molienda */
+  orderBag: OrderBagItem[];
+  totalBagCount: number;
+  isBagOpen: boolean;
+  setIsBagOpen: React.Dispatch<React.SetStateAction<boolean>>;
+  addToOrderBag: (item: Omit<OrderBagItem, 'lineId'>) => void;
+  updateBagItemQuantity: (lineId: string, quantity: number) => void;
+  removeFromOrderBag: (lineId: string) => void;
+  clearOrderBag: () => void;
 }
 
 const CatalogContext = createContext<CatalogContextValue | null>(null);
@@ -72,7 +82,52 @@ export function CatalogProvider({ children }: { children: React.ReactNode }) {
     labelConfigFromCoffee(INITIAL_COFFEES[0], 'es')
   );
 
+  const [orderBag, setOrderBag] = useState<OrderBagItem[]>([]);
+  const [isBagOpen, setIsBagOpen] = useState(false);
+
   const publicCoffees = sanitizeCatalogForPublic(adminCoffees);
+  const totalBagCount = orderBag.reduce((sum, item) => sum + item.quantity, 0);
+
+  const addToOrderBag: CatalogContextValue['addToOrderBag'] = (input) => {
+    const lineId =
+      input.productType === 'coffee'
+        ? buildOrderLineId(input.productId, input.beanFormat ?? 'en-grano', input.grindTechniqueId)
+        : input.productId;
+    const addQty = Math.max(1, Math.min(50, Math.round(input.quantity || 1)));
+
+    setOrderBag((prev) => {
+      const existing = prev.find((i) => i.lineId === lineId);
+      if (existing) {
+        return prev.map((i) =>
+          i.lineId === lineId
+            ? {
+                ...i,
+                quantity: Math.min(50, i.quantity + addQty),
+                notes: input.notes?.trim() ? input.notes.trim() : i.notes,
+              }
+            : i
+        );
+      }
+      return [...prev, { ...input, lineId, quantity: addQty }];
+    });
+  };
+
+  const updateBagItemQuantity = (lineId: string, quantity: number) => {
+    if (quantity <= 0) {
+      setOrderBag((prev) => prev.filter((i) => i.lineId !== lineId));
+      return;
+    }
+    const clamped = Math.max(1, Math.min(50, Math.round(quantity)));
+    setOrderBag((prev) => prev.map((i) => (i.lineId === lineId ? { ...i, quantity: clamped } : i)));
+  };
+
+  const removeFromOrderBag = (lineId: string) => {
+    setOrderBag((prev) => prev.filter((i) => i.lineId !== lineId));
+  };
+
+  const clearOrderBag = () => {
+    setOrderBag([]);
+  };
 
   const loadCoffeeIntoLabelEditor = (coffeeId: string) => {
     const existingDraft = labelDrafts[coffeeId];
@@ -86,10 +141,6 @@ export function CatalogProvider({ children }: { children: React.ReactNode }) {
     }
   };
 
-  /**
-   * Guardar borrador de etiqueta: solo guarda diseño/datos de etiqueta en memoria;
-   * nunca modifica inventario ni publica automáticamente un producto.
-   */
   const saveLabelDraft = (config: LabelConfig) => {
     const key = config.linkedCoffeeId || config.id;
     setLabelDrafts((prev) => ({
@@ -98,10 +149,6 @@ export function CatalogProvider({ children }: { children: React.ReactNode }) {
     }));
   };
 
-  /**
-   * Guarda la etiqueta en labelDrafts y actualiza los metadatos visibles del producto
-   * vinculado para mantener catálogo, tienda, etiqueta imprimible y mockup sincronizados.
-   */
   const syncLabelToCoffeeProduct = (config: LabelConfig) => {
     const key = config.linkedCoffeeId || config.id;
     setLabelDrafts((prev) => ({
@@ -232,6 +279,14 @@ export function CatalogProvider({ children }: { children: React.ReactNode }) {
         updateCoffeeDraft,
         createNewCoffeeWithLabel,
         resetCatalogState,
+        orderBag,
+        totalBagCount,
+        isBagOpen,
+        setIsBagOpen,
+        addToOrderBag,
+        updateBagItemQuantity,
+        removeFromOrderBag,
+        clearOrderBag,
       }}
     >
       {children}

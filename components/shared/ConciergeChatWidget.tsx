@@ -133,10 +133,11 @@ export function ConciergeChatWidget() {
           type="button"
           onClick={() => setIsOpen(true)}
           aria-label="Abrir asistente de servicio al cliente"
-          className={`${accentBg} text-white h-11 px-4 rounded-full shadow-lg border border-[#FF6100]/60 inline-flex items-center gap-2 text-xs font-medium uppercase tracking-normal transition-all`}
+          className={`${accentBg} text-white h-10 sm:h-11 px-3.5 sm:px-4 rounded-full shadow-lg border border-[#FF6100]/60 inline-flex items-center gap-2 text-[11px] sm:text-xs font-medium tracking-normal transition-all`}
         >
           <MessageCircle className="w-4 h-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
-          <span>Asistente · WhatsApp</span>
+          <span className="sm:hidden">Asistente</span>
+          <span className="hidden sm:inline">Asistente · WhatsApp</span>
         </button>
       )}
 

@@ -9,6 +9,11 @@ export const metadata: Metadata = {
   alternates: { canonical: '/agenda' },
 };
 
-export default function GratitudAgendaPage() {
-  return <AgendaGratitudView />;
+export default async function GratitudAgendaPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ evento?: string }>;
+}) {
+  const { evento } = await searchParams;
+  return <AgendaGratitudView initialEventId={evento} />;
 }
