@@ -15,12 +15,12 @@ jobs:
     steps:
       - name: Verificar secret
         run: |
-          if [ -z "${BACKUP_TOKEN:-}" ]; then
-            echo "::error::Falta el secret BACKUP_TOKEN."
+          if [ -z "${BACKUP_SSH_KEY:-}" ]; then
+            echo "::error::Falta el secret BACKUP_SSH_KEY."
             exit 1
           fi
         env:
-          BACKUP_TOKEN: ${{ secrets.BACKUP_TOKEN }}
+          BACKUP_SSH_KEY: ${{ secrets.BACKUP_SSH_KEY }}
 
       - uses: actions/checkout@v4
         with:
@@ -28,11 +28,13 @@ jobs:
 
       - name: Copiar main al repositorio de respaldo
         env:
-          BACKUP_TOKEN: ${{ secrets.BACKUP_TOKEN }}
+          BACKUP_SSH_KEY: ${{ secrets.BACKUP_SSH_KEY }}
         run: |
           set -euo pipefail
-          printf '%s' "$BACKUP_TOKEN" | gh auth login --with-token
-          gh auth setup-git
-          git remote add backup https://github.com/nelsonSVG/Gratitud-AI-STUDIO-NC.git
-          git push --force backup HEAD:main
+          mkdir -p ~/.ssh
+          printf '%s\n' "$BACKUP_SSH_KEY" > ~/.ssh/gratitud_backup
+          chmod 600 ~/.ssh/gratitud_backup
+          ssh-keyscan -t ed25519 github.com >> ~/.ssh/known_hosts
+          git remote add backup git@github.com:nelsonSVG/Gratitud-AI-STUDIO-NC.git
+          GIT_SSH_COMMAND='ssh -i ~/.ssh/gratitud_backup -o IdentitiesOnly=yes' git push --force backup HEAD:main
           echo "### Respaldo actualizado: $(git rev-parse --short HEAD)" >> "$GITHUB_STEP_SUMMARY"
