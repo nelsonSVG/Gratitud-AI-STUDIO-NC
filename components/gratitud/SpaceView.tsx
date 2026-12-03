@@ -20,7 +20,6 @@ export function SpaceView() {
       kicker: 'Educación y vitrina',
       title: 'Pared de extracción y empaques',
       desc: 'Guías visuales de humectación y extracción junto a la vitrina de cafés y objetos de ritual.',
-      artSrc: ASSETS.editorial.catasBotanicalBranch,
     },
     {
       src: ASSETS.photos.puertaMesas,
@@ -29,7 +28,6 @@ export function SpaceView() {
       kicker: 'Zona de encuentro',
       title: 'Mesas para conversar con calma',
       desc: 'Ambiente luminoso con vegetación interior y acceso directo a la sala reservada para encuentros.',
-      artSrc: ASSETS.editorial.heroSolarCoffeePhi,
     },
     {
       src: ASSETS.photos.rinconTarotVertical,
@@ -38,7 +36,6 @@ export function SpaceView() {
       kicker: 'Sala de experiencias',
       title: 'Rincón contemplativo y arcanos',
       desc: 'Área tranquila dispuesta para lecturas, conversaciones simbólicas y encuentros de Almas en Gratitud.',
-      artSrc: ASSETS.editorial.lineartAgendaTarot,
     },
   ];
 
@@ -138,23 +135,10 @@ export function SpaceView() {
                       />
                     </div>
                   </div>
-                  <div className="p-6 space-y-3 flex-1 border-t border-[#DDD8CE] bg-white">
-                    <div className="flex items-center justify-between gap-3">
-                      <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#C24600]">
-                        {photo.kicker}
-                      </p>
-                      <div className="relative w-20 h-20 rounded-[12px] bg-[#FAF7F2] border border-[#DDD8CE] p-1.5 shrink-0">
-                        <Image
-                          src={photo.artSrc}
-                          alt=""
-                          fill
-                          loading="eager"
-                          sizes="80px"
-                          className="object-contain p-1 engraving-knockout"
-                          referrerPolicy="no-referrer"
-                        />
-                      </div>
-                    </div>
+                  <div className="p-6 space-y-2.5 flex-1 border-t border-[#DDD8CE] bg-white">
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#C24600]">
+                      {photo.kicker}
+                    </p>
                     <h3 className="editorial-subheading text-lg text-[#20201D]">{photo.title}</h3>
                     <p className="editorial-body text-sm text-[#56554E]">{photo.desc}</p>
                   </div>
@@ -203,20 +187,7 @@ export function SpaceView() {
               className="md:col-span-6 rounded-[16px] border border-[#DDD8CE] bg-white p-6 sm:p-8 flex flex-col justify-between space-y-6"
             >
               <div className="space-y-4">
-                <div className="flex items-start justify-between gap-4">
-                  <SectionKicker>Convivencia entre dos marcas</SectionKicker>
-                  <div className="relative w-24 h-24 rounded-[14px] bg-[#FAF7F2] border border-[#DDD8CE] p-2 shrink-0">
-                    <Image
-                      src={ASSETS.editorial.almasSanacionLotusTarot}
-                      alt=""
-                      fill
-                      loading="eager"
-                      sizes="96px"
-                      className="object-contain p-1 engraving-knockout"
-                      referrerPolicy="no-referrer"
-                    />
-                  </div>
-                </div>
+                <SectionKicker>Convivencia entre dos marcas</SectionKicker>
                 <EditorialHeadline
                   size="card"
                   before="Café cotidiano y encuentros de"

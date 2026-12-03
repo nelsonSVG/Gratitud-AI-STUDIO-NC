@@ -1,7 +1,11 @@
+'use client';
+
 import React from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { Instagram, Lock, MapPin, MessageCircle } from 'lucide-react';
 import { BrandId } from '@/lib/types';
+import { VisualArtId } from '@/lib/visual-assets';
 import { VisualArtwork } from '@/components/shared/VisualArtwork';
 import {
   ASSETS,
@@ -31,6 +35,7 @@ const ALMAS_LINKS = [
   { label: 'Experiencias', href: ROUTES.almas.experiencias },
   { label: 'Formación', href: ROUTES.almas.formacion },
   { label: 'Podcast', href: ROUTES.almas.podcast },
+  { label: 'Aliadas', href: ROUTES.almas.aliadas },
 ];
 
 const BRAND_COPY = {
@@ -41,6 +46,9 @@ const BRAND_COPY = {
       'Microlotes colombianos de especialidad, catas guiadas y un refugio tranquilo en Modelia, Bogotá.',
     surface: 'border-[#DDD8CE] bg-white text-[#20201D]',
     rule: 'border-[#DDD8CE]',
+    accentText: 'text-[#C24600]',
+    iconAccent: 'text-[#C24600]',
+    hoverRing: 'hover:border-[#C24600] hover:text-[#C24600]',
     instagram: SOCIAL.gratitudInstagram,
     whatsapp: buildWhatsAppUrl(
       'Hola Felipe, quisiera información sobre los cafés y experiencias de Gratitud Coffee.'
@@ -51,9 +59,12 @@ const BRAND_COPY = {
     logo: ASSETS.logos.almas,
     tagline: 'Acompañamiento espiritual y formación',
     description:
-      'Reflexión filosófica, tarot terapéutico, constelaciones y formación simbólica guiada por Felipe Trujillo.',
+      'Reflexión filosófica, tarot terapéutico, constelaciones, Almas Aliadas y formación simbólica guiada por Felipe Trujillo.',
     surface: 'border-[#DFD8CC] bg-white text-[#26221C]',
     rule: 'border-[#DFD8CC]',
+    accentText: 'text-[#856632]',
+    iconAccent: 'text-[#856632]',
+    hoverRing: 'hover:border-[#856632] hover:text-[#856632]',
     instagram: SOCIAL.almasInstagram,
     whatsapp: buildWhatsAppUrl(
       'Hola Felipe, quisiera información sobre una sesión en Almas en Gratitud.'
@@ -62,7 +73,31 @@ const BRAND_COPY = {
   },
 } as const;
 
+function resolveFooterArtworkForRoute(pathname: string | null, brandId: BrandId): VisualArtId {
+  const path = pathname ?? '/';
+  if (brandId === 'almas' || path.startsWith('/almas')) {
+    if (path.startsWith('/almas/servicios')) return 'footerTarotConstellationGold';
+    if (path.startsWith('/almas/experiencias')) return 'lunarMountainsGold';
+    if (path.startsWith('/almas/formacion')) return 'footerTarotConstellationGold';
+    if (path.startsWith('/almas/felipe')) return 'footerAlmasBowlGold';
+    if (path.startsWith('/almas/podcast')) return 'footerAlmasBowlGold';
+    if (path.startsWith('/almas/aliadas')) return 'footerAliadasCircleGold';
+    return 'holisticHorizonGold';
+  }
+
+  if (path === '/') return 'lunarMountains';
+  if (path.startsWith('/cafes')) return 'footerCoffeeHarvestOrange';
+  if (path.startsWith('/catas')) return 'footerCoffeeBrewOrange';
+  if (path.startsWith('/meditation-kit') || path.startsWith('/productos/meditation-kit')) {
+    return 'footerTarotRitualOrange';
+  }
+  if (path.startsWith('/espacio')) return 'footerCoffeeBrewOrange';
+  if (path.startsWith('/agenda')) return 'footerTarotRitualOrange';
+  return 'lunarMountains';
+}
+
 export function BrandFooter({ brandName, brandId, variant = 'light' }: BrandFooterProps) {
+  const pathname = usePathname();
   const year = new Date().getFullYear();
   const isAdmin = variant === 'admin';
 
@@ -86,15 +121,18 @@ export function BrandFooter({ brandName, brandId, variant = 'light' }: BrandFoot
 
   const copy = BRAND_COPY[brandId];
   const links = brandId === 'almas' ? ALMAS_LINKS : GRATITUD_LINKS;
+  const artworkName = resolveFooterArtworkForRoute(pathname, brandId);
 
   return (
     <footer className="mt-12 px-5 pb-10 sm:px-8 lg:px-12">
       <div className="mx-auto max-w-[1320px]">
-        <VisualArtwork
-          name={brandId === 'almas' ? 'holisticHorizonGold' : 'lunarMountains'}
-          expandable={false}
-          className="visual-footer-landscape"
-        />
+        <div className="mx-auto mb-7 w-[min(380px,78vw)] aspect-[16/9] flex items-end justify-center overflow-hidden">
+          <VisualArtwork
+            name={artworkName}
+            expandable={false}
+            className="w-full h-full flex items-end justify-center [&_img]:max-h-full [&_img]:max-w-full [&_img]:w-auto [&_img]:h-auto"
+          />
+        </div>
         <div className={`relative overflow-hidden rounded-[22px] border px-6 py-9 sm:px-10 sm:py-11 ${copy.surface}`}>
           <div className="flex flex-col gap-9 xl:flex-row xl:items-start xl:justify-between">
             <div className="max-w-sm space-y-3">
@@ -104,7 +142,7 @@ export function BrandFooter({ brandName, brandId, variant = 'light' }: BrandFoot
                 className="h-8 w-auto object-contain sm:h-9"
                 referrerPolicy="no-referrer"
               />
-              <p className="editorial-italic text-base text-[#C24600]">
+              <p className={`editorial-italic text-base ${copy.accentText}`}>
                 {copy.tagline}
               </p>
               <p className="editorial-body max-w-[38ch] text-xs sm:text-sm text-[#56554E]">
@@ -125,13 +163,16 @@ export function BrandFooter({ brandName, brandId, variant = 'light' }: BrandFoot
                   {item.label}
                 </Link>
               ))}
-              <Link
+              <a
                 href={copy.sibling.href}
-                prefetch={false}
-                className="transition-colors hover:text-[#C24600] whitespace-nowrap"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`transition-colors whitespace-nowrap ${
+                  brandId === 'almas' ? 'hover:text-[#C24600]' : 'hover:text-[#856632]'
+                }`}
               >
                 {copy.sibling.label}
-              </Link>
+              </a>
             </nav>
 
             <div className="flex items-center gap-2.5">
@@ -140,7 +181,7 @@ export function BrandFooter({ brandName, brandId, variant = 'light' }: BrandFoot
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`Instagram de ${brandName}`}
-                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#DDD8CE] text-[#56554E] transition-colors hover:border-[#C24600] hover:text-[#C24600]"
+                className={`inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#DDD8CE] text-[#56554E] transition-colors ${copy.hoverRing}`}
               >
                 <Instagram className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
               </a>
@@ -149,7 +190,7 @@ export function BrandFooter({ brandName, brandId, variant = 'light' }: BrandFoot
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`WhatsApp de ${brandName}`}
-                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#DDD8CE] text-[#56554E] transition-colors hover:border-[#C24600] hover:text-[#C24600]"
+                className={`inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#DDD8CE] text-[#56554E] transition-colors ${copy.hoverRing}`}
               >
                 <MessageCircle className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
               </a>
@@ -160,7 +201,7 @@ export function BrandFooter({ brandName, brandId, variant = 'light' }: BrandFoot
             className={`mt-9 flex flex-wrap items-center justify-between gap-3 border-t pt-5 text-xs font-medium text-[#6B6862] ${copy.rule}`}
           >
             <span className="inline-flex items-center gap-1.5">
-              <MapPin className="h-3.5 w-3.5 text-[#C24600]" strokeWidth={1.5} aria-hidden="true" />
+              <MapPin className={`h-3.5 w-3.5 ${copy.iconAccent}`} strokeWidth={1.5} aria-hidden="true" />
               Modelia, Bogotá · Atención directa por WhatsApp
             </span>
             <Link
@@ -180,7 +221,11 @@ export function BrandFooter({ brandName, brandId, variant = 'light' }: BrandFoot
               href={SVG_PARTNER_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-semibold text-[#C24600] transition-colors hover:text-[#8F3300]"
+              className={`font-semibold transition-colors ${
+                brandId === 'almas'
+                  ? 'text-[#856632] hover:text-[#26221C]'
+                  : 'text-[#C24600] hover:text-[#8F3300]'
+              }`}
             >
               SVG
             </a>

@@ -3,12 +3,14 @@ import assert from 'node:assert/strict';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { extname, join } from 'node:path';
 import { INITIAL_COFFEES } from './data/coffees';
-import { MEDITATION_KIT, SHARED_EVENTS, ALMAS_SERVICES, MAGIA_I_TRAINING, TASTING_MODALITIES } from './data/shared';
+import { MEDITATION_KIT, SHARED_EVENTS, ALMAS_SERVICES, ALMAS_ALIADAS_PILLARS, MAGIA_I_TRAINING, TASTING_MODALITIES } from './data/shared';
 import {
+  applyPriceListToCoffees,
   containsRestrictedSourceInfo,
   filterPublicCoffees,
   formatStockDisplay,
   groupDuplicateReviewCoffees,
+  parsePriceListText,
   sanitizeCatalogForPublic,
 } from './catalog-logic';
 import {
@@ -300,6 +302,7 @@ test('System prompt del chatbot contiene la información completa de Gratitud y 
   const prompt = buildConciergeSystemPrompt();
   assert.ok(CHAT_SHORTCUTS.length >= 6);
   assert.equal(containsRestrictedSourceInfo(prompt), false);
+  assert.ok(prompt.includes('Alba'));
   assert.ok(prompt.includes('SAMSARA'));
   assert.ok(prompt.includes('PAPAYO'));
   assert.ok(prompt.includes('Meditation Kit'));
@@ -333,14 +336,54 @@ test('Sin datos de proveedor ni fuentes internas en código público o archivos 
   }
 });
 
-test('Footer y headers mantienen el credit SVG y el acceso sutil al panel', () => {
+test('Footer y headers mantienen el credit SVG, acceso sutil y navegación limpia entre marcas en nueva pestaña', () => {
   const footer = readFileSync('components/shared/BrandFooter.tsx', 'utf8');
   const gratitudHeader = readFileSync('components/gratitud/GratitudHeader.tsx', 'utf8');
   const almasHeader = readFileSync('components/almas/AlmasHeader.tsx', 'utf8');
+  const chatWidget = readFileSync('components/shared/ConciergeChatWidget.tsx', 'utf8');
 
   assert.ok(footer.includes('Built by'));
   assert.ok(footer.includes('ROUTES.admin.home'));
   assert.ok(footer.includes('Acceso equipo'));
   assert.ok(gratitudHeader.includes('Acceso equipo'));
   assert.ok(almasHeader.includes('Acceso equipo'));
+  assert.ok(almasHeader.includes('ROUTES.almas.aliadas'));
+  assert.ok(footer.includes('ROUTES.almas.aliadas'));
+  assert.equal(gratitudHeader.includes('role="group"'), false);
+  assert.equal(almasHeader.includes('role="group"'), false);
+  assert.ok(gratitudHeader.includes('target="_blank"'));
+  assert.ok(almasHeader.includes('target="_blank"'));
+  assert.ok(chatWidget.includes('Alba'));
 });
+
+test('Importador de lista de precios normaliza COP, empareja referencias y respeta datos privados', () => {
+  assert.equal(ALMAS_ALIADAS_PILLARS.length, 4);
+  const parsed = parsePriceListText(
+    'SAMSARA: 54000\nAncestros | $42.000 COP\nReferencia Desconocida: $99.000'
+  );
+  assert.equal(parsed.length, 3);
+  assert.equal(parsed[0].priceLabel, '$54.000 COP');
+
+  const applied = applyPriceListToCoffees(INITIAL_COFFEES, parsed);
+  assert.equal(applied.updatedCount, 2);
+  assert.equal(applied.unmatchedLines.length, 1);
+  const samsara = applied.nextCoffees.find((c) => c.id === 'samsara-ombligon');
+  const ancestros = applied.nextCoffees.find((c) => c.id === 'ancestros-blend');
+  assert.equal(samsara?.priceLabel, '$54.000 COP');
+  assert.equal(ancestros?.priceLabel, '$42.000 COP');
+});
+
+test('Almas en Gratitud: 7 caminos con ilustraciones #856632 únicas y hero separado de la foto de Felipe', () => {
+  const artworkFile = readFileSync('components/almas/almas-artwork.ts', 'utf8');
+  const almasHome = readFileSync('components/almas/AlmasHomeView.tsx', 'utf8');
+  assert.ok(artworkFile.includes('almasSanacionLotusGold'));
+  assert.ok(artworkFile.includes('almasLimpiezaBowlGold'));
+  assert.ok(artworkFile.includes('almasTarotConstellationsGold'));
+  assert.ok(artworkFile.includes('almasConstelacionFamiliaGold'));
+  assert.ok(artworkFile.includes('almasHolisticEmblemGold'));
+  assert.ok(artworkFile.includes('almasTrabajosEspiritualesGold'));
+  assert.ok(artworkFile.includes('almasSomaticBreathGold'));
+  assert.ok(almasHome.includes('name="almasHolisticEmblem"'));
+  assert.ok(almasHome.includes('Quién acompaña'));
+});
+

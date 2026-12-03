@@ -17,6 +17,7 @@ import {
 import { SHARED_EVENTS, TASTING_MODALITIES } from '@/lib/data/shared';
 import { ASSETS, ROUTES, buildWhatsAppUrl } from '@/lib/links';
 import { GsapScrollScope } from '@/components/shared/GsapParallaxLayer';
+import { VisualArtwork } from '@/components/shared/VisualArtwork';
 import { CoffeeRitualSunMotif, RadiantSunMotif } from '@/components/almas/SacredGeometry';
 import {
   CelestialDivider,
@@ -122,15 +123,12 @@ export function AgendaGratitudView({ initialEventId }: { initialEventId?: string
             </div>
 
             <div className="lg:col-span-5 flex justify-center lg:justify-end">
-              <div className="relative aspect-[4/3] w-full max-w-[400px]">
-                <Image
-                  src={ASSETS.editorial.lineartAgendaTarot}
-                  alt="Grabado editorial con cartas del Sol y la Luna, órbitas punteadas y taza de café"
-                  fill
+              <div className="w-full max-w-[460px]">
+                <VisualArtwork
+                  name="tarot"
                   priority
-                  sizes="400px"
-                  className="object-contain engraving-knockout"
-                  referrerPolicy="no-referrer"
+                  expandable={false}
+                  className="w-full"
                 />
               </div>
             </div>
@@ -323,33 +321,14 @@ export function AgendaGratitudView({ initialEventId }: { initialEventId?: string
                           </button>
                         </div>
 
-                        <div className="flex flex-col sm:flex-row items-start justify-between gap-5">
-                          <div className="space-y-1.5 flex-1">
-                            <h3 className="editorial-subheading text-2xl sm:text-3xl text-[#20201D]">
-                              {ev.title}
-                            </h3>
-                            <p className="text-xs font-medium text-[#56554E]">{ev.subtitle}</p>
-                            <p className="editorial-body text-sm sm:text-base text-[#20201D]/85 pt-1">
-                              {ev.description}
-                            </p>
-                          </div>
-                          <div className="relative w-28 h-28 sm:w-32 sm:h-32 shrink-0 rounded-[14px] bg-[#FAF7F2] border border-[#DDD8CE] p-2">
-                            <Image
-                              src={
-                                ev.id === 'ritual-solsticio-invierno'
-                                  ? ASSETS.editorial.almasSomaticaCuenco
-                                  : ev.id === 'experiencia-arcano-2027'
-                                    ? ASSETS.editorial.almasConstelacionesAstrolabio
-                                    : ASSETS.editorial.catasBotanicalBranch
-                              }
-                              alt={`Ilustración grabada para ${ev.title}`}
-                              fill
-                              loading="eager"
-                              sizes="128px"
-                              className="object-contain p-1.5 engraving-knockout"
-                              referrerPolicy="no-referrer"
-                            />
-                          </div>
+                        <div className="space-y-1.5">
+                          <h3 className="editorial-subheading text-2xl sm:text-3xl text-[#20201D]">
+                            {ev.title}
+                          </h3>
+                          <p className="text-xs font-medium text-[#56554E]">{ev.subtitle}</p>
+                          <p className="editorial-body text-sm sm:text-base text-[#20201D]/85 pt-1">
+                            {ev.description}
+                          </p>
                         </div>
 
                         <dl className="pt-4 border-t border-[#DDD8CE] grid sm:grid-cols-2 gap-4">
@@ -464,12 +443,12 @@ export function AgendaGratitudView({ initialEventId }: { initialEventId?: string
               {TASTING_MODALITIES.map((mod) => {
                 const tastingArt =
                   mod.id === 'personal'
-                    ? ASSETS.editorial.heroSolarCoffeePhi
+                    ? ASSETS.editorial.catasRitualCupOrange
                     : mod.id === 'regalo'
                       ? ASSETS.editorial.catasBotanicalBranch
                       : mod.id === 'familia'
                         ? ASSETS.editorial.lineartAgendaTarot
-                        : ASSETS.editorial.almasConstelacionesAstrolabio;
+                        : ASSETS.editorial.gratitudTarotKitOrange;
 
                 return (
                   <div

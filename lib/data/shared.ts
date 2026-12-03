@@ -1,4 +1,5 @@
 import {
+  AlmasAllyPillar,
   AlmasService,
   MeditationKitProduct,
   SharedEvent,
@@ -373,3 +374,47 @@ export const SHARED_EVENTS: SharedEvent[] = [
       'Propuesta futura en etapa de diseño. Aún no cuenta con fecha, ingredientes definidos ni reservas habilitadas.',
   },
 ];
+
+export const ALMAS_ALIADAS_PILLARS: AlmasAllyPillar[] = [
+  {
+    id: 'terapeutas-y-guias',
+    title: 'Terapeutas y facilitadores afines',
+    discipline: 'Acompañamiento holístico',
+    description:
+      'Practicantes que comparten una ética serena de escucha, respeto y cuidado no clínico para conversar e impulsar encuentros presenciales o virtuales.',
+    statusLabel: 'Red abierta a postulación',
+    whatsappContext:
+      'Hola Felipe, soy terapeuta o facilitador(a) y me gustaría conversar para sumar mi práctica a Almas Aliadas.',
+  },
+  {
+    id: 'oficios-rituales-y-ceramica',
+    title: 'Oficios artesanales y objetos de altar',
+    discipline: 'Cerámica, sahumerios y botánica',
+    description:
+      'Creadores de cuencos, piezas de cerámica, salvia, resinas y herramientas hechas con intención que dialogan con el Meditation Kit y el espacio en Modelia.',
+    statusLabel: 'Curaduría compartida',
+    whatsappContext:
+      'Hola Felipe, elaboro piezas artesanales o botánicas y quiero presentar una propuesta para Almas Aliadas.',
+  },
+  {
+    id: 'circulos-y-talleres',
+    title: 'Círculos, sonido y talleres temáticos',
+    discipline: 'Meditación, sonido y filosofía',
+    description:
+      'Espacios de aprendizaje, baños de sonido, escritura contemplativa o charlas convocadas en la sala de experiencias de Gratitud Coffee en Modelia.',
+    statusLabel: 'Programación por coordinar',
+    whatsappContext:
+      'Hola Felipe, quiero proponer un taller, charla o círculo dentro de la programación de Almas Aliadas.',
+  },
+  {
+    id: 'saberes-ancestrales-y-cafe',
+    title: 'Saberes ancestrales y cultura del café',
+    discipline: 'Encuentro con Gratitud Coffee',
+    description:
+      'Iniciativas que enlazan el ritual cotidiano del café colombiano de especialidad con tradiciones de contemplación y comunidad consciente.',
+    statusLabel: 'Vínculo entre ambas marcas',
+    whatsappContext:
+      'Hola Felipe, represento un proyecto afín al café consciente y la espiritualidad y quiero explorar una alianza con Almas Aliadas.',
+  },
+];
+

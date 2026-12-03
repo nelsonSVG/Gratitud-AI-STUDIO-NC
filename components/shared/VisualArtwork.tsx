@@ -10,7 +10,7 @@ export function VisualArtwork({
   className = '',
   priority = false,
   variant = 'default',
-  expandable = true,
+  expandable = false,
 }: {
   name: VisualArtId;
   className?: string;
@@ -50,10 +50,10 @@ export function VisualArtwork({
 
   if (!expandable) {
     return (
-      <div className={`visual-art ${className}`} aria-hidden="true" data-visual-asset={name}>
+      <div className={`visual-art ${className}`} data-visual-asset={name}>
         <Image
           src={asset.src}
-          alt=""
+          alt={asset.alt}
           width={asset.width}
           height={asset.height}
           sizes="(max-width: 700px) 90vw, 640px"
@@ -61,6 +61,7 @@ export function VisualArtwork({
           loading="eager"
           unoptimized
           className={imgClass}
+          referrerPolicy="no-referrer"
         />
       </div>
     );

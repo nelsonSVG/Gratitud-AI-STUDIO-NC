@@ -90,6 +90,15 @@ export interface AlmasService {
   motifId?: HolisticMotifId;
 }
 
+export interface AlmasAllyPillar {
+  id: string;
+  title: string;
+  discipline: string;
+  description: string;
+  statusLabel: string;
+  whatsappContext: string;
+}
+
 export interface SharedEvent {
   id: string;
   title: string;

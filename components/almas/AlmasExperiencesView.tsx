@@ -17,6 +17,7 @@ import {
 import { SHARED_EVENTS } from '@/lib/data/shared';
 import { ASSETS, ROUTES, buildWhatsAppUrl } from '@/lib/links';
 import { GsapScrollScope } from '@/components/shared/GsapParallaxLayer';
+import { VisualArtwork } from '@/components/shared/VisualArtwork';
 import {
   EditorialHeadline,
   EditorialSection,
@@ -100,15 +101,12 @@ export function AlmasExperiencesView() {
             </div>
 
             <div className="lg:col-span-5 flex justify-center lg:justify-end">
-              <div className="relative aspect-[4/3] w-full max-w-[380px]">
-                <Image
-                  src={ASSETS.editorial.lineartAgendaTarot}
-                  alt="Grabado de cartas Sol y Luna con órbitas celestes para experiencias de Almas en Gratitud"
-                  fill
+              <div className="w-full max-w-[440px]">
+                <VisualArtwork
+                  name="almasTarotConstellations"
                   priority
-                  sizes="380px"
-                  className="object-contain engraving-knockout"
-                  referrerPolicy="no-referrer"
+                  expandable={false}
+                  className="w-full"
                 />
               </div>
             </div>
@@ -185,7 +183,7 @@ export function AlmasExperiencesView() {
                   data-gsap-reveal
                   className={`rounded-[16px] border bg-white overflow-hidden grid lg:grid-cols-12 items-stretch transition-colors ${
                     isFocused
-                      ? 'border-[#C24600] ring-1 ring-[#C24600]/20'
+                      ? 'border-[#856632] ring-1 ring-[#856632]/25'
                       : 'border-[#DFD8CC]'
                   }`}
                 >
@@ -244,33 +242,14 @@ export function AlmasExperiencesView() {
                         </button>
                       </div>
 
-                      <div className="flex items-start justify-between gap-4">
-                        <div className="space-y-2">
-                          <h2 className="editorial-subheading text-2xl sm:text-3xl text-[#26221C]">
-                            {ev.title}
-                          </h2>
-                          <p className="text-xs font-medium text-[#56554E]">{ev.subtitle}</p>
-                          <p className="editorial-body text-sm sm:text-base text-[#26221C]/85 pt-1">
-                            {ev.description}
-                          </p>
-                        </div>
-                        <div className="hidden sm:block relative w-28 h-28 rounded-[14px] bg-[#FAF7F2] border border-[#856632]/25 shrink-0 overflow-hidden">
-                          <Image
-                            src={
-                              ev.id === 'ritual-solsticio-invierno'
-                                ? ASSETS.editorial.almasSomaticaCuenco
-                                : ev.id === 'experiencia-arcano-2027'
-                                  ? ASSETS.editorial.almasConstelacionesAstrolabio
-                                  : ASSETS.editorial.catasBotanicalBranch
-                            }
-                            alt={`Grabado simbólico para ${ev.title}`}
-                            fill
-                            loading="eager"
-                            sizes="112px"
-                            className="object-contain p-2 engraving-knockout"
-                            referrerPolicy="no-referrer"
-                          />
-                        </div>
+                      <div className="space-y-2">
+                        <h2 className="editorial-subheading text-2xl sm:text-3xl text-[#26221C]">
+                          {ev.title}
+                        </h2>
+                        <p className="text-xs font-medium text-[#56554E]">{ev.subtitle}</p>
+                        <p className="editorial-body text-sm sm:text-base text-[#26221C]/85 pt-1">
+                          {ev.description}
+                        </p>
                       </div>
 
                       <dl className="pt-4 border-t border-[#DFD8CC] grid sm:grid-cols-2 gap-4">

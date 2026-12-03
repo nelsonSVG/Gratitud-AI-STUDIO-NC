@@ -8,6 +8,7 @@ import { MEDITATION_KIT } from '@/lib/data/shared';
 import { ASSETS, ROUTES, buildWhatsAppUrl } from '@/lib/links';
 import { useCatalogStore } from '@/lib/catalog-store';
 import { GsapScrollScope } from '@/components/shared/GsapParallaxLayer';
+import { VisualArtwork } from '@/components/shared/VisualArtwork';
 import {
   CelestialDivider,
   EditorialHeadline,
@@ -36,10 +37,10 @@ export function MeditationKitLandingView() {
   return (
     <GsapScrollScope>
       <main className="flex-1 bg-[#F8F7F2] text-[#20201D]">
-        {/* HERO EDITORIAL DEDICADO — GRABADO GRANDE DE MEDITACIÓN + FOTO PRO */}
+        {/* HERO EDITORIAL DEDICADO — FOTOGRAFÍA PROTAGONISTA */}
         <EditorialSection tone="paper" containerClassName="py-12 lg:py-20">
-          <div className="grid lg:grid-cols-12 gap-10 items-center">
-            <div className="lg:col-span-5 space-y-6">
+          <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            <div className="lg:col-span-6 space-y-6">
               <SectionKicker>Gratitud Coffee · Edición ritual</SectionKicker>
               <EditorialHeadline
                 as="h1"
@@ -97,31 +98,16 @@ export function MeditationKitLandingView() {
               </div>
             </div>
 
-            <div className="lg:col-span-7 grid sm:grid-cols-12 gap-6 items-center">
-              <div className="sm:col-span-6">
-                <div className="relative aspect-[4/3] w-full rounded-[16px] overflow-hidden border border-[#DDD8CE] bg-[#EFECE3]">
-                  <div data-gsap-parallax="12" className="absolute inset-0 scale-110">
-                    <Image
-                      src={ASSETS.editorial.photoMeditationKit}
-                      alt="Taza de cerámica artesanal, granos de café, salvia blanca, palo santo, cuarzo y libreta bajo luz natural"
-                      fill
-                      priority
-                      sizes="(max-width: 1024px) 100vw, 480px"
-                      className="object-cover"
-                      referrerPolicy="no-referrer"
-                    />
-                  </div>
-                </div>
-              </div>
-              <div className="sm:col-span-6 flex justify-center">
-                <div className="relative w-72 sm:w-full max-w-[320px] aspect-square">
+            <div className="lg:col-span-6">
+              <div className="relative aspect-square w-full max-w-[520px] mx-auto lg:ml-auto rounded-[18px] overflow-hidden border border-[#DDD8CE] bg-[#EFECE3]">
+                <div data-gsap-parallax="12" className="absolute inset-0 scale-105">
                   <Image
-                    src={ASSETS.editorial.lineartMeditationLarge}
-                    alt="Ilustración line art de meditación con rayos solares, luna creciente y hojas de cafeto"
+                    src={ASSETS.editorial.photoMeditationKit}
+                    alt="Taza de cerámica artesanal, granos de café, salvia blanca, palo santo, cuarzo y libreta bajo luz natural"
                     fill
-                    loading="eager"
-                    sizes="320px"
-                    className="object-contain engraving-knockout"
+                    priority
+                    sizes="(max-width: 1024px) 100vw, 520px"
+                    className="object-cover"
                     referrerPolicy="no-referrer"
                   />
                 </div>
@@ -130,8 +116,18 @@ export function MeditationKitLandingView() {
           </div>
         </EditorialSection>
 
-        {/* 01. CONTENIDO DEL KIT */}
+        {/* 01. CONTENIDO DEL KIT — ILUSTRACIÓN LINE-ART CENTRADA INTRODUCIENDO LA SECCIÓN */}
         <EditorialSection tone="white" containerClassName="py-16 lg:py-20">
+          <div className="flex flex-col items-center text-center mb-12 space-y-4">
+            <div className="w-56 sm:w-64 mx-auto">
+              <VisualArtwork
+                name="meditation"
+                expandable={false}
+                className="w-full"
+              />
+            </div>
+          </div>
+
           <div data-gsap-reveal className="grid lg:grid-cols-12 gap-10 items-start">
             <div className="lg:col-span-5 space-y-3">
               <SectionKicker>01. Qué incluye</SectionKicker>
@@ -177,7 +173,7 @@ export function MeditationKitLandingView() {
           <div className="grid md:grid-cols-3 gap-6">
             {MEDITATION_KIT.usageSteps.map((step, idx) => {
               const stepArtwork = [
-                ASSETS.editorial.almasSomaticaCuenco,
+                ASSETS.editorial.gratitudTarotKitOrange,
                 ASSETS.editorial.catasBotanicalBranch,
                 ASSETS.editorial.lineartPodcastSoul,
               ][idx] ?? ASSETS.editorial.lineartMeditationLarge;

@@ -15,7 +15,13 @@ import { useCatalogStore } from '@/lib/catalog-store';
 import { ROUTES } from '@/lib/links';
 import { formatStockDisplay, getInventoryStatusLabel } from '@/lib/catalog-logic';
 import { isChristmasEdition, isTransparentBlendEdition, resolveAllowedBagFinish } from '@/lib/mockup-warp';
-import { ALMAS_SERVICES, MAGIA_I_TRAINING, MEDITATION_KIT, SHARED_EVENTS } from '@/lib/data/shared';
+import {
+  ALMAS_ALIADAS_PILLARS,
+  ALMAS_SERVICES,
+  MAGIA_I_TRAINING,
+  MEDITATION_KIT,
+  SHARED_EVENTS,
+} from '@/lib/data/shared';
 import { BagFinish, LabelTemplateStyle } from '@/lib/types';
 
 export function CatalogAdminView() {
@@ -453,7 +459,10 @@ export function CatalogAdminView() {
                                 : 'Azul petróleo'}
                           </div>
                         </td>
-                        <td className="py-3 px-4 font-data">{c.presentation}</td>
+                        <td className="py-3 px-4">
+                          <div className="font-data text-[#222220]">{c.presentation}</div>
+                          <div className="text-[11px] text-[#5A5A56] mt-0.5">{c.priceLabel}</div>
+                        </td>
                         <td className="py-3 px-4">
                           <div className="font-medium text-[#222220]">
                             {formatStockDisplay(c.stockUnits)}
@@ -533,6 +542,20 @@ export function CatalogAdminView() {
                     <span className="block text-[#5A5A56] mt-0.5">
                       Organiza: {ev.organizerLabel} · Lugar: {ev.venueLabel}
                     </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="pt-4 border-t border-[#E4E2DC]">
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#856632]">
+                Almas Aliadas · Líneas de red ({ALMAS_ALIADAS_PILLARS.length})
+              </p>
+              <ul className="divide-y divide-[#E4E2DC] text-xs mt-3">
+                {ALMAS_ALIADAS_PILLARS.map((pillar) => (
+                  <li key={pillar.id} className="py-2.5 flex items-center justify-between gap-4">
+                    <span className="font-medium text-[#222220]">{pillar.title}</span>
+                    <span className="text-[#5A5A56] shrink-0">{pillar.statusLabel}</span>
                   </li>
                 ))}
               </ul>

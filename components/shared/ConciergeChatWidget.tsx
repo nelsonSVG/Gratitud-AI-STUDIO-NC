@@ -17,7 +17,7 @@ interface ChatMessage {
 const WELCOME_MESSAGE: ChatMessage = {
   id: 'welcome',
   role: 'model',
-  text: 'Hola. Soy el asistente de Gratitud Coffee y Almas en Gratitud. Puedo contarte sobre nuestros 18 cafés, el Meditation Kit, modalidades de cata, la agenda del espacio, los servicios de Felipe y el curso Magia I. Elige un acceso rápido o escribe tu pregunta.',
+  text: 'Hola, soy Alba, tu guía en Gratitud Coffee y Almas en Gratitud. Puedo contarte sobre nuestros 18 cafés, el Meditation Kit, modalidades de cata, la agenda del espacio, los servicios de Felipe y el curso Magia I. Elige un acceso rápido o escribe tu pregunta.',
 };
 
 export function ConciergeChatWidget() {
@@ -132,29 +132,29 @@ export function ConciergeChatWidget() {
         <button
           type="button"
           onClick={() => setIsOpen(true)}
-          aria-label="Abrir asistente de servicio al cliente"
+          aria-label="Conversar con Alba, guía y WhatsApp"
           className={`${accentBg} text-white h-10 sm:h-11 px-3.5 sm:px-4 rounded-full shadow-lg border border-[#FF6100]/60 inline-flex items-center gap-2 text-[11px] sm:text-xs font-medium tracking-normal transition-all`}
         >
           <MessageCircle className="w-4 h-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
-          <span className="sm:hidden">Asistente</span>
-          <span className="hidden sm:inline">Asistente · WhatsApp</span>
+          <span className="sm:hidden">Alba</span>
+          <span className="hidden sm:inline">Alba · Guía y WhatsApp</span>
         </button>
       )}
 
       {isOpen && (
         <section
-          aria-label="Asistente de servicio al cliente Gratitud y Almas"
+          aria-label="Alba, guía de servicio al cliente Gratitud y Almas"
           className="w-[calc(100vw-2rem)] sm:w-[390px] max-h-[82vh] flex flex-col rounded-2xl bg-white text-[#222220] border border-[#D6D1C7] shadow-2xl overflow-hidden"
         >
-          {/* Cabecera del asistente */}
+          {/* Cabecera de Alba */}
           <div className="px-4 py-3.5 bg-[#FFF7F1] border-b border-dashed border-[#FF6100]/30 flex items-center justify-between gap-2">
             <div className="min-w-0">
               <p className={`oryzo-label text-[10px] ${accentText} flex items-center gap-1.5`}>
                 <Sparkles className="w-3.5 h-3.5 shrink-0 text-[#FF6100]" strokeWidth={1.5} aria-hidden="true" />
-                Servicio al cliente
+                Guía consciente & WhatsApp
               </p>
               <h2 className="oryzo-heading-sm text-[13px] text-[#222220] mt-0.5">
-                Gratitud & Almas
+                Alba · Gratitud & Almas
               </h2>
             </div>
 
@@ -262,8 +262,8 @@ export function ConciergeChatWidget() {
                 type="text"
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
-                placeholder="Pregunta sobre cafés, eventos, sesiones..."
-                aria-label="Escribe tu consulta para el asistente"
+                placeholder="Pregúntale a Alba sobre cafés, eventos, sesiones..."
+                aria-label="Escribe tu consulta para Alba"
                 className="flex-1 bg-white border border-[#D6D1C7] rounded-full px-3.5 py-2 text-xs text-[#222220] placeholder:text-[#5A5A56]/70 focus:outline-none focus:border-[#FF6100]"
               />
               <button

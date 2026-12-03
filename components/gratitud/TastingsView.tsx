@@ -20,7 +20,7 @@ const MODALITY_ENGRAVING: Record<TastingModality['id'], string> = {
   personal: ASSETS.editorial.heroSolarCoffeePhi,
   regalo: ASSETS.editorial.catasBotanicalBranch,
   familia: ASSETS.editorial.lineartAgendaTarot,
-  empresa: ASSETS.editorial.almasConstelacionesAstrolabio,
+  empresa: ASSETS.editorial.gratitudTarotKitOrange,
 };
 
 export function TastingsView() {
@@ -64,24 +64,14 @@ export function TastingsView() {
               </div>
             </div>
 
-            <div className="lg:col-span-6">
-              <div className="relative pb-10 sm:pb-12">
-                <div className="relative aspect-[16/10] w-full rounded-[16px] overflow-hidden border border-[#DDD8CE] bg-[#EFECE3]">
-                  <div data-gsap-parallax="12" className="absolute inset-0 scale-110">
-                    <Image
-                      src={ASSETS.editorial.photoCatasPour}
-                      alt="Vertido artesanal de café de especialidad sobre dripper Origami en barra cálida"
-                      fill
-                      priority
-                      sizes="(max-width: 1024px) 100vw, 620px"
-                      className="object-cover"
-                      referrerPolicy="no-referrer"
-                    />
-                  </div>
-                </div>
-                <div className="mt-4 sm:mt-0 sm:absolute sm:-bottom-2 sm:right-4 w-48 sm:w-56 rounded-[16px] bg-white border border-[#DDD8CE] p-3 shadow-lg">
-                  <VisualArtwork name="coffeeBranch" className="w-full" />
-                </div>
+            <div className="lg:col-span-6 flex justify-center lg:justify-end">
+              <div className="w-full max-w-[460px]">
+                <VisualArtwork
+                  name="catasRitualCup"
+                  priority
+                  expandable={false}
+                  className="w-full"
+                />
               </div>
             </div>
           </div>

@@ -87,7 +87,7 @@ export function AlmasServicesView() {
                     </div>
                     <div className="space-y-2">
                       <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-[#56554E]">
-                        <span className="font-data text-[#C24600]">0{index + 1}</span>
+                        <span className="font-data text-[#856632]">0{index + 1}</span>
                         <span aria-hidden="true">·</span>
                         <span>{service.modalityNote}</span>
                         {service.featuredIn2027Cycle && (
@@ -128,13 +128,13 @@ export function AlmasServicesView() {
 
           <div className="rounded-[16px] border border-[#DFD8CC] bg-white p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
             <div className="flex flex-col sm:flex-row items-start sm:items-center gap-5">
-              <div className="relative w-28 h-28 rounded-[14px] bg-[#FAF7F2] border border-[#856632]/25 shrink-0 overflow-hidden">
+              <div className="relative w-32 h-32 rounded-[14px] bg-[#FAF7F2] border border-[#856632]/25 shrink-0 overflow-hidden">
                 <Image
-                  src={ASSETS.editorial.almasConstelacionesAstrolabio}
-                  alt="Grabado de astrolabio celeste para orientación sobre sesiones"
+                  src={ASSETS.editorial.almasTrabajosEspiritualesGold}
+                  alt="Grabado en dorado #856632 de llama ceremonial en mandala de triple luna para orientación sobre sesiones"
                   fill
                   loading="eager"
-                  sizes="112px"
+                  sizes="128px"
                   className="object-contain p-2 engraving-knockout"
                   referrerPolicy="no-referrer"
                 />

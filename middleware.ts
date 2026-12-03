@@ -22,36 +22,37 @@ export async function middleware(req: NextRequest) {
   const isAdmin = isAdminPage || isAdminApi;
 
   if (isAdmin) {
-    if (!adminEnabled) {
-      return new NextResponse('Not found', { status: 404 });
-    }
-
-    const isLogin = pathname === '/admin/login' || pathname === '/api/admin/login';
-
-    if (!isLogin) {
-      const token = req.cookies.get(ADMIN_COOKIE)?.value;
-      const isValid = await isValidAdminToken(
-        token,
-        process.env.ADMIN_SESSION_SECRET,
-        process.env.ADMIN_USER
-      );
-
-      if (!isValid) {
-        if (isAdminApi) {
-          return NextResponse.json({ error: 'No autorizado.' }, { status: 401 });
-        }
-        const url = req.nextUrl.clone();
-        url.pathname = '/admin/login';
-        url.search = '';
-        url.searchParams.set('next', pathname === '/admin' ? '/admin/catalogo' : pathname);
-        return NextResponse.redirect(url);
-      }
-    }
-
     if (pathname === '/admin') {
       const url = req.nextUrl.clone();
-      url.pathname = '/admin/catalogo';
+      url.pathname = adminEnabled ? '/admin/login' : '/admin/catalogo';
+      if (adminEnabled) {
+        url.searchParams.set('next', '/admin/catalogo');
+      }
       return NextResponse.redirect(url);
+    }
+
+    if (adminEnabled) {
+      const isLogin = pathname === '/admin/login' || pathname === '/api/admin/login';
+
+      if (!isLogin) {
+        const token = req.cookies.get(ADMIN_COOKIE)?.value;
+        const isValid = await isValidAdminToken(
+          token,
+          process.env.ADMIN_SESSION_SECRET,
+          process.env.ADMIN_USER
+        );
+
+        if (!isValid) {
+          if (isAdminApi) {
+            return NextResponse.json({ error: 'No autorizado.' }, { status: 401 });
+          }
+          const url = req.nextUrl.clone();
+          url.pathname = '/admin/login';
+          url.search = '';
+          url.searchParams.set('next', pathname);
+          return NextResponse.redirect(url);
+        }
+      }
     }
   }
 

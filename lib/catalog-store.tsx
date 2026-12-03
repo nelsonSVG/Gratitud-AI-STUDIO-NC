@@ -1,12 +1,24 @@
 'use client';
 
-import React, { createContext, useContext, useState } from 'react';
+import React, { createContext, useContext, useEffect, useState } from 'react';
 import { INITIAL_COFFEES } from './data/coffees';
 import { CoffeeProduct, InventoryStatus, LabelConfig, PublicCoffeeProduct } from './types';
 import { labelConfigFromCoffee } from './label-svg';
-import { sanitizeCatalogForPublic } from './catalog-logic';
+import {
+  applyPriceListToCoffees,
+  parsePriceListText,
+  sanitizeCatalogForPublic,
+} from './catalog-logic';
 import { resolveAllowedBagFinish } from './mockup-warp';
 import { OrderBagItem, buildOrderLineId } from './commerce';
+
+const STORAGE_KEY = 'gratitud_catalog_state_v1';
+
+interface PersistedCatalogState {
+  adminCoffees?: CoffeeProduct[];
+  labelDrafts?: Record<string, LabelConfig>;
+  orderBag?: OrderBagItem[];
+}
 
 interface CatalogContextValue {
   /** Catálogo completo (uso exclusivo del panel de administración) */
@@ -43,6 +55,10 @@ interface CatalogContextValue {
       >
     >
   ) => void;
+  applyBulkPriceList: (rawInput: string) => {
+    updatedCount: number;
+    unmatchedLines: string[];
+  };
   createNewCoffeeWithLabel: (input: {
     commercialName: string;
     variety: string;
@@ -69,21 +85,67 @@ interface CatalogContextValue {
 
 const CatalogContext = createContext<CatalogContextValue | null>(null);
 
+function buildDefaultDrafts(): Record<string, LabelConfig> {
+  const initial: Record<string, LabelConfig> = {};
+  for (const coffee of INITIAL_COFFEES) {
+    initial[coffee.id] = labelConfigFromCoffee(coffee, 'es');
+  }
+  return initial;
+}
+
 export function CatalogProvider({ children }: { children: React.ReactNode }) {
   const [adminCoffees, setAdminCoffees] = useState<CoffeeProduct[]>(INITIAL_COFFEES);
-  const [labelDrafts, setLabelDrafts] = useState<Record<string, LabelConfig>>(() => {
-    const initial: Record<string, LabelConfig> = {};
-    for (const coffee of INITIAL_COFFEES) {
-      initial[coffee.id] = labelConfigFromCoffee(coffee, 'es');
-    }
-    return initial;
-  });
+  const [labelDrafts, setLabelDrafts] = useState<Record<string, LabelConfig>>(buildDefaultDrafts);
   const [activeLabel, setActiveLabel] = useState<LabelConfig>(() =>
     labelConfigFromCoffee(INITIAL_COFFEES[0], 'es')
   );
 
   const [orderBag, setOrderBag] = useState<OrderBagItem[]>([]);
   const [isBagOpen, setIsBagOpen] = useState(false);
+  const [hydrated, setHydrated] = useState(false);
+
+  useEffect(() => {
+    let cancelled = false;
+    queueMicrotask(() => {
+      if (cancelled) return;
+      try {
+        const raw = window.localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw) as PersistedCatalogState;
+          if (Array.isArray(parsed.adminCoffees) && parsed.adminCoffees.length > 0) {
+            setAdminCoffees(parsed.adminCoffees);
+          }
+          if (parsed.labelDrafts && typeof parsed.labelDrafts === 'object') {
+            setLabelDrafts((prev) => ({ ...prev, ...parsed.labelDrafts }));
+          }
+          if (Array.isArray(parsed.orderBag)) {
+            setOrderBag(parsed.orderBag);
+          }
+        }
+      } catch {
+        // Ignorar JSON corrupto en localStorage
+      } finally {
+        if (!cancelled) setHydrated(true);
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!hydrated) return;
+    try {
+      const payload: PersistedCatalogState = {
+        adminCoffees,
+        labelDrafts,
+        orderBag,
+      };
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+    } catch {
+      // Cuota de localStorage alcanzada o no disponible
+    }
+  }, [hydrated, adminCoffees, labelDrafts, orderBag]);
 
   const publicCoffees = sanitizeCatalogForPublic(adminCoffees);
   const totalBagCount = orderBag.reduce((sum, item) => sum + item.quantity, 0);
@@ -214,6 +276,18 @@ export function CatalogProvider({ children }: { children: React.ReactNode }) {
     );
   };
 
+  const applyBulkPriceList: CatalogContextValue['applyBulkPriceList'] = (rawInput) => {
+    const entries = parsePriceListText(rawInput);
+    const result = applyPriceListToCoffees(adminCoffees, entries);
+    if (result.updatedCount > 0) {
+      setAdminCoffees(result.nextCoffees);
+    }
+    return {
+      updatedCount: result.updatedCount,
+      unmatchedLines: result.unmatchedLines,
+    };
+  };
+
   const createNewCoffeeWithLabel: CatalogContextValue['createNewCoffeeWithLabel'] = (input) => {
     const slugBase = input.commercialName
       .toLowerCase()
@@ -257,12 +331,14 @@ export function CatalogProvider({ children }: { children: React.ReactNode }) {
 
   const resetCatalogState = () => {
     setAdminCoffees(INITIAL_COFFEES);
-    const resetDrafts: Record<string, LabelConfig> = {};
-    for (const coffee of INITIAL_COFFEES) {
-      resetDrafts[coffee.id] = labelConfigFromCoffee(coffee, 'es');
-    }
-    setLabelDrafts(resetDrafts);
+    setLabelDrafts(buildDefaultDrafts());
     setActiveLabel(labelConfigFromCoffee(INITIAL_COFFEES[0], 'es'));
+    setOrderBag([]);
+    try {
+      window.localStorage.removeItem(STORAGE_KEY);
+    } catch {
+      // noop
+    }
   };
 
   return (
@@ -277,6 +353,7 @@ export function CatalogProvider({ children }: { children: React.ReactNode }) {
         saveLabelDraft,
         syncLabelToCoffeeProduct,
         updateCoffeeDraft,
+        applyBulkPriceList,
         createNewCoffeeWithLabel,
         resetCatalogState,
         orderBag,

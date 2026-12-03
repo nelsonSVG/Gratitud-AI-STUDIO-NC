@@ -34,9 +34,9 @@ export function GratitudHomeView() {
     <GsapScrollScope>
       <main className="flex-1 bg-[#F8F7F2] text-[#20201D]">
         {/* 1. HERO SPLIT — ATLAS DE SÍMBOLOS & RITUAL CONSCIENTE */}
-        <EditorialSection tone="paper" containerClassName="py-12 sm:py-16 lg:py-20">
-          <div className="grid lg:grid-cols-12 gap-10 lg:gap-8 items-center">
-            <div className="lg:col-span-6 space-y-6">
+        <EditorialSection tone="paper" containerClassName="py-10 sm:py-14 lg:py-16">
+          <div className="grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+            <div className="lg:col-span-5 space-y-6">
               <SectionKicker>
                 Modelia, Bogotá · Café de especialidad y ritual diario
               </SectionKicker>
@@ -51,7 +51,7 @@ export function GratitudHomeView() {
                 className="text-[#20201D]"
               />
 
-              <p className="editorial-lead text-lg sm:text-xl text-[#56554E] max-w-[50ch]">
+              <p className="editorial-lead text-lg sm:text-xl text-[#56554E] max-w-[46ch]">
                 Microlotes colombianos de fermentación cuidada, tostión de precisión y un refugio
                 sereno en Modelia para quienes eligen el grano, la técnica de molienda y la calma
                 como parte de su práctica cotidiana.
@@ -73,7 +73,7 @@ export function GratitudHomeView() {
                 </Link>
               </div>
 
-              <div className="pt-4 border-t border-[#DDD8CE] flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-[#56554E]">
+              <div className="pt-4 border-t border-[#DDD8CE] flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-[#56554E]">
                 <span>18 microlotes documentados</span>
                 <span aria-hidden="true">·</span>
                 <span>En grano o molido según tu método</span>
@@ -82,11 +82,12 @@ export function GratitudHomeView() {
               </div>
             </div>
 
-            <div className="lg:col-span-6 flex justify-center lg:justify-end">
-              <div className="relative w-full max-w-[540px]">
+            <div className="lg:col-span-7 flex justify-center lg:justify-end">
+              <div className="relative w-full max-w-[660px]">
                 <VisualArtwork
                   name="buddhaCoffee"
                   priority
+                  expandable={false}
                   className="w-full"
                 />
               </div>
@@ -202,35 +203,19 @@ export function GratitudHomeView() {
               </div>
             </div>
 
-            <div className="lg:col-span-6">
-              <div className="grid sm:grid-cols-12 gap-6 items-center">
-                <div className="sm:col-span-7">
-                  <div className="relative aspect-square w-full rounded-[18px] overflow-hidden border border-white/20 bg-[#092A3C]">
-                    <div data-gsap-parallax="12" className="absolute inset-0 scale-110">
-                      <Image
-                        src={ASSETS.editorial.photoCatasPour}
-                        alt="Vertido con tetera cuello de ganso sobre dripper Origami de cerámica en barra de madera"
-                        fill
-                        sizes="(max-width: 1024px) 100vw, 460px"
-                        className="object-cover"
-                        referrerPolicy="no-referrer"
-                      />
-                    </div>
-                  </div>
-                </div>
-
-                {/* Ilustración line-art en blanco directo sobre azul petróleo #0D3A52 */}
-                <div className="sm:col-span-5 flex flex-col items-center text-center sm:text-left sm:items-start gap-3">
-                  <VisualArtwork
-                    name="catasCuppingWhite"
-                    variant="white"
-                    className="w-48 sm:w-full max-w-[260px]"
-                  />
-                  <p className="text-xs font-medium text-[#DFEAEE] leading-relaxed">
-                    Catas personales, regalos, familias y mesas privadas para equipos.
-                  </p>
-                </div>
+            <div className="lg:col-span-6 flex flex-col items-center justify-center text-center gap-4">
+              {/* Ilustración protagonista line-art en blanco directo sobre azul petróleo #0D3A52 */}
+              <div className="w-full max-w-[440px]">
+                <VisualArtwork
+                  name="catasCuppingWhite"
+                  variant="white"
+                  expandable={false}
+                  className="w-full"
+                />
               </div>
+              <p className="text-xs sm:text-sm font-medium text-[#DFEAEE] max-w-[40ch] leading-relaxed">
+                Catas personales, regalos, familias y mesas privadas para equipos.
+              </p>
             </div>
           </div>
         </EditorialSection>
@@ -297,11 +282,21 @@ export function GratitudHomeView() {
           </div>
         </EditorialSection>
 
-        {/* 5. MEDITATION KIT — TITULAR SANS + ITALIC UNIFICADO + ILUSTRACIÓN LINE-ART AMPLIA + FOTO */}
+        {/* 5. MEDITATION KIT — EMBLEMA LINE-ART CENTRADO DE APERTURA + FOTOGRAFÍA PROTAGONISTA */}
         <EditorialSection tone="white" ariaLabelledBy="home-kit" containerClassName="py-16 lg:py-24">
+          <div className="flex flex-col items-center text-center mb-12 space-y-4">
+            <div className="w-52 sm:w-60 mx-auto">
+              <VisualArtwork
+                name="meditation"
+                expandable={false}
+                className="w-full"
+              />
+            </div>
+            <SectionKicker>Edición ritual de 7 elementos</SectionKicker>
+          </div>
+
           <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            <div className="lg:col-span-5 space-y-5">
-              <SectionKicker>Edición ritual de 7 elementos</SectionKicker>
+            <div className="lg:col-span-6 space-y-5">
               <EditorialHeadline
                 id="home-kit"
                 size="section"
@@ -310,7 +305,7 @@ export function GratitudHomeView() {
                 accentStyle="italic"
                 accentColorClass="text-[#C24600]"
               />
-              <p className="editorial-body text-base sm:text-lg text-[#56554E]">
+              <p className="editorial-body text-base sm:text-lg text-[#56554E] max-w-[48ch]">
                 Diseñado para quienes convierten los primeros veinte minutos del día en un altar
                 personal: café de especialidad 250 g, salvia blanca, palo santo, cuenco artesanal de
                 cerámica, vial sensorial, incienso y guía con meditación en audio vía QR.
@@ -332,28 +327,15 @@ export function GratitudHomeView() {
               </div>
             </div>
 
-            <div className="lg:col-span-7 grid sm:grid-cols-12 gap-6 items-center">
-              <div className="sm:col-span-6">
-                <div className="relative aspect-square w-full rounded-[16px] overflow-hidden border border-[#DDD8CE] bg-[#EFECE3]">
+            <div className="lg:col-span-6">
+              <div className="relative aspect-square w-full max-w-[540px] mx-auto lg:ml-auto rounded-[18px] overflow-hidden border border-[#DDD8CE] bg-[#EFECE3]">
+                <div data-gsap-parallax="10" className="absolute inset-0 scale-105">
                   <Image
                     src={ASSETS.editorial.photoMeditationKit}
                     alt="Taza de cerámica artesanal, granos de café, salvia blanca, palo santo, cuarzo y libreta bajo luz natural de mañana"
                     fill
-                    sizes="(max-width: 1024px) 100vw, 460px"
+                    sizes="(max-width: 1024px) 100vw, 540px"
                     className="object-cover"
-                    referrerPolicy="no-referrer"
-                  />
-                </div>
-              </div>
-              <div className="sm:col-span-6 flex justify-center">
-                <div className="relative w-72 sm:w-full max-w-[320px] aspect-square">
-                  <Image
-                    src={ASSETS.editorial.lineartMeditationLarge}
-                    alt="Ilustración line art de meditación rodeada por rayos solares, luna creciente y hojas de cafeto"
-                    fill
-                    loading="eager"
-                    sizes="320px"
-                    className="object-contain engraving-knockout"
                     referrerPolicy="no-referrer"
                   />
                 </div>
@@ -362,7 +344,7 @@ export function GratitudHomeView() {
           </div>
         </EditorialSection>
 
-        {/* 6. AGENDA Y EXPERIENCIAS — ILUSTRACIÓN TAROT SOL & LUNA + LISTADO LIMPIO */}
+        {/* 6. AGENDA Y EXPERIENCIAS — ILUSTRACIÓN PROTAGONISTA TAROT SOL & LUNA + TAZA PHI */}
         <EditorialSection tone="paper" ariaLabelledBy="home-agenda" containerClassName="py-16 lg:py-24">
           <CelestialDivider symbol="sun-moon" />
           <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-start pt-10">
@@ -380,15 +362,11 @@ export function GratitudHomeView() {
                 Calendario compartido entre catas de Gratitud Coffee y rituales guiados por Almas
                 en Gratitud, indicando con claridad quién organiza cada encuentro.
               </p>
-              <div className="relative aspect-[4/3] w-full max-w-[360px]">
-                <Image
-                  src={ASSETS.editorial.lineartAgendaTarot}
-                  alt="Grabado naranja con cartas del Sol y la Luna, órbitas punteadas y taza de café entre ramas"
-                  fill
-                  loading="eager"
-                  sizes="360px"
-                  className="object-contain engraving-knockout"
-                  referrerPolicy="no-referrer"
+              <div className="w-full max-w-[460px] pt-1">
+                <VisualArtwork
+                  name="tarot"
+                  expandable={false}
+                  className="w-full"
                 />
               </div>
               <div>
@@ -492,14 +470,15 @@ export function GratitudHomeView() {
                 sesiones individuales, constelaciones, el programa en vivo Magia I y rituales de ciclo.
               </p>
               <div className="pt-2 flex flex-wrap items-center gap-5">
-                <Link
+                <a
                   href={ROUTES.almas.home}
-                  prefetch={false}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 text-sm font-semibold text-[#20201D] border-b border-[#856632]/50 pb-1 hover:text-[#856632] transition-colors"
                 >
                   Visitar Almas en Gratitud
                   <ArrowRight className="w-4 h-4" strokeWidth={1.6} aria-hidden="true" />
-                </Link>
+                </a>
                 <a
                   href={buildWhatsAppUrl(
                     'Hola Felipe, quiero consultar sobre una sesión en Almas en Gratitud.'

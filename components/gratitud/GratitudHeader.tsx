@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Lock, Menu, ShoppingBag, X } from 'lucide-react';
+import { ArrowUpRight, Lock, Menu, ShoppingBag, X } from 'lucide-react';
 import { ASSETS, ROUTES } from '@/lib/links';
 import { useCatalogStore } from '@/lib/catalog-store';
 import { OrderBagDrawer } from '@/components/shared/OrderBagDrawer';
@@ -13,7 +13,6 @@ const NAV_ITEMS = [
   { label: 'Catas', href: ROUTES.gratitud.catas },
   { label: 'El espacio', href: ROUTES.gratitud.espacio },
   { label: 'Agenda', href: ROUTES.gratitud.agenda },
-  { label: 'Almas en Gratitud', href: ROUTES.almas.home },
 ];
 
 export function GratitudHeader() {
@@ -24,7 +23,7 @@ export function GratitudHeader() {
   return (
     <>
       <header className="sticky top-0 z-30 bg-[#F8F7F2]/94 backdrop-blur-md border-b border-[#DDD8CE] no-print">
-        <div className="mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-12 h-16 flex items-center justify-between gap-8">
+        <div className="mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-12 h-16 flex items-center justify-between gap-4 lg:gap-8">
           <Link
             href={ROUTES.gratitud.home}
             className="inline-flex items-center shrink-0"
@@ -40,7 +39,7 @@ export function GratitudHeader() {
 
           <nav
             aria-label="Navegación principal Gratitud Coffee"
-            className="hidden md:flex items-center gap-7"
+            className="hidden md:flex items-center gap-6 lg:gap-7"
           >
             {NAV_ITEMS.map((item) => {
               const active =
@@ -50,7 +49,6 @@ export function GratitudHeader() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  prefetch={item.href === ROUTES.almas.home ? false : undefined}
                   className={`text-sm font-medium whitespace-nowrap shrink-0 transition-colors duration-150 py-1 border-b ${
                     active
                       ? 'text-[#20201D] border-[#C24600]'
@@ -61,6 +59,16 @@ export function GratitudHeader() {
                 </Link>
               );
             })}
+            <a
+              href={ROUTES.almas.home}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Abrir Almas en Gratitud en una nueva pestaña"
+              className="inline-flex items-center gap-1 text-sm font-semibold whitespace-nowrap shrink-0 text-[#856632] py-1 border-b border-transparent hover:text-[#5E451D] hover:border-[#856632] transition-colors duration-150"
+            >
+              <span>Almas en Gratitud</span>
+              <ArrowUpRight className="w-3.5 h-3.5 opacity-80" strokeWidth={1.75} aria-hidden="true" />
+            </a>
           </nav>
 
           <div className="flex items-center gap-2.5 shrink-0">
@@ -128,7 +136,6 @@ export function GratitudHeader() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  prefetch={item.href === ROUTES.almas.home ? false : undefined}
                   onClick={() => setMobileOpen(false)}
                   className={`block px-4 py-2.5 rounded-[12px] text-sm font-medium ${
                     active ? 'bg-[#F8F7F2] text-[#20201D]' : 'text-[#56554E]'
@@ -138,6 +145,16 @@ export function GratitudHeader() {
                 </Link>
               );
             })}
+            <a
+              href={ROUTES.almas.home}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setMobileOpen(false)}
+              className="flex items-center justify-between px-4 py-2.5 rounded-[12px] text-sm font-semibold text-[#856632] hover:bg-[#FAF7F2]"
+            >
+              <span>Almas en Gratitud</span>
+              <ArrowUpRight className="w-4 h-4 opacity-80" strokeWidth={1.75} aria-hidden="true" />
+            </a>
             <Link
               href={ROUTES.gratitud.meditationKitLanding}
               onClick={() => setMobileOpen(false)}

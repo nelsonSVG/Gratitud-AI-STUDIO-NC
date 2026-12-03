@@ -48,9 +48,9 @@ export function MeditationKitPdpView() {
           </div>
 
           <div className="grid lg:grid-cols-12 gap-10 items-start">
-            <div className="lg:col-span-6 space-y-6">
-              <div className="relative aspect-[4/3] w-full rounded-[16px] overflow-hidden border border-[#DDD8CE] bg-[#EFECE3]">
-                <div data-gsap-parallax="12" className="absolute inset-0 scale-110">
+            <div className="lg:col-span-6 space-y-5">
+              <div className="relative aspect-square w-full rounded-[16px] overflow-hidden border border-[#DDD8CE] bg-[#EFECE3]">
+                <div data-gsap-parallax="12" className="absolute inset-0 scale-105">
                   <Image
                     src={ASSETS.editorial.photoMeditationKit}
                     alt="Meditation Kit de Gratitud Coffee con café 250g, salvia blanca, palo santo, cuenco artesanal y libreta"
@@ -63,7 +63,7 @@ export function MeditationKitPdpView() {
                 </div>
               </div>
 
-              <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-1">
+              <div className="pt-1">
                 <Link
                   href={ROUTES.gratitud.meditationKitLanding}
                   className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-[#0D3A52] border-b border-[#0D3A52]/45 pb-1 hover:text-[#C24600] hover:border-[#C24600] transition-colors"
@@ -71,18 +71,6 @@ export function MeditationKitPdpView() {
                   Ver guía editorial y forma de uso
                   <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.6} aria-hidden="true" />
                 </Link>
-
-                <div className="relative w-32 h-32 shrink-0">
-                  <Image
-                    src={ASSETS.editorial.lineartMeditationLarge}
-                    alt="Ilustración line art de meditación y sol para el Meditation Kit"
-                    fill
-                    loading="eager"
-                    sizes="128px"
-                    className="object-contain engraving-knockout"
-                    referrerPolicy="no-referrer"
-                  />
-                </div>
               </div>
             </div>
 

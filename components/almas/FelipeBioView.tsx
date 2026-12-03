@@ -88,10 +88,10 @@ export function FelipeBioView() {
               data-gsap-reveal
               className="rounded-[16px] border border-[#DFD8CC] bg-white overflow-hidden flex flex-col"
             >
-              <div className="relative h-48 w-full bg-[#FAF7F2] border-b border-[#856632]/20">
+              <div className="relative h-64 w-full bg-[#FAF7F2] border-b border-[#856632]/20">
                 <Image
-                  src={ASSETS.editorial.almasConstelacionesAstrolabio}
-                  alt="Grabado de astrolabio y geometría sagrada sobre formación académica y simbólica"
+                  src={ASSETS.editorial.almasConstelacionFamiliaGold}
+                  alt="Grabado en dorado #856632 de árbol de la vida con raíces profundas, anillos orbitales y constelaciones sobre formación académica y simbólica"
                   fill
                   loading="eager"
                   sizes="(max-width: 768px) 100vw, 480px"
@@ -101,16 +101,17 @@ export function FelipeBioView() {
               </div>
               <div className="p-6 sm:p-8 space-y-4">
                 <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.06em] text-[#856632]">
-                  <BookOpen className="w-4 h-4 text-[#C24600]" strokeWidth={1.6} aria-hidden="true" />
-                  <span>Filosofía y lenguaje arquetípico</span>
+                  <BookOpen className="w-4 h-4 text-[#856632]" strokeWidth={1.6} aria-hidden="true" />
+                  <span>Filosofía, teología y hermenéutica</span>
                 </div>
                 <h2 className="editorial-subheading text-2xl text-[#26221C]">
                   Formación académica y diálogo simbólico
                 </h2>
                 <p className="editorial-body text-sm sm:text-base text-[#56554E]">
-                  {FELIPE_PROFILE.credential}. Desde esa formación interdisciplinaria aborda el tarot,
-                  las constelaciones y las prácticas energéticas no como dogmas cerrados, sino como
-                  lenguajes simbólicos para el discernimiento personal.
+                  {FELIPE_PROFILE.credential}. Desde ese recorrido en teología, filosofía
+                  contemporánea e investigación doctoral aborda el tarot, las constelaciones y las
+                  prácticas energéticas como lenguajes simbólicos y hermenéuticos para leer la
+                  propia historia con lucidez, sin dogmas cerrados.
                 </p>
               </div>
             </div>
@@ -120,10 +121,10 @@ export function FelipeBioView() {
               data-gsap-delay="0.08"
               className="rounded-[16px] border border-[#DFD8CC] bg-white overflow-hidden flex flex-col"
             >
-              <div className="relative h-48 w-full bg-[#FAF7F2] border-b border-[#856632]/20">
+              <div className="relative h-64 w-full bg-[#FAF7F2] border-b border-[#856632]/20">
                 <Image
-                  src={ASSETS.editorial.almasSanacionLotusTarot}
-                  alt="Grabado de flor de loto y cartas simbólicas sobre acompañamiento contemplativo"
+                  src={ASSETS.editorial.almasHolisticEmblemGold}
+                  alt="Grabado circular en dorado #856632 de manos sosteniendo el sol, la luna y loto para acompañamiento contemplativo"
                   fill
                   loading="eager"
                   sizes="(max-width: 768px) 100vw, 480px"
@@ -132,7 +133,7 @@ export function FelipeBioView() {
                 />
               </div>
               <div className="p-6 sm:p-8 space-y-4">
-                <span className="text-xs font-semibold uppercase tracking-[0.06em] text-[#C24600] block">
+                <span className="text-xs font-semibold uppercase tracking-[0.06em] text-[#856632] block">
                   Marco ético y alcance
                 </span>
                 <h2 className="editorial-subheading text-2xl text-[#26221C]">
@@ -142,6 +143,33 @@ export function FelipeBioView() {
                   {FELIPE_PROFILE.disclaimer}
                 </p>
               </div>
+            </div>
+          </div>
+
+          <div className="mt-8 grid sm:grid-cols-3 gap-5">
+            <div className="rounded-[16px] border border-[#DFD8CC] bg-white p-6 space-y-2">
+              <p className="font-data text-xs font-semibold uppercase text-[#856632]">01 · Teología</p>
+              <h3 className="editorial-subheading text-lg text-[#26221C]">Lectura de sentido y mito</h3>
+              <p className="editorial-body text-xs sm:text-sm text-[#56554E]">
+                Comprensión histórica y simbólica de las tradiciones espirituales para dialogar
+                preguntas profundas con respeto y criterio.
+              </p>
+            </div>
+            <div className="rounded-[16px] border border-[#DFD8CC] bg-white p-6 space-y-2">
+              <p className="font-data text-xs font-semibold uppercase text-[#856632]">02 · Filosofía</p>
+              <h3 className="editorial-subheading text-lg text-[#26221C]">Rigor conceptual y escucha</h3>
+              <p className="editorial-body text-xs sm:text-sm text-[#56554E]">
+                Maestría en Filosofía Contemporánea y estudios doctorales puestos al servicio de
+                conversaciones claras sobre decisiones, vínculos y presencia.
+              </p>
+            </div>
+            <div className="rounded-[16px] border border-[#DFD8CC] bg-white p-6 space-y-2">
+              <p className="font-data text-xs font-semibold uppercase text-[#856632]">03 · Oficio compartido</p>
+              <h3 className="editorial-subheading text-lg text-[#26221C]">Puente con el espacio vivo</h3>
+              <p className="editorial-body text-xs sm:text-sm text-[#56554E]">
+                Encuentros individuales, ciclos como Magia I en vivo y acompañamiento sereno
+                articulado con el refugio de Modelia.
+              </p>
             </div>
           </div>
         </EditorialSection>

@@ -8,6 +8,7 @@ Contiene:
 - `referencias/etiquetas/`: páginas de etiquetas convertidas a imagen.
 - `referencias/empaques/`: fotografías de las bolsas con etiquetas antiguas.
 - `documentos/`: documentos de trabajo y diseño recibidos.
+- `HANDOFF_PENDIENTES.md`: lista de pendientes para producción (nombre holístico del asistente `Alba`, lista de precios, horarios/dirección en Modelia y variables de `/admin`).
 
 Reglas:
 

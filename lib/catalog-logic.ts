@@ -93,3 +93,138 @@ export function groupDuplicateReviewCoffees(coffees: CoffeeProduct[]): CoffeePro
   }
   return Array.from(groups.values());
 }
+
+export interface ParsedPriceEntry {
+  query: string;
+  priceLabel: string;
+  rawLine: string;
+}
+
+function normalizeLookupText(value: string): string {
+  return value
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim();
+}
+
+export function normalizePriceLabel(rawPrice: string): string {
+  const cleaned = rawPrice.trim();
+  if (!cleaned) return 'Precio por consulta';
+  if (/^\d[\d.,]*$/.test(cleaned)) {
+    const numeric = Number.parseInt(cleaned.replace(/[.,]/g, ''), 10);
+    if (Number.isFinite(numeric) && numeric > 0) {
+      return `$${numeric.toLocaleString('es-CO')} COP`;
+    }
+  }
+  return cleaned;
+}
+
+export function parsePriceListText(rawInput: string): ParsedPriceEntry[] {
+  const trimmed = rawInput.trim();
+  if (!trimmed) return [];
+
+  if (trimmed.startsWith('{') || trimmed.startsWith('[')) {
+    try {
+      const parsed: unknown = JSON.parse(trimmed);
+      if (Array.isArray(parsed)) {
+        return parsed
+          .map((item) => {
+            if (!item || typeof item !== 'object') return null;
+            const rec = item as Record<string, unknown>;
+            const query = String(rec.id ?? rec.name ?? rec.commercialName ?? rec.producto ?? '').trim();
+            const price = String(rec.priceLabel ?? rec.price ?? rec.precio ?? '').trim();
+            if (!query || !price) return null;
+            return {
+              query,
+              priceLabel: normalizePriceLabel(price),
+              rawLine: `${query}: ${price}`,
+            };
+          })
+          .filter((x): x is ParsedPriceEntry => Boolean(x));
+      }
+      if (parsed && typeof parsed === 'object') {
+        return Object.entries(parsed as Record<string, unknown>)
+          .filter(([, val]) => typeof val === 'string' || typeof val === 'number')
+          .map(([query, val]) => ({
+            query: query.trim(),
+            priceLabel: normalizePriceLabel(String(val)),
+            rawLine: `${query}: ${String(val)}`,
+          }));
+      }
+    } catch {
+      // Fallback to line-by-line parsing if malformed JSON
+    }
+  }
+
+  const entries: ParsedPriceEntry[] = [];
+  for (const line of trimmed.split(/\r?\n/)) {
+    const cleanLine = line.trim();
+    if (!cleanLine || cleanLine.startsWith('#')) continue;
+    const match = cleanLine.match(/^(.+?)\s*(?:\||:|\t|—|–|->|=)\s*(.+)$/);
+    if (!match) continue;
+    const query = match[1].trim();
+    const rawPrice = match[2].trim();
+    if (!query || !rawPrice) continue;
+    entries.push({
+      query,
+      priceLabel: normalizePriceLabel(rawPrice),
+      rawLine: cleanLine,
+    });
+  }
+  return entries;
+}
+
+export function applyPriceListToCoffees(
+  coffees: CoffeeProduct[],
+  entries: ParsedPriceEntry[]
+): { nextCoffees: CoffeeProduct[]; updatedCount: number; unmatchedLines: string[] } {
+  const updates = new Map<string, string>();
+  const unmatchedLines: string[] = [];
+
+  for (const entry of entries) {
+    const target = normalizeLookupText(entry.query);
+    if (!target) {
+      unmatchedLines.push(entry.rawLine);
+      continue;
+    }
+
+    const exact = coffees.find((c) => {
+      const idNorm = normalizeLookupText(c.id);
+      const nameNorm = normalizeLookupText(c.commercialName);
+      const fullNorm = normalizeLookupText(`${c.commercialName} ${c.variety} ${c.edition ?? ''}`);
+      return idNorm === target || nameNorm === target || fullNorm === target;
+    });
+
+    const partial =
+      exact ??
+      coffees.find((c) => {
+        const nameNorm = normalizeLookupText(c.commercialName);
+        const varietyNorm = normalizeLookupText(c.variety);
+        return (
+          nameNorm.includes(target) ||
+          target.includes(nameNorm) ||
+          (target.length >= 5 && varietyNorm.includes(target))
+        );
+      });
+
+    if (partial) {
+      updates.set(partial.id, entry.priceLabel);
+    } else {
+      unmatchedLines.push(entry.rawLine);
+    }
+  }
+
+  const nextCoffees = coffees.map((coffee) => {
+    const nextPrice = updates.get(coffee.id);
+    return nextPrice ? { ...coffee, priceLabel: nextPrice } : coffee;
+  });
+
+  return {
+    nextCoffees,
+    updatedCount: updates.size,
+    unmatchedLines,
+  };
+}
+

@@ -74,8 +74,8 @@ export function MagiaTrainingView() {
             <div className="lg:col-span-6 flex justify-center">
               <div className="relative aspect-[4/3] w-full max-w-[500px]">
                 <Image
-                  src={ASSETS.editorial.lineartAlchemyMagia}
-                  alt="Grabado filosófico con códice abierto, astrolabio, luna creciente y constelaciones para Magia I"
+                  src={ASSETS.editorial.lineartAlchemyMagiaGold}
+                  alt="Grabado filosófico en dorado #856632 con códice abierto, astrolabio, luna creciente y constelaciones para Magia I"
                   fill
                   priority
                   sizes="(max-width: 1024px) 100vw, 500px"
@@ -259,10 +259,10 @@ export function MagiaTrainingView() {
             </div>
 
             <div className="lg:col-span-5 rounded-[16px] border border-[#DFD8CC] bg-[#FAF7F2] p-6 sm:p-8 space-y-5">
-              <div className="relative h-44 w-full rounded-[14px] bg-white border border-[#856632]/25 overflow-hidden">
+              <div className="relative h-48 w-full rounded-[14px] bg-white border border-[#856632]/25 overflow-hidden">
                 <Image
-                  src={ASSETS.editorial.almasConstelacionesAstrolabio}
-                  alt="Grabado de astrolabio y geometría sagrada para el ciclo 2027"
+                  src={ASSETS.editorial.almasTrabajosEspiritualesGold}
+                  alt="Grabado en dorado #856632 de llama ceremonial en mandala de triple luna para el ciclo 2027"
                   fill
                   loading="eager"
                   sizes="(max-width: 1024px) 100vw, 420px"

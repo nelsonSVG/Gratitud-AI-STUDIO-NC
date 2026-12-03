@@ -99,16 +99,19 @@ export function BrandingAdminView() {
               src={ASSETS.logos.simbolo}
               alt="Símbolo oficial Phi"
               className="w-8 h-8 object-contain"
+              referrerPolicy="no-referrer"
             />
             <img
               src={ASSETS.logos.gratitud}
               alt="Logo Gratitud Coffee"
               className="h-6 w-auto object-contain"
+              referrerPolicy="no-referrer"
             />
             <img
               src={ASSETS.logos.almas}
               alt="Logo Almas en Gratitud"
               className="h-6 w-auto object-contain"
+              referrerPolicy="no-referrer"
             />
           </div>
         </div>
@@ -184,6 +187,7 @@ export function BrandingAdminView() {
                     className={`object-contain p-3 ${
                       key === 'catasCuppingWhite' ? '' : 'engraving-knockout'
                     }`}
+                    referrerPolicy="no-referrer"
                   />
                 ) : null}
               </div>

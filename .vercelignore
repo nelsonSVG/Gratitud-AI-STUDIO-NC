@@ -1,8 +1,0 @@
-.git
-node_modules
-.next
-internal
-coverage
-.env*
-!.env.example
-.vercel
