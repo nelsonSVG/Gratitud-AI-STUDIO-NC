@@ -56,7 +56,7 @@ Fuentes transversales: `lib/links.ts` (rutas y activos), `lib/visual-assets.ts` 
 
 Despliegue: `.github/workflows/deploy.yml` corre pruebas y Vercel CLI con token en cada push. `main` publica producción, otras ramas publican vista previa. La compilación ocurre en Vercel. `vercel.json` desactiva la integración Git. Detalle en `ops/DESPLIEGUE.md`.
 
-Respaldo: `.github/workflows/backup.yml` copia cada push a `main` hacia `nelsonSVG/Gratitud-AI-STUDIO-NC`, rama `main`, con force push del mismo commit. Es una réplica exacta, no una rama de trabajo. No editar el respaldo a mano.
+Respaldo: `.github/workflows/backup.yml` copia cada push a `main` hacia `nelsonSVG/Gratitud-AI-STUDIO-NC`, rama `main`, con force push del mismo commit. Es una réplica exacta, no una rama de trabajo. No editar el respaldo a mano. Los workflows solo se ejecutan en `nelsonSVG/Gratitud`; en el respaldo quedan omitidos.
 
 ## Registro de integración local
 

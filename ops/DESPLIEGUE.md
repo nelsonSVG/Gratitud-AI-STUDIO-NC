@@ -58,4 +58,4 @@ Cada push a `main` actualiza `nelsonSVG/Gratitud-AI-STUDIO-NC` desde `.github/wo
 2. Fuerza un push de `HEAD` a la rama `main` del respaldo.
 3. Registra el commit respaldado en el resumen del job.
 
-El respaldo es una réplica exacta, no una rama de desarrollo. No se edita a mano ni recibe merges. Si el workflow falla, revisar `BACKUP_SSH_KEY` y la llave de despliegue del repositorio de respaldo. La llave privada se cargó por stdin, sin imprimirla.
+El respaldo es una réplica exacta, no una rama de desarrollo. No se edita a mano ni recibe merges. Los dos workflows tienen una guarda para ejecutarse solo en `nelsonSVG/Gratitud`; en el repositorio de respaldo quedan en estado omitido y no intentan desplegar ni sincronizar. Si el workflow falla, revisar `BACKUP_SSH_KEY` y la llave de despliegue del repositorio de respaldo. La llave privada se cargó por stdin, sin imprimirla.
