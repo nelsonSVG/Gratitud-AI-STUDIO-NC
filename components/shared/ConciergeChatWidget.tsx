@@ -122,9 +122,16 @@ export function ConciergeChatWidget() {
   };
 
   const accentBg = isAlmasContext
-    ? 'bg-[#29251F] hover:bg-[#C24600]'
-    : 'bg-[#C24600] hover:bg-[#A63A00]';
-  const accentText = isAlmasContext ? 'text-[#C24600]' : 'text-[#C24600]';
+    ? 'bg-[#29251F] hover:bg-[#856632]'
+    : 'bg-[#FF6100] hover:brightness-90';
+  const accentFill = isAlmasContext ? 'bg-[#856632]' : 'bg-[#FF6100]';
+  const accentText = isAlmasContext ? 'text-[#856632]' : 'text-[#FF6100]';
+  const accentBorder60 = isAlmasContext ? 'border-[#856632]/60' : 'border-[#FF6100]/60';
+  const accentBorder30 = isAlmasContext ? 'border-[#856632]/30' : 'border-[#FF6100]/30';
+  const accentSoftBg = isAlmasContext ? 'bg-[#FAF7F2]' : 'bg-[#FFF1E8]';
+  const accentHoverBorder = isAlmasContext ? 'hover:border-[#856632]' : 'hover:border-[#FF6100]';
+  const accentHoverSoft = isAlmasContext ? 'hover:bg-[#FAF7F2]' : 'hover:bg-[#FFF1E8]';
+  const accentFocusBorder = isAlmasContext ? 'focus:border-[#856632]' : 'focus:border-[#FF6100]';
 
   return (
     <div className="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-40 no-print">
@@ -133,7 +140,7 @@ export function ConciergeChatWidget() {
           type="button"
           onClick={() => setIsOpen(true)}
           aria-label="Conversar con Alba, guía y WhatsApp"
-          className={`${accentBg} text-white h-10 sm:h-11 px-3.5 sm:px-4 rounded-full shadow-lg border border-[#FF6100]/60 inline-flex items-center gap-2 text-[11px] sm:text-xs font-medium tracking-normal transition-all`}
+          className={`${accentBg} text-white h-10 sm:h-11 px-3.5 sm:px-4 rounded-full shadow-lg border ${accentBorder60} inline-flex items-center gap-2 text-[11px] sm:text-xs font-medium tracking-normal transition-all`}
         >
           <MessageCircle className="w-4 h-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
           <span className="sm:hidden">Alba</span>
@@ -147,10 +154,10 @@ export function ConciergeChatWidget() {
           className="w-[calc(100vw-2rem)] sm:w-[390px] max-h-[82vh] flex flex-col rounded-2xl bg-white text-[#222220] border border-[#D6D1C7] shadow-2xl overflow-hidden"
         >
           {/* Cabecera de Alba */}
-          <div className="px-4 py-3.5 bg-[#FFF7F1] border-b border-dashed border-[#FF6100]/30 flex items-center justify-between gap-2">
+          <div className={`px-4 py-3.5 ${accentSoftBg} border-b border-dashed ${accentBorder30} flex items-center justify-between gap-2`}>
             <div className="min-w-0">
               <p className={`oryzo-label text-[10px] ${accentText} flex items-center gap-1.5`}>
-                <Sparkles className="w-3.5 h-3.5 shrink-0 text-[#FF6100]" strokeWidth={1.5} aria-hidden="true" />
+                <Sparkles className={`w-3.5 h-3.5 shrink-0 ${accentText}`} strokeWidth={1.5} aria-hidden="true" />
                 Guía consciente & WhatsApp
               </p>
               <h2 className="oryzo-heading-sm text-[13px] text-[#222220] mt-0.5">
@@ -163,7 +170,7 @@ export function ConciergeChatWidget() {
                 href={buildWhatsAppUrl('Hola Felipe, vengo desde el chat de la web y quisiera atención directa.')}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-2.5 py-1.5 rounded-full bg-[#C24600] text-white text-[10px] font-medium uppercase hover:bg-[#A63A00] transition-colors whitespace-nowrap"
+                className={`px-2.5 py-1.5 rounded-full ${accentFill} text-white text-[10px] font-medium uppercase hover:brightness-90 transition-all whitespace-nowrap`}
               >
                 WhatsApp
               </a>
@@ -171,7 +178,7 @@ export function ConciergeChatWidget() {
                 type="button"
                 onClick={() => setIsOpen(false)}
                 aria-label="Cerrar asistente"
-                className="w-8 h-8 rounded-full border border-[#D6D1C7] bg-white text-[#222220] flex items-center justify-center hover:border-[#FF6100] hover:bg-[#FFF1E8] transition-colors"
+                className={`w-8 h-8 rounded-full border border-[#D6D1C7] bg-white text-[#222220] flex items-center justify-center ${accentHoverBorder} ${accentHoverSoft} transition-colors`}
               >
                 <X className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
               </button>
@@ -180,7 +187,7 @@ export function ConciergeChatWidget() {
 
           {/* Shortcuts rápidos visibles */}
           <div className="px-3 py-2.5 bg-[#FAF7F2] border-b border-dashed border-[#D6D1C7]">
-            <p className="oryzo-label text-[9px] text-[#C24600] mb-1.5 px-1">
+            <p className={`oryzo-label text-[9px] ${accentText} mb-1.5 px-1`}>
               Accesos rápidos
             </p>
             <div
@@ -194,7 +201,7 @@ export function ConciergeChatWidget() {
                   type="button"
                   disabled={isLoading}
                   onClick={() => void sendMessage(sc.prompt)}
-                  className="shrink-0 px-2.5 py-1 rounded-full bg-white border border-[#D6D1C7] text-[11px] font-medium text-[#222220] hover:border-[#FF6100] hover:bg-[#FFF1E8] disabled:opacity-50 transition-colors whitespace-nowrap"
+                  className={`shrink-0 px-2.5 py-1 rounded-full bg-white border border-[#D6D1C7] text-[11px] font-medium text-[#222220] ${accentHoverBorder} ${accentHoverSoft} disabled:opacity-50 transition-colors whitespace-nowrap`}
                 >
                   {sc.label}
                 </button>
@@ -217,7 +224,7 @@ export function ConciergeChatWidget() {
                 <div
                   className={`max-w-[88%] rounded-2xl px-3.5 py-2.5 text-xs sm:text-[13px] leading-relaxed whitespace-pre-wrap ${
                     msg.role === 'user'
-                      ? 'bg-[#C24600] text-white rounded-br-sm'
+                      ? `${accentFill} text-white rounded-br-sm`
                       : 'bg-[#F6F5F0] text-[#222220] border border-[#E4E0D8] rounded-bl-sm'
                   }`}
                 >
@@ -232,7 +239,7 @@ export function ConciergeChatWidget() {
                         }
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center justify-center gap-1.5 w-full px-3 py-2 rounded-full bg-[#C24600] text-white text-[11px] font-medium uppercase hover:bg-[#A63A00] transition-colors"
+                        className={`inline-flex items-center justify-center gap-1.5 w-full px-3 py-2 rounded-full ${accentFill} text-white text-[11px] font-medium uppercase hover:brightness-90 transition-all`}
                       >
                         <MessageCircle className="w-3.5 h-3.5" strokeWidth={1.5} aria-hidden="true" />
                         Hablar con Felipe · {WHATSAPP_DISPLAY}
@@ -264,13 +271,13 @@ export function ConciergeChatWidget() {
                 onChange={(e) => setInput(e.target.value)}
                 placeholder="Pregúntale a Alba sobre cafés, eventos, sesiones..."
                 aria-label="Escribe tu consulta para Alba"
-                className="flex-1 bg-white border border-[#D6D1C7] rounded-full px-3.5 py-2 text-xs text-[#222220] placeholder:text-[#5A5A56]/70 focus:outline-none focus:border-[#FF6100]"
+                className={`flex-1 bg-white border border-[#D6D1C7] rounded-full px-3.5 py-2 text-xs text-[#222220] placeholder:text-[#5A5A56]/70 focus:outline-none ${accentFocusBorder}`}
               />
               <button
                 type="submit"
                 disabled={isLoading || !input.trim()}
                 aria-label="Enviar consulta"
-                className={`${accentBg} text-white w-9 h-9 rounded-full flex items-center justify-center shrink-0 disabled:opacity-45 transition-colors`}
+                className={`${accentBg} text-white w-9 h-9 rounded-full flex items-center justify-center shrink-0 disabled:opacity-45 transition-all`}
               >
                 <Send className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />
               </button>
@@ -281,7 +288,7 @@ export function ConciergeChatWidget() {
                 href={buildWhatsAppUrl('Hola Felipe, quiero hablar directamente por WhatsApp.')}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-medium text-[#C24600] hover:text-[#A63A00] underline underline-offset-2"
+                className={`font-medium ${accentText} hover:text-[#20201D] underline underline-offset-2`}
               >
                 WhatsApp {WHATSAPP_DISPLAY}
               </a>

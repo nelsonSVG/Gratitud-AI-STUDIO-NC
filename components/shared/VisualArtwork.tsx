@@ -74,7 +74,7 @@ export function VisualArtwork({
         onClick={() => setOpen(true)}
         aria-label={`Ampliar ilustración: ${asset.alt}`}
         data-visual-asset={name}
-        className={`group relative block text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C24600] rounded-[16px] ${className}`}
+        className={`group relative block text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6100] rounded-[16px] ${className}`}
       >
         <Image
           src={asset.src}
@@ -122,7 +122,7 @@ export function VisualArtwork({
               className={`absolute top-4 right-4 inline-flex items-center justify-center w-10 h-10 rounded-full border transition-colors ${
                 isWhite
                   ? 'border-white/25 text-white hover:bg-white/10'
-                  : 'border-[#DDD8CE] bg-white text-[#20201D] hover:border-[#C24600]'
+                  : 'border-[#DDD8CE] bg-white text-[#20201D] hover:border-[#FF6100]'
               }`}
             >
               <X className="w-4 h-4" strokeWidth={1.6} />

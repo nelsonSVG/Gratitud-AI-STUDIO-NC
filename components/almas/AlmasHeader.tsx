@@ -57,7 +57,7 @@ export function AlmasHeader() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Abrir Gratitud Coffee en una nueva pestaña"
-            className="inline-flex items-center gap-1 text-sm font-semibold whitespace-nowrap shrink-0 text-[#C24600] py-1 border-b border-transparent hover:text-[#9A3700] hover:border-[#C24600] transition-colors duration-150"
+            className="inline-flex items-center gap-1 text-sm font-semibold whitespace-nowrap shrink-0 text-[#FF6100] py-1 border-b border-transparent hover:text-[#26221C] hover:border-[#FF6100] transition-colors duration-150"
           >
             <span>Gratitud Coffee</span>
             <ArrowUpRight className="w-3.5 h-3.5 opacity-80" strokeWidth={1.75} aria-hidden="true" />
@@ -132,7 +132,7 @@ export function AlmasHeader() {
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => setMobileOpen(false)}
-            className="flex items-center justify-between px-4 py-2.5 rounded-[12px] text-sm font-semibold text-[#C24600] hover:bg-white"
+            className="flex items-center justify-between px-4 py-2.5 rounded-[12px] text-sm font-semibold text-[#FF6100] hover:bg-white"
           >
             <span>Gratitud Coffee</span>
             <ArrowUpRight className="w-4 h-4 opacity-80" strokeWidth={1.75} aria-hidden="true" />

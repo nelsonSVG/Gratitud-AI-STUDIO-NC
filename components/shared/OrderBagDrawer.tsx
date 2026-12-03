@@ -34,7 +34,7 @@ export function OrderBagDrawer() {
       <div className="w-full max-w-md bg-white h-full flex flex-col border-l border-[#DDD8CE] shadow-2xl">
         <div className="px-6 py-5 border-b border-[#DDD8CE] flex items-center justify-between gap-4 bg-[#F8F7F2]">
           <div className="flex items-center gap-2.5">
-            <ShoppingBag className="w-5 h-5 text-[#C24600]" strokeWidth={1.6} aria-hidden="true" />
+            <ShoppingBag className="w-5 h-5 text-[#FF6100]" strokeWidth={1.6} aria-hidden="true" />
             <div>
               <h2 className="editorial-subheading text-base text-[#20201D]">
                 Tu pedido de ritual
@@ -79,7 +79,7 @@ export function OrderBagDrawer() {
                           {item.subtitle} · {item.presentation}
                         </p>
                         {item.productType === 'coffee' && item.beanFormat && (
-                          <p className="text-xs font-semibold text-[#C24600] mt-1">
+                          <p className="text-xs font-semibold text-[#FF6100] mt-1">
                             {formatCoffeeFormatSummary(item.beanFormat, item.grindTechniqueId)}
                           </p>
                         )}
@@ -91,7 +91,7 @@ export function OrderBagDrawer() {
                         type="button"
                         onClick={() => removeFromOrderBag(item.lineId)}
                         aria-label={`Quitar ${item.title}`}
-                        className="text-[#8A857C] hover:text-[#C24600] p-1.5"
+                        className="text-[#8A857C] hover:text-[#FF6100] p-1.5"
                       >
                         <Trash2 className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
                       </button>
@@ -138,7 +138,7 @@ export function OrderBagDrawer() {
                   value={customerNote}
                   onChange={(e) => setCustomerNote(e.target.value)}
                   placeholder="Ej. Envío en Bogotá / Recoger en Modelia / Regalo..."
-                  className="w-full rounded-[12px] border border-[#DDD8CE] bg-[#F8F7F2] px-3 py-2 text-xs text-[#20201D] focus:outline-none focus:border-[#C24600]"
+                  className="w-full rounded-[12px] border border-[#DDD8CE] bg-[#F8F7F2] px-3 py-2 text-xs text-[#20201D] focus:outline-none focus:border-[#FF6100]"
                 />
               </div>
             </>

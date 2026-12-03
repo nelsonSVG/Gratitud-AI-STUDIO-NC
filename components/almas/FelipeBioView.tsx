@@ -52,7 +52,7 @@ export function FelipeBioView() {
                 </a>
                 <Link
                   href={ROUTES.almas.servicios}
-                  className="oryzo-ghost-btn inline-flex items-center gap-2 px-5 py-3.5 text-sm whitespace-nowrap"
+                  className="almas-ghost-btn inline-flex items-center gap-2 px-5 py-3.5 text-sm whitespace-nowrap"
                 >
                   Ver servicios
                   <ArrowRight className="w-4 h-4" strokeWidth={1.6} aria-hidden="true" />

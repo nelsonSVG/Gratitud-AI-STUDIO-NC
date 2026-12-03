@@ -10,7 +10,7 @@ const BRAND_SWATCHES = [
     name: 'Naranja Gratitud',
     hex: '#FF6100',
     token: '--brand-orange',
-    usage: 'Ilustraciones line-art de Gratitud Coffee, símbolo Phi y acentos de marca.',
+    usage: 'Naranja único de Gratitud Coffee: textos, botones, iconos, bordes, símbolo Phi y line-art. Los botones usan texto blanco por decisión de marca.',
   },
   {
     name: 'Dorado Almas',
@@ -57,6 +57,11 @@ const BRAND_SWATCHES = [
 ];
 
 const SYSTEM_RULES = [
+  {
+    title: 'Color en componentes y enlaces',
+    detail:
+      'Gratitud Coffee usa #FF6100, sin naranjas quemados ni duraznos alternativos. Almas usa #856632 sobre claro y #C6A56D sobre noche cálida. Cada enlace entre marcas conserva el color de la marca de destino. Los estados hover usan brillo o tinta neutra, no otro acento.',
+  },
   {
     title: 'Color por marca en ilustraciones',
     detail:

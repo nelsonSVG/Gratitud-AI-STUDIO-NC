@@ -644,7 +644,7 @@ export function LabelEditorView() {
               <div className="p-4 rounded-xl bg-[#FAF9F6] border border-[#E4E2DC] space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#222220]">
-                    <Sparkles className="w-3.5 h-3.5 text-[#C24600]" strokeWidth={1.5} aria-hidden="true" />
+                    <Sparkles className="w-3.5 h-3.5 text-[#FF6100]" strokeWidth={1.5} aria-hidden="true" />
                     Lienzo HTML personalizable (logo oficial bloqueado)
                   </span>
 
@@ -795,7 +795,7 @@ export function LabelEditorView() {
                       step={0.05}
                       value={activeLabel.logoScale ?? effDefaults.logoScale ?? 1}
                       onChange={(e) => updateField('logoScale', Number(e.target.value))}
-                      className="w-full accent-[#C24600]"
+                      className="w-full accent-[#FF6100]"
                     />
                   </label>
 
@@ -811,7 +811,7 @@ export function LabelEditorView() {
                       step={0.05}
                       value={activeLabel.titleScale ?? effDefaults.titleScale ?? 1}
                       onChange={(e) => updateField('titleScale', Number(e.target.value))}
-                      className="w-full accent-[#C24600]"
+                      className="w-full accent-[#FF6100]"
                     />
                   </label>
 
@@ -829,7 +829,7 @@ export function LabelEditorView() {
                       step={0.02}
                       value={activeLabel.titleTracking ?? effDefaults.titleTracking ?? 0.26}
                       onChange={(e) => updateField('titleTracking', Number(e.target.value))}
-                      className="w-full accent-[#C24600]"
+                      className="w-full accent-[#FF6100]"
                     />
                   </label>
 
@@ -845,7 +845,7 @@ export function LabelEditorView() {
                       step={0.05}
                       value={activeLabel.bodyScale ?? 1}
                       onChange={(e) => updateField('bodyScale', Number(e.target.value))}
-                      className="w-full accent-[#C24600]"
+                      className="w-full accent-[#FF6100]"
                     />
                   </label>
 
@@ -1066,7 +1066,7 @@ export function LabelEditorView() {
               type="button"
               disabled={isExportingPng}
               onClick={handleDownloadLabelPng}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-[#C24600] hover:bg-[#A63B00] disabled:opacity-60 rounded-lg transition-colors"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-[#FF6100] hover:brightness-90 disabled:opacity-60 rounded-lg transition-all"
             >
               <FileImage className="w-3.5 h-3.5" strokeWidth={1.5} aria-hidden="true" />
               {isExportingPng ? 'Generando PNG...' : 'Descargar Etiqueta PNG'}
@@ -1170,7 +1170,7 @@ export function LabelEditorView() {
               onClick={() => setPreviewTab('mockup')}
               className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-colors ${
                 previewTab === 'mockup'
-                  ? 'bg-[#C24600] text-white'
+                  ? 'bg-[#FF6100] text-white'
                   : 'text-[#444444] hover:text-[#222220]'
               }`}
             >
@@ -1253,7 +1253,7 @@ export function LabelEditorView() {
               >
                 {isCustomImage && !activeLabel.customArtworkDataUrl ? (
                   <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center text-xs text-[#5A5A56] gap-2">
-                    <ImagePlus className="w-6 h-6 text-[#C24600]" strokeWidth={1.5} />
+                    <ImagePlus className="w-6 h-6 text-[#FF6100]" strokeWidth={1.5} />
                     <p className="font-semibold text-[#222220]">Sube tu arte en el panel izquierdo</p>
                     <p>Mientras tanto, se mantiene la vista previa editorial estándar.</p>
                   </div>

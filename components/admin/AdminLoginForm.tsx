@@ -44,7 +44,7 @@ export function AdminLoginForm({ nextPath }: { nextPath: string }) {
     <div className="flex-1 flex items-center justify-center px-5 py-16 bg-[#F8F8F6]">
       <div className="w-full max-w-md bg-white rounded-xl border border-[#E4E2DC] p-8 space-y-6">
         <div className="space-y-2">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#C24600]">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#FF6100]">
             Gratitud
           </p>
           <h1 className="font-gratitud-display text-3xl font-bold text-[#222220]">
@@ -104,7 +104,7 @@ export function AdminLoginForm({ nextPath }: { nextPath: string }) {
           </div>
 
           {error && (
-            <p role="alert" className="text-sm text-[#8F3300] bg-[#FFF1E8] border border-[#C24600]/30 rounded-lg px-3 py-2">
+            <p role="alert" className="text-sm text-[#FF6100] bg-[#FFF1E8] border border-[#FF6100]/30 rounded-lg px-3 py-2">
               {error}
             </p>
           )}

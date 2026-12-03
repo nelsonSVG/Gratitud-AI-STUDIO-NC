@@ -90,7 +90,7 @@ export function AlmasExperiencesView() {
                       className={
                         active
                           ? 'almas-pill-cta px-4 py-2 text-xs whitespace-nowrap'
-                          : 'oryzo-ghost-btn px-4 py-2 text-xs whitespace-nowrap'
+                          : 'almas-ghost-btn px-4 py-2 text-xs whitespace-nowrap'
                       }
                     >
                       {tab.label}
@@ -306,7 +306,7 @@ export function AlmasExperiencesView() {
                       )}
                       <Link
                         href={ROUTES.gratitud.espacio}
-                        className="text-xs font-semibold text-[#0D3A52] border-b border-[#0D3A52]/45 pb-0.5 hover:text-[#C24600] transition-colors"
+                        className="text-xs font-semibold text-[#0D3A52] border-b border-[#0D3A52]/45 pb-0.5 hover:text-[#FF6100] transition-colors"
                       >
                         Ver espacio de Gratitud Coffee
                       </Link>

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { join } from 'node:path';
 
@@ -18,14 +18,43 @@ test('The visual manifest distinguishes shipped originals, extracts and generate
   assert.equal(VISUAL_PHOTOS.venue.kind, 'real');
   assert.equal(VISUAL_PHOTOS.pour.kind, 'conceptual');
   assert.equal(VISUAL_PHOTOS.kit.kind, 'conceptual');
+  for (const photo of Object.values(VISUAL_PHOTOS)) {
+    assert.ok(existsSync(join('public', photo.src)), `Missing visual photo: ${photo.src}`);
+  }
 });
 
 test('Every local asset URL in the shared registry resolves to a shipped file', async () => {
   const { ASSETS } = await import('./links');
   for (const group of Object.values(ASSETS)) {
     for (const src of Object.values(group)) {
+      assert.match(src, /^\/assets\/(gratitud|almas)\/(ilustraciones|logos|fotos|empaques|afiches|conceptos)\/[^/]+$/);
       assert.ok(existsSync(join('public', src)), `Missing registered asset: ${src}`);
     }
+  }
+});
+
+test('Every public media file belongs to a brand and a permitted category', () => {
+  const walk = (directory: string): string[] =>
+    readdirSync(directory, { withFileTypes: true }).flatMap((entry) =>
+      entry.isDirectory() ? walk(join(directory, entry.name)) : [join(directory, entry.name)]
+    );
+  const files = walk('public');
+  assert.ok(files.length > 0);
+  for (const file of files) {
+    assert.match(file, /^public\/assets\/(?:gratitud\/(?:ilustraciones|logos|fotos|empaques|conceptos)|almas\/(?:ilustraciones|logos|fotos|afiches|conceptos))\/[^/]+$/);
+  }
+});
+
+test('Asset relocation preserves every recorded file without leaving its old copy', () => {
+  const manifest = JSON.parse(readFileSync('internal/design/asset-moves.json', 'utf8')) as {
+    moves: { old: string; new: string; sha256: string }[];
+  };
+  assert.ok(manifest.moves.length > 0);
+  assert.equal(new Set(manifest.moves.map((move) => move.old)).size, manifest.moves.length);
+  assert.equal(new Set(manifest.moves.map((move) => move.new)).size, manifest.moves.length);
+  for (const move of manifest.moves) {
+    assert.equal(existsSync(move.old), false, `Old asset still present: ${move.old}`);
+    assert.equal(createHash('sha256').update(readFileSync(move.new)).digest('hex'), move.sha256, move.new);
   }
 });
 

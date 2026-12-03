@@ -22,7 +22,7 @@ export const BRANDS: Record<BrandId, BrandConfig> = {
     productionDomain: 'gratitud.shop',
     logoPath: ASSETS.logos.gratitud,
     accentColor: '#FF6100',
-    accentAccessible: '#C24600',
+    accentAccessible: '#FF6100',
     surfacePrimary: '#F6F5F0',
   },
   almas: {

@@ -80,7 +80,7 @@ export function AgendaGratitudView({ initialEventId }: { initialEventId?: string
                 before="Calendario de encuentros,"
                 accent="rituales y catas"
                 accentStyle="italic"
-                accentColorClass="text-[#C24600]"
+                accentColorClass="text-[#FF6100]"
               />
               <p className="editorial-lead text-base sm:text-lg text-[#56554E] max-w-2xl">
                 Aquí conviven la programación del espacio en Modelia (distinguiendo qué marca
@@ -139,7 +139,7 @@ export function AgendaGratitudView({ initialEventId }: { initialEventId?: string
         <EditorialSection tone="ivory" containerClassName="py-5">
           <div className="space-y-3">
             <div className="flex items-center justify-between gap-3">
-              <p className="editorial-meta text-[11px] uppercase text-[#C24600] inline-flex items-center gap-1.5">
+              <p className="editorial-meta text-[11px] uppercase text-[#FF6100] inline-flex items-center gap-1.5">
                 <CalendarDays className="w-3.5 h-3.5 text-[#FF6100]" strokeWidth={1.6} aria-hidden="true" />
                 Calendario rápido · Toca una fecha para ir al detalle
               </p>
@@ -163,14 +163,14 @@ export function AgendaGratitudView({ initialEventId }: { initialEventId?: string
                     className={`snap-start shrink-0 min-w-[220px] md:min-w-0 text-left rounded-[14px] px-3.5 py-2.5 border transition-all flex items-center gap-3 ${
                       isSelected
                         ? 'bg-[#0D3A52] text-white border-[#0D3A52] shadow-sm'
-                        : 'bg-white text-[#20201D] border-[#DDD8CE] hover:border-[#C24600]'
+                        : 'bg-white text-[#20201D] border-[#DDD8CE] hover:border-[#FF6100]'
                     }`}
                   >
                     <div
                       className={`w-12 h-11 rounded-[10px] flex flex-col items-center justify-center shrink-0 border ${
                         isSelected
                           ? 'bg-white/15 border-white/25 text-white'
-                          : 'bg-[#FFF7F1] border-[#FF6100]/30 text-[#20201D]'
+                          : 'bg-[#FFF1E8] border-[#FF6100]/30 text-[#20201D]'
                       }`}
                     >
                       <span className="font-data text-sm font-semibold leading-none">
@@ -178,7 +178,7 @@ export function AgendaGratitudView({ initialEventId }: { initialEventId?: string
                       </span>
                       <span
                         className={`text-[9px] font-semibold uppercase mt-0.5 ${
-                          isSelected ? 'text-[#C6D9E2]' : 'text-[#C24600]'
+                          isSelected ? 'text-[#C6D9E2]' : 'text-[#FF6100]'
                         }`}
                       >
                         {ev.dateShortMonth}
@@ -187,7 +187,7 @@ export function AgendaGratitudView({ initialEventId }: { initialEventId?: string
                     <div className="min-w-0">
                       <p
                         className={`text-[10px] font-semibold uppercase truncate ${
-                          isSelected ? 'text-[#FF8A42]' : 'text-[#C24600]'
+                          isSelected ? 'text-[#FF6100]' : 'text-[#FF6100]'
                         }`}
                       >
                         {ev.organizerLabel}
@@ -204,14 +204,14 @@ export function AgendaGratitudView({ initialEventId }: { initialEventId?: string
                 className={`snap-start shrink-0 min-w-[220px] md:min-w-0 text-left rounded-[14px] px-3.5 py-2.5 border transition-all flex items-center gap-3 ${
                   selectedQuickId === 'catas-a-la-medida'
                     ? 'bg-[#0D3A52] text-white border-[#0D3A52] shadow-sm'
-                    : 'bg-white text-[#20201D] border-[#DDD8CE] hover:border-[#C24600]'
+                    : 'bg-white text-[#20201D] border-[#DDD8CE] hover:border-[#FF6100]'
                 }`}
               >
                 <div
                   className={`w-12 h-11 rounded-[10px] flex flex-col items-center justify-center shrink-0 border ${
                     selectedQuickId === 'catas-a-la-medida'
                       ? 'bg-white/15 border-white/25 text-white'
-                      : 'bg-[#FFF1E8] border-[#F0D3C0] text-[#C24600]'
+                      : 'bg-[#FFF1E8] border-[#FF6100]/30 text-[#FF6100]'
                   }`}
                 >
                   <Gift className="w-4 h-4" strokeWidth={1.6} aria-hidden="true" />
@@ -220,7 +220,7 @@ export function AgendaGratitudView({ initialEventId }: { initialEventId?: string
                 <div className="min-w-0">
                   <p
                     className={`text-[10px] font-semibold uppercase truncate ${
-                      selectedQuickId === 'catas-a-la-medida' ? 'text-[#FF8A42]' : 'text-[#C24600]'
+                      selectedQuickId === 'catas-a-la-medida' ? 'text-[#FF6100]' : 'text-[#FF6100]'
                     }`}
                   >
                     Gratitud Coffee
@@ -260,7 +260,7 @@ export function AgendaGratitudView({ initialEventId }: { initialEventId?: string
                     data-gsap-reveal
                     className={`rounded-[16px] border bg-white overflow-hidden grid lg:grid-cols-12 items-stretch transition-colors ${
                       isFocused
-                        ? 'border-[#C24600] ring-1 ring-[#C24600]/20'
+                        ? 'border-[#FF6100] ring-1 ring-[#FF6100]/20'
                         : 'border-[#DDD8CE]'
                     }`}
                   >
@@ -282,7 +282,7 @@ export function AgendaGratitudView({ initialEventId }: { initialEventId?: string
                       />
                       <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between text-white">
                         <div>
-                          <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#FFD1B3]">
+                          <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#FF6100]">
                             {isComingSoon ? 'Próximamente' : 'Por confirmar'}
                           </p>
                           <p className="font-data text-3xl font-medium leading-none mt-1 text-white">
@@ -293,9 +293,9 @@ export function AgendaGratitudView({ initialEventId }: { initialEventId?: string
                           </p>
                         </div>
                         {ev.organizerBrand === 'almas' ? (
-                          <RadiantSunMotif className="w-7 h-7 text-[#FF8A42]" />
+                          <RadiantSunMotif className="w-7 h-7 text-[#FF6100]" />
                         ) : (
-                          <CoffeeRitualSunMotif className="w-7 h-7 text-[#FFD1B3]" />
+                          <CoffeeRitualSunMotif className="w-7 h-7 text-[#FF6100]" />
                         )}
                       </div>
                     </div>
@@ -303,14 +303,14 @@ export function AgendaGratitudView({ initialEventId }: { initialEventId?: string
                     <div className="lg:col-span-8 p-6 sm:p-8 flex flex-col justify-between space-y-5">
                       <div className="space-y-4">
                         <div className="flex flex-wrap items-center justify-between gap-3">
-                          <span className="text-xs font-semibold text-[#C24600]">
+                          <span className="text-xs font-semibold text-[#FF6100]">
                             {ev.dateTimeLabel}
                           </span>
                           <button
                             type="button"
                             onClick={() => setExpandedId(isExpanded ? null : ev.id)}
                             aria-expanded={isExpanded}
-                            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0D3A52] border-b border-[#0D3A52]/40 pb-0.5 hover:text-[#C24600] hover:border-[#C24600] transition-colors"
+                            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0D3A52] border-b border-[#0D3A52]/40 pb-0.5 hover:text-[#FF6100] hover:border-[#FF6100] transition-colors"
                           >
                             {isExpanded ? 'Ocultar condiciones' : 'Ver condiciones y detalles'}
                             {isExpanded ? (
@@ -333,7 +333,7 @@ export function AgendaGratitudView({ initialEventId }: { initialEventId?: string
 
                         <dl className="pt-4 border-t border-[#DDD8CE] grid sm:grid-cols-2 gap-4">
                           <div className="flex items-start gap-2.5">
-                            <UserCheck className="w-4 h-4 text-[#C24600] shrink-0 mt-0.5" strokeWidth={1.6} aria-hidden="true" />
+                            <UserCheck className="w-4 h-4 text-[#FF6100] shrink-0 mt-0.5" strokeWidth={1.6} aria-hidden="true" />
                             <div>
                               <dt className="text-[11px] font-semibold uppercase text-[#56554E]">Organiza</dt>
                               <dd className="text-xs font-medium text-[#20201D] mt-0.5">
@@ -342,7 +342,7 @@ export function AgendaGratitudView({ initialEventId }: { initialEventId?: string
                             </div>
                           </div>
                           <div className="flex items-start gap-2.5">
-                            <MapPin className="w-4 h-4 text-[#C24600] shrink-0 mt-0.5" strokeWidth={1.6} aria-hidden="true" />
+                            <MapPin className="w-4 h-4 text-[#FF6100] shrink-0 mt-0.5" strokeWidth={1.6} aria-hidden="true" />
                             <div>
                               <dt className="text-[11px] font-semibold uppercase text-[#56554E]">Lugar</dt>
                               <dd className="text-xs font-medium text-[#20201D] mt-0.5">
@@ -355,7 +355,7 @@ export function AgendaGratitudView({ initialEventId }: { initialEventId?: string
                         {isExpanded && (
                           <div className="p-5 rounded-[12px] bg-[#F8F7F2] border border-[#DDD8CE] space-y-2">
                             <p className="text-xs font-semibold text-[#20201D] flex items-center gap-1.5">
-                              <Calendar className="w-3.5 h-3.5 text-[#C24600]" strokeWidth={1.6} aria-hidden="true" />
+                              <Calendar className="w-3.5 h-3.5 text-[#FF6100]" strokeWidth={1.6} aria-hidden="true" />
                               Estado y condiciones anunciadas
                             </p>
                             <p className="editorial-body text-xs sm:text-sm text-[#56554E]">
@@ -469,7 +469,7 @@ export function AgendaGratitudView({ initialEventId }: { initialEventId?: string
                     </div>
                     <div className="p-6 flex-1 flex flex-col justify-between space-y-4">
                       <div className="space-y-2">
-                        <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#C24600]">
+                        <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#FF6100]">
                           Modalidad de cata
                         </p>
                         <h3 className="editorial-subheading text-xl text-[#20201D]">{mod.title}</h3>

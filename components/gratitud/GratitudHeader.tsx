@@ -51,7 +51,7 @@ export function GratitudHeader() {
                   href={item.href}
                   className={`text-sm font-medium whitespace-nowrap shrink-0 transition-colors duration-150 py-1 border-b ${
                     active
-                      ? 'text-[#20201D] border-[#C24600]'
+                      ? 'text-[#20201D] border-[#FF6100]'
                       : 'text-[#56554E] border-transparent hover:text-[#20201D] hover:border-[#DDD8CE]'
                   }`}
                 >
@@ -64,7 +64,7 @@ export function GratitudHeader() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Abrir Almas en Gratitud en una nueva pestaña"
-              className="inline-flex items-center gap-1 text-sm font-semibold whitespace-nowrap shrink-0 text-[#856632] py-1 border-b border-transparent hover:text-[#5E451D] hover:border-[#856632] transition-colors duration-150"
+              className="inline-flex items-center gap-1 text-sm font-semibold whitespace-nowrap shrink-0 text-[#856632] py-1 border-b border-transparent hover:text-[#20201D] hover:border-[#856632] transition-colors duration-150"
             >
               <span>Almas en Gratitud</span>
               <ArrowUpRight className="w-3.5 h-3.5 opacity-80" strokeWidth={1.75} aria-hidden="true" />
@@ -82,11 +82,11 @@ export function GratitudHeader() {
               type="button"
               onClick={() => setIsBagOpen(true)}
               aria-label={`Ver pedido de café (${totalBagCount} productos)`}
-              className="relative inline-flex items-center justify-center w-10 h-10 rounded-full border border-[#DDD8CE] bg-white text-[#20201D] hover:border-[#C24600] transition-colors"
+              className="relative inline-flex items-center justify-center w-10 h-10 rounded-full border border-[#DDD8CE] bg-white text-[#20201D] hover:border-[#FF6100] transition-colors"
             >
               <ShoppingBag className="w-4 h-4" strokeWidth={1.6} aria-hidden="true" />
               {totalBagCount > 0 && (
-                <span className="font-data absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-[#C24600] text-white text-[10px] font-semibold inline-flex items-center justify-center">
+                <span className="font-data absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-[#FF6100] text-white text-[10px] font-semibold inline-flex items-center justify-center">
                   {totalBagCount}
                 </span>
               )}

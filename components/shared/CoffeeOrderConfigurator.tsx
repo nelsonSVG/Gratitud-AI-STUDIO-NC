@@ -101,7 +101,7 @@ export function CoffeeOrderConfigurator({
               id={`compact-grind-${coffee.id}`}
               value={grindTechniqueId}
               onChange={(e) => setGrindTechniqueId(e.target.value as GrindTechniqueId)}
-              className="w-full rounded-[10px] border border-[#DDD8CE] bg-[#F8F7F2] px-3 py-2 text-xs text-[#20201D] focus:outline-none focus:border-[#C24600]"
+              className="w-full rounded-[10px] border border-[#DDD8CE] bg-[#F8F7F2] px-3 py-2 text-xs text-[#20201D] focus:outline-none focus:border-[#FF6100]"
             >
               {GRIND_TECHNIQUES.map((tech) => (
                 <option key={tech.id} value={tech.id}>
@@ -148,7 +148,7 @@ export function CoffeeOrderConfigurator({
     <div className="rounded-[20px] border border-[#DDD8CE] bg-white p-6 sm:p-8 space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[#DDD8CE]">
         <div>
-          <p className="editorial-meta text-[11px] uppercase text-[#C24600]">
+          <p className="editorial-meta text-[11px] uppercase text-[#FF6100]">
             Personaliza tu bolsa
           </p>
           <p className="editorial-body text-sm text-[#56554E] mt-0.5">
@@ -173,13 +173,13 @@ export function CoffeeOrderConfigurator({
             onClick={() => setBeanFormat('en-grano')}
             className={`p-4 rounded-[14px] border text-left transition-all ${
               beanFormat === 'en-grano'
-                ? 'border-[#C24600] bg-[#FFF7F1] text-[#20201D]'
+                ? 'border-[#FF6100] bg-[#FFF1E8] text-[#20201D]'
                 : 'border-[#DDD8CE] bg-[#F8F7F2] text-[#56554E] hover:border-[#20201D]'
             }`}
           >
             <div className="flex items-center justify-between gap-2">
               <span className="editorial-subheading text-sm text-[#20201D]">En grano entero</span>
-              <Coffee className="w-4 h-4 text-[#C24600]" strokeWidth={1.5} aria-hidden="true" />
+              <Coffee className="w-4 h-4 text-[#FF6100]" strokeWidth={1.5} aria-hidden="true" />
             </div>
             <p className="text-xs text-[#56554E] mt-1">
               Ideal si cuentas con molino en casa para conservar cada nota volátil.
@@ -193,13 +193,13 @@ export function CoffeeOrderConfigurator({
             onClick={() => setBeanFormat('molido')}
             className={`p-4 rounded-[14px] border text-left transition-all ${
               beanFormat === 'molido'
-                ? 'border-[#C24600] bg-[#FFF7F1] text-[#20201D]'
+                ? 'border-[#FF6100] bg-[#FFF1E8] text-[#20201D]'
                 : 'border-[#DDD8CE] bg-[#F8F7F2] text-[#56554E] hover:border-[#20201D]'
             }`}
           >
             <div className="flex items-center justify-between gap-2">
               <span className="editorial-subheading text-sm text-[#20201D]">Molido a la medida</span>
-              <Sparkles className="w-4 h-4 text-[#C24600]" strokeWidth={1.5} aria-hidden="true" />
+              <Sparkles className="w-4 h-4 text-[#FF6100]" strokeWidth={1.5} aria-hidden="true" />
             </div>
             <p className="text-xs text-[#56554E] mt-1">
               Calibramos la molienda según tu cafetera o método favorito.
@@ -228,7 +228,7 @@ export function CoffeeOrderConfigurator({
                   className={`px-3.5 py-2.5 rounded-[12px] border text-left transition-colors ${
                     active
                       ? 'border-[#0D3A52] bg-[#0D3A52] text-white'
-                      : 'border-[#DDD8CE] bg-white text-[#20201D] hover:border-[#C24600]'
+                      : 'border-[#DDD8CE] bg-white text-[#20201D] hover:border-[#FF6100]'
                   }`}
                 >
                   <p className="text-xs font-semibold leading-tight">{tech.shortLabel}</p>
@@ -286,7 +286,7 @@ export function CoffeeOrderConfigurator({
             value={notes}
             onChange={(e) => setNotes(e.target.value)}
             placeholder="Ej. barrio de envío, fecha de regalo o duda sobre extracción..."
-            className="w-full rounded-[12px] border border-[#DDD8CE] bg-[#F8F7F2] px-3.5 py-2.5 text-sm text-[#20201D] placeholder:text-[#56554E]/60 focus:outline-none focus:border-[#C24600]"
+            className="w-full rounded-[12px] border border-[#DDD8CE] bg-[#F8F7F2] px-3.5 py-2.5 text-sm text-[#20201D] placeholder:text-[#56554E]/60 focus:outline-none focus:border-[#FF6100]"
           />
         </div>
       </div>
@@ -328,7 +328,7 @@ export function CoffeeOrderConfigurator({
             <button
               type="button"
               onClick={() => setIsBagOpen(true)}
-              className="font-semibold underline underline-offset-4 hover:text-[#C24600]"
+              className="font-semibold underline underline-offset-4 hover:text-[#FF6100]"
             >
               Ver pedido completo
             </button>

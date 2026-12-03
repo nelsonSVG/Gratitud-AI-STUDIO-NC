@@ -161,13 +161,13 @@
     },
     {
       "id": "venue-bar",
-      "source": "public/assets/aistudio/IMG_1292_e65b1f7b.jpeg",
+      "source": "public/assets/gratitud/fotos/IMG_1292_e65b1f7b.jpeg",
       "status": "supplied-real-photo",
       "sha256": "5b866678ad9afcd18799d50299fb3ef72e1532102166c874609096feec9eeedc"
     },
     {
       "id": "venue-room",
-      "source": "public/assets/aistudio/IMG_1297_1abff181.jpeg",
+      "source": "public/assets/gratitud/fotos/IMG_1297_1abff181.jpeg",
       "status": "supplied-real-photo",
       "sha256": "2eef5b152410589723b6a7d32f48708566ddd5ec95438d08c3565ff8b2139de5"
     }

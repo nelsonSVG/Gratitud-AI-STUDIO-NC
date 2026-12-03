@@ -54,11 +54,11 @@ export function SectionKicker({
   className?: string;
 }) {
   const colorClass =
-    tone === 'dark'
-      ? 'text-[#FFD1B3]'
-      : brand === 'almas'
-        ? 'text-[#856632]'
-        : 'text-[#C24600]';
+    brand === 'almas'
+      ? tone === 'dark'
+        ? 'text-[#C6A56D]'
+        : 'text-[#856632]'
+      : 'text-[#FF6100]';
 
   return (
     <p
@@ -104,7 +104,7 @@ export function EditorialHeadline({
         ? 'font-light italic'
         : 'editorial-italic font-normal';
 
-  const resolvedAccentColor = accentColorClass ?? 'text-[#C24600]';
+  const resolvedAccentColor = accentColorClass ?? 'text-[#FF6100]';
 
   return (
     <Tag id={id} className={`${sizeClasses} ${className}`}>

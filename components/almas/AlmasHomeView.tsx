@@ -73,7 +73,7 @@ export function AlmasHomeView() {
                 </a>
                 <Link
                   href={ROUTES.almas.felipe}
-                  className="oryzo-ghost-btn inline-flex items-center gap-2 px-5 py-3.5 text-sm whitespace-nowrap"
+                  className="almas-ghost-btn inline-flex items-center gap-2 px-5 py-3.5 text-sm whitespace-nowrap"
                 >
                   Conocer trayectoria
                   <ArrowRight className="w-4 h-4" strokeWidth={1.6} aria-hidden="true" />
@@ -503,8 +503,8 @@ export function AlmasHomeView() {
 
               <div className="p-6 sm:p-8 space-y-4 flex-1 flex flex-col justify-between border-t border-[#DFD8CC]">
                 <div className="space-y-3">
-                  <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.06em] text-[#C24600]">
-                    <Calendar className="w-4 h-4 text-[#FF6100]" strokeWidth={1.6} aria-hidden="true" />
+                  <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.06em] text-[#856632]">
+                    <Calendar className="w-4 h-4 text-[#856632]" strokeWidth={1.6} aria-hidden="true" />
                     Experiencias y calendario
                   </div>
                   {solsticeEvent && (
@@ -528,7 +528,7 @@ export function AlmasHomeView() {
                         <p className="text-[#56554E]">
                           {solsticeEvent.priceLabel} · {solsticeEvent.capacityLabel}
                         </p>
-                        <p className="font-semibold text-[#C24600] pt-1">
+                        <p className="font-semibold text-[#856632] pt-1">
                           {solsticeEvent.yearStatus}
                         </p>
                       </div>
@@ -580,7 +580,7 @@ export function AlmasHomeView() {
               </div>
               <div className="p-6 flex-1 flex flex-col justify-between space-y-5 border-t border-[#DFD8CC]">
                 <div className="space-y-2">
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#C24600] flex items-center gap-1.5">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#FF6100] flex items-center gap-1.5">
                     <Coffee className="w-3.5 h-3.5" strokeWidth={1.6} aria-hidden="true" />
                     Producto de Gratitud Coffee
                   </p>
@@ -594,7 +594,7 @@ export function AlmasHomeView() {
                   href={ROUTES.gratitud.meditationKitLanding}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#C24600] border-b border-[#C24600]/45 pb-1 self-start hover:text-[#26221C] transition-colors"
+                  className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#FF6100] border-b border-[#FF6100]/45 pb-1 self-start hover:text-[#26221C] transition-colors"
                 >
                   Visitar Meditation Kit
                   <ArrowRight className="w-4 h-4" strokeWidth={1.6} aria-hidden="true" />
@@ -660,7 +660,7 @@ export function AlmasHomeView() {
               </div>
               <div className="p-6 flex-1 flex flex-col justify-between space-y-5 border-t border-[#DFD8CC]">
                 <div className="space-y-2">
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#C24600] flex items-center gap-1.5">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#FF6100] flex items-center gap-1.5">
                     <MapPin className="w-3.5 h-3.5" strokeWidth={1.6} aria-hidden="true" />
                     Vínculo espacial
                   </p>
@@ -676,7 +676,7 @@ export function AlmasHomeView() {
                   href={ROUTES.gratitud.espacio}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#C24600] border-b border-[#C24600]/45 pb-1 self-start hover:text-[#26221C] transition-colors"
+                  className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#FF6100] border-b border-[#FF6100]/45 pb-1 self-start hover:text-[#26221C] transition-colors"
                 >
                   Conocer el espacio en Modelia
                   <ArrowRight className="w-4 h-4" strokeWidth={1.6} aria-hidden="true" />

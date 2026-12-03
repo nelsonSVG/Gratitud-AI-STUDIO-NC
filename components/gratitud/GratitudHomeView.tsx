@@ -47,7 +47,7 @@ export function GratitudHomeView() {
                 before="Cada taza es una pausa"
                 accent="para encontrarnos"
                 accentStyle="italic"
-                accentColorClass="text-[#C24600]"
+                accentColorClass="text-[#FF6100]"
                 className="text-[#20201D]"
               />
 
@@ -106,7 +106,7 @@ export function GratitudHomeView() {
                 before="Selección de origen"
                 accent="con carácter propio"
                 accentStyle="italic"
-                accentColorClass="text-[#C24600]"
+                accentColorClass="text-[#FF6100]"
               />
               <p className="editorial-body text-base text-[#56554E]">
                 Cada referencia permite elegir grano entero o molienda exacta para Espresso, V60,
@@ -115,7 +115,7 @@ export function GratitudHomeView() {
             </div>
             <Link
               href={ROUTES.gratitud.cafes}
-              className="inline-flex items-center gap-2 text-sm font-semibold text-[#0D3A52] border-b border-[#0D3A52]/40 pb-1 hover:text-[#C24600] hover:border-[#C24600] transition-colors whitespace-nowrap self-start md:self-auto"
+              className="inline-flex items-center gap-2 text-sm font-semibold text-[#0D3A52] border-b border-[#0D3A52]/40 pb-1 hover:text-[#FF6100] hover:border-[#FF6100] transition-colors whitespace-nowrap self-start md:self-auto"
             >
               Ver catálogo completo ({publicCoffees.length})
               <ArrowRight className="w-4 h-4" strokeWidth={1.6} aria-hidden="true" />
@@ -141,10 +141,10 @@ export function GratitudHomeView() {
                   />
                 </div>
                 <div className="space-y-1 pt-1">
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#C24600]">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#FF6100]">
                     {coffee.edition || 'Especialidad'} · {coffee.presentation}
                   </p>
-                  <h3 className="editorial-subheading text-lg text-[#20201D] group-hover:text-[#C24600] transition-colors">
+                  <h3 className="editorial-subheading text-lg text-[#20201D] group-hover:text-[#FF6100] transition-colors">
                     {coffee.commercialName}
                   </h3>
                   <p className="text-xs text-[#56554E]">
@@ -167,7 +167,7 @@ export function GratitudHomeView() {
                 before="Catas: una invitación"
                 accent="a los sentidos"
                 accentStyle="italic"
-                accentColorClass="text-[#FF8A42]"
+                accentColorClass="text-[#FF6100]"
                 className="text-[#F8F7F2]"
               />
               <p className="editorial-lead text-lg text-[#DFEAEE] max-w-[50ch]">
@@ -182,7 +182,7 @@ export function GratitudHomeView() {
                     href={ROUTES.gratitud.catas}
                     className="group block py-1"
                   >
-                    <p className="editorial-subheading text-base text-white group-hover:text-[#FF8A42] transition-colors">
+                    <p className="editorial-subheading text-base text-white group-hover:text-[#FF6100] transition-colors">
                       {mod.title}
                     </p>
                     <p className="text-xs text-[#C6D9E2] mt-0.5 line-clamp-2">
@@ -238,7 +238,7 @@ export function GratitudHomeView() {
                   </div>
                 </div>
                 <figcaption className="text-xs text-[#56554E] flex items-center gap-2">
-                  <MapPin className="w-3.5 h-3.5 text-[#C24600]" strokeWidth={1.6} aria-hidden="true" />
+                  <MapPin className="w-3.5 h-3.5 text-[#FF6100]" strokeWidth={1.6} aria-hidden="true" />
                   Barra Origami, luz natural y una sala tranquila para encontrarnos en Modelia, Bogotá.
                 </figcaption>
               </figure>
@@ -252,7 +252,7 @@ export function GratitudHomeView() {
                 before="Un lugar para hacer pausa"
                 accent="y conversar sin prisa"
                 accentStyle="italic"
-                accentColorClass="text-[#C24600]"
+                accentColorClass="text-[#FF6100]"
               />
               <p className="editorial-body text-base sm:text-lg text-[#56554E] max-w-[50ch]">
                 Entre métodos Origami, lecturas de extracción y una sala reservada para encuentros
@@ -262,7 +262,7 @@ export function GratitudHomeView() {
               <div className="pt-2 flex flex-wrap items-center gap-5">
                 <Link
                   href={ROUTES.gratitud.espacio}
-                  className="inline-flex items-center gap-2 text-sm font-semibold text-[#0D3A52] border-b border-[#0D3A52]/45 pb-1 hover:text-[#C24600] hover:border-[#C24600] transition-colors"
+                  className="inline-flex items-center gap-2 text-sm font-semibold text-[#0D3A52] border-b border-[#0D3A52]/45 pb-1 hover:text-[#FF6100] hover:border-[#FF6100] transition-colors"
                 >
                   Recorrer los ambientes del espacio
                   <ArrowRight className="w-4 h-4" strokeWidth={1.6} aria-hidden="true" />
@@ -273,7 +273,7 @@ export function GratitudHomeView() {
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-sm font-semibold text-[#C24600] hover:underline underline-offset-4"
+                  className="text-sm font-semibold text-[#FF6100] hover:underline underline-offset-4"
                 >
                   Consultar horarios por WhatsApp
                 </a>
@@ -303,7 +303,7 @@ export function GratitudHomeView() {
                 before="Meditation Kit:"
                 accent="despierta en presencia"
                 accentStyle="italic"
-                accentColorClass="text-[#C24600]"
+                accentColorClass="text-[#FF6100]"
               />
               <p className="editorial-body text-base sm:text-lg text-[#56554E] max-w-[48ch]">
                 Diseñado para quienes convierten los primeros veinte minutos del día en un altar
@@ -320,7 +320,7 @@ export function GratitudHomeView() {
                 </Link>
                 <Link
                   href={ROUTES.gratitud.meditationKitProduct}
-                  className="text-sm font-semibold text-[#0D3A52] border-b border-[#0D3A52]/45 pb-1 hover:text-[#C24600] transition-colors"
+                  className="text-sm font-semibold text-[#0D3A52] border-b border-[#0D3A52]/45 pb-1 hover:text-[#FF6100] transition-colors"
                 >
                   Ver ficha de producto
                 </Link>
@@ -356,7 +356,7 @@ export function GratitudHomeView() {
                 before="Agenda de"
                 accent="ciclos y encuentros"
                 accentStyle="italic"
-                accentColorClass="text-[#C24600]"
+                accentColorClass="text-[#FF6100]"
               />
               <p className="editorial-body text-base text-[#56554E]">
                 Calendario compartido entre catas de Gratitud Coffee y rituales guiados por Almas
@@ -389,7 +389,7 @@ export function GratitudHomeView() {
                 >
                   <div className="flex items-start gap-5 min-w-0">
                     <div className="w-14 shrink-0 text-center pt-0.5">
-                      <p className="font-data text-2xl font-bold text-[#C24600] leading-none">
+                      <p className="font-data text-2xl font-bold text-[#FF6100] leading-none">
                         {event.dateShortDay}
                       </p>
                       <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#56554E] mt-1">
@@ -400,7 +400,7 @@ export function GratitudHomeView() {
                       <p className="text-xs font-semibold uppercase tracking-[0.05em] text-[#56554E]">
                         {event.organizerLabel} · {event.dateTimeLabel}
                       </p>
-                      <h3 className="editorial-subheading text-xl text-[#20201D] group-hover:text-[#C24600] transition-colors">
+                      <h3 className="editorial-subheading text-xl text-[#20201D] group-hover:text-[#FF6100] transition-colors">
                         {event.title}
                       </h3>
                       <p className="editorial-body text-sm text-[#56554E] line-clamp-2">
@@ -442,7 +442,7 @@ export function GratitudHomeView() {
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-sm font-semibold text-[#C24600] hover:underline underline-offset-4"
+                  className="inline-flex items-center gap-2 text-sm font-semibold text-[#FF6100] hover:underline underline-offset-4"
                 >
                   <Globe className="w-4 h-4" strokeWidth={1.6} aria-hidden="true" />
                   Solicitar cotización con Felipe
@@ -485,7 +485,7 @@ export function GratitudHomeView() {
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-sm font-medium text-[#56554E] hover:text-[#C24600]"
+                  className="inline-flex items-center gap-1.5 text-sm font-medium text-[#56554E] hover:text-[#FF6100]"
                 >
                   <MessageCircle className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
                   Escribir a Felipe

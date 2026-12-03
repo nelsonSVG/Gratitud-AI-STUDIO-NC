@@ -24,7 +24,7 @@ export function HolisticPlate({
     tone === 'night'
       ? 'bg-[#332D25] border-[#FF6100]/40 text-[#FAF7F2]'
       : tone === 'ivory'
-        ? 'bg-[#FFF7F1] border-[#FF6100]/35 text-[#29251F]'
+        ? 'bg-[#FFF1E8] border-[#FF6100]/35 text-[#29251F]'
         : 'bg-[#FFF1E8] border-[#FF6100]/35 text-[#222220]';
 
   return (
@@ -53,9 +53,7 @@ export function HolisticPlate({
 
       {label && (
         <span
-          className={`mt-2 oryzo-label text-[9px] tracking-[0.14em] text-center ${
-            tone === 'night' ? 'text-[#FFB98C]' : 'text-[#C24600]'
-          }`}
+          className="mt-2 oryzo-label text-[9px] tracking-[0.14em] text-center text-[#FF6100]"
         >
           {label}
         </span>
@@ -309,7 +307,7 @@ export function TastingModalityIllustration({
   className?: string;
 }) {
   const ink = inverted ? '#FAF7F2' : '#222220';
-  const accent = inverted ? '#FF8A42' : '#FF6100';
+  const accent = inverted ? '#FF6100' : '#FF6100';
   const haloFill = inverted ? 'rgba(255, 97, 0, 0.14)' : '#FFF1E8';
 
   switch (modalityId) {

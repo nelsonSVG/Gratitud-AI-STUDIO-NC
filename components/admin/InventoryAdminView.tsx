@@ -58,7 +58,7 @@ export function InventoryAdminView() {
         </div>
         <div className="bg-white rounded-xl border border-[#E4E2DC] p-5">
           <p className="text-xs text-[#5A5A56]">Agotados marcados</p>
-          <p className="font-data text-2xl font-bold text-[#C24600] mt-1">{outCount}</p>
+          <p className="font-data text-2xl font-bold text-[#FF6100] mt-1">{outCount}</p>
         </div>
       </div>
 
@@ -72,7 +72,7 @@ export function InventoryAdminView() {
           <button
             type="button"
             onClick={() => setShowPriceImporter((v) => !v)}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-[#C24600] hover:bg-[#A63B00] rounded-lg transition-colors"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-[#FF6100] hover:brightness-90 rounded-lg transition-all"
           >
             <Tag className="w-3.5 h-3.5" strokeWidth={1.6} aria-hidden="true" />
             {showPriceImporter ? 'Cerrar cargador de precios' : 'Cargar lista de precios'}
@@ -91,7 +91,7 @@ export function InventoryAdminView() {
       {showPriceImporter && (
         <form
           onSubmit={handleApplyPrices}
-          className="bg-white rounded-xl border border-[#C24600]/35 p-5 space-y-4"
+          className="bg-white rounded-xl border border-[#FF6100]/35 p-5 space-y-4"
         >
           <div className="space-y-1">
             <h2 className="font-gratitud-display text-base font-bold text-[#222220]">
@@ -114,7 +114,7 @@ export function InventoryAdminView() {
             value={bulkInput}
             onChange={(e) => setBulkInput(e.target.value)}
             placeholder={'SAMSARA: $54.000 COP\nDHARMA: $48.000 COP\nAncestros: $42.000 COP'}
-            className="w-full p-3 text-xs font-data bg-[#F8F8F6] border border-[#E4E2DC] rounded-lg focus:outline-none focus:border-[#C24600]"
+            className="w-full p-3 text-xs font-data bg-[#F8F8F6] border border-[#E4E2DC] rounded-lg focus:outline-none focus:border-[#FF6100]"
           />
           <div className="flex flex-wrap items-center justify-between gap-3">
             {bulkResult ? (
@@ -137,8 +137,8 @@ export function InventoryAdminView() {
         </form>
       )}
 
-      <div className="bg-[#FFF8F3] border border-[#C24600]/30 rounded-xl p-4 flex items-start gap-3 text-xs text-[#444444]">
-        <AlertCircle className="w-4 h-4 text-[#C24600] shrink-0 mt-0.5" strokeWidth={1.5} aria-hidden="true" />
+      <div className="bg-[#FFF8F3] border border-[#FF6100]/30 rounded-xl p-4 flex items-start gap-3 text-xs text-[#444444]">
+        <AlertCircle className="w-4 h-4 text-[#FF6100] shrink-0 mt-0.5" strokeWidth={1.5} aria-hidden="true" />
         <p className="leading-relaxed">
           Las referencias sin conteo registrado se muestran como{' '}
           <strong className="text-[#222220]">Pendiente de registrar</strong> (nunca como cero
@@ -168,7 +168,7 @@ export function InventoryAdminView() {
                     <div className="font-semibold text-[#222220]">{c.commercialName}</div>
                     <div className="text-[11px] text-[#5A5A56]">{c.variety}</div>
                     {c.duplicateReviewGroup && (
-                      <div className="text-[11px] text-[#C24600] font-medium mt-0.5">
+                      <div className="text-[11px] text-[#FF6100] font-medium mt-0.5">
                         Revisar duplicidad con {c.id === 'pentacle-ombligon-decaf' ? 'OMBLIGÓN Decaf' : 'Pentacle'}
                       </div>
                     )}
@@ -180,7 +180,7 @@ export function InventoryAdminView() {
                       aria-label={`Precio visible para ${c.commercialName}`}
                       value={c.priceLabel}
                       onChange={(e) => updateCoffeeDraft(c.id, { priceLabel: e.target.value })}
-                      className="w-36 px-2.5 py-1.5 text-xs bg-[#F8F8F6] border border-[#E4E2DC] rounded-lg focus:outline-none focus:border-[#C24600]"
+                      className="w-36 px-2.5 py-1.5 text-xs bg-[#F8F8F6] border border-[#E4E2DC] rounded-lg focus:outline-none focus:border-[#FF6100]"
                     />
                   </td>
                   <td className="py-3 px-4">{getInventoryStatusLabel(c.inventoryStatus)}</td>

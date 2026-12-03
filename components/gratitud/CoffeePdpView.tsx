@@ -92,7 +92,7 @@ export function CoffeePdpView({ slug }: { slug: string }) {
             />
             <Link
               href={ROUTES.gratitud.cafes}
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#56554E] hover:text-[#C24600]"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#56554E] hover:text-[#FF6100]"
             >
               <ArrowLeft className="w-3.5 h-3.5" strokeWidth={1.6} aria-hidden="true" />
               Todos los cafés
@@ -152,7 +152,7 @@ export function CoffeePdpView({ slug }: { slug: string }) {
                   before={coffee.commercialName}
                   accent={coffee.variety}
                   accentStyle="italic"
-                  accentColorClass="text-[#C24600]"
+                  accentColorClass="text-[#FF6100]"
                 />
                 <p className="editorial-lead text-base sm:text-lg text-[#56554E]">
                   {getRitualStoryForCoffee(coffee.variety, coffee.edition)}
@@ -179,10 +179,10 @@ export function CoffeePdpView({ slug }: { slug: string }) {
               <CoffeeOrderConfigurator coffee={coffee} variant="full" />
 
               <div className="flex items-start gap-3 text-xs text-[#56554E] pt-1">
-                <Sparkles className="w-4 h-4 text-[#C24600] shrink-0 mt-0.5" strokeWidth={1.6} aria-hidden="true" />
+                <Sparkles className="w-4 h-4 text-[#FF6100] shrink-0 mt-0.5" strokeWidth={1.6} aria-hidden="true" />
                 <p>
                   ¿No sabes qué técnica elegir o quieres combinarlo con el{' '}
-                  <Link href={ROUTES.gratitud.meditationKitLanding} className="font-semibold text-[#0D3A52] underline underline-offset-4 hover:text-[#C24600]">
+                  <Link href={ROUTES.gratitud.meditationKitLanding} className="font-semibold text-[#0D3A52] underline underline-offset-4 hover:text-[#FF6100]">
                     Meditation Kit
                   </Link>
                   ? Felipe te orienta directamente al abrir tu solicitud por WhatsApp.
@@ -208,7 +208,7 @@ export function CoffeePdpView({ slug }: { slug: string }) {
               </div>
               <Link
                 href={ROUTES.gratitud.cafes}
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0D3A52] hover:text-[#C24600]"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0D3A52] hover:text-[#FF6100]"
               >
                 Ver todos
                 <ArrowRight className="w-4 h-4" strokeWidth={1.6} aria-hidden="true" />
@@ -229,7 +229,7 @@ export function CoffeePdpView({ slug }: { slug: string }) {
                       size="sm"
                     />
                   </div>
-                  <h3 className="editorial-subheading text-lg text-[#20201D] group-hover:text-[#C24600]">
+                  <h3 className="editorial-subheading text-lg text-[#20201D] group-hover:text-[#FF6100]">
                     {rel.commercialName}
                   </h3>
                   <p className="text-xs text-[#56554E]">

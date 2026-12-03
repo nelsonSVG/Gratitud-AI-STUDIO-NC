@@ -11,16 +11,17 @@
   --color-ink-muted: #56554E;
   --color-rule: #DDD8CE;
 
-  /* Brand & Engraving Tokens */
+  /* Brand & Engraving Tokens
+   * One orange and one gold only. Gratitud Coffee: #FF6100 on light and dark
+   * surfaces, white text on top. Almas en Gratitud: #856632 on light surfaces,
+   * #C6A56D on Noche Cálida. No other accent shades belong in the UI. */
   --brand-petrol: #0D3A52;
   --brand-petrol-dark: #092A3C;
   --brand-orange: #FF6100;
-  --brand-orange-accessible: #C24600;
-  --brand-orange-hover: #A63A00;
   --brand-orange-soft: #FFF1E8;
   --brand-gray: #444444;
   --almas-gold: #856632;
-  --almas-gold-soft: #C6A56D;
+  --almas-gold-on-dark: #C6A56D;
   --almas-night: #221E19;
 
   /* Admin Tokens */
@@ -51,8 +52,12 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--brand-orange-accessible);
+    outline: 2px solid var(--brand-orange);
     outline-offset: 2px;
+  }
+
+  [data-brand="almas"] :focus-visible {
+    outline-color: var(--almas-gold);
   }
 }
 
@@ -180,20 +185,21 @@
   line-height: 1.4;
 }
 
-/* Unified Button Primitives (>= 44px touch target, compositor hover <= 160ms) */
+/* Unified Button Primitives (>= 44px touch target, compositor hover <= 160ms)
+ * Hover darkens the same official color with a filter. No extra shades. */
 .oryzo-pill-cta {
   border-radius: 9999px;
-  background-color: #C24600;
+  background-color: var(--brand-orange);
   color: #FFFFFF;
   font-family: var(--font-source-sans), ui-sans-serif, system-ui, sans-serif;
   font-weight: 600;
-  transition: background-color 150ms cubic-bezier(0.16, 1, 0.3, 1), transform 150ms ease, box-shadow 150ms ease;
+  transition: transform 150ms ease, box-shadow 150ms ease, filter 150ms ease;
 }
 
 .oryzo-pill-cta:hover {
-  background-color: #A63A00;
+  filter: brightness(0.9);
   transform: translateY(-1px);
-  box-shadow: 0 6px 16px rgba(194, 70, 0, 0.22);
+  box-shadow: 0 6px 16px rgba(255, 97, 0, 0.3);
 }
 
 .almas-pill-cta {
@@ -205,13 +211,22 @@
   transition: background-color 150ms cubic-bezier(0.16, 1, 0.3, 1), transform 150ms ease;
 }
 
+.almas-pill-cta svg {
+  transition: color 150ms ease;
+}
+
 .almas-pill-cta:hover {
-  background-color: #C24600;
+  background-color: var(--almas-gold);
   color: #FFFFFF;
   transform: translateY(-1px);
 }
 
-.oryzo-ghost-btn {
+.almas-pill-cta:hover svg {
+  color: #FFFFFF;
+}
+
+.oryzo-ghost-btn,
+.almas-ghost-btn {
   border-radius: 9999px;
   border: 1px solid #CFC9BC;
   color: #20201D;
@@ -222,8 +237,14 @@
 }
 
 .oryzo-ghost-btn:hover {
-  border-color: #C24600;
-  background-color: #FFF1E8;
+  border-color: var(--brand-orange);
+  background-color: var(--brand-orange-soft);
+  color: #20201D;
+}
+
+.almas-ghost-btn:hover {
+  border-color: var(--almas-gold);
+  background-color: rgba(133, 102, 50, 0.08);
   color: #20201D;
 }
 
@@ -290,7 +311,6 @@
 
 .engraving-knockout {
   mix-blend-mode: multiply;
-  filter: brightness(1.06) contrast(1.14) saturate(1.06);
 }
 
 .engraving-white {

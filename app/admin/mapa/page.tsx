@@ -102,7 +102,7 @@ function FlowCard({
     tone === 'admin'
       ? 'bg-[#34483C] text-[#F6F5F0]'
       : tone === 'client'
-        ? 'bg-[#FFF1E8] text-[#8F3300]'
+        ? 'bg-[#FFF1E8] text-[#FF6100]'
         : 'bg-[#F3F1EB] text-[#5A5A56]';
 
   const content = (
@@ -153,7 +153,7 @@ function FlowColumn({
   return (
     <section className="rounded-2xl border border-[#E4E2DC] bg-[#F8F8F6] p-5">
       <div className="mb-4">
-        <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#C24600]">
+        <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#FF6100]">
           {subtitle}
         </p>
         <h2 className="font-gratitud-display text-lg font-bold text-[#222220]">{title}</h2>
@@ -184,7 +184,7 @@ export default function AdminMapPage() {
         <section className="rounded-2xl border border-[#E4E2DC] bg-white p-6">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div className="max-w-2xl space-y-2">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#C24600]">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#FF6100]">
                 Documento interno
               </p>
               <h2 className="font-gratitud-display text-2xl font-bold text-[#222220]">
@@ -227,7 +227,7 @@ export default function AdminMapPage() {
         <section className="rounded-2xl border border-[#E4E2DC] bg-white p-6">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#C24600]">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#FF6100]">
                 Roles
               </p>
               <h2 className="font-gratitud-display text-xl font-bold text-[#222220]">

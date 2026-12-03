@@ -70,7 +70,7 @@ export function PodcastEmptyView() {
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="oryzo-ghost-btn inline-flex items-center justify-center gap-2 px-5 py-3.5 text-sm whitespace-nowrap"
+                  className="almas-ghost-btn inline-flex items-center justify-center gap-2 px-5 py-3.5 text-sm whitespace-nowrap"
                 >
                   <MessageCircle className="w-4 h-4 text-[#856632]" strokeWidth={1.6} aria-hidden="true" />
                   Consultar novedades

@@ -151,7 +151,7 @@ export const VISUAL_ARTWORK = {
     promptId: 'P03W',
   },
   meditation: {
-    src: '/assets/visual/generated/lineart_meditation_large.jpg',
+    src: ASSETS.editorial.lineartMeditationLarge,
     width: 1024,
     height: 1024,
     alt: 'Figura en meditación rodeada de rayos solares, luna creciente y hojas de cafeto',
@@ -160,7 +160,7 @@ export const VISUAL_ARTWORK = {
     promptId: 'P04',
   },
   tarot: {
-    src: '/assets/visual/generated/lineart_agenda_tarot.jpg',
+    src: ASSETS.editorial.lineartAgendaTarot,
     width: 1200,
     height: 900,
     alt: 'Grabado en naranja #FF6100 con dos cartas del Sol y la Luna, órbitas punteadas y taza de café con el símbolo phi de Gratitud Coffee entre ramas',
@@ -169,7 +169,7 @@ export const VISUAL_ARTWORK = {
     promptId: 'P05',
   },
   podcast: {
-    src: '/assets/visual/generated/lineart_podcast_soul.jpg',
+    src: ASSETS.editorial.lineartPodcastSoul,
     width: 1024,
     height: 1024,
     alt: 'Micrófono clásico rodeado de ondas acústicas, ramas y luna creciente',
@@ -178,7 +178,7 @@ export const VISUAL_ARTWORK = {
     promptId: 'P06',
   },
   formation: {
-    src: '/assets/visual/generated/lineart_alchemy_magia.jpg',
+    src: ASSETS.editorial.lineartAlchemyMagia,
     width: 1200,
     height: 900,
     alt: 'Libro abierto de símbolos con astrolabio, luna y constelaciones',
@@ -281,8 +281,8 @@ export const VISUAL_ARTWORK = {
 export type VisualArtId = keyof typeof VISUAL_ARTWORK;
 
 export const VISUAL_PHOTOS = {
-  venue: { src: '/assets/visual/photos/real/venue-bar.webp', kind: 'real' },
-  room: { src: '/assets/visual/photos/real/venue-room.webp', kind: 'real' },
-  pour: { src: '/assets/visual/photos/conceptual/coffee-pour.webp', kind: 'conceptual' },
-  kit: { src: '/assets/visual/photos/conceptual/ritual-still-life.webp', kind: 'conceptual' },
+  venue: { src: '/assets/gratitud/fotos/venue-bar.webp', kind: 'real' },
+  room: { src: '/assets/gratitud/fotos/venue-room.webp', kind: 'real' },
+  pour: { src: '/assets/gratitud/conceptos/coffee-pour.webp', kind: 'conceptual' },
+  kit: { src: '/assets/gratitud/conceptos/ritual-still-life.webp', kind: 'conceptual' },
 } as const;

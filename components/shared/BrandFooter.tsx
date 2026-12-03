@@ -46,9 +46,9 @@ const BRAND_COPY = {
       'Microlotes colombianos de especialidad, catas guiadas y un refugio tranquilo en Modelia, Bogotá.',
     surface: 'border-[#DDD8CE] bg-white text-[#20201D]',
     rule: 'border-[#DDD8CE]',
-    accentText: 'text-[#C24600]',
-    iconAccent: 'text-[#C24600]',
-    hoverRing: 'hover:border-[#C24600] hover:text-[#C24600]',
+    accentText: 'text-[#FF6100]',
+    iconAccent: 'text-[#FF6100]',
+    hoverRing: 'hover:border-[#FF6100] hover:text-[#FF6100]',
     instagram: SOCIAL.gratitudInstagram,
     whatsapp: buildWhatsAppUrl(
       'Hola Felipe, quisiera información sobre los cafés y experiencias de Gratitud Coffee.'
@@ -110,7 +110,7 @@ export function BrandFooter({ brandName, brandId, variant = 'light' }: BrandFoot
             href={SVG_PARTNER_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="font-semibold text-[#C24600] transition-colors hover:text-[#8F3300]"
+            className="font-semibold text-[#FF6100] transition-colors hover:text-[#20201D]"
           >
             SVG
           </a>
@@ -168,7 +168,7 @@ export function BrandFooter({ brandName, brandId, variant = 'light' }: BrandFoot
                 target="_blank"
                 rel="noopener noreferrer"
                 className={`transition-colors whitespace-nowrap ${
-                  brandId === 'almas' ? 'hover:text-[#C24600]' : 'hover:text-[#856632]'
+                  brandId === 'almas' ? 'hover:text-[#FF6100]' : 'hover:text-[#856632]'
                 }`}
               >
                 {copy.sibling.label}
@@ -224,7 +224,7 @@ export function BrandFooter({ brandName, brandId, variant = 'light' }: BrandFoot
               className={`font-semibold transition-colors ${
                 brandId === 'almas'
                   ? 'text-[#856632] hover:text-[#26221C]'
-                  : 'text-[#C24600] hover:text-[#8F3300]'
+                  : 'text-[#FF6100] hover:text-[#20201D]'
               }`}
             >
               SVG

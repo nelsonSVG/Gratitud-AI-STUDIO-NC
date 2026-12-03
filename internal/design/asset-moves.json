@@ -1,0 +1,491 @@
+{
+  "date": "2026-12-03",
+  "operation": "Relocation only. No deletions or byte changes. Existing registry keys preserved.",
+  "moves": [
+    {
+      "old": "public/assets/aistudio/ALMAS_1_363cccd7.svg",
+      "new": "public/assets/almas/logos/ALMAS_1_363cccd7.svg",
+      "sha256": "363cccd76096d38dbb057d0b1cdd6748a3547923f66146970f47584a05aee315"
+    },
+    {
+      "old": "public/assets/aistudio/ESPACIO_DE_ESPERIENCIAS_HOLISTICAS_GRATITUD_2bb07f2a.jpeg",
+      "new": "public/assets/gratitud/fotos/ESPACIO_DE_ESPERIENCIAS_HOLISTICAS_GRATITUD_2bb07f2a.jpeg",
+      "sha256": "2bb07f2adc98b17900e71a22fe3d2194f5a36d878e5e3d2c58d711bda925e7f3"
+    },
+    {
+      "old": "public/assets/aistudio/ETIQUETA_LOGO_75b55813.svg",
+      "new": "public/assets/gratitud/logos/ETIQUETA_LOGO_75b55813.svg",
+      "sha256": "75b5581379b7cad4a46edc41d42cc6df1510bee2dd98c713561148dd736c11ca"
+    },
+    {
+      "old": "public/assets/aistudio/FELIPE_TRUJILLO_08614275.jpeg",
+      "new": "public/assets/almas/fotos/FELIPE_TRUJILLO_08614275.jpeg",
+      "sha256": "0861427596b7fba364258f4d4d4aaa39b1916c2b8836b370c040f91a355c0c04"
+    },
+    {
+      "old": "public/assets/aistudio/Felipe_Trujillo_a8cd5d0a.png",
+      "new": "public/assets/almas/fotos/Felipe_Trujillo_a8cd5d0a.png",
+      "sha256": "a8cd5d0acaf3b05a4fe0a648da71517b255e250392f8bba24f17ae8a21fde5c5"
+    },
+    {
+      "old": "public/assets/aistudio/GRATITUD_1_79d495e9.svg",
+      "new": "public/assets/gratitud/logos/GRATITUD_1_79d495e9.svg",
+      "sha256": "79d495e9959daa11298adfb7ed92f6714412c7ab2854f294efa9f9cca3b52452"
+    },
+    {
+      "old": "public/assets/aistudio/Gratitud_Coffee__Cafe__para_encontrarnos_e569133f.png",
+      "new": "internal/design/references/sin-uso/importacion-aistudio/Gratitud_Coffee__Cafe__para_encontrarnos_e569133f.png",
+      "sha256": "e569133fec605ccdf9bbc4cd026256d74e6fec33a434a0bff36050c04205b6c4"
+    },
+    {
+      "old": "public/assets/aistudio/IMG_1292_e65b1f7b.jpeg",
+      "new": "public/assets/gratitud/fotos/IMG_1292_e65b1f7b.jpeg",
+      "sha256": "e65b1f7b107ae37ab4c15da0dc06f08da00345fa27e68dac393397b980e1fa67"
+    },
+    {
+      "old": "public/assets/aistudio/IMG_1293_622e3ed6.jpeg",
+      "new": "internal/design/references/sin-uso/importacion-aistudio/IMG_1293_622e3ed6.jpeg",
+      "sha256": "622e3ed6249725f00ec4c525bda038b028f67a09ec803b10824d860f73c92e78"
+    },
+    {
+      "old": "public/assets/aistudio/IMG_1294_f9a02a3e.jpeg",
+      "new": "public/assets/gratitud/fotos/IMG_1294_f9a02a3e.jpeg",
+      "sha256": "f9a02a3e0bb6466e212009e6397c0eb5f24597ff12e51f748b785187da8b7e4e"
+    },
+    {
+      "old": "public/assets/aistudio/IMG_1295_568dfd9f.jpeg",
+      "new": "public/assets/gratitud/fotos/IMG_1295_568dfd9f.jpeg",
+      "sha256": "568dfd9f0ded8af096094de2760aeabbcba3506c0b1d81423f6745ddddd76765"
+    },
+    {
+      "old": "public/assets/aistudio/IMG_1296_4473930c.jpeg",
+      "new": "internal/design/references/sin-uso/importacion-aistudio/IMG_1296_4473930c.jpeg",
+      "sha256": "4473930c378840851c22e05a38449d9a291a5fbf0dce8cf2dd410eee6530d28b"
+    },
+    {
+      "old": "public/assets/aistudio/IMG_1297_1abff181.jpeg",
+      "new": "public/assets/gratitud/fotos/IMG_1297_1abff181.jpeg",
+      "sha256": "1abff181fa3632136afdc499c0d551cc0ff9b5ad1e4f1f8f0191339e0d943298"
+    },
+    {
+      "old": "public/assets/aistudio/IMG_1299_f029a56a.jpeg",
+      "new": "public/assets/gratitud/fotos/IMG_1299_f029a56a.jpeg",
+      "sha256": "f029a56a852e0b9e73e96696aea8b5c515546a34e9caff78888859cc2d020ffb"
+    },
+    {
+      "old": "public/assets/aistudio/RITUAL_DEL_SOLSTICIO_245e42b7.jpeg",
+      "new": "public/assets/almas/afiches/RITUAL_DEL_SOLSTICIO_245e42b7.jpeg",
+      "sha256": "245e42b799ff4ab8d06d49dfa4911dda9693c839fd7aeecd91c8b04ce94f0d32"
+    },
+    {
+      "old": "public/assets/aistudio/SESIONES_FELIPE_e257c482.jpeg",
+      "new": "public/assets/almas/afiches/SESIONES_FELIPE_e257c482.jpeg",
+      "sha256": "e257c4826800b6f9307c8b81006a3358c10baf3a2424a91602caa5655ecf30c6"
+    },
+    {
+      "old": "public/assets/aistudio/SIMBOLO_3_585aa869.svg",
+      "new": "public/assets/gratitud/logos/SIMBOLO_3_585aa869.svg",
+      "sha256": "585aa86939a01a2403914d7b92141352944fd1ab339f32f325707c1ca4b06a81"
+    },
+    {
+      "old": "public/assets/aistudio/gratitud_azul_32f18d1f.png",
+      "new": "public/assets/gratitud/empaques/gratitud_azul_32f18d1f.png",
+      "sha256": "32f18d1f1434bf4e0db4c79737d65701ae8d867c2786e1e5eb8baf81638e7229"
+    },
+    {
+      "old": "public/assets/aistudio/gratitud_rojo_512a6761.png",
+      "new": "public/assets/gratitud/empaques/gratitud_rojo_512a6761.png",
+      "sha256": "512a6761d10f32f63936af2d897f13a565ff56511bb99a45ccb969fd21528d5b"
+    },
+    {
+      "old": "public/assets/aistudio/gratitud_transparente_257da25d.png",
+      "new": "public/assets/gratitud/empaques/gratitud_transparente_257da25d.png",
+      "sha256": "257da25d14ac936e28dad5695b14f1a148f08184a3e19f1efc6a05a2a5f98798"
+    },
+    {
+      "old": "public/assets/aistudio/image_ce9bdbdf.png",
+      "new": "internal/design/references/sin-uso/importacion-aistudio/image_ce9bdbdf.png",
+      "sha256": "ce9bdbdf2beb29c134065b26d4c5fe17f2f72ab66d795dd40ebb753882f8c478"
+    },
+    {
+      "old": "public/assets/generated/almas_hero_sanacion.jpg",
+      "new": "public/assets/almas/conceptos/almas_hero_sanacion.jpg",
+      "sha256": "e56930c86b9f4481928470495be7e7acf931b98c9526e48bb550d19639c83de8"
+    },
+    {
+      "old": "public/assets/generated/almas_magia_circulo.jpg",
+      "new": "public/assets/almas/conceptos/almas_magia_circulo.jpg",
+      "sha256": "35a55ad47c4c2864fac4cf367dbccc8dabeeb6b1daefe2e9951ebfd1db93ae22"
+    },
+    {
+      "old": "public/assets/generated/almas_podcast_microfono.jpg",
+      "new": "public/assets/almas/conceptos/almas_podcast_microfono.jpg",
+      "sha256": "f64e75edcddd37c86c9abce264dfd3e55efc48ee9a590a7c49ad17d22230b63d"
+    },
+    {
+      "old": "public/assets/generated/almas_sesiones_espiritual.jpg",
+      "new": "public/assets/almas/conceptos/almas_sesiones_espiritual.jpg",
+      "sha256": "ba1b77de2642c5cc380edf4d9160af23a807fd21185fa48aefb0dd8f04faa945"
+    },
+    {
+      "old": "public/assets/generated/bag_studio_azul.jpg",
+      "new": "public/assets/gratitud/conceptos/bag_studio_azul.jpg",
+      "sha256": "50749b1bd1ce448f9693d14e8675b06141933007b667648250255e7c71312833"
+    },
+    {
+      "old": "public/assets/generated/bag_studio_navidad.jpg",
+      "new": "public/assets/gratitud/conceptos/bag_studio_navidad.jpg",
+      "sha256": "08eed6799aa52699cfd17ad1395baf26880a4265f6bf80cb2fd279bf9e4a5a8b"
+    },
+    {
+      "old": "public/assets/generated/bag_studio_transparente.jpg",
+      "new": "public/assets/gratitud/conceptos/bag_studio_transparente.jpg",
+      "sha256": "ba0be0a1a4e459c4650d70c7a757f99fa3da10de4bccbff5d045114041aa1c20"
+    },
+    {
+      "old": "public/assets/generated/gratitud_catas_regalo.jpg",
+      "new": "public/assets/gratitud/conceptos/gratitud_catas_regalo.jpg",
+      "sha256": "258033a8246a94a9dc8ed68d050d9f2e79a3ab4759552837dc2a89994386fdf9"
+    },
+    {
+      "old": "public/assets/generated/gratitud_hero_pour.jpg",
+      "new": "public/assets/gratitud/conceptos/gratitud_hero_pour.jpg",
+      "sha256": "4aa654c2de0b51a64589c4514dec4f262630b0ec6d4d90bb66a444c4a290e130"
+    },
+    {
+      "old": "public/assets/generated/gratitud_meditation_kit.jpg",
+      "new": "public/assets/gratitud/conceptos/gratitud_meditation_kit.jpg",
+      "sha256": "d6499aac64a6475656c49bca519fb6440cd94323f57f5e9cd6d716f4977c8140"
+    },
+    {
+      "old": "public/assets/generated/gratitud_origen_cerezas.jpg",
+      "new": "public/assets/gratitud/conceptos/gratitud_origen_cerezas.jpg",
+      "sha256": "3eb36a9d5d2812a35f1842618fd2fa0d59d041037f9a4f9098c35084dc704359"
+    },
+    {
+      "old": "public/assets/visual/generated/almas_aliadas_circle_gold.jpg",
+      "new": "public/assets/almas/ilustraciones/almas_aliadas_circle_gold.jpg",
+      "sha256": "0b674398c91e6837ed41638307bf483b33914e6c97876664058dfdd62420081b"
+    },
+    {
+      "old": "public/assets/visual/generated/almas_constelacion_familia_gold.jpg",
+      "new": "public/assets/almas/ilustraciones/almas_constelacion_familia_gold.jpg",
+      "sha256": "94b8590940ac6767c8a5b6b3f8ce90e34d0f42d85edd5cee6d5b25000170199e"
+    },
+    {
+      "old": "public/assets/visual/generated/almas_holistic_emblem_gold.jpg",
+      "new": "public/assets/almas/ilustraciones/almas_holistic_emblem_gold.jpg",
+      "sha256": "a6614005794b5826ba905d0571b291d871b9190f2613de0a3bdf2be2ffd26032"
+    },
+    {
+      "old": "public/assets/visual/generated/almas_limpieza_bowl_gold.jpg",
+      "new": "public/assets/almas/ilustraciones/almas_limpieza_bowl_gold.jpg",
+      "sha256": "965ae1126949900a482a5daa73c28b6087581b5dca3f8aca4c4a40eaa0348766"
+    },
+    {
+      "old": "public/assets/visual/generated/almas_sanacion_lotus_gold.jpg",
+      "new": "public/assets/almas/ilustraciones/almas_sanacion_lotus_gold.jpg",
+      "sha256": "e156e26ee741d8ef9ff98d6569a867862775ab11ad080a636fa62b7e41cc1a94"
+    },
+    {
+      "old": "public/assets/visual/generated/almas_somatic_medallion_gold.jpg",
+      "new": "public/assets/almas/ilustraciones/almas_somatic_medallion_gold.jpg",
+      "sha256": "5eed60b5a6bae2d0cca944cfe766b20e4ba08b40cf02139586444991a2f03ccb"
+    },
+    {
+      "old": "public/assets/visual/generated/almas_tarot_constellations_gold.jpg",
+      "new": "public/assets/almas/ilustraciones/almas_tarot_constellations_gold.jpg",
+      "sha256": "c201b9d95ab589ed7389cd35310466470ef13c7a40f6ab4ced22ecbed169e393"
+    },
+    {
+      "old": "public/assets/visual/generated/almas_trabajos_espirituales_gold.jpg",
+      "new": "public/assets/almas/ilustraciones/almas_trabajos_espirituales_gold.jpg",
+      "sha256": "1c2e0dac00bfeea60bffe398c1320f49a258bd3c4f3ed2bb4eee523408f17b0a"
+    },
+    {
+      "old": "public/assets/visual/generated/catas_ritual_cup_orange.jpg",
+      "new": "public/assets/gratitud/ilustraciones/catas_ritual_cup_orange.jpg",
+      "sha256": "b4a9c8abbffd6986a3128161b063a83965d2c245c8ab8731dfbde42762a9147f"
+    },
+    {
+      "old": "public/assets/visual/generated/footer_aliadas_circle_gold.jpg",
+      "new": "public/assets/almas/ilustraciones/footer_aliadas_circle_gold.jpg",
+      "sha256": "39f94784ebb888247b4bd44f5959cb630e627710256dd9188f08d8f503b60cef"
+    },
+    {
+      "old": "public/assets/visual/generated/footer_almas_bowl_gold.jpg",
+      "new": "public/assets/almas/ilustraciones/footer_almas_bowl_gold.jpg",
+      "sha256": "d774863dc806133efb9d7257533b7f8d274a16852d7e1e24ac72e95d02e82fee"
+    },
+    {
+      "old": "public/assets/visual/generated/footer_coffee_brew_orange.jpg",
+      "new": "public/assets/gratitud/ilustraciones/footer_coffee_brew_orange.jpg",
+      "sha256": "c5bd26db6468cadc4c37ae7f3892c6e3bbc6a487dfc47c9d49c4887c4a1aa68c"
+    },
+    {
+      "old": "public/assets/visual/generated/footer_coffee_harvest_orange.jpg",
+      "new": "public/assets/gratitud/ilustraciones/footer_coffee_harvest_orange.jpg",
+      "sha256": "192cc0d06283d1c35c5ee4f7c09a43068cd225bb2a0b42938400d2ebb620f3d7"
+    },
+    {
+      "old": "public/assets/visual/generated/footer_holistic_horizon_gold.jpg",
+      "new": "public/assets/almas/ilustraciones/footer_holistic_horizon_gold.jpg",
+      "sha256": "c349525e673933d69d6db22a73ce34a14b038bd86235dadb5589f7ab6e033b41"
+    },
+    {
+      "old": "public/assets/visual/generated/footer_tarot_constellation_gold.jpg",
+      "new": "public/assets/almas/ilustraciones/footer_tarot_constellation_gold.jpg",
+      "sha256": "e919febe52af79ce541a41d23fb38ad5aaf2667bc91cb0416f5396c2a34724f7"
+    },
+    {
+      "old": "public/assets/visual/generated/footer_tarot_ritual_orange.jpg",
+      "new": "public/assets/gratitud/ilustraciones/footer_tarot_ritual_orange.jpg",
+      "sha256": "b6cec2040d23a3d4f08a396a31571a5aa5c383ca9acf3b0f7cc690e5a209a3c5"
+    },
+    {
+      "old": "public/assets/visual/generated/gratitud_tarot_kit_orange.jpg",
+      "new": "public/assets/gratitud/ilustraciones/gratitud_tarot_kit_orange.jpg",
+      "sha256": "ed4cc1b5f31f109a5222a8c49bb5d3acad73649f9bf952137f53f8f085d883e5"
+    },
+    {
+      "old": "public/assets/visual/generated/hero_buddha_coffee_phi.jpg",
+      "new": "public/assets/gratitud/ilustraciones/hero_buddha_coffee_phi.jpg",
+      "sha256": "49a2fabd6a61eccf9e13a2fa74033542b60595298a52374ecc6da45eacb12378"
+    },
+    {
+      "old": "public/assets/visual/generated/lineart_agenda_tarot.jpg",
+      "new": "public/assets/gratitud/ilustraciones/lineart_agenda_tarot.jpg",
+      "sha256": "6036eade01d306655af0122449a686dbafdc21a482ab72fb5070a596b19378a5"
+    },
+    {
+      "old": "public/assets/visual/generated/lineart_agenda_tarot_gold.jpg",
+      "new": "public/assets/almas/ilustraciones/lineart_agenda_tarot_gold.jpg",
+      "sha256": "a70f7e98543edd39628713b54cac44ea1f7e019a438d24cd9bd9912d394ac116"
+    },
+    {
+      "old": "public/assets/visual/generated/lineart_alchemy_magia.jpg",
+      "new": "public/assets/almas/ilustraciones/lineart_alchemy_magia.jpg",
+      "sha256": "4dddea71f48ce731408fdf43823deffda718745204426153a60fc4eb33275b78"
+    },
+    {
+      "old": "public/assets/visual/generated/lineart_alchemy_magia_gold.jpg",
+      "new": "public/assets/almas/ilustraciones/lineart_alchemy_magia_gold.jpg",
+      "sha256": "0c7177b2d92dc427446390911d706566913524f8c51ecc31e3f4a852de105db0"
+    },
+    {
+      "old": "public/assets/visual/generated/lineart_almas_aliadas_gold.jpg",
+      "new": "public/assets/almas/ilustraciones/lineart_almas_aliadas_gold.jpg",
+      "sha256": "9ffa0f1918eb10383fefe8856b1e409930a5dbb13d23b97199d10aeeed92c48f"
+    },
+    {
+      "old": "public/assets/visual/generated/lineart_catas_cupping.jpg",
+      "new": "public/assets/gratitud/ilustraciones/lineart_catas_cupping.jpg",
+      "sha256": "62e87ac60e38f29f5744935d2b0a6e508673cdc456cc18f09a73cadf0ac55233"
+    },
+    {
+      "old": "public/assets/visual/generated/lineart_catas_cupping_white.png",
+      "new": "public/assets/gratitud/ilustraciones/lineart_catas_cupping_white.png",
+      "sha256": "2ba4e56c00cb61c6d1ac334333c1272d815351f3e652f404ee1d154b0ab2d496"
+    },
+    {
+      "old": "public/assets/visual/generated/lineart_meditation_large.jpg",
+      "new": "public/assets/gratitud/ilustraciones/lineart_meditation_large.jpg",
+      "sha256": "77d8190d9e4c219597a4a30046ce66158867b492b8cd17fb48d3fd1b7a95f91a"
+    },
+    {
+      "old": "public/assets/visual/generated/lineart_meditation_large_gold.jpg",
+      "new": "public/assets/almas/ilustraciones/lineart_meditation_large_gold.jpg",
+      "sha256": "39ee8fad8a7fb3060c6e0ecd601b94d8b09340abfe61161ab79a54f0241bfff1"
+    },
+    {
+      "old": "public/assets/visual/generated/lineart_podcast_soul.jpg",
+      "new": "public/assets/almas/ilustraciones/lineart_podcast_soul.jpg",
+      "sha256": "583562125ad0e0192c12d131f743d3b45b73c5da1ade4db34a1c19397ea88313"
+    },
+    {
+      "old": "public/assets/visual/generated/lineart_podcast_soul_gold.jpg",
+      "new": "public/assets/almas/ilustraciones/lineart_podcast_soul_gold.jpg",
+      "sha256": "625e5ec52710c5091891c6fe1c596ee3bef5c17579a2df82bbedc286b5dee4c9"
+    },
+    {
+      "old": "public/assets/visual/generated/lineart_somatic_breath_gold.jpg",
+      "new": "internal/design/references/sin-uso/almas/lineart_somatic_breath_gold.jpg",
+      "sha256": "5eed60b5a6bae2d0cca944cfe766b20e4ba08b40cf02139586444991a2f03ccb"
+    },
+    {
+      "old": "public/assets/visual/generated/pro_photo_catas_pour.jpg",
+      "new": "internal/design/references/sin-uso/gratitud/pro_photo_catas_pour.jpg",
+      "sha256": "99a643472dc505e9f639714327329e1a76c74aef49ef9b12730f15a4fe8e933f"
+    },
+    {
+      "old": "public/assets/visual/generated/pro_photo_catas_pour_1x1.jpg",
+      "new": "public/assets/gratitud/conceptos/pro_photo_catas_pour_1x1.jpg",
+      "sha256": "267b50bb6976bd7cfcdc493c7e11d801bbfcb67cb6e5f51c0fd64f0c15c0f7b6"
+    },
+    {
+      "old": "public/assets/visual/generated/pro_photo_meditation_kit.jpg",
+      "new": "public/assets/gratitud/conceptos/pro_photo_meditation_kit.jpg",
+      "sha256": "1149c061a53f95e17810f50829e2d150546d2aaeb12d8e03527bf52e47c4538b"
+    },
+    {
+      "old": "public/assets/visual/illustrations/almas-constellation-gold.svg",
+      "new": "public/assets/almas/ilustraciones/almas-constellation-gold.svg",
+      "sha256": "1ca6abd9a4d26fc06e6d4220b635451ac550f15c015de11d9c3e01b314ee50ec"
+    },
+    {
+      "old": "public/assets/visual/illustrations/almas-constellation.svg",
+      "new": "internal/design/references/sin-uso/almas/almas-constellation.svg",
+      "sha256": "85ce41959b2ddd4c0da52b84feaae9be6d20be7c8f69e634a35756cc8de1bb76"
+    },
+    {
+      "old": "public/assets/visual/illustrations/almas-lotus-gold.svg",
+      "new": "public/assets/almas/ilustraciones/almas-lotus-gold.svg",
+      "sha256": "e311c5ba99032d9be36bc56a7e296e67c4a5e71be6d63c896e33efc981b76569"
+    },
+    {
+      "old": "public/assets/visual/illustrations/almas-lotus.svg",
+      "new": "internal/design/references/sin-uso/almas/almas-lotus.svg",
+      "sha256": "4a48d0c2456871ed1e2599933dc68cd829c3d2d994fd87970a5abe1e75938a69"
+    },
+    {
+      "old": "public/assets/visual/illustrations/botanical-sun.png",
+      "new": "internal/design/references/sin-uso/gratitud/botanical-sun.png",
+      "sha256": "45cf3237136969b3403e12ac46c3a6e24710f6d43a450fb1881d4e04744c33f1"
+    },
+    {
+      "old": "public/assets/visual/illustrations/coffee-branch.png",
+      "new": "public/assets/gratitud/ilustraciones/coffee-branch.png",
+      "sha256": "6ad64eaeaa43143a90d22ebbdb433d7c5c8a977b1cf4861084f198d72c4bb79c"
+    },
+    {
+      "old": "public/assets/visual/illustrations/lunar-mountains-gold.png",
+      "new": "public/assets/almas/ilustraciones/lunar-mountains-gold.png",
+      "sha256": "5d543c7121b62afc39734762993907be827156c34479d9f4d4071e76ed660569"
+    },
+    {
+      "old": "public/assets/visual/illustrations/lunar-mountains.png",
+      "new": "public/assets/gratitud/ilustraciones/lunar-mountains.png",
+      "sha256": "c743bdaeea69a33e63b3af1467b262a0e9f1c1f54d925197c52ec764702f3e32"
+    },
+    {
+      "old": "public/assets/visual/illustrations/meditation.png",
+      "new": "internal/design/references/sin-uso/gratitud/meditation.png",
+      "sha256": "6433cbf98cc826c461edbc0fa214e2df0b19115d3ad396b59dcc3875695d2c31"
+    },
+    {
+      "old": "public/assets/visual/illustrations/ritual-altar-gold.svg",
+      "new": "public/assets/almas/ilustraciones/ritual-altar-gold.svg",
+      "sha256": "61380e7b7e46dad198c04bc4e3c5c0406bb49a9ddb32902d5167efed54a4019c"
+    },
+    {
+      "old": "public/assets/visual/illustrations/ritual-altar.svg",
+      "new": "internal/design/references/sin-uso/almas/ritual-altar.svg",
+      "sha256": "19a10ff931910867d06b33013a6065bcc2430b7db99dc8b22dd73f7a5b837472"
+    },
+    {
+      "old": "public/assets/visual/illustrations/solar-coffee.png",
+      "new": "public/assets/gratitud/ilustraciones/solar-coffee.png",
+      "sha256": "4eced78ba937d46acb6bb753c00e472fe01da823be0b306aa1c065446fa8e268"
+    },
+    {
+      "old": "public/assets/visual/illustrations/tarot-pair.png",
+      "new": "internal/design/references/sin-uso/gratitud/tarot-pair.png",
+      "sha256": "1ae89dd4336822a62d44205dc942692ae4e68e2b102eb17d98a59bf6a9c888e5"
+    },
+    {
+      "old": "public/assets/visual/photos/conceptual/coffee-pour.webp",
+      "new": "public/assets/gratitud/conceptos/coffee-pour.webp",
+      "sha256": "41ae7e99030a281c4c3b1b839f077761213298a3dbc809b97e62349619cff87d"
+    },
+    {
+      "old": "public/assets/visual/photos/conceptual/ritual-still-life.webp",
+      "new": "public/assets/gratitud/conceptos/ritual-still-life.webp",
+      "sha256": "b32a7ad6c2656dd2f39f243774088a8e9ba26229f1f9822e62c12d1552de6fe5"
+    },
+    {
+      "old": "public/assets/visual/photos/real/venue-bar.webp",
+      "new": "public/assets/gratitud/fotos/venue-bar.webp",
+      "sha256": "5b866678ad9afcd18799d50299fb3ef72e1532102166c874609096feec9eeedc"
+    },
+    {
+      "old": "public/assets/visual/photos/real/venue-room.webp",
+      "new": "public/assets/gratitud/fotos/venue-room.webp",
+      "sha256": "2eef5b152410589723b6a7d32f48708566ddd5ec95438d08c3565ff8b2139de5"
+    },
+    {
+      "old": "public/images/emblem_gautama_simbolo.jpg",
+      "new": "internal/design/references/sin-uso/gratitud/emblem_gautama_simbolo.jpg",
+      "sha256": "9b8119841b6882e419438762bbe2e4d414d67953fc24ff5b6bf846097f20ce0a"
+    },
+    {
+      "old": "src/assets/images/agenda_tarot_phi_1796274615374.jpg",
+      "new": "internal/design/references/importacion-aistudio/agenda_tarot_phi_1796274615374.jpg",
+      "sha256": "22f3fe3e397b8c0854d3162c895a11612c3e46bdcf33f3dccb0087b08bc515ee"
+    },
+    {
+      "old": "src/assets/images/almas_constelacion_fam_gold_v2_1796274942314.jpg",
+      "new": "internal/design/references/importacion-aistudio/almas_constelacion_fam_gold_v2_1796274942314.jpg",
+      "sha256": "94b8590940ac6767c8a5b6b3f8ce90e34d0f42d85edd5cee6d5b25000170199e"
+    },
+    {
+      "old": "src/assets/images/almas_limpieza_gold_v2_1796274938470.jpg",
+      "new": "internal/design/references/importacion-aistudio/almas_limpieza_gold_v2_1796274938470.jpg",
+      "sha256": "965ae1126949900a482a5daa73c28b6087581b5dca3f8aca4c4a40eaa0348766"
+    },
+    {
+      "old": "src/assets/images/almas_magia_gold_v2_1796274946817.jpg",
+      "new": "internal/design/references/importacion-aistudio/almas_magia_gold_v2_1796274946817.jpg",
+      "sha256": "0c7177b2d92dc427446390911d706566913524f8c51ecc31e3f4a852de105db0"
+    },
+    {
+      "old": "src/assets/images/almas_podcast_gold_v2_1796274946970.jpg",
+      "new": "internal/design/references/importacion-aistudio/almas_podcast_gold_v2_1796274946970.jpg",
+      "sha256": "625e5ec52710c5091891c6fe1c596ee3bef5c17579a2df82bbedc286b5dee4c9"
+    },
+    {
+      "old": "src/assets/images/almas_sanacion_gold_v2_1796274941283.jpg",
+      "new": "internal/design/references/importacion-aistudio/almas_sanacion_gold_v2_1796274941283.jpg",
+      "sha256": "e156e26ee741d8ef9ff98d6569a867862775ab11ad080a636fa62b7e41cc1a94"
+    },
+    {
+      "old": "src/assets/images/almas_trabajos_gold_v2_1796274940646.jpg",
+      "new": "internal/design/references/importacion-aistudio/almas_trabajos_gold_v2_1796274940646.jpg",
+      "sha256": "1c2e0dac00bfeea60bffe398c1320f49a258bd3c4f3ed2bb4eee523408f17b0a"
+    },
+    {
+      "old": "src/assets/images/emblem_gautama_simbolo_1796272447953.jpg",
+      "new": "internal/design/references/importacion-aistudio/emblem_gautama_simbolo_1796272447953.jpg",
+      "sha256": "9b8119841b6882e419438762bbe2e4d414d67953fc24ff5b6bf846097f20ce0a"
+    },
+    {
+      "old": "src/assets/images/footer_aliadas_circle_gold_1796272562150.jpg",
+      "new": "internal/design/references/importacion-aistudio/footer_aliadas_circle_gold_1796272562150.jpg",
+      "sha256": "39f94784ebb888247b4bd44f5959cb630e627710256dd9188f08d8f503b60cef"
+    },
+    {
+      "old": "src/assets/images/footer_almas_bowl_gold_1796272611513.jpg",
+      "new": "internal/design/references/importacion-aistudio/footer_almas_bowl_gold_1796272611513.jpg",
+      "sha256": "069eef4b7152fbebbba6d68d40b9662338c84293ef91da9b8d36f8cec3f2c2db"
+    },
+    {
+      "old": "src/assets/images/footer_coffee_brew_orange_1796272559639.jpg",
+      "new": "internal/design/references/importacion-aistudio/footer_coffee_brew_orange_1796272559639.jpg",
+      "sha256": "95e99b846fe98341720e8db697a199fa38332ec8152d87bf328f00d5164f5daf"
+    },
+    {
+      "old": "src/assets/images/footer_coffee_harvest_orange_1796272612587.jpg",
+      "new": "internal/design/references/importacion-aistudio/footer_coffee_harvest_orange_1796272612587.jpg",
+      "sha256": "4cd4b28400e4095bc16e5a6dbdd89a8c8db60917f0fb2b0a62ed4cdf09d2633a"
+    },
+    {
+      "old": "src/assets/images/footer_tarot_constellation_gold_1796272561946.jpg",
+      "new": "internal/design/references/importacion-aistudio/footer_tarot_constellation_gold_1796272561946.jpg",
+      "sha256": "e919febe52af79ce541a41d23fb38ad5aaf2667bc91cb0416f5396c2a34724f7"
+    },
+    {
+      "old": "src/assets/images/footer_tarot_ritual_orange_1796272560458.jpg",
+      "new": "internal/design/references/importacion-aistudio/footer_tarot_ritual_orange_1796272560458.jpg",
+      "sha256": "01e938f5e69c8925c36618772df4364b470a67795346f350d673d7c2a0f0a0f8"
+    }
+  ]
+}

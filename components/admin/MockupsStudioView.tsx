@@ -210,7 +210,7 @@ export function MockupsStudioView() {
                 <span className="text-xs font-semibold text-[#444444]">
                   Empaque oficial ({OFFICIAL_MOCKUP_WIDTH} × {OFFICIAL_MOCKUP_HEIGHT})
                 </span>
-                <span className="text-[11px] text-[#8F3300] font-medium">
+                <span className="text-[11px] text-[#FF6100] font-medium">
                   {allowsRedBag
                     ? 'Exclusivo Rojo Navidad'
                     : allowsTransparentBag
@@ -270,7 +270,7 @@ export function MockupsStudioView() {
                 type="button"
                 disabled={isExportingMockup}
                 onClick={handleDownloadOfficialMockup}
-                className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-semibold text-white bg-[#C24600] hover:bg-[#A63B00] disabled:opacity-60 rounded-lg transition-colors"
+                className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-semibold text-white bg-[#FF6100] hover:brightness-90 disabled:opacity-60 rounded-lg transition-all"
               >
                 <Download className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
                 {isExportingMockup
@@ -313,7 +313,7 @@ export function MockupsStudioView() {
 
           <div className="p-4 rounded-xl bg-[#F8F8F6] border border-[#E4E2DC] text-xs text-[#444444] space-y-2">
             <p className="font-semibold text-[#222220] flex items-center gap-1.5">
-              <Layers className="w-4 h-4 text-[#C24600]" strokeWidth={1.5} aria-hidden="true" />
+              <Layers className="w-4 h-4 text-[#FF6100]" strokeWidth={1.5} aria-hidden="true" />
               Mapeo proyectivo y preservación física
             </p>
             <p>

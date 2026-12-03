@@ -100,7 +100,7 @@ export function AdminShell({ title, subtitle, children }: AdminShellProps) {
                 type="button"
                 onClick={handleLogout}
                 disabled={loggingOut}
-                className="w-full flex items-center justify-center gap-2 px-3 py-2 text-xs font-semibold text-[#8F3300] bg-[#FFF1E8] hover:bg-[#FFE4D3] disabled:opacity-60 rounded-lg transition-colors"
+                className="w-full flex items-center justify-center gap-2 px-3 py-2 text-xs font-semibold text-[#FF6100] bg-[#FFF1E8] hover:bg-[#FF6100]/15 disabled:opacity-60 rounded-lg transition-colors"
               >
                 <LogOut className="w-3.5 h-3.5" strokeWidth={1.5} aria-hidden="true" />
                 {loggingOut ? 'Saliendo…' : 'Cerrar sesión'}
@@ -110,7 +110,7 @@ export function AdminShell({ title, subtitle, children }: AdminShellProps) {
 
           <div className="bg-white rounded-xl border border-[#E4E2DC] p-4 text-xs text-[#5A5A56] space-y-2">
             <p className="font-semibold text-[#222220] flex items-center gap-1.5">
-              <Info className="w-3.5 h-3.5 text-[#C24600] shrink-0" strokeWidth={1.5} aria-hidden="true" />
+              <Info className="w-3.5 h-3.5 text-[#FF6100] shrink-0" strokeWidth={1.5} aria-hidden="true" />
               Persistencia y producción
             </p>
             <p className="leading-relaxed">
@@ -124,7 +124,7 @@ export function AdminShell({ title, subtitle, children }: AdminShellProps) {
         {/* Contenido principal */}
         <main className="flex-1 min-w-0 space-y-6">
           <div className="bg-white rounded-xl border border-[#E4E2DC] px-6 py-5 no-print">
-            <p className="text-xs font-semibold tracking-wider uppercase text-[#C24600]">
+            <p className="text-xs font-semibold tracking-wider uppercase text-[#FF6100]">
               Administración · Gratitud Coffee
             </p>
             <h1 className="font-gratitud-display text-2xl sm:text-3xl font-bold text-[#222220] mt-1">

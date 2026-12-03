@@ -63,7 +63,7 @@ export function MagiaTrainingView() {
                 </a>
                 <Link
                   href={ROUTES.almas.felipe}
-                  className="oryzo-ghost-btn inline-flex items-center gap-2 px-5 py-3.5 text-sm whitespace-nowrap"
+                  className="almas-ghost-btn inline-flex items-center gap-2 px-5 py-3.5 text-sm whitespace-nowrap"
                 >
                   Conocer al docente
                   <ArrowRight className="w-4 h-4" strokeWidth={1.6} aria-hidden="true" />
@@ -290,7 +290,7 @@ export function MagiaTrainingView() {
                   href={buildWhatsAppUrl(MAGIA_I_TRAINING.whatsappContext)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="oryzo-ghost-btn inline-flex items-center gap-2 px-4 py-2.5 text-xs sm:text-sm whitespace-nowrap"
+                  className="almas-ghost-btn inline-flex items-center gap-2 px-4 py-2.5 text-xs sm:text-sm whitespace-nowrap"
                 >
                   Consultar por WhatsApp
                 </a>

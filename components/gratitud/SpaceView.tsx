@@ -53,7 +53,7 @@ export function SpaceView() {
                 before="Un lugar para hacer pausa"
                 accent="y compartir saberes"
                 accentStyle="italic"
-                accentColorClass="text-[#C24600]"
+                accentColorClass="text-[#FF6100]"
               />
               <p className="editorial-lead text-base sm:text-xl text-[#56554E] max-w-xl">
                 Gratitud Coffee nace como un punto de encuentro en Modelia donde el café de
@@ -63,7 +63,7 @@ export function SpaceView() {
 
               <div className="rounded-[16px] border border-[#DDD8CE] bg-white p-5 sm:p-6 space-y-3 max-w-xl">
                 <p className="flex items-start gap-2.5 text-sm">
-                  <MapPin className="w-4 h-4 text-[#C24600] shrink-0 mt-0.5" strokeWidth={1.6} aria-hidden="true" />
+                  <MapPin className="w-4 h-4 text-[#FF6100] shrink-0 mt-0.5" strokeWidth={1.6} aria-hidden="true" />
                   <span className="editorial-body text-sm text-[#56554E]">
                     <span className="font-semibold text-[#20201D] mr-1.5">Ubicación:</span>
                     Modelia, Bogotá · Escríbenos para conocer la ubicación exacta
@@ -71,7 +71,7 @@ export function SpaceView() {
                 </p>
                 <div className="border-t border-[#DDD8CE]" />
                 <p className="flex items-start gap-2.5 text-sm">
-                  <Clock className="w-4 h-4 text-[#C24600] shrink-0 mt-0.5" strokeWidth={1.6} aria-hidden="true" />
+                  <Clock className="w-4 h-4 text-[#FF6100] shrink-0 mt-0.5" strokeWidth={1.6} aria-hidden="true" />
                   <span className="editorial-body text-sm text-[#56554E]">
                     <span className="font-semibold text-[#20201D] mr-1.5">Horarios de atención:</span>
                     Pendientes de confirmar
@@ -136,7 +136,7 @@ export function SpaceView() {
                     </div>
                   </div>
                   <div className="p-6 space-y-2.5 flex-1 border-t border-[#DDD8CE] bg-white">
-                    <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#C24600]">
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#FF6100]">
                       {photo.kicker}
                     </p>
                     <h3 className="editorial-subheading text-lg text-[#20201D]">{photo.title}</h3>
@@ -205,7 +205,7 @@ export function SpaceView() {
               <div className="flex flex-wrap items-center gap-5 pt-4 border-t border-[#DDD8CE]">
                 <Link
                   href={ROUTES.gratitud.agenda}
-                  className="inline-flex items-center gap-2 text-sm font-semibold text-[#0D3A52] border-b border-[#0D3A52]/45 pb-1 hover:text-[#C24600] hover:border-[#C24600] transition-colors"
+                  className="inline-flex items-center gap-2 text-sm font-semibold text-[#0D3A52] border-b border-[#0D3A52]/45 pb-1 hover:text-[#FF6100] hover:border-[#FF6100] transition-colors"
                 >
                   Consultar agenda del espacio
                   <ArrowRight className="w-4 h-4" strokeWidth={1.6} aria-hidden="true" />

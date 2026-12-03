@@ -61,7 +61,7 @@ export function CoffeeCatalogView() {
                 before="Nuestros cafés,"
                 accent="molidos para tu ritual"
                 accentStyle="italic"
-                accentColorClass="text-[#C24600]"
+                accentColorClass="text-[#FF6100]"
               />
               <p className="editorial-lead text-base sm:text-xl text-[#56554E] max-w-[54ch]">
                 Elige cada referencia en grano entero o molida exactamente para tu técnica
@@ -106,7 +106,7 @@ export function CoffeeCatalogView() {
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder="Buscar variedad, nota o nombre..."
                   aria-label="Buscar café en el catálogo"
-                  className="w-full bg-transparent border-0 border-b border-[#DDD8CE] py-2 pr-9 text-sm text-[#20201D] placeholder:text-[#56554E]/60 focus:outline-none focus:border-[#C24600]"
+                  className="w-full bg-transparent border-0 border-b border-[#DDD8CE] py-2 pr-9 text-sm text-[#20201D] placeholder:text-[#56554E]/60 focus:outline-none focus:border-[#FF6100]"
                 />
                 <Search
                   className="w-4 h-4 text-[#56554E] absolute right-1 top-1/2 -translate-y-1/2 pointer-events-none"
@@ -122,7 +122,7 @@ export function CoffeeCatalogView() {
                 <select
                   value={bagOverride}
                   onChange={(e) => setBagOverride(e.target.value as BagFinish | 'auto')}
-                  className="bg-white border-0 border-b border-[#DDD8CE] py-2 pr-4 text-xs font-semibold text-[#20201D] focus:outline-none focus:border-[#C24600]"
+                  className="bg-white border-0 border-b border-[#DDD8CE] py-2 pr-4 text-xs font-semibold text-[#20201D] focus:outline-none focus:border-[#FF6100]"
                 >
                   <option value="auto">Recomendado oficial</option>
                   <option value="azul-petroleo">Azul petróleo</option>
@@ -164,7 +164,7 @@ export function CoffeeCatalogView() {
                   <article
                     key={coffee.id}
                     data-gsap-bag
-                    className="rounded-[20px] border border-[#DDD8CE] bg-white p-6 flex flex-col justify-between transition-colors hover:border-[#C24600]/65"
+                    className="rounded-[20px] border border-[#DDD8CE] bg-white p-6 flex flex-col justify-between transition-colors hover:border-[#FF6100]/65"
                   >
                     <div className="space-y-4">
                       <Link
@@ -181,21 +181,21 @@ export function CoffeeCatalogView() {
                       </Link>
 
                       <div className="space-y-1.5">
-                        <p className="text-[11px] font-semibold uppercase tracking-[0.05em] text-[#C24600]">
+                        <p className="text-[11px] font-semibold uppercase tracking-[0.05em] text-[#FF6100]">
                           {coffee.edition || 'Selección de especialidad'} · {coffee.presentation}
                         </p>
                         <div className="flex items-baseline justify-between gap-2">
                           <h2 className="editorial-subheading text-2xl text-[#20201D]">
                             <Link
                               href={ROUTES.gratitud.coffeePdp(coffee.id)}
-                              className="hover:text-[#C24600] transition-colors"
+                              className="hover:text-[#FF6100] transition-colors"
                             >
                               {coffee.commercialName}
                             </Link>
                           </h2>
                           <Link
                             href={ROUTES.gratitud.coffeePdp(coffee.id)}
-                            className="inline-flex items-center gap-1 text-xs font-semibold text-[#0D3A52] hover:text-[#C24600] whitespace-nowrap"
+                            className="inline-flex items-center gap-1 text-xs font-semibold text-[#0D3A52] hover:text-[#FF6100] whitespace-nowrap"
                           >
                             Ver ficha
                             <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.6} aria-hidden="true" />
@@ -217,9 +217,9 @@ export function CoffeeCatalogView() {
                       )}
 
                       {coffee.duplicateReviewGroup && (
-                        <div className="p-3 rounded-[12px] bg-[#FFF7F1] border border-[#C24600]/30 text-xs flex items-start gap-2">
+                        <div className="p-3 rounded-[12px] bg-[#FFF1E8] border border-[#FF6100]/30 text-xs flex items-start gap-2">
                           <AlertCircle
-                            className="w-4 h-4 text-[#C24600] shrink-0 mt-0.5"
+                            className="w-4 h-4 text-[#FF6100] shrink-0 mt-0.5"
                             strokeWidth={1.5}
                             aria-hidden="true"
                           />

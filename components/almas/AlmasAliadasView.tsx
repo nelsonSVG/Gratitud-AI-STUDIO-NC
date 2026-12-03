@@ -85,7 +85,7 @@ export function AlmasAliadasView() {
                 </a>
                 <Link
                   href={ROUTES.almas.servicios}
-                  className="oryzo-ghost-btn inline-flex items-center gap-2 px-5 py-3.5 text-sm whitespace-nowrap"
+                  className="almas-ghost-btn inline-flex items-center gap-2 px-5 py-3.5 text-sm whitespace-nowrap"
                 >
                   Ver servicios de Felipe
                 </Link>
@@ -236,7 +236,7 @@ export function AlmasAliadasView() {
                     <button
                       type="button"
                       onClick={() => setPreparedInquiry(null)}
-                      className="oryzo-ghost-btn px-5 py-3 text-xs sm:text-sm"
+                      className="almas-ghost-btn px-5 py-3 text-xs sm:text-sm"
                     >
                       Redactar otra propuesta
                     </button>
@@ -329,7 +329,7 @@ export function AlmasAliadasView() {
                   </div>
 
                   {formError && (
-                    <p role="alert" className="sm:col-span-2 text-xs font-semibold text-[#C24600]">
+                    <p role="alert" className="sm:col-span-2 text-xs font-semibold text-[#856632]">
                       {formError}
                     </p>
                   )}

@@ -1,5 +1,14 @@
 # Handoff de la aplicación
 
+## Sesión del 3 de diciembre de 2026: consistencia de marca y recursos
+
+- Aprobado por el usuario: naranja oficial `#FF6100` en componentes de Gratitud, incluidos botones con texto blanco. Se informó que esa combinación no cumple AA para texto pequeño; no presentar el sitio como conforme por este cambio.
+- Se mantiene la señal cruzada: enlaces hacia Gratitud en naranja, enlaces hacia Almas en dorado. Los hover propios de Almas no deben cambiar a naranja.
+- Dorado sobre superficies claras: `#856632`. Se conserva la variante documentada `#C6A56D` sobre noche cálida. Los fondos suaves son superficies, no acentos nuevos.
+- El usuario autorizó archivar los archivos sin uso dentro de `internal/`, sin borrarlos. Los empaques conservan sus bytes y sus hashes.
+- Organización: 70 recursos públicos por marca y categoría, 13 recursos públicos sin uso y 14 importaciones archivados. Acceso rápido en [ASSETS.md](../ASSETS.md), con carpetas de ilustraciones separadas por marca. Registro de 97 movimientos con hashes en `internal/design/asset-moves.json`.
+- Verificación local: 33 pruebas correctas, TypeScript y build correctos, lint sin errores con ocho avisos de imágenes. Navegador: CTA naranja `rgb(255, 97, 0)`, chat de Almas dorado, sin imágenes cargadas rotas ni desbordamiento en escritorio. Publicación pendiente de comprobar. El catálogo continúa sin persistencia en Neon.
+
 Actualizado: 2 de diciembre de 2026. Directorio `/Users/user/Documents/SVG DEVS/GRATITUD`. Rama de trabajo vigente: `main`. Por instrucción del usuario, por ahora se desarrolla directamente allí, sin crear nuevas ramas.
 
 El 2 de diciembre se integró una actualización de AI Studio (`a7f5847`) con fichas por café, bolsa de pedido, preparación de Wompi y una nueva pasada visual. La entrega se corrigió antes de publicar: seis imágenes referenciadas no existían en Git, cuatro composiciones completas habían quedado en `public/` y el endpoint de Wompi firmaba montos enviados por el cliente. Esos bloqueos se resolvieron y el despliegue pasa por GitHub Actions con token.

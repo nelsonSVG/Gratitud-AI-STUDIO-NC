@@ -4,7 +4,7 @@
   "lib/label-svg.ts": "4edc20757857ae1997e8be28e4064a2bb4a932f430c7a840068290cc9ec47eb1",
   "lib/mockup-warp.ts": "b71e03458d9fca100479853d1c3c69f3e81b8785a983926051b268ebe1dd2633",
   "lib/data/coffees.ts": "bde18f5a9143e5bb0c88c658349203f45111b774c75b7d3dace5b7b429535169",
-  "public/assets/aistudio/gratitud_azul_32f18d1f.png": "32f18d1f1434bf4e0db4c79737d65701ae8d867c2786e1e5eb8baf81638e7229",
-  "public/assets/aistudio/gratitud_transparente_257da25d.png": "257da25d14ac936e28dad5695b14f1a148f08184a3e19f1efc6a05a2a5f98798",
-  "public/assets/aistudio/gratitud_rojo_512a6761.png": "512a6761d10f32f63936af2d897f13a565ff56511bb99a45ccb969fd21528d5b"
+  "public/assets/gratitud/empaques/gratitud_azul_32f18d1f.png": "32f18d1f1434bf4e0db4c79737d65701ae8d867c2786e1e5eb8baf81638e7229",
+  "public/assets/gratitud/empaques/gratitud_transparente_257da25d.png": "257da25d14ac936e28dad5695b14f1a148f08184a3e19f1efc6a05a2a5f98798",
+  "public/assets/gratitud/empaques/gratitud_rojo_512a6761.png": "512a6761d10f32f63936af2d897f13a565ff56511bb99a45ccb969fd21528d5b"
 }

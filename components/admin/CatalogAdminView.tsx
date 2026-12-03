@@ -149,7 +149,7 @@ export function CatalogAdminView() {
             <button
               type="button"
               onClick={() => setShowCreateForm((v) => !v)}
-              className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-[#C24600] hover:bg-[#A63B00] rounded-lg transition-colors"
+              className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-[#FF6100] hover:brightness-90 rounded-lg transition-all"
             >
               <Plus className="w-3.5 h-3.5" strokeWidth={1.5} aria-hidden="true" />
               Nuevo café + etiqueta automática
@@ -172,7 +172,7 @@ export function CatalogAdminView() {
             <button
               type="button"
               onClick={() => router.push(ROUTES.admin.mockups)}
-              className="px-3 py-1.5 font-semibold text-white bg-[#C24600] rounded-lg"
+              className="px-3 py-1.5 font-semibold text-white bg-[#FF6100] rounded-lg"
             >
               Ver / descargar mockup
             </button>
@@ -183,8 +183,8 @@ export function CatalogAdminView() {
       {activeTab === 'gratitud' ? (
         <>
           {/* Alerta de revisión Pentacle vs Ombligón Decaf */}
-          <div className="bg-[#FFF8F3] border border-[#C24600]/30 rounded-xl p-4 flex items-start gap-3">
-            <AlertTriangle className="w-5 h-5 text-[#C24600] shrink-0 mt-0.5" strokeWidth={1.5} aria-hidden="true" />
+          <div className="bg-[#FFF8F3] border border-[#FF6100]/30 rounded-xl p-4 flex items-start gap-3">
+            <AlertTriangle className="w-5 h-5 text-[#FF6100] shrink-0 mt-0.5" strokeWidth={1.5} aria-hidden="true" />
             <div className="text-xs text-[#444444] space-y-1">
               <p className="font-semibold text-[#222220]">
                 Revisión pendiente de posible duplicado: Pentacle (pág. 8) y OMBLIGÓN Decaf (pág. 17)
@@ -430,7 +430,7 @@ export function CatalogAdminView() {
                           <div className="flex flex-wrap items-center gap-1.5">
                             <span className="font-semibold text-[#222220]">{c.commercialName}</span>
                             {customModeTag && (
-                              <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-[#FFF1E8] text-[#C24600]">
+                              <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-[#FFF1E8] text-[#FF6100]">
                                 {customModeTag}
                               </span>
                             )}
@@ -439,7 +439,7 @@ export function CatalogAdminView() {
                             {c.tastingNotes}
                           </div>
                           {c.duplicateReviewGroup && (
-                            <div className="text-[11px] text-[#C24600] font-semibold mt-0.5">
+                            <div className="text-[11px] text-[#FF6100] font-semibold mt-0.5">
                               En revisión de duplicidad
                             </div>
                           )}
@@ -484,7 +484,7 @@ export function CatalogAdminView() {
                             <button
                               type="button"
                               onClick={() => handleOpenMockup(c.id)}
-                              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold text-[#C24600] bg-[#FFF1E8] hover:bg-[#FFE3D1] rounded-lg whitespace-nowrap"
+                              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold text-[#FF6100] bg-[#FFF1E8] hover:bg-[#FF6100]/15 rounded-lg whitespace-nowrap"
                             >
                               <ImageIcon className="w-3.5 h-3.5" strokeWidth={1.5} aria-hidden="true" />
                               Mockup
@@ -518,7 +518,7 @@ export function CatalogAdminView() {
 
           <div className="bg-white rounded-xl border border-[#E4E2DC] p-6 space-y-5">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-[#C24600]">
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#FF6100]">
                 Elementos compartidos y formación
               </p>
               <ul className="divide-y divide-[#E4E2DC] text-xs mt-3">

@@ -66,7 +66,7 @@ export function MeditationKitPdpView() {
               <div className="pt-1">
                 <Link
                   href={ROUTES.gratitud.meditationKitLanding}
-                  className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-[#0D3A52] border-b border-[#0D3A52]/45 pb-1 hover:text-[#C24600] hover:border-[#C24600] transition-colors"
+                  className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-[#0D3A52] border-b border-[#0D3A52]/45 pb-1 hover:text-[#FF6100] hover:border-[#FF6100] transition-colors"
                 >
                   Ver guía editorial y forma de uso
                   <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.6} aria-hidden="true" />
@@ -83,7 +83,7 @@ export function MeditationKitPdpView() {
                   before={MEDITATION_KIT.name}
                   accent="de 7 elementos"
                   accentStyle="italic"
-                  accentColorClass="text-[#C24600]"
+                  accentColorClass="text-[#FF6100]"
                 />
                 <p className="editorial-lead text-base sm:text-lg text-[#56554E]">
                   {MEDITATION_KIT.subtitle}
@@ -91,7 +91,7 @@ export function MeditationKitPdpView() {
               </div>
 
               <div className="p-4 rounded-[12px] bg-[#FAF7F2] border border-[#DDD8CE] flex items-start gap-3">
-                <Info className="w-4 h-4 text-[#C24600] shrink-0 mt-0.5" strokeWidth={1.6} aria-hidden="true" />
+                <Info className="w-4 h-4 text-[#FF6100] shrink-0 mt-0.5" strokeWidth={1.6} aria-hidden="true" />
                 <div className="space-y-1">
                   <p className="text-xs font-semibold text-[#20201D]">
                     {MEDITATION_KIT.commercialStatus}
@@ -111,7 +111,7 @@ export function MeditationKitPdpView() {
                   {MEDITATION_KIT.contents.map((item) => (
                     <li key={item} className="flex items-start gap-2.5 editorial-body text-sm text-[#56554E]">
                       <Check
-                        className="w-4 h-4 text-[#C24600] shrink-0 mt-0.5"
+                        className="w-4 h-4 text-[#FF6100] shrink-0 mt-0.5"
                         strokeWidth={1.7}
                         aria-hidden="true"
                       />

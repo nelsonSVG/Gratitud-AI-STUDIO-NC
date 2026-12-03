@@ -48,7 +48,7 @@ export function MeditationKitLandingView() {
                 before="Meditation Kit:"
                 accent="despierta en presencia"
                 accentStyle="italic"
-                accentColorClass="text-[#C24600]"
+                accentColorClass="text-[#FF6100]"
               />
               <p className="editorial-lead text-base sm:text-xl text-[#56554E]">
                 {MEDITATION_KIT.subtitle} Una caja pensada para convertir la preparación diaria de
@@ -90,7 +90,7 @@ export function MeditationKitLandingView() {
               <div>
                 <Link
                   href={ROUTES.gratitud.meditationKitProduct}
-                  className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#0D3A52] border-b border-[#0D3A52]/45 pb-1 hover:text-[#C24600] hover:border-[#C24600] transition-colors"
+                  className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#0D3A52] border-b border-[#0D3A52]/45 pb-1 hover:text-[#FF6100] hover:border-[#FF6100] transition-colors"
                 >
                   Ver ficha de producto
                   <ArrowRight className="w-4 h-4" strokeWidth={1.6} aria-hidden="true" />
@@ -149,7 +149,7 @@ export function MeditationKitLandingView() {
                   key={item}
                   className="p-5 rounded-[14px] bg-[#F8F7F2] border border-[#DDD8CE] flex items-start gap-3"
                 >
-                  <Check className="w-4 h-4 text-[#C24600] shrink-0 mt-0.5" strokeWidth={1.8} aria-hidden="true" />
+                  <Check className="w-4 h-4 text-[#FF6100] shrink-0 mt-0.5" strokeWidth={1.8} aria-hidden="true" />
                   <span className="text-sm font-semibold text-[#20201D]">{item}</span>
                 </div>
               ))}
@@ -166,7 +166,7 @@ export function MeditationKitLandingView() {
               before="Tres momentos simples"
               accent="antes y durante tu taza"
               accentStyle="italic"
-              accentColorClass="text-[#C24600]"
+              accentColorClass="text-[#FF6100]"
             />
           </div>
 
@@ -205,7 +205,7 @@ export function MeditationKitLandingView() {
           </div>
 
           <div className="mt-6 p-6 rounded-[16px] bg-white border border-[#DDD8CE] flex items-center gap-4">
-            <QrCode className="w-6 h-6 text-[#C24600] shrink-0" strokeWidth={1.6} aria-hidden="true" />
+            <QrCode className="w-6 h-6 text-[#FF6100] shrink-0" strokeWidth={1.6} aria-hidden="true" />
             <p className="editorial-body text-sm text-[#56554E]">
               La guía impresa incluye acceso a audio mediante código QR para acompañar la respiración
               y la escucha mientras disfrutas tu preparación.
@@ -233,7 +233,7 @@ export function MeditationKitLandingView() {
                 {MEDITATION_KIT.faqs.map((faq) => (
                   <div key={faq.question} className="py-5 space-y-2">
                     <h3 className="text-sm font-semibold text-[#20201D] flex items-center gap-2">
-                      <HelpCircle className="w-4 h-4 text-[#C24600] shrink-0" strokeWidth={1.6} aria-hidden="true" />
+                      <HelpCircle className="w-4 h-4 text-[#FF6100] shrink-0" strokeWidth={1.6} aria-hidden="true" />
                       {faq.question}
                     </h3>
                     <p className="editorial-body text-sm text-[#56554E] pl-6">{faq.answer}</p>

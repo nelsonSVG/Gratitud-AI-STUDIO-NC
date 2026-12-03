@@ -45,7 +45,7 @@ export function TastingsView() {
                 before="Catas para despertar"
                 accent="el paladar y la escucha"
                 accentStyle="italic"
-                accentColorClass="text-[#C24600]"
+                accentColorClass="text-[#FF6100]"
               />
               <p className="editorial-lead text-base sm:text-xl text-[#56554E] max-w-xl">
                 Cuatro maneras de acercarse a nuestros microlotes colombianos: sesiones personales,
@@ -57,7 +57,7 @@ export function TastingsView() {
                   href={ROUTES.gratitud.agenda}
                   className="oryzo-ghost-btn inline-flex items-center gap-2 px-5 py-3 text-xs sm:text-sm whitespace-nowrap"
                 >
-                  <CalendarDays className="w-4 h-4 text-[#C24600]" strokeWidth={1.6} aria-hidden="true" />
+                  <CalendarDays className="w-4 h-4 text-[#FF6100]" strokeWidth={1.6} aria-hidden="true" />
                   Ver calendario rápido y eventos
                   <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.6} aria-hidden="true" />
                 </Link>
@@ -108,7 +108,7 @@ export function TastingsView() {
                       className={`text-left rounded-[16px] border overflow-hidden transition-all flex flex-col justify-between ${
                         isSelected
                           ? 'bg-[#0D3A52] text-[#F8F7F2] border-[#0D3A52] shadow-sm'
-                          : 'bg-[#F8F7F2] text-[#20201D] border-[#DDD8CE] hover:border-[#C24600]'
+                          : 'bg-[#F8F7F2] text-[#20201D] border-[#DDD8CE] hover:border-[#FF6100]'
                       }`}
                     >
                       <div className="relative h-40 w-full bg-white flex items-center justify-center p-4 border-b border-[#DDD8CE]">
@@ -123,7 +123,7 @@ export function TastingsView() {
                         />
                         <span
                           className={`absolute top-3 right-3 text-[10px] font-semibold uppercase tracking-[0.06em] ${
-                            isSelected ? 'text-[#0D3A52]' : 'text-[#C24600]'
+                            isSelected ? 'text-[#0D3A52]' : 'text-[#FF6100]'
                           }`}
                         >
                           Modalidad
@@ -173,12 +173,12 @@ export function TastingsView() {
                 </h2>
                 <p className="text-xs font-semibold text-[#56554E] mt-2">
                   Modalidad elegida:{' '}
-                  <span className="text-[#C24600]">{activeModality.title}</span>
+                  <span className="text-[#FF6100]">{activeModality.title}</span>
                 </p>
               </div>
 
               <div className="p-4 rounded-[12px] bg-white border border-[#DDD8CE] flex items-start gap-3">
-                <Info className="w-4 h-4 text-[#C24600] shrink-0 mt-0.5" strokeWidth={1.6} aria-hidden="true" />
+                <Info className="w-4 h-4 text-[#FF6100] shrink-0 mt-0.5" strokeWidth={1.6} aria-hidden="true" />
                 <p className="editorial-body text-xs text-[#56554E]">
                   Indica el enfoque y número de asistentes. Confirmaremos fechas disponibles, método
                   de preparación y valor directamente por WhatsApp.
@@ -197,7 +197,7 @@ export function TastingsView() {
                     id="tasting-modality"
                     value={selectedModality}
                     onChange={(e) => setSelectedModality(e.target.value as TastingModality['id'])}
-                    className="w-full rounded-[10px] bg-white border border-[#DDD8CE] px-3.5 py-2.5 text-sm text-[#20201D] focus:outline-none focus:border-[#C24600]"
+                    className="w-full rounded-[10px] bg-white border border-[#DDD8CE] px-3.5 py-2.5 text-sm text-[#20201D] focus:outline-none focus:border-[#FF6100]"
                   >
                     {TASTING_MODALITIES.map((m) => (
                       <option key={m.id} value={m.id}>
@@ -222,7 +222,7 @@ export function TastingsView() {
                       max={60}
                       value={participants}
                       onChange={(e) => setParticipants(e.target.value)}
-                      className="w-full rounded-[10px] bg-white border border-[#DDD8CE] px-3.5 py-2.5 pr-10 text-sm font-data text-[#20201D] focus:outline-none focus:border-[#C24600]"
+                      className="w-full rounded-[10px] bg-white border border-[#DDD8CE] px-3.5 py-2.5 pr-10 text-sm font-data text-[#20201D] focus:outline-none focus:border-[#FF6100]"
                     />
                     <Users
                       className="w-4 h-4 text-[#56554E] absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none"
@@ -245,7 +245,7 @@ export function TastingsView() {
                     value={notes}
                     onChange={(e) => setNotes(e.target.value)}
                     placeholder="Ej. interés en métodos filtrados, bono de regalo o jornada de equipo..."
-                    className="w-full rounded-[10px] bg-white border border-[#DDD8CE] p-3 text-sm text-[#20201D] placeholder:text-[#56554E]/60 focus:outline-none focus:border-[#C24600]"
+                    className="w-full rounded-[10px] bg-white border border-[#DDD8CE] p-3 text-sm text-[#20201D] placeholder:text-[#56554E]/60 focus:outline-none focus:border-[#FF6100]"
                   />
                 </div>
 
