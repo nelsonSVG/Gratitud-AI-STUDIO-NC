@@ -1,0 +1,125 @@
+.almas-magia {
+  --font-sans: var(--almas-font-body), sans-serif;
+  --font-serif: var(--almas-font-body), sans-serif;
+  font-family: var(--almas-font-body), sans-serif;
+}
+
+.almas-magia .arcano-stage { position: relative; min-height: 530px; overflow: hidden; border: 1px solid #e5ddd2; border-radius: 16px; background: rgba(255,255,255,.88); }
+.almas-magia .arcano-orbit { position: absolute; right: -110px; top: -125px; width: 460px; aspect-ratio: 1; border: 1px solid #e2b49a; border-radius: 50%; pointer-events: none; opacity: .55; }
+.almas-magia .arcano-orbit:before, .almas-magia .arcano-orbit:after { content: ''; position: absolute; inset: 52px; border: 1px solid #e2b49a; border-radius: 50%; }
+.almas-magia .arcano-orbit:after { inset: 104px; }
+.almas-magia .arcano-orbit span { position: absolute; bottom: 65px; left: 90px; color: #b25628; font-size: 11px; letter-spacing: .2em; }
+.almas-magia .arcano-intro, .almas-magia .arcano-step { position: relative; max-width: 690px; padding: clamp(32px, 7vw, 88px); }
+.almas-magia .arcano-intro h1, .almas-magia .arcano-step h1, .almas-magia .arcano-reveal h1, .almas-magia .arcano-reading h1 { font-size: clamp(2.5rem, 6vw, 4.7rem); line-height: 1.08; letter-spacing: -.035em; font-weight: 600; color: #292724; text-wrap: balance; outline: none; }
+.almas-magia .arcano-intro h1 span { color: #c74700; }
+.almas-magia .arcano-kicker { color: #a63b00; font-size: .7rem; letter-spacing: .14em; font-weight: 700; }
+.almas-magia .arcano-intro h1 { margin-top: 24px; }
+.almas-magia .arcano-lead { margin: 24px 0 30px; max-width: 32rem; font-size: clamp(1.05rem, 2vw, 1.25rem); line-height: 1.6; color: #56514b; }
+.almas-magia .arcano-note, .almas-magia .arcano-disclaimer { margin-top: 24px; color: #6b625a; font-size: .78rem; line-height: 1.6; }
+.almas-magia .arcano-progress { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; border-bottom: 1px solid #e8ddd1; padding-bottom: 20px; margin-bottom: 36px; color: #765d4e; font-size: .75rem; font-weight: 700; }
+.almas-magia .arcano-step > p { margin: 18px 0 30px; line-height: 1.6; color: #5d5750; }
+.almas-magia .arcano-label { display: block; margin-bottom: 8px; font-size: .85rem; font-weight: 700; }
+.almas-magia .arcano-input { width: 100%; max-width: 380px; min-height: 58px; border: 1px solid #c9bcae; border-radius: 8px; background: #fff; padding: 12px 16px; color: #292724; }
+.almas-magia .arcano-input:focus-visible { outline: 2px solid #c74700; outline-offset: 3px; }
+.almas-magia .arcano-actions { display: flex; align-items: center; justify-content: space-between; gap: 20px; max-width: 380px; margin-top: 30px; }
+.almas-magia .arcano-error { color: #a12d08 !important; font-size: .875rem; margin: 12px 0 !important; }
+.almas-magia .arcano-reveal { position: relative; display: grid; grid-template-columns: minmax(180px, 300px) 1fr; align-items: center; gap: clamp(28px,6vw,80px); padding: clamp(30px,7vw,80px); }
+.almas-magia .arcano-card-wrap { max-width: 270px; width: 100%; margin: auto; }
+.almas-magia .arcano-reveal-copy h1 { margin-top: 16px; }
+.almas-magia .arcano-reveal-copy > p:not(.almas-magia .arcano-kicker):not(.almas-magia .arcano-lead) { margin-bottom: 26px; color: #625b53; line-height: 1.6; }
+.almas-magia .arcano-reveal-copy > button { display: flex; }
+.almas-magia .arcano-reading { position: relative; max-width: 760px; padding: clamp(28px, 7vw, 80px); }
+.almas-magia .arcano-reading h1 { margin-top: 16px; }
+.almas-magia .arcano-reading-subtitle { margin-top: 12px; color: #615951; font-size: 1.15rem; }
+.almas-magia .arcano-prose { color: #45403b; line-height: 1.8; }
+.almas-magia .arcano-prose h2 { margin: 36px 0 12px; color: #292724; font-size: 1.2rem; font-weight: 700; }
+.almas-magia .arcano-more { display: flex; justify-content: space-between; width: 100%; margin-top: 36px; padding: 20px 0; border-top: 1px solid #e5ddd2; border-bottom: 1px solid #e5ddd2; text-align: left; font-weight: 700; color: #a43c07; }
+.almas-magia .arcano-more:focus-visible { outline: 2px solid #c74700; outline-offset: 3px; }
+.almas-magia .arcano-invitation { margin-top: 48px; padding: 30px; background: #f7eee7; border-radius: 12px; }
+.almas-magia .arcano-invitation > p:first-child { color: #a43c07; font-size: .7rem; font-weight: 700; letter-spacing: .1em; }
+.almas-magia .arcano-invitation h2 { margin: 12px 0; font-size: 1.8rem; font-weight: 700; }
+.almas-magia .arcano-invitation > p:nth-child(3) { margin-bottom: 24px; line-height: 1.6; }
+@media (max-width: 640px) { .almas-magia .arcano-stage { min-height: 500px; } .almas-magia .arcano-orbit { width: 280px; right: -160px; top: -100px; } .almas-magia .arcano-reveal { grid-template-columns: 1fr; } .almas-magia .arcano-card-wrap { max-width: 190px; } .almas-magia .arcano-intro { padding-top: 72px; } }
+
+/* Una carta en movimiento, con una alternativa para movimiento reducido. */
+.almas-magia .arcano-shuffle { min-height: 530px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:30px; color:#514940; font-weight:600; }
+.almas-magia .arcano-deck { position:relative; width:130px; height:210px; perspective:700px; }
+.almas-magia .arcano-deck span { position:absolute; inset:0; border:2px solid #b65a24; border-radius:12px; background:#f7ede3; backface-visibility:hidden; box-shadow:0 8px 20px #4934251a; }
+.almas-magia .arcano-deck span:after { content:''; position:absolute; inset:19px; border:1px solid #c88156; border-radius:50%; }
+.almas-magia .arcano-deck span:nth-child(1) { animation:almas-shuffle-left 1.4s ease-in-out both; }
+.almas-magia .arcano-deck span:nth-child(2) { animation:almas-shuffle-right 1.4s ease-in-out both; }
+.almas-magia .arcano-deck span:nth-child(3) { animation:almas-shuffle-front 1.4s ease-in-out both; }
+@keyframes almas-shuffle-left { 0%,100% { transform:translateX(0) rotate(0); } 45% { transform:translateX(-70px) rotate(-18deg) rotateY(18deg); } }
+@keyframes almas-shuffle-right { 0%,100% { transform:translateX(0) rotate(0); } 45% { transform:translateX(70px) rotate(18deg) rotateY(-18deg); } }
+@keyframes almas-shuffle-front { 0% { transform:translateY(0) rotateY(0); } 50% { transform:translateY(-28px) rotateY(20deg); } 100% { transform:translateY(0) rotateY(0); } }
+.almas-magia .arcano-reading-layout { display:grid; grid-template-columns:minmax(150px, 240px) minmax(0,1fr); align-items:start; gap:24px; padding:clamp(28px,5vw,64px); }
+.almas-magia .arcano-reading-card { position:sticky; top:90px; width:100%; }
+.almas-magia .arcano-reading-layout .arcano-reading { padding:0; }
+.almas-magia .arcano-ask { display:inline-flex; margin-top:24px; color:#a63b00; font-weight:700; text-decoration:underline; text-underline-offset:4px; }
+.almas-magia .module-row { border-top:1px solid #ded4ca; }
+.almas-magia .module-summary { list-style:none; display:grid; grid-template-columns:38px minmax(0,1fr) 24px; align-items:start; gap:14px; padding:22px 0; cursor:pointer; }
+.almas-magia .module-summary::-webkit-details-marker { display:none; }
+.almas-magia .module-summary:focus-visible { outline:2px solid #c74700; outline-offset:4px; }
+.almas-magia .module-roman { color:#b44100; font-size:.9rem; font-weight:700; }
+.almas-magia .module-summary strong { display:block; font-size:1.05rem; color:#292724; }
+.almas-magia .module-purpose { display:block; margin-top:6px; color:#514c46; font-size:.9rem; line-height:1.5; }
+.almas-magia .module-plus { font-size:1.5rem; color:#b44100; line-height:1; }
+.almas-magia .module-row[open] .module-plus { transform:rotate(45deg); }
+.almas-magia .module-detail { padding:0 30px 25px 52px; font-size:.9rem; line-height:1.65; color:#45403b; }
+.almas-magia .module-detail h4 { margin:18px 0 7px; font-weight:700; color:#292724; }
+.almas-magia .module-detail ul { list-style:disc; padding-left:18px; }
+.almas-magia .module-safety { margin-top:18px; padding:14px; background:#f8e7db; }
+.almas-magia .course-help { position:fixed; z-index:45; right:20px; bottom:max(20px,env(safe-area-inset-bottom)); display:flex; align-items:flex-end; flex-direction:column; gap:12px; }
+.almas-magia .course-help-launch { display:flex; align-items:center; gap:9px; min-height:50px; padding:0 18px; border-radius:999px; background:#b94100; color:white; font-size:.875rem; font-weight:700; box-shadow:0 8px 22px #30251e2a; }
+.almas-magia .course-help-panel { width:min(360px,calc(100vw - 32px)); max-height:min(600px,calc(100dvh - 105px)); display:flex; flex-direction:column; overflow:hidden; background:#fff; border-radius:14px; box-shadow:0 10px 34px #30251e35; }
+.almas-magia .course-help-panel header { display:flex; justify-content:space-between; gap:15px; padding:20px; background:#f5eee8; }
+.almas-magia .course-help-panel header p { margin-top:4px; color:#554e48; font-size:.85rem; }
+.almas-magia .course-help-panel header button { width:44px; height:44px; display:grid; place-items:center; }
+.almas-magia .course-help-body { overflow:auto; padding:20px; color:#342f2b; font-size:.9rem; line-height:1.55; }
+.almas-magia .course-help-body h3 { margin:15px 0 8px; font-size:1rem; font-weight:700; }
+.almas-magia .course-help-options { display:grid; gap:8px; margin:14px 0 20px; }
+.almas-magia .course-help-options button { min-height:44px; padding:10px 12px; border:1px solid #d7cbc0; border-radius:8px; text-align:left; }
+.almas-magia .course-help-options button:hover { background:#f8f0ea; }
+.almas-magia .course-help-back { display:flex; align-items:center; gap:7px; color:#9b3903; font-weight:700; }
+.almas-magia .course-help-contact { display:flex; align-items:center; gap:8px; margin-top:20px; color:#9b3903; font-weight:700; }
+.almas-magia .course-help button:focus-visible,.almas-magia .course-help a:focus-visible,.almas-magia .arcano-ask:focus-visible { outline:2px solid #c74700; outline-offset:3px; }
+@media(max-width:640px) { .almas-magia .arcano-shuffle { min-height:430px; } .almas-magia .arcano-reading-layout { display:block; } .almas-magia .arcano-reading-card { position:static; width:145px; margin:0 auto 30px; } .almas-magia .course-help { right:12px; bottom:max(12px,env(safe-area-inset-bottom)); } .almas-magia .course-help-launch span { display:none; } .almas-magia .course-help-launch { width:52px; height:52px; justify-content:center; padding:0; } }
+@media(prefers-reduced-motion:reduce) { .almas-magia .arcano-deck span { animation:none !important; } }
+.almas-magia .arcano-minimal-header { position:relative; z-index:2; display:flex; align-items:center; justify-content:space-between; gap:16px; width:min(100% - 40px,1152px); height:72px; margin:auto; }
+.almas-magia .arcano-header-link { color:#9c3906; font-size:.85rem; font-weight:700; text-decoration:underline; text-underline-offset:4px; }
+.almas-magia .arcano-minimal-header a:focus-visible { outline:2px solid #c74700; outline-offset:4px; }
+@media(max-width:640px) { .almas-magia .arcano-page .arcano-experience { min-height:calc(100dvh - 72px); padding:0 0 max(20px,env(safe-area-inset-bottom)); } .almas-magia .arcano-page .arcano-stage { min-height:calc(100dvh - 92px); border:0; border-radius:0; background:rgba(255,255,255,.76); } .almas-magia .arcano-page .arcano-intro, .almas-magia .arcano-page .arcano-step { padding:56px 24px; } .almas-magia .arcano-page .arcano-reading-layout { padding:32px 24px; } }
+.almas-magia .teacher-more summary { cursor:pointer; color:#a43c07; font-weight:700; text-decoration:underline; text-underline-offset:4px; }
+.almas-magia .arcano-stage { overflow:clip; }
+@media(max-width:640px) { .almas-magia .arcano-reading-card { position:sticky; z-index:5; top:0; width:100%; margin:0 0 24px; padding:8px; background:rgba(250,248,244,.97); } .almas-magia .arcano-reading-card figure { width:72px; } .almas-magia .arcano-reading-card figcaption { display:none; } .almas-magia .arcano-reading-card figure > div { padding:5px; } .almas-magia .arcano-reading-card figure > div > div { padding:5px; } .almas-magia .arcano-reading-card figure p { font-size:.62rem; line-height:1; } }
+@media(max-width:640px) { .almas-magia .arcano-reading-card { padding:4px; } .almas-magia .arcano-reading-card figure { width:48px; } .almas-magia .arcano-reading-card figure > div { padding:3px; border-radius:7px; } .almas-magia .arcano-reading-card figure > div > div { padding:3px; border-radius:5px; } .almas-magia .arcano-reading-card figure p { font-size:.48rem; } .almas-magia .arcano-reading-card figure > div > div > div:first-child { font-size:.48rem; } }
+.almas-magia .teacher-profile { overflow:hidden; background:#fff; border:1px solid #e5ddd2; border-radius:16px; }
+.almas-magia .teacher-profile-main { display:grid; grid-template-columns:200px minmax(0,1fr); align-items:center; gap:clamp(28px,5vw,60px); padding:clamp(24px,5vw,48px); }
+.almas-magia .teacher-profile-photo { width:100%; aspect-ratio:1; border-radius:50%; overflow:hidden; background:#f1e8dc; box-shadow:0 0 0 4px #fff, 0 0 0 6px #E4D6C6, 0 16px 32px rgba(48,37,30,.12); }
+.almas-magia .teacher-profile-role { color:#a63b00; font-size:.85rem; font-weight:700; }
+.almas-magia .teacher-profile-intro h3 { margin-top:8px; color:#292724; font-size:clamp(1.65rem,3vw,2.3rem); font-weight:700; line-height:1.15; letter-spacing:-.025em; }
+.almas-magia .teacher-profile-intro h3 span { font-size:.55em; font-weight:600; white-space:nowrap; }
+.almas-magia .teacher-profile-intro > p:not(.almas-magia .teacher-profile-role) { max-width:55ch; margin-top:14px; color:#45403b; line-height:1.65; }
+.almas-magia .teacher-profile-contact, .almas-magia .teacher-profile-expanded a { display:inline-flex; align-items:center; gap:5px; min-height:44px; margin-top:12px; color:#a63b00; font-size:.9rem; font-weight:700; text-decoration:underline; text-underline-offset:4px; }
+.almas-magia .teacher-profile-details { border-top:1px solid #eee6dd; }
+.almas-magia .teacher-profile-details summary { display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:64px; padding:16px clamp(24px,5vw,48px); cursor:pointer; list-style:none; color:#a63b00; font-weight:700; }
+.almas-magia .teacher-profile-details summary::-webkit-details-marker { display:none; }
+.almas-magia .teacher-profile-details summary svg { transition:transform .2s ease; }
+.almas-magia .teacher-profile-details[open] summary svg { transform:rotate(180deg); }
+.almas-magia .teacher-profile-expanded { display:grid; gap:18px; max-width:75ch; padding:0 clamp(24px,5vw,48px) 36px; color:#45403b; line-height:1.7; }
+.almas-magia .teacher-profile-expanded h4 { color:#292724; font-weight:700; margin-bottom:6px; }
+.almas-magia .teacher-profile a:focus-visible, .almas-magia .teacher-profile summary:focus-visible { outline:2px solid #c74700; outline-offset:-3px; }
+@media(max-width:640px) { .almas-magia .teacher-profile-main { grid-template-columns:88px minmax(0,1fr); gap:18px; align-items:start; } .almas-magia .teacher-profile-intro h3 { font-size:1.35rem; } .almas-magia .teacher-profile-intro > p:not(.almas-magia .teacher-profile-role) { font-size:.9rem; } }
+@media(prefers-reduced-motion:reduce) { .almas-magia .teacher-profile-details summary svg { transition:none; } }
+
+/* Captura de lead para desbloquear la lectura completa del arcano. */
+.almas-magia .arcano-lead-form { max-width: 480px; margin-top: 28px; padding: 24px; border: 1px solid #e5ddd2; border-radius: 12px; background: #fbf7f1; }
+.almas-magia .arcano-lead-form h2 { font-size: 1.35rem; font-weight: 700; color: #292724; }
+.almas-magia .arcano-lead-form > p { margin: 8px 0 16px; color: #5d5750; line-height: 1.6; font-size: .92rem; }
+.almas-magia .arcano-lead-form label { display: block; margin-bottom: 12px; font-size: .85rem; font-weight: 700; color: #3b3a37; }
+.almas-magia .arcano-lead-form input[type="text"], .almas-magia .arcano-lead-form input[type="email"], .almas-magia .arcano-lead-form input[type="tel"] { margin-top: 6px; width: 100%; min-height: 46px; border: 1px solid #c9bcae; border-radius: 8px; background: #fff; padding: 10px 12px; color: #292724; }
+.almas-magia .arcano-lead-form input:focus-visible { outline: 2px solid #c74700; outline-offset: 2px; }
+.almas-magia .arcano-lead-consent { display: flex; gap: 10px; align-items: flex-start; font-weight: 500 !important; }
+.almas-magia .arcano-lead-consent input { margin-top: 3px; }
+.almas-magia .arcano-lead-note { font-size: .75rem !important; color: #6b625a !important; }
+.almas-magia .arcano-lead-sent { margin-top: 20px; color: #1e6b34; font-weight: 600; }

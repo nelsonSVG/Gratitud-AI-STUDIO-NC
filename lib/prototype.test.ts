@@ -302,7 +302,7 @@ test('System prompt del chatbot contiene la información completa de Gratitud y 
   const prompt = buildConciergeSystemPrompt();
   assert.ok(CHAT_SHORTCUTS.length >= 6);
   assert.equal(containsRestrictedSourceInfo(prompt), false);
-  assert.ok(prompt.includes('Alba'));
+  assert.ok(prompt.startsWith('Eres Gracia,'));
   assert.ok(prompt.includes('SAMSARA'));
   assert.ok(prompt.includes('PAPAYO'));
   assert.ok(prompt.includes('Meditation Kit'));
@@ -353,7 +353,7 @@ test('Footer y headers mantienen el credit SVG, acceso sutil y navegación limpi
   assert.equal(almasHeader.includes('role="group"'), false);
   assert.ok(gratitudHeader.includes('target="_blank"'));
   assert.ok(almasHeader.includes('target="_blank"'));
-  assert.ok(chatWidget.includes('Alba'));
+  assert.ok(chatWidget.includes('assistantIdentity'));
 });
 
 test('Importador de lista de precios normaliza COP, empareja referencias y respeta datos privados', () => {

@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { INITIAL_COFFEES } from '@/lib/data/coffees';
+import { headers } from 'next/headers';
 
 const BASE_URL = 'https://www.gratitud.shop';
 
@@ -19,9 +20,13 @@ const STATIC_PATHS = [
   { path: '/almas/podcast', priority: 0.5, changeFrequency: 'monthly' as const },
 ];
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  if ((await headers()).get('x-gratitud-site') === 'almas') {
+    return ['', '/felipe', '/servicios', '/experiencias', '/formacion', '/podcast', '/aliadas', '/magia-i', '/arcano-2027']
+      .map((path) => ({ url: `https://www.almasengratitud.com${path}`, changeFrequency: 'monthly' as const }));
+  }
   const now = new Date();
-  const staticEntries = STATIC_PATHS.map(({ path, priority, changeFrequency }) => ({
+  const staticEntries = STATIC_PATHS.filter(({ path }) => !path.startsWith('/almas')).map(({ path, priority, changeFrequency }) => ({
     url: `${BASE_URL}${path}`,
     lastModified: now,
     changeFrequency,

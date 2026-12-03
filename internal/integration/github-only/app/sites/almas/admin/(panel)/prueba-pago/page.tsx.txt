@@ -1,0 +1,24 @@
+import {redirect} from 'next/navigation';
+import TestCheckoutForm from '@/components/almas/magia/TestCheckoutForm';
+import {getSession} from '@/lib/almas/session';
+
+export const dynamic = 'force-dynamic';
+
+export default async function PruebaPagoPage() {
+  const session = await getSession();
+  if (!session) redirect('/admin/login');
+  if (!['owner', 'admin'].includes(session.role)) redirect('/admin');
+
+  return (
+    <div className="max-w-2xl space-y-6">
+      <div>
+        <p className="text-xs font-semibold uppercase tracking-wider text-[#9A4A20]">Solo para el equipo</p>
+        <h1 className="mt-2 text-2xl font-semibold">Cobro de prueba</h1>
+        <p className="mt-2 text-sm leading-relaxed text-[#5A554E]">
+          Verifica de punta a punta el pago real de Wompi, la bienvenida, el correo y la compra en Meta. Es un cobro real de 1.000 COP que debes devolver desde Wompi.
+        </p>
+      </div>
+      <TestCheckoutForm />
+    </div>
+  );
+}

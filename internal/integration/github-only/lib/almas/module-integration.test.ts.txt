@@ -1,0 +1,68 @@
+import {strict as assert} from 'node:assert';
+import {test} from 'node:test';
+import {existsSync, readFileSync, readdirSync} from 'node:fs';
+import {join} from 'node:path';
+import {createHash} from 'node:crypto';
+import {POST as startCheckout} from '../../app/sites/almas/api/pagos/iniciar/route';
+
+test('course module exists entirely inside its isolated namespace', () => {
+  assert.ok(existsSync('app/sites/almas/magia-i/page.tsx'));
+  assert.equal(readdirSync('components/almas/magia').filter((file) => file.endsWith('.tsx')).length, 37);
+  for (const directory of ['components/almas/magia', 'lib/almas', 'app/sites/almas']) {
+    function inspect(path: string) {
+      for (const entry of readdirSync(path, {withFileTypes: true})) {
+        const file = join(path, entry.name);
+        if (entry.isDirectory()) inspect(file);
+        else if (/\.(ts|tsx)$/.test(file) && !file.endsWith('.test.ts')) {
+          const source = readFileSync(file, 'utf8');
+          assert.doesNotMatch(source, /@\/components\/(?!almas\/magia\/)/);
+          assert.doesNotMatch(source, /@\/lib\/(?!almas\/)/);
+          assert.doesNotMatch(source, /process\.env\.(DATABASE_URL|ADMIN_SESSION_SECRET|APP_URL|WOMPI_|RESEND_|WHATSAPP_GROUP_URL|META_CAPI_TOKEN|MANUAL_RECOVERY_TRUSTED_ORIGINS)/);
+        }
+      }
+    }
+    inspect(directory);
+  }
+});
+
+test('Almas layout is scoped and never installs a second document or global theme', () => {
+  const layout = readFileSync('app/sites/almas/layout.tsx', 'utf8');
+  assert.doesNotMatch(layout, /<html|<body/);
+  assert.match(layout, /almas-magia/);
+  const css = readFileSync('app/sites/almas/course.css', 'utf8');
+  assert.doesNotMatch(css, /@import|@theme|\bhtml\s*\{/);
+  assert.match(css, /\.almas-magia/);
+});
+
+test('assets and migrations retain their exact source bytes', () => {
+  const manifest = JSON.parse(readFileSync('internal/integration/almas-magia-provenance.json', 'utf8'));
+  assert.equal(manifest.sourceCommit, 'b1d285e1f73cbd895e45f00e9ac2a4a278ab568c');
+  const preserved = manifest.files.filter((file: {source: string}) => /^(public|db)\//.test(file.source));
+  assert.equal(preserved.filter((file: {source: string}) => file.source.startsWith('db/')).length, 15);
+  assert.equal(preserved.filter((file: {source: string}) => file.source.startsWith('public/')).length, 28);
+  for (const file of preserved) {
+    assert.equal(createHash('sha256').update(readFileSync(file.destination)).digest('hex'), file.sourceSha256, file.destination);
+    if (file.importedDuplicateArchive) {
+      assert.equal(createHash('sha256').update(readFileSync(file.importedDuplicateArchive)).digest('hex'), file.sourceSha256, file.importedDuplicateArchive);
+    }
+  }
+});
+
+test('checkout without namespaced config is unavailable even if unrelated configuration exists', async () => {
+  const saved = process.env;
+  try {
+    process.env = {
+      NODE_ENV: 'test',
+      DATABASE_URL: 'postgres://unused',
+      APP_URL: 'https://coffee.example.org',
+      WOMPI_CHECKOUT_ENABLED: 'true',
+      WOMPI_PUBLIC_KEY: 'pub_test_unused',
+      WOMPI_INTEGRITY_SECRET: 'test_integrity_unused',
+    };
+    const response = await startCheckout(new Request('https://almas.example.org/api/pagos/iniciar', {method: 'POST'}));
+    assert.equal(response.status, 503);
+    assert.doesNotMatch(await response.text(), /pub_test|postgres|signature|coffee/);
+  } finally {
+    process.env = saved;
+  }
+});

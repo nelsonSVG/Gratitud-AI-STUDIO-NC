@@ -1,0 +1,27 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {normalizePhone, whatsappTo} from './whatsapp';
+
+test('normaliza un celular colombiano de 10 dígitos con prefijo 57', () => {
+  assert.equal(normalizePhone('300 123 4567'), '573001234567');
+  assert.equal(normalizePhone('(300) 123-4567'), '573001234567');
+});
+
+test('respeta un número que ya trae prefijo de país', () => {
+  assert.equal(normalizePhone('+57 300 123 4567'), '573001234567');
+  assert.equal(normalizePhone('573001234567'), '573001234567');
+});
+
+test('rechaza números demasiado cortos o largos', () => {
+  for (const value of ['', '12345', '1234567890123456', 'abc']) {
+    assert.equal(normalizePhone(value), null, value);
+  }
+});
+
+test('construye un enlace de WhatsApp solo con un número válido', () => {
+  assert.equal(
+    whatsappTo('300 123 4567', 'Hola Ana'),
+    'https://wa.me/573001234567?text=Hola%20Ana',
+  );
+  assert.equal(whatsappTo('123', 'Hola'), null);
+});

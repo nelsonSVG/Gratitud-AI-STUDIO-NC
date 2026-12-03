@@ -8,7 +8,6 @@ import { labelConfigFromCoffee } from '@/lib/label-svg';
 import { ROUTES } from '@/lib/links';
 import { StudioBagMockup } from '@/components/shared/StudioBagMockup';
 import { GsapScrollScope } from '@/components/shared/GsapParallaxLayer';
-import { VisualArtwork } from '@/components/shared/VisualArtwork';
 import { CoffeeOrderConfigurator } from '@/components/shared/CoffeeOrderConfigurator';
 import {
   CelestialDivider,
@@ -109,9 +108,6 @@ export function CoffeePdpView({ slug }: { slug: string }) {
                   size="lg"
                   priority
                 />
-                <div className="w-40 mt-4">
-                  <VisualArtwork name="coffeeBranch" className="w-full" />
-                </div>
               </div>
 
               <dl className="grid grid-cols-2 sm:grid-cols-3 gap-4 border-t border-b border-[#DDD8CE] py-5">

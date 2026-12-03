@@ -1,0 +1,11 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {join} from 'node:path';
+
+test('el modo de prueba de la inscripción manual empieza desactivado y oculto', () => {
+  const form = readFileSync(join(process.cwd(), 'components/almas/magia/ManualEnrollmentForm.tsx'), 'utf8');
+  assert.match(form, /const \[testMode, setTestMode\] = useState\(false\)/);
+  assert.match(form, /const \[submittedTest, setSubmittedTest\] = useState\(false\)/);
+  assert.match(form, /Opciones avanzadas: modo de prueba/);
+});

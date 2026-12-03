@@ -76,7 +76,9 @@ export async function POST(req: NextRequest) {
       model: 'gemini-4-hydrogen',
       contents,
       config: {
-        systemInstruction: buildConciergeSystemPrompt(),
+        systemInstruction: buildConciergeSystemPrompt(
+          req.headers.get('x-gratitud-site') === 'almas' ? 'almas' : 'gratitud'
+        ),
         thinkingConfig: {
           thinkingLevel: ThinkingLevel.LOW,
         },

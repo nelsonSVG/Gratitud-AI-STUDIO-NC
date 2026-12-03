@@ -1,0 +1,26 @@
+// Consentimiento de marketing con criterio implícito: se mide por defecto y solo
+// se detiene si la persona lo rechaza desde el botón de preferencias.
+export type MarketingConsent = 'granted' | 'denied';
+
+export const MARKETING_CONSENT_KEY = 'almas-marketing-consent-v1';
+
+// Valores heredados ('accepted' / 'rejected') se siguen respetando.
+export function parseConsent(value: string | null | undefined): MarketingConsent {
+  return value === 'denied' || value === 'rejected' ? 'denied' : 'granted';
+}
+
+export function readStoredConsent(): MarketingConsent {
+  try {
+    return parseConsent(localStorage.getItem(MARKETING_CONSENT_KEY));
+  } catch {
+    return 'granted';
+  }
+}
+
+export function writeStoredConsent(value: MarketingConsent): void {
+  try {
+    localStorage.setItem(MARKETING_CONSENT_KEY, value);
+  } catch {
+    // Sin almacenamiento la elección dura solo esta página.
+  }
+}

@@ -1,0 +1,88 @@
+'use client';
+
+import {useEffect, useState} from 'react';
+import {usePathname} from 'next/navigation';
+import {ensurePixelLoaded, isPublicTrackableRoute, setPixelConsent, trackPageView} from '@/lib/almas/meta-pixel';
+import {
+  MARKETING_CONSENT_KEY,
+  parseConsent,
+  readStoredConsent,
+  writeStoredConsent,
+  type MarketingConsent,
+} from '@/lib/almas/marketing-consent';
+
+export default function MetaPixel() {
+  const pathname = usePathname();
+  const [consent, setConsent] = useState<MarketingConsent>('granted');
+  const [ready, setReady] = useState(false);
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setConsent(readStoredConsent());
+    setReady(true);
+    const sync = (event: StorageEvent) => {
+      if (event.key === MARKETING_CONSENT_KEY || event.key === null) {
+        setConsent(parseConsent(event.newValue));
+      }
+    };
+    window.addEventListener('storage', sync);
+    return () => window.removeEventListener('storage', sync);
+  }, []);
+
+  useEffect(() => {
+    if (!ready || !isPublicTrackableRoute(pathname)) return;
+    if (consent === 'denied') {
+      setPixelConsent(false);
+      return;
+    }
+    ensurePixelLoaded();
+    setPixelConsent(true);
+    trackPageView();
+  }, [ready, consent, pathname]);
+
+  function choose(value: MarketingConsent) {
+    writeStoredConsent(value);
+    setConsent(value);
+    setOpen(false);
+  }
+
+  if (!isPublicTrackableRoute(pathname)) return null;
+
+  return (
+    <div className="fixed bottom-3 right-3 z-40 text-left">
+      {open && (
+        <div className="mb-2 w-72 rounded-xl border border-[#D9CFC1] bg-[#FAF8F4] p-4 text-xs text-[#2D2D2C] shadow-xl">
+          <p className="font-semibold">Preferencias de marketing</p>
+          <p className="mt-1 leading-relaxed text-[#5A554E]">
+            Usamos Meta para medir visitas y mejorar nuestros anuncios. Nunca enviamos tu fecha de nacimiento, tu carta ni tu lectura.
+          </p>
+          <div className="mt-3 flex gap-2">
+            <button
+              type="button"
+              onClick={() => choose('granted')}
+              className={`rounded-full px-3 py-1.5 font-semibold ${consent === 'granted' ? 'bg-[#2D2D2C] text-white' : 'border border-[#2D2D2C] text-[#2D2D2C]'}`}
+            >
+              Permitir
+            </button>
+            <button
+              type="button"
+              onClick={() => choose('denied')}
+              className={`rounded-full px-3 py-1.5 font-semibold ${consent === 'denied' ? 'bg-[#2D2D2C] text-white' : 'border border-[#2D2D2C] text-[#2D2D2C]'}`}
+            >
+              No permitir
+            </button>
+          </div>
+        </div>
+      )}
+      <button
+        type="button"
+        onClick={() => setOpen((value) => !value)}
+        aria-expanded={open}
+        className="rounded-full border border-[#D9CFC1] bg-[#FAF8F4] px-3 py-1.5 text-[11px] font-semibold text-[#2D2D2C] shadow-sm transition hover:bg-[#eee7dc]"
+      >
+        Preferencias de marketing
+      </button>
+    </div>
+  );
+}

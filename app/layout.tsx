@@ -12,6 +12,7 @@ import {
 import './globals.css';
 import { CatalogProvider } from '@/lib/catalog-store';
 import { ConciergeChatWidget } from '@/components/shared/ConciergeChatWidget';
+import { headers } from 'next/headers';
 
 const poppins = Poppins({
   subsets: ['latin'],
@@ -99,17 +100,22 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const requestHeaders = await headers();
+  const isAlmas = requestHeaders.get('x-gratitud-site') === 'almas';
+  const course = requestHeaders.get('x-gratitud-surface') === 'course';
   return (
     <html
       lang="es"
       className={`${poppins.variable} ${adventPro.variable} ${archivo.variable} ${bodoniModa.variable} ${sourceSans3.variable} ${dancingScript.variable} ${fredoka.variable} ${jetbrainsMono.variable}`}
     >
       <body suppressHydrationWarning className="min-h-screen flex flex-col antialiased">
-        <CatalogProvider>
-          {children}
-          <ConciergeChatWidget />
-        </CatalogProvider>
+        {course ? children : (
+          <CatalogProvider>
+            {children}
+            <ConciergeChatWidget key={isAlmas ? 'almas' : 'gratitud'} brand={isAlmas ? 'almas' : 'gratitud'} />
+          </CatalogProvider>
+        )}
       </body>
     </html>
   );

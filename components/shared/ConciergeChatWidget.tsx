@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation';
 import { MessageCircle, Send, Sparkles, X } from 'lucide-react';
 import { CHAT_SHORTCUTS } from '@/lib/chatbot-knowledge';
 import { WHATSAPP_DISPLAY, buildWhatsAppUrl } from '@/lib/links';
+import { assistantIdentity } from '@/lib/assistant-identity';
 
 interface ChatMessage {
   id: string;
@@ -14,23 +15,20 @@ interface ChatMessage {
   whatsappUrl?: string;
 }
 
-const WELCOME_MESSAGE: ChatMessage = {
-  id: 'welcome',
-  role: 'model',
-  text: 'Hola, soy Alba, tu guía en Gratitud Coffee y Almas en Gratitud. Puedo contarte sobre nuestros 18 cafés, el Meditation Kit, modalidades de cata, la agenda del espacio, los servicios de Felipe y el curso Magia I. Elige un acceso rápido o escribe tu pregunta.',
-};
-
-export function ConciergeChatWidget() {
+export function ConciergeChatWidget({ brand }: { brand?: 'gratitud' | 'almas' }) {
   const pathname = usePathname();
+  const isAlmasContext = brand === 'almas' || pathname?.startsWith('/almas');
+  const identity = assistantIdentity(isAlmasContext ? 'almas' : 'gratitud');
   const [isOpen, setIsOpen] = useState(false);
-  const [messages, setMessages] = useState<ChatMessage[]>([WELCOME_MESSAGE]);
+  const [messages, setMessages] = useState<ChatMessage[]>(() => [{
+    id: 'welcome', role: 'model', text: identity.welcome,
+  }]);
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const feedRef = useRef<HTMLDivElement>(null);
   const nextIdRef = useRef(1);
 
   const isHidden = pathname?.startsWith('/admin');
-  const isAlmasContext = pathname?.startsWith('/almas');
 
   useEffect(() => {
     if (feedRef.current) {
@@ -139,21 +137,21 @@ export function ConciergeChatWidget() {
         <button
           type="button"
           onClick={() => setIsOpen(true)}
-          aria-label="Conversar con Alba, guía y WhatsApp"
+          aria-label={`Conversar con ${identity.name}, guía y WhatsApp`}
           className={`${accentBg} text-white h-10 sm:h-11 px-3.5 sm:px-4 rounded-full shadow-lg border ${accentBorder60} inline-flex items-center gap-2 text-[11px] sm:text-xs font-medium tracking-normal transition-all`}
         >
           <MessageCircle className="w-4 h-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
-          <span className="sm:hidden">Alba</span>
-          <span className="hidden sm:inline">Alba · Guía y WhatsApp</span>
+          <span className="sm:hidden">{identity.name}</span>
+          <span className="hidden sm:inline">{identity.name} · Guía y WhatsApp</span>
         </button>
       )}
 
       {isOpen && (
         <section
-          aria-label="Alba, guía de servicio al cliente Gratitud y Almas"
+          aria-label={`${identity.name}, asistente de ${identity.brandName}`}
           className="w-[calc(100vw-2rem)] sm:w-[390px] max-h-[82vh] flex flex-col rounded-2xl bg-white text-[#222220] border border-[#D6D1C7] shadow-2xl overflow-hidden"
         >
-          {/* Cabecera de Alba */}
+            {/* Identidad de la marca actual */}
           <div className={`px-4 py-3.5 ${accentSoftBg} border-b border-dashed ${accentBorder30} flex items-center justify-between gap-2`}>
             <div className="min-w-0">
               <p className={`oryzo-label text-[10px] ${accentText} flex items-center gap-1.5`}>
@@ -161,7 +159,7 @@ export function ConciergeChatWidget() {
                 Guía consciente & WhatsApp
               </p>
               <h2 className="oryzo-heading-sm text-[13px] text-[#222220] mt-0.5">
-                Alba · Gratitud & Almas
+                {identity.name} · {identity.brandName}
               </h2>
             </div>
 
@@ -269,8 +267,8 @@ export function ConciergeChatWidget() {
                 type="text"
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
-                placeholder="Pregúntale a Alba sobre cafés, eventos, sesiones..."
-                aria-label="Escribe tu consulta para Alba"
+                placeholder={identity.placeholder}
+                aria-label={`Escribe tu consulta para ${identity.name}`}
                 className={`flex-1 bg-white border border-[#D6D1C7] rounded-full px-3.5 py-2 text-xs text-[#222220] placeholder:text-[#5A5A56]/70 focus:outline-none ${accentFocusBorder}`}
               />
               <button

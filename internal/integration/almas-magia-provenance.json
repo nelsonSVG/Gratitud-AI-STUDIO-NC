@@ -1,0 +1,1198 @@
+{
+  "sourceCommit": "b1d285e1f73cbd895e45f00e9ac2a4a278ab568c",
+  "sourceRepository": "nelsonSVG/almas-en-gratitud",
+  "files": [
+    {
+      "source": "app/admin/(panel)/configuracion/page.tsx",
+      "destination": "app/sites/almas/admin/(panel)/configuracion/page.tsx",
+      "sourceSha256": "72fa7a83c66c0cc2307209f7ee7e740bcdec50fa5d1d94488a164cecc8169f54",
+      "integratedSha256": "ce94b3da23f6484fa92bc24c3d79f33dadc32cfcb6c9416960930005417ebb58"
+    },
+    {
+      "source": "app/admin/(panel)/inscritos/nueva/page.tsx",
+      "destination": "app/sites/almas/admin/(panel)/inscritos/nueva/page.tsx",
+      "sourceSha256": "b81762acf24f7f8a4abd4af245ac8ab3cc7de32f750b9a1c0643201c4921b7ef",
+      "integratedSha256": "93314ac76592ab01956407b5397ecc2b6f1b20e4ef5369e2f2822c8f5574122b"
+    },
+    {
+      "source": "app/admin/(panel)/inscritos/page.tsx",
+      "destination": "app/sites/almas/admin/(panel)/inscritos/page.tsx",
+      "sourceSha256": "1ec072a0f2e22e2282e2a6bda9996e96f59a18d315f2d0dab81ad56fd57a0260",
+      "integratedSha256": "61e92686bdae00709b049364ded09e45065b8c2d50070284573cb8a13d8f19ca"
+    },
+    {
+      "source": "app/admin/(panel)/layout.tsx",
+      "destination": "app/sites/almas/admin/(panel)/layout.tsx",
+      "sourceSha256": "bdcbe10aee7193f671b1e825002b31fefbdd5d932bb26bf946b7ac6fcf86a9a6",
+      "integratedSha256": "a871b53b630e63e7256d329d49113b136f8cc975774942128ed53ecc09155f04"
+    },
+    {
+      "source": "app/admin/(panel)/leads/page.tsx",
+      "destination": "app/sites/almas/admin/(panel)/leads/page.tsx",
+      "sourceSha256": "97aff1fafaea4030fdd98c7504f93f0eb56512425d54233efaf424229594f0d1",
+      "integratedSha256": "1af9601861b9e9646513bb7cf1f55b03cdd731200cd2e853bb3475e4e7fe51c4"
+    },
+    {
+      "source": "app/admin/(panel)/medicion/page.tsx",
+      "destination": "app/sites/almas/admin/(panel)/medicion/page.tsx",
+      "sourceSha256": "fcfe6eb1943e080b8e88661e97214e8473d3b996e1d8eb0cc1ad4f6497c6e5bf",
+      "integratedSha256": "0bc30aa2a0deaf3b03f7b5c3069cd10285f494285f1aa3173a5578075aff9d7f"
+    },
+    {
+      "source": "app/admin/(panel)/mi-cuenta/page.tsx",
+      "destination": "app/sites/almas/admin/(panel)/mi-cuenta/page.tsx",
+      "sourceSha256": "a935e76a581ca79f00027d843d7e003cd3c247d6a34a8343e1057cdc99678796",
+      "integratedSha256": "badd14a5721513ff0167acfe4ee6f002bc65d632df1cb3c12512122ac6accf57"
+    },
+    {
+      "source": "app/admin/(panel)/page.tsx",
+      "destination": "app/sites/almas/admin/(panel)/page.tsx",
+      "sourceSha256": "a426befc83530683a6cc71381208b62c406e4a599af816f28527fd493b6bcec4",
+      "integratedSha256": "26632591f09c18b9183544c697d30a30e917b0d146819de03d0cd626bc9cc256"
+    },
+    {
+      "source": "app/admin/(panel)/prueba-bienvenida/page.tsx",
+      "destination": "app/sites/almas/admin/(panel)/prueba-bienvenida/page.tsx",
+      "sourceSha256": "983248ce5cc56406eb27743fcd8c9c58730f5c13ab136119f76d431233f4770e",
+      "integratedSha256": "b421b198f5c9dde0720341bcee023703f8ec14e8103e32f20afd51898cb7a9ac"
+    },
+    {
+      "source": "app/admin/(panel)/prueba-pago/page.tsx",
+      "destination": "app/sites/almas/admin/(panel)/prueba-pago/page.tsx",
+      "sourceSha256": "db224a5da50882115ed41404d126d6a751e09901191912122ec34e3b825c9d0e",
+      "integratedSha256": "16fbf97024421907ecf92f0f6109f0a7fc969ab871614fb6625cce159d187c4e"
+    },
+    {
+      "source": "app/admin/(panel)/usuarios/page.tsx",
+      "destination": "app/sites/almas/admin/(panel)/usuarios/page.tsx",
+      "sourceSha256": "0af03e698b564ce59e1d444ceb40116f01c510caaea15443415264ae03566bc9",
+      "integratedSha256": "9325a736dfa79fc5d9bb4ef63a3c4f3f8ba0296126118d440aa9e20f2ae7d9e3"
+    },
+    {
+      "source": "app/admin/(panel)/vista-pago/page.tsx",
+      "destination": "app/sites/almas/admin/(panel)/vista-pago/page.tsx",
+      "sourceSha256": "d51c01997eae1e00e523ba0aa850460a3de97d35184ae164c1a33cc5c2de4ddb",
+      "integratedSha256": "9682744ad9b20d0804417faa10b0c09dba647e75d2d6eeed4db5c51bf2903ed2"
+    },
+    {
+      "source": "app/admin/login/page.tsx",
+      "destination": "app/sites/almas/admin/login/page.tsx",
+      "sourceSha256": "994343caa4347cce0064c423e06184e1b1f67f5eaead4e585103f0a1810b21d6",
+      "integratedSha256": "994343caa4347cce0064c423e06184e1b1f67f5eaead4e585103f0a1810b21d6"
+    },
+    {
+      "source": "app/api/admin/account/password/route.ts",
+      "destination": "app/sites/almas/api/admin/account/password/route.ts",
+      "sourceSha256": "7fc9fc3fd65b804122ca396ae36ec2a2cc3d7c27e891e961de6983d1566e6793",
+      "integratedSha256": "cbb8acbb62574fb493b5f462c266f655177439a2a3cefde6a7a3cc2dc8ddead5"
+    },
+    {
+      "source": "app/api/admin/login/route.ts",
+      "destination": "app/sites/almas/api/admin/login/route.ts",
+      "sourceSha256": "3b1d8842aba3a29cc487097d3b1e19e4e889407dcc259497471038c4e164628c",
+      "integratedSha256": "de1a0a5815b8fea9772e14017e16d7d69ecc56fd28d80d5ebe3c09b98c0d86ef"
+    },
+    {
+      "source": "app/api/admin/logout/route.ts",
+      "destination": "app/sites/almas/api/admin/logout/route.ts",
+      "sourceSha256": "ab6d537ac5937d98f1b875e4f59c1f0913bc18c6ecbd4030b269b47db7f16d95",
+      "integratedSha256": "bd1b2af82b107857ae02c8a0ebe9ee59df1421b6c140fd531c617c000a048558"
+    },
+    {
+      "source": "app/api/admin/manual-payments/[id]/recover/route.ts",
+      "destination": "app/sites/almas/api/admin/manual-payments/[id]/recover/route.ts",
+      "sourceSha256": "9d20a2555be78464d3447d105d3c618aee705fed3b513505f4df1ec1e276fd44",
+      "integratedSha256": "29929d4d357bfbae16810912f4ddcb4b92cee3872435a7206098695bfcc72806"
+    },
+    {
+      "source": "app/api/admin/manual-payments/route.ts",
+      "destination": "app/sites/almas/api/admin/manual-payments/route.ts",
+      "sourceSha256": "27d161e95eecd9f3c6c84440b9be359b5310fc0224ce8dbea0d80b4e83a17e71",
+      "integratedSha256": "07516a23d498bc262c7fc639194224da6e0aab76af946003e8f9a8315b67ecea"
+    },
+    {
+      "source": "app/api/admin/manual-test-welcome/route.ts",
+      "destination": "app/sites/almas/api/admin/manual-test-welcome/route.ts",
+      "sourceSha256": "b11a7e2a5fab2fa9b61116940eb99daebae8b05ed5b0e9906da509d8e3aa9771",
+      "integratedSha256": "25cb4601db65832e467b9510c32985a204cddd7e97c1e452867bdaab71004270"
+    },
+    {
+      "source": "app/api/admin/settings/route.ts",
+      "destination": "app/sites/almas/api/admin/settings/route.ts",
+      "sourceSha256": "d79adf23a7447c3c2981d84198154698b0a4535594ff3d3fea12afdfd255797f",
+      "integratedSha256": "d39b846100ce9e211dda7bf1d45eaf1acc3abe9b339be3926eee8f16b17ea51e"
+    },
+    {
+      "source": "app/api/admin/test-checkout/route.ts",
+      "destination": "app/sites/almas/api/admin/test-checkout/route.ts",
+      "sourceSha256": "8d1e1ee2cf1000fef12568de37dee8b3fd8a584ba0cecb7d5b5a20a9c055aee4",
+      "integratedSha256": "e09f03ec0695770a1c117e771c0cbeba2a3a7d81a31b358474d36b3f9a8ab46a"
+    },
+    {
+      "source": "app/api/admin/users/[id]/route.ts",
+      "destination": "app/sites/almas/api/admin/users/[id]/route.ts",
+      "sourceSha256": "31f0fe0957bce6e554e58be0aca148334f27b73a5dcee0183ba48c3f48d24711",
+      "integratedSha256": "aa4b274102ad3ebec15666379ad20180263855b461eba9960cec7bfae27605bb"
+    },
+    {
+      "source": "app/api/admin/users/route.ts",
+      "destination": "app/sites/almas/api/admin/users/route.ts",
+      "sourceSha256": "9ecf8339c178749d319110affbbec46beee74f5180f1d5970dd16d3359ab3bb1",
+      "integratedSha256": "a6b756bc966cdfe89200010f31c93a210d9a005a326e6b2993500ca57559ca94"
+    },
+    {
+      "source": "app/api/leads/route.ts",
+      "destination": "app/sites/almas/api/leads/route.ts",
+      "sourceSha256": "e4a92ff29548d49a01ebc1484d88aaa280212cc7525eb1d22fa8f58314c49182",
+      "integratedSha256": "80589eafcbaebabc71fc8e655a03b9ded4e5e02232cc8288d68504429574f94e"
+    },
+    {
+      "source": "app/api/pagos/iniciar/route.ts",
+      "destination": "app/sites/almas/api/pagos/iniciar/route.ts",
+      "sourceSha256": "6f0a946a7756af460f5837c66b9474bb8be417ba30e79fc8c98ca49fd4d0b0b0",
+      "integratedSha256": "a3a7d9b48c4fc0bfb3ab3a0e95352d2af27176c5e715761d350a933ba01442f7"
+    },
+    {
+      "source": "app/api/track/route.ts",
+      "destination": "app/sites/almas/api/track/route.ts",
+      "sourceSha256": "3a94b7befc0dcdb632ef507bb1966bd97205338921b615563c565713f65acb44",
+      "integratedSha256": "a80a2fc03b242deb40ca170acb2b54638e9a26c4f04f95ee6f767dea4d5c3d02"
+    },
+    {
+      "source": "app/api/wompi/eventos/route.ts",
+      "destination": "app/sites/almas/api/wompi/eventos/route.ts",
+      "sourceSha256": "7180afbaa8e20d4b6273dfbe4f73bebea900517f73d9187c7856b21255c58b98",
+      "integratedSha256": "f40946e839bbde72f9da6f55d9e6e357b46cb13434d48afad7b3488f749b4252"
+    },
+    {
+      "source": "app/arcano-2027/page.tsx",
+      "destination": "app/sites/almas/arcano-2027/page.tsx",
+      "sourceSha256": "6c19fe83aeeaa0c281a0bb20872f52d1bb8f694d8ef7a4dd7ce2b79aa80190c8",
+      "integratedSha256": "795918cdc64e54bc732c22406f7a631f8bd661b23fa88d88ceed48ca95b605b4"
+    },
+    {
+      "source": "app/bienvenida-prueba/route.ts",
+      "destination": "app/sites/almas/bienvenida-prueba/route.ts",
+      "sourceSha256": "79e30140d6f135f15b01af55c014ce6cef0a3131032eabe68335a0cdbaf06fc1",
+      "integratedSha256": "56675104001c9f19c3a92564133761cd2aa9ed85eeac47cadb2ecf895dc7dec2"
+    },
+    {
+      "source": "app/bienvenida/route.ts",
+      "destination": "app/sites/almas/bienvenida/route.ts",
+      "sourceSha256": "f6c4a3c399ecbca21e5c9b9219e81bf85bc313a4968bbfdfe77822167d1a243a",
+      "integratedSha256": "3a94fdcfbf3bc1f09130302958404688cc60f6a38e3edba71da22c1bd760e311"
+    },
+    {
+      "source": "app/icon.svg",
+      "destination": "app/sites/almas/icon.svg",
+      "sourceSha256": "585aa86939a01a2403914d7b92141352944fd1ab339f32f325707c1ca4b06a81",
+      "integratedSha256": "585aa86939a01a2403914d7b92141352944fd1ab339f32f325707c1ca4b06a81"
+    },
+    {
+      "source": "app/opengraph-image.tsx",
+      "destination": "app/sites/almas/opengraph-image.tsx",
+      "sourceSha256": "31966c2cfb306c9c169309442115337e8fb1550e595315286abfae066b55cc5d",
+      "integratedSha256": "0e8d2a4c5286e1cc377bfbf5006d4e6dc57e218bef94c8290f1031b0dd534160"
+    },
+    {
+      "source": "app/page.tsx",
+      "destination": "app/sites/almas/magia-i/page.tsx",
+      "sourceSha256": "73be706727894170e7c7e8701769baaefa04d75532faf650add0c69e99d079ee",
+      "integratedSha256": "a1743b350832078891b81b797c3901c40969d7b5ace3eb038295424e8c4d3d5d"
+    },
+    {
+      "source": "app/pago/resultado/page.tsx",
+      "destination": "app/sites/almas/pago/resultado/page.tsx",
+      "sourceSha256": "cd560ed8ef12a16f00d324bc53ba80893ad469bf5545bb986309f789b08413df",
+      "integratedSha256": "6f4ae5d55598f21b94eb26a1ee524e61f92f8abdac6726a2b526125acb25d6c3"
+    },
+    {
+      "source": "app/twitter-image.tsx",
+      "destination": "app/sites/almas/twitter-image.tsx",
+      "sourceSha256": "f977e4d42d1c06b458ec6bbcd2d424b7bc58d97167493d35b3f6b6ca471a2172",
+      "integratedSha256": "f977e4d42d1c06b458ec6bbcd2d424b7bc58d97167493d35b3f6b6ca471a2172"
+    },
+    {
+      "source": "components/AdminLogoutButton.tsx",
+      "destination": "components/almas/magia/AdminLogoutButton.tsx",
+      "sourceSha256": "30a44d05fa993f0bae5b30b5219cf1f7d3eb63f6bba192dc08dcb0e76abf0fba",
+      "integratedSha256": "30a44d05fa993f0bae5b30b5219cf1f7d3eb63f6bba192dc08dcb0e76abf0fba"
+    },
+    {
+      "source": "components/AdminPasswordForm.tsx",
+      "destination": "components/almas/magia/AdminPasswordForm.tsx",
+      "sourceSha256": "38ff6ef7926083b81ea762803b6f9afddc465f3915d644c559ff10d200cfaab8",
+      "integratedSha256": "38ff6ef7926083b81ea762803b6f9afddc465f3915d644c559ff10d200cfaab8"
+    },
+    {
+      "source": "components/AdminSettingsForm.tsx",
+      "destination": "components/almas/magia/AdminSettingsForm.tsx",
+      "sourceSha256": "7dea0c2bfb6162f9992dc1cf2e0deb9d3dd76f592305ce097f2577b82f160bce",
+      "integratedSha256": "121c2c88674c2a107798cfa7cdaa39ea5cd63352eb06d858f8974dc3465982b1"
+    },
+    {
+      "source": "components/AdminUserActions.tsx",
+      "destination": "components/almas/magia/AdminUserActions.tsx",
+      "sourceSha256": "236e7e78ca6b936ee209a661e0d56cebc37fa3f414869ec245e3b7888b848d60",
+      "integratedSha256": "236e7e78ca6b936ee209a661e0d56cebc37fa3f414869ec245e3b7888b848d60"
+    },
+    {
+      "source": "components/AdminUsersForm.tsx",
+      "destination": "components/almas/magia/AdminUsersForm.tsx",
+      "sourceSha256": "1e4ed683c3c8f0a0c52a9a9af8347f4d67270bc56695623be8553913acb6a3df",
+      "integratedSha256": "1e4ed683c3c8f0a0c52a9a9af8347f4d67270bc56695623be8553913acb6a3df"
+    },
+    {
+      "source": "components/ArcanoAnnouncementSection.tsx",
+      "destination": "components/almas/magia/ArcanoAnnouncementSection.tsx",
+      "sourceSha256": "246ecf62714f619240ae031a4042b2713ca6da229f79067d71c1dc07cb1aa6ca",
+      "integratedSha256": "0dd005d28316bb8e4fdfd7be403488236a058a55d1ff3e0768b5e2c5c6b55a94"
+    },
+    {
+      "source": "components/ArcanoCardArtwork.tsx",
+      "destination": "components/almas/magia/ArcanoCardArtwork.tsx",
+      "sourceSha256": "527ee07c6c8bde2f6fc51309ec6e3aaa652516f9fa037bfdc38bc0f1034d9451",
+      "integratedSha256": "882a4d4e7ccde6a9d9f01d8e80f1063ab0658f113956ff7cabe05c366eeba7c6"
+    },
+    {
+      "source": "components/ArcanoExperience.tsx",
+      "destination": "components/almas/magia/ArcanoExperience.tsx",
+      "sourceSha256": "abf6e17cc51468094fe73034a3f41975c166c7dc8da6148aa38a11372c5af512",
+      "integratedSha256": "4e1778eef31e498b74659094134245812f52ee8162b5d56759764096ae88bbeb"
+    },
+    {
+      "source": "components/ArcanoNavbar.tsx",
+      "destination": "components/almas/magia/ArcanoNavbar.tsx",
+      "sourceSha256": "ae2ede6a6800d05256c9f4ae60a32c0c243586c5ad3d754b06d25620182b2528",
+      "integratedSha256": "d814906150cce9d6f23337516b3d2bb3669a1407fcc6c8cd943f7d88901a139c"
+    },
+    {
+      "source": "components/CardFan.tsx",
+      "destination": "components/almas/magia/CardFan.tsx",
+      "sourceSha256": "b2a482383c0c2c329482aee2ffa0b710a9b27cbbadc41bca3367afdc615a1a1c",
+      "integratedSha256": "7b2d3f62ace612f7f26a1f0933b8fdad271c5aebb71d02c6925dba27ba9d61e3"
+    },
+    {
+      "source": "components/CardRow.tsx",
+      "destination": "components/almas/magia/CardRow.tsx",
+      "sourceSha256": "ffea1f4de1ceb2e689f9172e6085fdd41bd7e03d332a6b849f2400b07b61b104",
+      "integratedSha256": "85120271797b5177ba00d5980a1db234338876d271ffcd6b78549416acaf05b7"
+    },
+    {
+      "source": "components/CourseHelp.tsx",
+      "destination": "components/almas/magia/CourseHelp.tsx",
+      "sourceSha256": "06d146421d43c1063085b85aff49c7b78c36675156916013ba8499818ee312a6",
+      "integratedSha256": "32b3735f9741c079f2d5e0b110697162f15648e3e0ebfdb701c8c8fcbc65fbee"
+    },
+    {
+      "source": "components/CurriculumSection.tsx",
+      "destination": "components/almas/magia/CurriculumSection.tsx",
+      "sourceSha256": "95318b18e036ace189dd40903521a835b00411c02cf61f5d65c00df199b6e432",
+      "integratedSha256": "ca2d4d47e0cd3bd440091221a0bbeb06e0ffa0ec7228754b417d60269351d19c"
+    },
+    {
+      "source": "components/EnrollmentSection.tsx",
+      "destination": "components/almas/magia/EnrollmentSection.tsx",
+      "sourceSha256": "5c8d31ec277c30608402ed5d328f68f392d3aefac312e811da1c3bc726f9cf85",
+      "integratedSha256": "449c1f5f43d5ea51946cd4bdc5b58700ada5350b1710c3bf209c348dabd1a794"
+    },
+    {
+      "source": "components/FaqSection.tsx",
+      "destination": "components/almas/magia/FaqSection.tsx",
+      "sourceSha256": "8d427bf8508c4846e624dee86b384e9959c08319d2212e47109da0ffbab66ead",
+      "integratedSha256": "4433892b6fe6f8a99fe951cd4e949c592af809a449db7780feb96edfde94bffa"
+    },
+    {
+      "source": "components/Footer.tsx",
+      "destination": "components/almas/magia/Footer.tsx",
+      "sourceSha256": "7e94413d0012cff4d6d2f50dd1311a754c5e2fbcd5862e0acae5cb71a208b298",
+      "integratedSha256": "08eb6ff6c40a48b9697ab3843a46ea4f6340be78715c38862480e9750026346d"
+    },
+    {
+      "source": "components/FunnelView.tsx",
+      "destination": "components/almas/magia/FunnelView.tsx",
+      "sourceSha256": "185dc5451abed1f73b6588058181c8dc42a9f55ee9486b334c5791da02ea2eeb",
+      "integratedSha256": "c91729028de4f2f3b70ea4d91d9345b9ecdadbd2376dc7cf2d13988812bc2d8a"
+    },
+    {
+      "source": "components/HeroSection.tsx",
+      "destination": "components/almas/magia/HeroSection.tsx",
+      "sourceSha256": "186f76dd3833832768094a57feacb21c78ce5c67f21c53472b1ec9b4b7995529",
+      "integratedSha256": "d8d0633d0397cf5e4cff1adf5ebefa71bb5ee7c182e27f9a379671c005b5f7ea"
+    },
+    {
+      "source": "components/LeadOptInDialog.tsx",
+      "destination": "components/almas/magia/LeadOptInDialog.tsx",
+      "sourceSha256": "6cc72f631bcb816222f51693ac8c87d32c4dcab93fba19588d7a1f2b63ab8673",
+      "integratedSha256": "0212b52de161271231fefe1872e99b605aa61bfb6196334bf480970a12f868c5"
+    },
+    {
+      "source": "components/ManualEnrollmentForm.tsx",
+      "destination": "components/almas/magia/ManualEnrollmentForm.tsx",
+      "sourceSha256": "73564e4b3901618df27ede1c16bd1f3589e1f9ae692db6658e7416476c8bdf78",
+      "integratedSha256": "73564e4b3901618df27ede1c16bd1f3589e1f9ae692db6658e7416476c8bdf78"
+    },
+    {
+      "source": "components/ManualWelcomeRecovery.tsx",
+      "destination": "components/almas/magia/ManualWelcomeRecovery.tsx",
+      "sourceSha256": "094921b487f2fc605af9abaf10b1b40e035c1ce66bbfe90e6bd103e75e48bb2a",
+      "integratedSha256": "094921b487f2fc605af9abaf10b1b40e035c1ce66bbfe90e6bd103e75e48bb2a"
+    },
+    {
+      "source": "components/MetaPixel.tsx",
+      "destination": "components/almas/magia/MetaPixel.tsx",
+      "sourceSha256": "055e0c288cb4ef02a625490d7a677c8dad64e8e3ebcd64414c3eba55804919eb",
+      "integratedSha256": "98b94e06c998734d3b54d597e81a0be829ae0bcb9a6408f53095eda8f81f6316"
+    },
+    {
+      "source": "components/MethodologySection.tsx",
+      "destination": "components/almas/magia/MethodologySection.tsx",
+      "sourceSha256": "345e4a1854c23c45270f98e8af02d60a0cb094242459063c90123233584154a2",
+      "integratedSha256": "022904010758e6ca3678f8eb93390a6eb8158fcfb63994d2c94980d19440999e"
+    },
+    {
+      "source": "components/ModuleDialog.tsx",
+      "destination": "components/almas/magia/ModuleDialog.tsx",
+      "sourceSha256": "16d254ac2ad8a0faa7984f3fb9f4c41cc1bfab8324d3c418dcdf8ce2b53d4132",
+      "integratedSha256": "419de626a246b9112cf37222ef767d8626e269d243856c8a66abee740beb1763"
+    },
+    {
+      "source": "components/Navbar.tsx",
+      "destination": "components/almas/magia/Navbar.tsx",
+      "sourceSha256": "de5e503dea2f9829d97d9c027852478022ff1ef995491f7ae4ae261cd234cc31",
+      "integratedSha256": "a84807e862d2ffe8ed3f32544937eb6bfe9ede6299e29e5c3d440bc7eb4caec2"
+    },
+    {
+      "source": "components/PageTracker.tsx",
+      "destination": "components/almas/magia/PageTracker.tsx",
+      "sourceSha256": "03ae1bc57d5c0484db4dc7a070f2f9df572fb85862f1319ccffe227b7bf02e06",
+      "integratedSha256": "7f1e64934e080def93d17f3620fb84f36b518182371d5bbc8a21cf744f243188"
+    },
+    {
+      "source": "components/PainPointsSection.tsx",
+      "destination": "components/almas/magia/PainPointsSection.tsx",
+      "sourceSha256": "6c1b2896d786321b135db4cc640f83573bdb9606feb2cfd6385730021909e321",
+      "integratedSha256": "e41612a8815034381246686665f01c571483ae3761b772357d9afd9932c8cbcd"
+    },
+    {
+      "source": "components/PaymentDialog.tsx",
+      "destination": "components/almas/magia/PaymentDialog.tsx",
+      "sourceSha256": "476c42eb2008c8daea52885cdb9f9a5b7feec07c54bc15bf2499ac9183a61338",
+      "integratedSha256": "943246f4e6adfcda31c192e8f03c84cf9599c529a479b728fbc3bba2b1023c77"
+    },
+    {
+      "source": "components/PaymentResult.tsx",
+      "destination": "components/almas/magia/PaymentResult.tsx",
+      "sourceSha256": "7f7d3d0674cbfb8130fce3a195f84d4d541332d13c92713744fcbaf287677a43",
+      "integratedSha256": "f2a4dbad6ff635d7131e62c8888af5677160d5b5849901cb8f2897a33dda83bc"
+    },
+    {
+      "source": "components/PosterLightbox.tsx",
+      "destination": "components/almas/magia/PosterLightbox.tsx",
+      "sourceSha256": "b0925f1a7cf6ced0d521bfe1c3c48de0b101903f81efe6d0bd66e0dfe2813d6e",
+      "integratedSha256": "066d9fc4b9ea5874f97b41fe9aee08f190ee563f14e7720f9d3791183edabd24"
+    },
+    {
+      "source": "components/SacredGeometryBg.tsx",
+      "destination": "components/almas/magia/SacredGeometryBg.tsx",
+      "sourceSha256": "ff594195323c40814ef99c964d3f22cc2ca80a2251c0529b2ec41b700fa2544f",
+      "integratedSha256": "ff594195323c40814ef99c964d3f22cc2ca80a2251c0529b2ec41b700fa2544f"
+    },
+    {
+      "source": "components/SacredMarks.tsx",
+      "destination": "components/almas/magia/SacredMarks.tsx",
+      "sourceSha256": "32898e04c468621a649b5407c8d11a27ae692a06ed57357bddf1efe19ff651a8",
+      "integratedSha256": "32898e04c468621a649b5407c8d11a27ae692a06ed57357bddf1efe19ff651a8"
+    },
+    {
+      "source": "components/TeacherDialog.tsx",
+      "destination": "components/almas/magia/TeacherDialog.tsx",
+      "sourceSha256": "fb2b753f49d5a09db4964d13c49541561f16e569f3e6efc5ef264029f948cbba",
+      "integratedSha256": "db1de8e64dbc152b7e32af8befd743efb82174e98db7421a2597b9afe2dfcb55"
+    },
+    {
+      "source": "components/TeacherSection.tsx",
+      "destination": "components/almas/magia/TeacherSection.tsx",
+      "sourceSha256": "ee3186b7e831036da235fbf5dd229bf33bd586e777371f1a95c3bbdd90a7aaa6",
+      "integratedSha256": "df1dc37226ca756d479f980e3d428cca772260b30e9cfc2ac4914b974e00f882"
+    },
+    {
+      "source": "components/TestCheckoutForm.tsx",
+      "destination": "components/almas/magia/TestCheckoutForm.tsx",
+      "sourceSha256": "c4781ece566002fcf48ac783b0e0546852e868683cec1889c7af63e2227533ef",
+      "integratedSha256": "c4781ece566002fcf48ac783b0e0546852e868683cec1889c7af63e2227533ef"
+    },
+    {
+      "source": "components/TestWelcomeForm.tsx",
+      "destination": "components/almas/magia/TestWelcomeForm.tsx",
+      "sourceSha256": "4d2b8d0715586e86382f6624b288af7f098e2d78e60902e66979a403767468a8",
+      "integratedSha256": "4d2b8d0715586e86382f6624b288af7f098e2d78e60902e66979a403767468a8"
+    },
+    {
+      "source": "components/WompiCheckout.tsx",
+      "destination": "components/almas/magia/WompiCheckout.tsx",
+      "sourceSha256": "0d4bfb2afc786bdee5816215a17ae9664e22aab189221907b9f8c066b6f32a5b",
+      "integratedSha256": "0d4bfb2afc786bdee5816215a17ae9664e22aab189221907b9f8c066b6f32a5b"
+    },
+    {
+      "source": "db/001_inscripciones.sql",
+      "destination": "db/almas/001_inscripciones.sql",
+      "sourceSha256": "7f9fe0df9547c23f4f044e92408affada3bac2a25f56c4b070d62377f7c43575",
+      "integratedSha256": "7f9fe0df9547c23f4f044e92408affada3bac2a25f56c4b070d62377f7c43575"
+    },
+    {
+      "source": "db/002_admin.sql",
+      "destination": "db/almas/002_admin.sql",
+      "sourceSha256": "f9c1275a04d34f76d2623351540e4dfd1e60310669b99bd4d619774613dd59b7",
+      "integratedSha256": "f9c1275a04d34f76d2623351540e4dfd1e60310669b99bd4d619774613dd59b7"
+    },
+    {
+      "source": "db/003_users.sql",
+      "destination": "db/almas/003_users.sql",
+      "sourceSha256": "343f8b1088e42f0098796d4e22afe65cb599d445e3fd89f43fc966c8125f7cc3",
+      "integratedSha256": "343f8b1088e42f0098796d4e22afe65cb599d445e3fd89f43fc966c8125f7cc3"
+    },
+    {
+      "source": "db/004_docente_role.sql",
+      "destination": "db/almas/004_docente_role.sql",
+      "sourceSha256": "8f5dd2f54fd9de9ac32945e66a38088ace7e287747f529c0f910f43b2b315452",
+      "integratedSha256": "8f5dd2f54fd9de9ac32945e66a38088ace7e287747f529c0f910f43b2b315452"
+    },
+    {
+      "source": "db/005_username.sql",
+      "destination": "db/almas/005_username.sql",
+      "sourceSha256": "4ffa7dc000634f38d28624620a7232b55f4908d8834dada95edf7420cdc24b4c",
+      "integratedSha256": "4ffa7dc000634f38d28624620a7232b55f4908d8834dada95edf7420cdc24b4c"
+    },
+    {
+      "source": "db/006_email_sent.sql",
+      "destination": "db/almas/006_email_sent.sql",
+      "sourceSha256": "c85c0f3a16b912f7c996fe8a13b3b481a326f1b52f96729ccfa8a98992635fd3",
+      "integratedSha256": "c85c0f3a16b912f7c996fe8a13b3b481a326f1b52f96729ccfa8a98992635fd3"
+    },
+    {
+      "source": "db/007_group_link.sql",
+      "destination": "db/almas/007_group_link.sql",
+      "sourceSha256": "19d0453442841516ff4a081481783efb7e27b00ad3361026ae2e824531590bec",
+      "integratedSha256": "19d0453442841516ff4a081481783efb7e27b00ad3361026ae2e824531590bec"
+    },
+    {
+      "source": "db/008_exclude_demo_metrics.sql",
+      "destination": "db/almas/008_exclude_demo_metrics.sql",
+      "sourceSha256": "cd951d8b8395872565037954349242238aa54c7d4bab147d0d72759e0fd86520",
+      "integratedSha256": "cd951d8b8395872565037954349242238aa54c7d4bab147d0d72759e0fd86520"
+    },
+    {
+      "source": "db/009_manual_enrollment.sql",
+      "destination": "db/almas/009_manual_enrollment.sql",
+      "sourceSha256": "98781cab925d58916782aacab9f46cd7e5e7dea689bae390848e6da164f4d6b6",
+      "integratedSha256": "98781cab925d58916782aacab9f46cd7e5e7dea689bae390848e6da164f4d6b6"
+    },
+    {
+      "source": "db/010_manual_welcome.sql",
+      "destination": "db/almas/010_manual_welcome.sql",
+      "sourceSha256": "a8c0dd6078073622e607f94c65f563644f9300a66da48967649ccfaf46212796",
+      "integratedSha256": "a8c0dd6078073622e607f94c65f563644f9300a66da48967649ccfaf46212796"
+    },
+    {
+      "source": "db/011_manual_idempotency.sql",
+      "destination": "db/almas/011_manual_idempotency.sql",
+      "sourceSha256": "e95509cd35be9333821029128e9da499d90f741c748f9344d87d9a9ba3283938",
+      "integratedSha256": "e95509cd35be9333821029128e9da499d90f741c748f9344d87d9a9ba3283938"
+    },
+    {
+      "source": "db/012_manual_recovery.sql",
+      "destination": "db/almas/012_manual_recovery.sql",
+      "sourceSha256": "199ec01a1fca64ce2153c50c4939a3b8a2c0df408f3461ab71ae1f4398bdaac1",
+      "integratedSha256": "199ec01a1fca64ce2153c50c4939a3b8a2c0df408f3461ab71ae1f4398bdaac1"
+    },
+    {
+      "source": "db/013_manual_test_welcome.sql",
+      "destination": "db/almas/013_manual_test_welcome.sql",
+      "sourceSha256": "53c67add1c5e159a0cd90b3be5e82fa1ffe19b5244599437142b740575ba4ae8",
+      "integratedSha256": "53c67add1c5e159a0cd90b3be5e82fa1ffe19b5244599437142b740575ba4ae8"
+    },
+    {
+      "source": "db/014_service_fee.sql",
+      "destination": "db/almas/014_service_fee.sql",
+      "sourceSha256": "bffd314bfdaf8846e3b8a47b2b401cc29f405b636155094ba12ff0c44b1872dc",
+      "integratedSha256": "bffd314bfdaf8846e3b8a47b2b401cc29f405b636155094ba12ff0c44b1872dc"
+    },
+    {
+      "source": "db/015_payment_phone.sql",
+      "destination": "db/almas/015_payment_phone.sql",
+      "sourceSha256": "456e1d48dc5c2dd6b8dd8e437ead4060c0a9f26b8ff1dd9a9cfb9875636868cb",
+      "integratedSha256": "456e1d48dc5c2dd6b8dd8e437ead4060c0a9f26b8ff1dd9a9cfb9875636868cb"
+    },
+    {
+      "source": "lib/admin-auth.ts",
+      "destination": "lib/almas/admin-auth.ts",
+      "sourceSha256": "bcb2986b0e82cfa68eab2dbba28af8e8d9f12cdc49066f71251fa29555ba24c1",
+      "integratedSha256": "2aaab07d7efb860a8659f88caa2adc56cd7ae51daa0bfc1a0dd9a92034272bd5"
+    },
+    {
+      "source": "lib/arcano-calculator.test.ts",
+      "destination": "lib/almas/arcano-calculator.test.ts",
+      "sourceSha256": "81ddb3dfbbd0f53af8ba3eeb978a76b368d3c5e2aacfca136de5c5052bfb1d43",
+      "integratedSha256": "81ddb3dfbbd0f53af8ba3eeb978a76b368d3c5e2aacfca136de5c5052bfb1d43"
+    },
+    {
+      "source": "lib/arcano-calculator.ts",
+      "destination": "lib/almas/arcano-calculator.ts",
+      "sourceSha256": "e61220b0128a01ef151ad3091374047491c50aec8dd3acf010c2e3502a961e42",
+      "integratedSha256": "e61220b0128a01ef151ad3091374047491c50aec8dd3acf010c2e3502a961e42"
+    },
+    {
+      "source": "lib/arcanos-data.ts",
+      "destination": "lib/almas/arcanos-data.ts",
+      "sourceSha256": "555369334c8fd50f9403fbfe6dc4e36b95e84c527d2a0ebdb2c23b1244209b41",
+      "integratedSha256": "56993d5ebf77c5d2d4c1e38066aebca1f0ef8e4f998bd3ac0edbc2d44a9f86bc"
+    },
+    {
+      "source": "lib/checkout-pricing.test.ts",
+      "destination": "lib/almas/checkout-pricing.test.ts",
+      "sourceSha256": "ea86a903a6e72858e4d1a40793dcad826c2a75c35eb7d7328f3364785ec6639b",
+      "integratedSha256": "ea86a903a6e72858e4d1a40793dcad826c2a75c35eb7d7328f3364785ec6639b"
+    },
+    {
+      "source": "lib/checkout-pricing.ts",
+      "destination": "lib/almas/checkout-pricing.ts",
+      "sourceSha256": "13b0f46cb3f963b39e18a8ce0e80d45aee1f57637e5add37937e5fef86878fef",
+      "integratedSha256": "13b0f46cb3f963b39e18a8ce0e80d45aee1f57637e5add37937e5fef86878fef"
+    },
+    {
+      "source": "lib/db.ts",
+      "destination": "lib/almas/db.ts",
+      "sourceSha256": "9026304e48948c39d8c5c8b82a4d9f9fc53d4911041ecfbaf9b4971cb2740827",
+      "integratedSha256": "fc603a838355e6e5f4fc1841cc562d38eb4cd14f76a633b8721bd0b877c8551d"
+    },
+    {
+      "source": "lib/email-templates.ts",
+      "destination": "lib/almas/email-templates.ts",
+      "sourceSha256": "184f48e10d8907d402192b33496323f569e6b901fc14ebe9bbea11da5a4d351d",
+      "integratedSha256": "7932397a3990800afcf2b5952da656d2037caa2d1a695f377fdf9a316c9db4d0"
+    },
+    {
+      "source": "lib/email.ts",
+      "destination": "lib/almas/email.ts",
+      "sourceSha256": "99d11d05f4a44a59e291469aff9bee6fad62f2d383ab8545cf8d705f1cebb9cc",
+      "integratedSha256": "a9c2feab924537eeb9652fc4bc29a60dfc14cc82f8a6097715d08ca739effd90"
+    },
+    {
+      "source": "lib/funnel-metrics.test.ts",
+      "destination": "lib/almas/funnel-metrics.test.ts",
+      "sourceSha256": "5a49e3987746d5e9f0cda54fa3bcc2b07c845c133247d0a70748025a4c639fdc",
+      "integratedSha256": "f7cb8328a533dc4af3e4df5e0b12fd867a16e4f180eabb87566b9610d4a61fd0"
+    },
+    {
+      "source": "lib/funnel-metrics.ts",
+      "destination": "lib/almas/funnel-metrics.ts",
+      "sourceSha256": "1557467d9db0de479e2ad920f6a4a2158695e9f4c0d969d4cbbc3f38e8dd6a00",
+      "integratedSha256": "e852b7f0501e83dc5e8c627fec08c01a38e450a9efc5157ddebfac65b943e1c6"
+    },
+    {
+      "source": "lib/funnel-view.test.ts",
+      "destination": "lib/almas/funnel-view.test.ts",
+      "sourceSha256": "5ce7d3f7aa213166d0307dfb9462873fbca3147844b616a7dd08507d253ea728",
+      "integratedSha256": "cdec16db5828c0b6ddb8d4cbc0acbf6f2df471fa537f3b56e9f32c84bc7e2c32"
+    },
+    {
+      "source": "lib/lead-phone.test.ts",
+      "destination": "lib/almas/lead-phone.test.ts",
+      "sourceSha256": "df34a109f39662d4050020f32d177a0c0d5a89fc4f3d16cb5da5b48d9c0aaf69",
+      "integratedSha256": "c47fa1ffadadd2151e2cb03d208141f7aeae0e8df37924884571dac23884ec1e"
+    },
+    {
+      "source": "lib/magia-data.test.ts",
+      "destination": "lib/almas/magia-data.test.ts",
+      "sourceSha256": "55736b5173b0c90ebc85a3ba1b9c127b5c9939e7a1bcbabbe07ec71b790faea6",
+      "integratedSha256": "55736b5173b0c90ebc85a3ba1b9c127b5c9939e7a1bcbabbe07ec71b790faea6"
+    },
+    {
+      "source": "lib/magia-data.ts",
+      "destination": "lib/almas/magia-data.ts",
+      "sourceSha256": "193c9a7a515763188d35bf20b9187fcb67c3f1529d1d4a24ac7e208a07cf0098",
+      "integratedSha256": "193c9a7a515763188d35bf20b9187fcb67c3f1529d1d4a24ac7e208a07cf0098"
+    },
+    {
+      "source": "lib/manual-form-default.test.ts",
+      "destination": "lib/almas/manual-form-default.test.ts",
+      "sourceSha256": "0628da739464640bc41e93b29f88e09ebfad2d17f8eddda0beac5c24eb8abf53",
+      "integratedSha256": "2df7ea20a5eebe5ea5a4fcfbd70c9352857e01e2c5669dd17f501e93cdc022be"
+    },
+    {
+      "source": "lib/manual-list.test.ts",
+      "destination": "lib/almas/manual-list.test.ts",
+      "sourceSha256": "f70110e9f3fb38d36a5fc519c473ea39cd1492fa6db31c62c79f0dd6be496d82",
+      "integratedSha256": "0eafb009c332849fc3abd01d1cb30b3d6ea03cc00fe33e32c7a7564202e0840c"
+    },
+    {
+      "source": "lib/manual-payments-api.test.ts",
+      "destination": "lib/almas/manual-payments-api.test.ts",
+      "sourceSha256": "688bc7f20798d6799db8f0b8b21a3a3eeab434fbbcf878757f9ea419753b4f03",
+      "integratedSha256": "1d34acb9112dbfcbcc622cbb3b2917d06f19821f60da9ef3fa481c3a77c98db6"
+    },
+    {
+      "source": "lib/manual-recovery-ui.test.ts",
+      "destination": "lib/almas/manual-recovery-ui.test.ts",
+      "sourceSha256": "a65dbbccc821c0f8ac170919f4bd2fc4d9cba22ae352ad7d4068b8b74b47c550",
+      "integratedSha256": "9409938988e26f5b5c1c6cb3373c63273dc331232b0525c9bd2c1bc169d1b376"
+    },
+    {
+      "source": "lib/manual-recovery.test.ts",
+      "destination": "lib/almas/manual-recovery.test.ts",
+      "sourceSha256": "b4ac8663b2b2e2b5e495882d651b2b03b0c1c65e45bf13308f6924f342087785",
+      "integratedSha256": "06fadf1a69e4b602b40ad6675ffe80f94399fd0a9080f064c48d2793b2e90fdd"
+    },
+    {
+      "source": "lib/manual-test-welcome.test.ts",
+      "destination": "lib/almas/manual-test-welcome.test.ts",
+      "sourceSha256": "08a9a2942b1df52ef980aed74d6f8263249f3cfad3aa1b4f60303682fa4709b8",
+      "integratedSha256": "1bb524a93ffff7b353e01e79eeb14e445e465b7003d6e76da997f8c7b765141f"
+    },
+    {
+      "source": "lib/manual-welcome.test.ts",
+      "destination": "lib/almas/manual-welcome.test.ts",
+      "sourceSha256": "f29f00f2eb0eb802531ed1c9cb0247d49ee176f323c65ff748aba4c8114bb110",
+      "integratedSha256": "cf40be854a5bccc57353662c6abbb9dab91b16e6a5979f62c7bec9ec0f18e84a"
+    },
+    {
+      "source": "lib/marketing-consent.ts",
+      "destination": "lib/almas/marketing-consent.ts",
+      "sourceSha256": "390001357765e0d885e54b44c8d421f67d1fad2369849d49f868d0415b0e8ca7",
+      "integratedSha256": "390001357765e0d885e54b44c8d421f67d1fad2369849d49f868d0415b0e8ca7"
+    },
+    {
+      "source": "lib/meta-capi.test.ts",
+      "destination": "lib/almas/meta-capi.test.ts",
+      "sourceSha256": "850cbe347370817948f6ec6c6a8db83442653fe38a4b05e88f7d7397ba672b92",
+      "integratedSha256": "770c9e6f4a0b00e1cf28d57e8942c3e9da9a576d79f91ae21b04869320082cd8"
+    },
+    {
+      "source": "lib/meta-capi.ts",
+      "destination": "lib/almas/meta-capi.ts",
+      "sourceSha256": "be9aec0562ebd16843fed8e66e68738cafb9358ad73217ae330e41515e8c1e00",
+      "integratedSha256": "2db061415a1034dafd4dffdb248f044efa0b5e01e50c38d587a6d66803296d9c"
+    },
+    {
+      "source": "lib/meta-pixel-privacy.test.ts",
+      "destination": "lib/almas/meta-pixel-privacy.test.ts",
+      "sourceSha256": "9b1c638a6aebfc44a583d2796f483138dfac96473e45feda5b5df73ed9dd7037",
+      "integratedSha256": "8bd662cbd8526032bce2edfa2669a357d47a6b96c73dda639dc305ef9256962c"
+    },
+    {
+      "source": "lib/meta-pixel.test.ts",
+      "destination": "lib/almas/meta-pixel.test.ts",
+      "sourceSha256": "b2fea09a087586edd85809979928b3a1c66b47a0131bfb3205f4d62fdc55f4cf",
+      "integratedSha256": "d0fb7860c20792e3aa289076f5724ca86acaa782a37c1b8a4ad86480d0f89a1a"
+    },
+    {
+      "source": "lib/meta-pixel.ts",
+      "destination": "lib/almas/meta-pixel.ts",
+      "sourceSha256": "172940d801a31daaf5f6fae161e515bd7d8b613e66c59fc1e78c7a90407a9e09",
+      "integratedSha256": "60d4736aba52c0a34159663b88a9ee0b88d344fa92f00364eca7be99c0780b20"
+    },
+    {
+      "source": "lib/own-analytics.test.ts",
+      "destination": "lib/almas/own-analytics.test.ts",
+      "sourceSha256": "84a444ea8f7622deb250ee7b181b7c7a2efc6c5c9d26a8a545f7934addcedb65",
+      "integratedSha256": "99d1f3806c187aa09f6a434498e344bf33decfd93de027a21154076ee73ce0f3"
+    },
+    {
+      "source": "lib/own-analytics.ts",
+      "destination": "lib/almas/own-analytics.ts",
+      "sourceSha256": "38072d5e887706fd01961be92b5f12bd673d0d6ff042baef11de178e047e03d9",
+      "integratedSha256": "09155de44740d519edd34896d8e91ba28802677c9190d69b21034afbce5d0174"
+    },
+    {
+      "source": "lib/payment-demo.test.ts",
+      "destination": "lib/almas/payment-demo.test.ts",
+      "sourceSha256": "9b253b68a214b5745e8a1258085a133a601fe69fffe2d98faff13956f42fa4cb",
+      "integratedSha256": "8b5cabff32fd4dfab0ae0651d1e92a4ba2e2a9e3a32a525a591737db8c780466"
+    },
+    {
+      "source": "lib/payment-demo.ts",
+      "destination": "lib/almas/payment-demo.ts",
+      "sourceSha256": "4f223bf7bf3ab58963cdb27d2b2054b29809d6b1960418f2fcc2cb6bb0fe5298",
+      "integratedSha256": "4f223bf7bf3ab58963cdb27d2b2054b29809d6b1960418f2fcc2cb6bb0fe5298"
+    },
+    {
+      "source": "lib/payment-dialog.test.ts",
+      "destination": "lib/almas/payment-dialog.test.ts",
+      "sourceSha256": "99ed367b641b278bb964d7c71b76b94ffeff5852f27edcc5313913a94283d160",
+      "integratedSha256": "fd139496e40508edb69f864a93aa97624bdad28c1f442fa39d3d8e0c48015ee9"
+    },
+    {
+      "source": "lib/random-cards.ts",
+      "destination": "lib/almas/random-cards.ts",
+      "sourceSha256": "a22f47497717776ff99b59114331f8bb6378e61ba7e749e055137e3aeb4f44fa",
+      "integratedSha256": "a22f47497717776ff99b59114331f8bb6378e61ba7e749e055137e3aeb4f44fa"
+    },
+    {
+      "source": "lib/session.ts",
+      "destination": "lib/almas/session.ts",
+      "sourceSha256": "f96ec676deaabcc23b7e19aec18dd3989b13c97554f41c596edbfd8d1912520d",
+      "integratedSha256": "253bfaa8ebdfb180a751856448f1f8989b8cf995ee939bbf44dcbc07400f9019"
+    },
+    {
+      "source": "lib/settings-api.test.ts",
+      "destination": "lib/almas/settings-api.test.ts",
+      "sourceSha256": "7fe6746cd416019c12c053ac2f371912587abe250a274c78cefae1ffae79fe72",
+      "integratedSha256": "1d130aa10f83958d640d63f89ce9cb98098f5d8e850598e957eabed06ea1f073"
+    },
+    {
+      "source": "lib/settings-page.test.ts",
+      "destination": "lib/almas/settings-page.test.ts",
+      "sourceSha256": "7bafa9fce79c672422f7756494bee7ee1c01b31be60ebb17f0201aa160672d65",
+      "integratedSha256": "754a34eca007a1743374fd9404eab4c0fb099361ead2e419122ff626497bc568"
+    },
+    {
+      "source": "lib/settings.ts",
+      "destination": "lib/almas/settings.ts",
+      "sourceSha256": "e3a6caa1c50e739c096584ed231a7d262531ace006dd18f7410d6b2801a7fc2d",
+      "integratedSha256": "e3a6caa1c50e739c096584ed231a7d262531ace006dd18f7410d6b2801a7fc2d"
+    },
+    {
+      "source": "lib/track-private.test.ts",
+      "destination": "lib/almas/track-private.test.ts",
+      "sourceSha256": "00fd9ef78e79bc8c2965effd234703947144a45eaa1804a5978bf5e942170c28",
+      "integratedSha256": "22086ad19b0b7a63f41ae312c757c644d21b12b3082e4236de31ebd4239e676b"
+    },
+    {
+      "source": "lib/user-api.test.ts",
+      "destination": "lib/almas/user-api.test.ts",
+      "sourceSha256": "86968301d98996cb2e956d6c3c1fdee5af5319380649d5c9b2078d1c49cf4775",
+      "integratedSha256": "14d1a4af45fda049bb1d1081a0f05f9ad402fa655f753996b908bea4c8bdd3e5"
+    },
+    {
+      "source": "lib/user-auth.ts",
+      "destination": "lib/almas/user-auth.ts",
+      "sourceSha256": "f718590985115c999994917ac565a423c0528899abd128a4d549727e0880e926",
+      "integratedSha256": "f718590985115c999994917ac565a423c0528899abd128a4d549727e0880e926"
+    },
+    {
+      "source": "lib/user-permissions.test.ts",
+      "destination": "lib/almas/user-permissions.test.ts",
+      "sourceSha256": "895bf11d58ccfd18fd5cdb6227b7dd97026d8cd5bf457a9c4ff0c3df42465727",
+      "integratedSha256": "895bf11d58ccfd18fd5cdb6227b7dd97026d8cd5bf457a9c4ff0c3df42465727"
+    },
+    {
+      "source": "lib/utils.ts",
+      "destination": "lib/almas/utils.ts",
+      "sourceSha256": "7c8c3dfc0cdd370d44932828eb067ef771c8fe7996693221d5d4b90af6d54f2d",
+      "integratedSha256": "7c8c3dfc0cdd370d44932828eb067ef771c8fe7996693221d5d4b90af6d54f2d"
+    },
+    {
+      "source": "lib/whatsapp.test.ts",
+      "destination": "lib/almas/whatsapp.test.ts",
+      "sourceSha256": "77acce69d5301794272927b0874c08fdfcee3f9eb58727cb213594bc86ff9421",
+      "integratedSha256": "77acce69d5301794272927b0874c08fdfcee3f9eb58727cb213594bc86ff9421"
+    },
+    {
+      "source": "lib/whatsapp.ts",
+      "destination": "lib/almas/whatsapp.ts",
+      "sourceSha256": "13db4169f1c63ed1ba9e67bba35ccf17fb97ee3b002ad18ad385d6fe94726980",
+      "integratedSha256": "13db4169f1c63ed1ba9e67bba35ccf17fb97ee3b002ad18ad385d6fe94726980"
+    },
+    {
+      "source": "lib/wompi-webhook.test.ts",
+      "destination": "lib/almas/wompi-webhook.test.ts",
+      "sourceSha256": "fa325582b6c3780c480dbf75a864a53bb5df8090d80263b905eea976ecf7fce0",
+      "integratedSha256": "1b31e41bad36a2cfe046a60857c15759c5316d3d35bb7f4dd474a8c859ed86fa"
+    },
+    {
+      "source": "lib/wompi.test.ts",
+      "destination": "lib/almas/wompi.test.ts",
+      "sourceSha256": "ecf05786fab52f46e924d005da352ffccde2efe64298b0d493371665525ea470",
+      "integratedSha256": "ecf05786fab52f46e924d005da352ffccde2efe64298b0d493371665525ea470"
+    },
+    {
+      "source": "lib/wompi.ts",
+      "destination": "lib/almas/wompi.ts",
+      "sourceSha256": "8714ee2053ebf720a22dd0d753c54306fe8a3fa6be99df824684af2a55f9f9c4",
+      "integratedSha256": "8714ee2053ebf720a22dd0d753c54306fe8a3fa6be99df824684af2a55f9f9c4"
+    },
+    {
+      "source": "public/assets/aistudio/ALMAS_1_363cccd7.svg",
+      "destination": "public/assets/almas/logos/ALMAS_1_363cccd7.svg",
+      "sourceSha256": "363cccd76096d38dbb057d0b1cdd6748a3547923f66146970f47584a05aee315",
+      "integratedSha256": "363cccd76096d38dbb057d0b1cdd6748a3547923f66146970f47584a05aee315",
+      "importedDuplicateArchive": "internal/integration/source-assets/aistudio/ALMAS_1_363cccd7.svg",
+      "archiveSha256": "363cccd76096d38dbb057d0b1cdd6748a3547923f66146970f47584a05aee315"
+    },
+    {
+      "source": "public/assets/aistudio/ALMAS_2_9dbd17fe.svg",
+      "destination": "public/assets/almas/logos/ALMAS_2_9dbd17fe.svg",
+      "sourceSha256": "9dbd17fec225e67bcab9274d75d9c700cc623722eda5d4c5e8d7d9bd5df2e1fd",
+      "integratedSha256": "9dbd17fec225e67bcab9274d75d9c700cc623722eda5d4c5e8d7d9bd5df2e1fd"
+    },
+    {
+      "source": "public/assets/aistudio/Cartel_mi_stico_del_curso_Magia_I_f6984f72.png",
+      "destination": "public/assets/almas/afiches/Cartel_mi_stico_del_curso_Magia_I_f6984f72.png",
+      "sourceSha256": "f6984f7251e41cee2245fbc289a271bfdedd8d3e353b4167d8f8fc6c0768e1ca",
+      "integratedSha256": "f6984f7251e41cee2245fbc289a271bfdedd8d3e353b4167d8f8fc6c0768e1ca"
+    },
+    {
+      "source": "public/assets/aistudio/Retrato_sonriente_con_gafas_y_cuentas__1__a8cd5d0a.png",
+      "destination": "public/assets/almas/fotos/Felipe_Trujillo_a8cd5d0a.png",
+      "sourceSha256": "a8cd5d0acaf3b05a4fe0a648da71517b255e250392f8bba24f17ae8a21fde5c5",
+      "integratedSha256": "a8cd5d0acaf3b05a4fe0a648da71517b255e250392f8bba24f17ae8a21fde5c5",
+      "importedDuplicateArchive": "internal/integration/source-assets/aistudio/Retrato_sonriente_con_gafas_y_cuentas__1__a8cd5d0a.png",
+      "archiveSha256": "a8cd5d0acaf3b05a4fe0a648da71517b255e250392f8bba24f17ae8a21fde5c5"
+    },
+    {
+      "source": "public/assets/aistudio/SIMBOLO_3_585aa869.svg",
+      "destination": "public/assets/almas/logos/SIMBOLO_3_585aa869.svg",
+      "sourceSha256": "585aa86939a01a2403914d7b92141352944fd1ab339f32f325707c1ca4b06a81",
+      "integratedSha256": "585aa86939a01a2403914d7b92141352944fd1ab339f32f325707c1ca4b06a81"
+    },
+    {
+      "source": "public/assets/arcanos/00-el-loco.jpg",
+      "destination": "public/assets/almas/ilustraciones/arcanos/00-el-loco.jpg",
+      "sourceSha256": "80fe9b8b430d85d376d249ec3c0ea8fbfdd8369789c824e9c6e93c950fed0e19",
+      "integratedSha256": "80fe9b8b430d85d376d249ec3c0ea8fbfdd8369789c824e9c6e93c950fed0e19"
+    },
+    {
+      "source": "public/assets/arcanos/01-el-mago.jpg",
+      "destination": "public/assets/almas/ilustraciones/arcanos/01-el-mago.jpg",
+      "sourceSha256": "9110ec858d0d18ce3c92ee199305b2501beaa72f60758a94dad3dcc6d4562edd",
+      "integratedSha256": "9110ec858d0d18ce3c92ee199305b2501beaa72f60758a94dad3dcc6d4562edd"
+    },
+    {
+      "source": "public/assets/arcanos/02-la-sacerdotisa.jpg",
+      "destination": "public/assets/almas/ilustraciones/arcanos/02-la-sacerdotisa.jpg",
+      "sourceSha256": "a1ec6a9c8cc99988a1e57c6402c7ba3a282ca714af62eb8692a644b5c097aefb",
+      "integratedSha256": "a1ec6a9c8cc99988a1e57c6402c7ba3a282ca714af62eb8692a644b5c097aefb"
+    },
+    {
+      "source": "public/assets/arcanos/03-la-emperatriz.jpg",
+      "destination": "public/assets/almas/ilustraciones/arcanos/03-la-emperatriz.jpg",
+      "sourceSha256": "c135a6e966129ae3187249562c7742b4a4e35350c2a09370a28c16215f39f26a",
+      "integratedSha256": "c135a6e966129ae3187249562c7742b4a4e35350c2a09370a28c16215f39f26a"
+    },
+    {
+      "source": "public/assets/arcanos/04-el-emperador.jpg",
+      "destination": "public/assets/almas/ilustraciones/arcanos/04-el-emperador.jpg",
+      "sourceSha256": "1b5d7ac6b498d701247e014a030db6b73769639b734bd2edad70d0454407b015",
+      "integratedSha256": "1b5d7ac6b498d701247e014a030db6b73769639b734bd2edad70d0454407b015"
+    },
+    {
+      "source": "public/assets/arcanos/05-el-sumo-sacerdote.jpg",
+      "destination": "public/assets/almas/ilustraciones/arcanos/05-el-sumo-sacerdote.jpg",
+      "sourceSha256": "0e09bd70d99a64ff1c08f157f74dd392e5e52c520dc7e9f097fb41cc1ea3f144",
+      "integratedSha256": "0e09bd70d99a64ff1c08f157f74dd392e5e52c520dc7e9f097fb41cc1ea3f144"
+    },
+    {
+      "source": "public/assets/arcanos/06-los-enamorados.jpg",
+      "destination": "public/assets/almas/ilustraciones/arcanos/06-los-enamorados.jpg",
+      "sourceSha256": "fe85862b7ddf6f27771a4465104e3fe216c38c108932e03e6cb7308623fd156f",
+      "integratedSha256": "fe85862b7ddf6f27771a4465104e3fe216c38c108932e03e6cb7308623fd156f"
+    },
+    {
+      "source": "public/assets/arcanos/07-el-carro.jpg",
+      "destination": "public/assets/almas/ilustraciones/arcanos/07-el-carro.jpg",
+      "sourceSha256": "9d7a7a056edc460b3350a5b8a5e473032039a0afebf109eaed716b7cafdb6af8",
+      "integratedSha256": "9d7a7a056edc460b3350a5b8a5e473032039a0afebf109eaed716b7cafdb6af8"
+    },
+    {
+      "source": "public/assets/arcanos/08-la-fuerza.jpg",
+      "destination": "public/assets/almas/ilustraciones/arcanos/08-la-fuerza.jpg",
+      "sourceSha256": "35d77e135825df54983b02c03bee3c993a257be30bbd469fd174409e01252bf0",
+      "integratedSha256": "35d77e135825df54983b02c03bee3c993a257be30bbd469fd174409e01252bf0"
+    },
+    {
+      "source": "public/assets/arcanos/09-el-ermitano.jpg",
+      "destination": "public/assets/almas/ilustraciones/arcanos/09-el-ermitano.jpg",
+      "sourceSha256": "cd895c4cc67bb5de812b4f3e8a2eaa25a750858dc2e69d13f5ecc2e5cfb67150",
+      "integratedSha256": "cd895c4cc67bb5de812b4f3e8a2eaa25a750858dc2e69d13f5ecc2e5cfb67150"
+    },
+    {
+      "source": "public/assets/arcanos/10-la-rueda-de-la-fortuna.jpg",
+      "destination": "public/assets/almas/ilustraciones/arcanos/10-la-rueda-de-la-fortuna.jpg",
+      "sourceSha256": "9ce42604a83729386e0586f186442dd79c2bb211ca1ff2d84ff5390c094c5ccc",
+      "integratedSha256": "9ce42604a83729386e0586f186442dd79c2bb211ca1ff2d84ff5390c094c5ccc"
+    },
+    {
+      "source": "public/assets/arcanos/11-la-justicia.jpg",
+      "destination": "public/assets/almas/ilustraciones/arcanos/11-la-justicia.jpg",
+      "sourceSha256": "2b04f9a48ded2aa0dc5b30958cd56edf7cecab8c14b3c7a7b5d6743861617eda",
+      "integratedSha256": "2b04f9a48ded2aa0dc5b30958cd56edf7cecab8c14b3c7a7b5d6743861617eda"
+    },
+    {
+      "source": "public/assets/arcanos/12-el-colgado.jpg",
+      "destination": "public/assets/almas/ilustraciones/arcanos/12-el-colgado.jpg",
+      "sourceSha256": "c9569d72cbecc1cced5a8c0c2f009d8af6add803c32f04705d50126f1cfc6ff2",
+      "integratedSha256": "c9569d72cbecc1cced5a8c0c2f009d8af6add803c32f04705d50126f1cfc6ff2"
+    },
+    {
+      "source": "public/assets/arcanos/13-la-muerte.jpg",
+      "destination": "public/assets/almas/ilustraciones/arcanos/13-la-muerte.jpg",
+      "sourceSha256": "f8a3c343e5566b36ca32f9c884b8824a1ec3ea1f4b548f65ed7ca100f67a81f5",
+      "integratedSha256": "f8a3c343e5566b36ca32f9c884b8824a1ec3ea1f4b548f65ed7ca100f67a81f5"
+    },
+    {
+      "source": "public/assets/arcanos/14-la-templanza.jpg",
+      "destination": "public/assets/almas/ilustraciones/arcanos/14-la-templanza.jpg",
+      "sourceSha256": "8607dc164a0de652974869d24a051dff2ab89172a79aa5f81808d80ad318c338",
+      "integratedSha256": "8607dc164a0de652974869d24a051dff2ab89172a79aa5f81808d80ad318c338"
+    },
+    {
+      "source": "public/assets/arcanos/15-el-diablo.jpg",
+      "destination": "public/assets/almas/ilustraciones/arcanos/15-el-diablo.jpg",
+      "sourceSha256": "74b02261b1bf9da4a81762a9252db5f3b8ebd95f5b84b4ebf1b0e5479d8d55dc",
+      "integratedSha256": "74b02261b1bf9da4a81762a9252db5f3b8ebd95f5b84b4ebf1b0e5479d8d55dc"
+    },
+    {
+      "source": "public/assets/arcanos/16-la-torre.jpg",
+      "destination": "public/assets/almas/ilustraciones/arcanos/16-la-torre.jpg",
+      "sourceSha256": "19337faf06d7f64aba85df2ab29960e90674444db41bd6cf55ce24974b22fb1c",
+      "integratedSha256": "19337faf06d7f64aba85df2ab29960e90674444db41bd6cf55ce24974b22fb1c"
+    },
+    {
+      "source": "public/assets/arcanos/17-la-estrella.jpg",
+      "destination": "public/assets/almas/ilustraciones/arcanos/17-la-estrella.jpg",
+      "sourceSha256": "4cdc549bbe7d2cb2a2533cbcdd6306df628bced1adad34f2ae0ca88bd7d9d752",
+      "integratedSha256": "4cdc549bbe7d2cb2a2533cbcdd6306df628bced1adad34f2ae0ca88bd7d9d752"
+    },
+    {
+      "source": "public/assets/arcanos/18-la-luna.jpg",
+      "destination": "public/assets/almas/ilustraciones/arcanos/18-la-luna.jpg",
+      "sourceSha256": "894c269521b4ade833b08f4ef0ddb53b390091a7b800fa782e1f5b1c113723f5",
+      "integratedSha256": "894c269521b4ade833b08f4ef0ddb53b390091a7b800fa782e1f5b1c113723f5"
+    },
+    {
+      "source": "public/assets/arcanos/19-el-sol.jpg",
+      "destination": "public/assets/almas/ilustraciones/arcanos/19-el-sol.jpg",
+      "sourceSha256": "3e0c091130b4921a4d71921a80c43dc4465fa9dff25cb1c6f3162f9579ddc83f",
+      "integratedSha256": "3e0c091130b4921a4d71921a80c43dc4465fa9dff25cb1c6f3162f9579ddc83f"
+    },
+    {
+      "source": "public/assets/arcanos/20-el-juicio.jpg",
+      "destination": "public/assets/almas/ilustraciones/arcanos/20-el-juicio.jpg",
+      "sourceSha256": "f9b8c0d893501999635f0a4f7f5a51430e4595c043456b743a013ed374013271",
+      "integratedSha256": "f9b8c0d893501999635f0a4f7f5a51430e4595c043456b743a013ed374013271"
+    },
+    {
+      "source": "public/assets/arcanos/21-el-mundo.jpg",
+      "destination": "public/assets/almas/ilustraciones/arcanos/21-el-mundo.jpg",
+      "sourceSha256": "eb7b1044d803892bafda001e18293fdfc0583ff00059301c4d00db644b65b894",
+      "integratedSha256": "eb7b1044d803892bafda001e18293fdfc0583ff00059301c4d00db644b65b894"
+    },
+    {
+      "source": "public/assets/og-poster.png",
+      "destination": "public/assets/almas/afiches/magia-og-poster.png",
+      "sourceSha256": "53dfbb5b21ec431f2d339261f4afaff135f5047f9148921cb674ee65687e0ada",
+      "integratedSha256": "53dfbb5b21ec431f2d339261f4afaff135f5047f9148921cb674ee65687e0ada"
+    },
+    {
+      "source": "app/layout.tsx",
+      "destination": "app/sites/almas/layout.tsx",
+      "sourceSha256": "af482e7c245f3516dbaf222852ec763cd80b02ee6dd73b363e3399379259ef58",
+      "transformation": "Replaced document wrapper with scoped Manrope container and namespace-only tracking. Course metadata lives on magia-i/page.tsx.",
+      "integratedSha256": "c1a837dfb8b77634e29ad1102b0da6d8f56bdc410aeba0d4c35cdcfb5b84767c"
+    },
+    {
+      "source": "app/globals.css",
+      "destination": "app/sites/almas/course.css",
+      "sourceSha256": "d94877fcdbefca59978b80afa211c55ff20a5593ff08cfa3fa45004498012357",
+      "transformation": "Removed imports, theme and html rules; prefixed every authored selector with .almas-magia; preserved keyframes and media queries.",
+      "integratedSha256": "fe6a412a387d84aa40ff9503cdb00af40fafcd97548b0a236ffb955bc787cf00"
+    }
+  ],
+  "integration": {
+    "status": "Local only, not deployed. No database migrations executed.",
+    "sourceCounts": {
+      "components": 37,
+      "libIncludingTests": 48,
+      "migrations": 15,
+      "publicAssets": 28
+    },
+    "transformations": [
+      "Namespaced component and library imports; adapted test source paths and runtime route mocks.",
+      "Namespaced all service environment access with ALMAS_; no Coffee fallback.",
+      "Categorized source public assets under Almas logos, fotos, afiches and ilustraciones/arcanos. Reused byte-identical existing files and archived imported duplicates under internal/integration/source-assets/.",
+      "Moved course root to /magia-i; updated root course links, email links, JSON-LD and purchase CAPI source URL.",
+      "Tracking parser and Pixel accept /magia-i and historical /; funnel combines checkout counts across both paths. Consent policy preserved.",
+      "Fixed two upstream test capture types for target TypeScript control flow."
+    ],
+    "preserved": [
+      "Commercial prices and cohort claims",
+      "magia_admin session cookie and database-backed role checks",
+      "Wompi eventos checksum and payment update semantics",
+      "Standalone welcome HTML and hash-based style CSP",
+      "All source public asset bytes and migration bytes"
+    ],
+    "parentOwned": [
+      "Host routing and direct internal route restrictions",
+      "Middleware protection of rewritten admin/API routes",
+      "Root layouts and brand home",
+      "Domain configuration and deployment",
+      "Environment provisioning and database migration authorization"
+    ],
+    "verification": {
+      "command": "npx tsx --test lib/almas/*.test.ts",
+      "tests": 103,
+      "passed": 103,
+      "typescript": "npx tsc --noEmit: passed",
+      "eslint": "npx eslint app/sites/almas components/almas/magia lib/almas: passed",
+      "designDetector": "No findings. Source visuals preserved, not a visual compliance claim.",
+      "fullSuite": {
+        "command": "npm test",
+        "tests": 143,
+        "passed": 143,
+        "failed": 0
+      }
+    },
+    "limitations": [
+      "No browser verification, real database, mail delivery, payment or Meta request performed.",
+      "Full Next production build and host-routing browser verification remain with the parent integration.",
+      "npm install reported 19 dependency audit findings (17 moderate, 2 high); no broad dependency remediation attempted."
+    ],
+    "assetCategorization": [
+      {
+        "old": "public/assets/almas/magia/aistudio/ALMAS_1_363cccd7.svg",
+        "new": "public/assets/almas/logos/ALMAS_1_363cccd7.svg",
+        "archive": "internal/integration/source-assets/aistudio/ALMAS_1_363cccd7.svg"
+      },
+      {
+        "old": "public/assets/almas/magia/aistudio/ALMAS_2_9dbd17fe.svg",
+        "new": "public/assets/almas/logos/ALMAS_2_9dbd17fe.svg",
+        "archive": null
+      },
+      {
+        "old": "public/assets/almas/magia/aistudio/Cartel_mi_stico_del_curso_Magia_I_f6984f72.png",
+        "new": "public/assets/almas/afiches/Cartel_mi_stico_del_curso_Magia_I_f6984f72.png",
+        "archive": null
+      },
+      {
+        "old": "public/assets/almas/magia/aistudio/Retrato_sonriente_con_gafas_y_cuentas__1__a8cd5d0a.png",
+        "new": "public/assets/almas/fotos/Felipe_Trujillo_a8cd5d0a.png",
+        "archive": "internal/integration/source-assets/aistudio/Retrato_sonriente_con_gafas_y_cuentas__1__a8cd5d0a.png"
+      },
+      {
+        "old": "public/assets/almas/magia/aistudio/SIMBOLO_3_585aa869.svg",
+        "new": "public/assets/almas/logos/SIMBOLO_3_585aa869.svg",
+        "archive": null
+      },
+      {
+        "old": "public/assets/almas/magia/arcanos/00-el-loco.jpg",
+        "new": "public/assets/almas/ilustraciones/arcanos/00-el-loco.jpg",
+        "archive": null
+      },
+      {
+        "old": "public/assets/almas/magia/arcanos/01-el-mago.jpg",
+        "new": "public/assets/almas/ilustraciones/arcanos/01-el-mago.jpg",
+        "archive": null
+      },
+      {
+        "old": "public/assets/almas/magia/arcanos/02-la-sacerdotisa.jpg",
+        "new": "public/assets/almas/ilustraciones/arcanos/02-la-sacerdotisa.jpg",
+        "archive": null
+      },
+      {
+        "old": "public/assets/almas/magia/arcanos/03-la-emperatriz.jpg",
+        "new": "public/assets/almas/ilustraciones/arcanos/03-la-emperatriz.jpg",
+        "archive": null
+      },
+      {
+        "old": "public/assets/almas/magia/arcanos/04-el-emperador.jpg",
+        "new": "public/assets/almas/ilustraciones/arcanos/04-el-emperador.jpg",
+        "archive": null
+      },
+      {
+        "old": "public/assets/almas/magia/arcanos/05-el-sumo-sacerdote.jpg",
+        "new": "public/assets/almas/ilustraciones/arcanos/05-el-sumo-sacerdote.jpg",
+        "archive": null
+      },
+      {
+        "old": "public/assets/almas/magia/arcanos/06-los-enamorados.jpg",
+        "new": "public/assets/almas/ilustraciones/arcanos/06-los-enamorados.jpg",
+        "archive": null
+      },
+      {
+        "old": "public/assets/almas/magia/arcanos/07-el-carro.jpg",
+        "new": "public/assets/almas/ilustraciones/arcanos/07-el-carro.jpg",
+        "archive": null
+      },
+      {
+        "old": "public/assets/almas/magia/arcanos/08-la-fuerza.jpg",
+        "new": "public/assets/almas/ilustraciones/arcanos/08-la-fuerza.jpg",
+        "archive": null
+      },
+      {
+        "old": "public/assets/almas/magia/arcanos/09-el-ermitano.jpg",
+        "new": "public/assets/almas/ilustraciones/arcanos/09-el-ermitano.jpg",
+        "archive": null
+      },
+      {
+        "old": "public/assets/almas/magia/arcanos/10-la-rueda-de-la-fortuna.jpg",
+        "new": "public/assets/almas/ilustraciones/arcanos/10-la-rueda-de-la-fortuna.jpg",
+        "archive": null
+      },
+      {
+        "old": "public/assets/almas/magia/arcanos/11-la-justicia.jpg",
+        "new": "public/assets/almas/ilustraciones/arcanos/11-la-justicia.jpg",
+        "archive": null
+      },
+      {
+        "old": "public/assets/almas/magia/arcanos/12-el-colgado.jpg",
+        "new": "public/assets/almas/ilustraciones/arcanos/12-el-colgado.jpg",
+        "archive": null
+      },
+      {
+        "old": "public/assets/almas/magia/arcanos/13-la-muerte.jpg",
+        "new": "public/assets/almas/ilustraciones/arcanos/13-la-muerte.jpg",
+        "archive": null
+      },
+      {
+        "old": "public/assets/almas/magia/arcanos/14-la-templanza.jpg",
+        "new": "public/assets/almas/ilustraciones/arcanos/14-la-templanza.jpg",
+        "archive": null
+      },
+      {
+        "old": "public/assets/almas/magia/arcanos/15-el-diablo.jpg",
+        "new": "public/assets/almas/ilustraciones/arcanos/15-el-diablo.jpg",
+        "archive": null
+      },
+      {
+        "old": "public/assets/almas/magia/arcanos/16-la-torre.jpg",
+        "new": "public/assets/almas/ilustraciones/arcanos/16-la-torre.jpg",
+        "archive": null
+      },
+      {
+        "old": "public/assets/almas/magia/arcanos/17-la-estrella.jpg",
+        "new": "public/assets/almas/ilustraciones/arcanos/17-la-estrella.jpg",
+        "archive": null
+      },
+      {
+        "old": "public/assets/almas/magia/arcanos/18-la-luna.jpg",
+        "new": "public/assets/almas/ilustraciones/arcanos/18-la-luna.jpg",
+        "archive": null
+      },
+      {
+        "old": "public/assets/almas/magia/arcanos/19-el-sol.jpg",
+        "new": "public/assets/almas/ilustraciones/arcanos/19-el-sol.jpg",
+        "archive": null
+      },
+      {
+        "old": "public/assets/almas/magia/arcanos/20-el-juicio.jpg",
+        "new": "public/assets/almas/ilustraciones/arcanos/20-el-juicio.jpg",
+        "archive": null
+      },
+      {
+        "old": "public/assets/almas/magia/arcanos/21-el-mundo.jpg",
+        "new": "public/assets/almas/ilustraciones/arcanos/21-el-mundo.jpg",
+        "archive": null
+      },
+      {
+        "old": "public/assets/almas/magia/og-poster.png",
+        "new": "public/assets/almas/afiches/magia-og-poster.png",
+        "archive": null
+      }
+    ],
+    "footerAudit": {
+      "publicCourse": "SVG credit is the last footer line, with dynamic year, new-tab link and noopener noreferrer. Confirmed in course footer, arcano, payment result and both standalone welcome responses.",
+      "existingExceptions": "Imported admin panel and login do not render a footer. Audit only; not changed."
+    }
+  }
+}

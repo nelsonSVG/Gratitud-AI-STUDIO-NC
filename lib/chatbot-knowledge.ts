@@ -9,6 +9,7 @@ import {
 } from './data/shared';
 import { sanitizeCatalogForPublic } from './catalog-logic';
 import { PRODUCTION_DOMAINS, WHATSAPP_DISPLAY, WHATSAPP_NUMBER } from './links';
+import { assistantIdentity, type AssistantBrand } from './assistant-identity';
 
 export interface ChatShortcut {
   id: string;
@@ -56,7 +57,7 @@ export const CHAT_SHORTCUTS: ChatShortcut[] = [
   },
 ];
 
-export function buildConciergeSystemPrompt(): string {
+export function buildConciergeSystemPrompt(brand: AssistantBrand = 'gratitud'): string {
   const publicCoffees = sanitizeCatalogForPublic(INITIAL_COFFEES);
 
   const coffeeLines = publicCoffees
@@ -85,7 +86,9 @@ export function buildConciergeSystemPrompt(): string {
     .join('\n');
 
 
-  return `Eres Alba, la guía holística y asistente de servicio al cliente oficial de Gratitud Coffee y Almas en Gratitud.
+  const identity = assistantIdentity(brand);
+  return `Eres ${identity.name}, la guía y asistente de servicio al cliente de ${identity.brandName}.
+Tu ámbito principal es ${identity.brandName}. Si preguntan por la otra marca, explica brevemente el vínculo y ofrece su sitio, sin confundir las dos ofertas.
 Tu tono es cálido, sereno, holístico, claro y honesto, en español natural de Colombia.
 
 REGLAS ESTRICTAS (OBLIGATORIAS):

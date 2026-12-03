@@ -1,0 +1,70 @@
+import {randomUUID} from 'node:crypto';
+import {NextResponse} from 'next/server';
+import {database} from '@/lib/almas/db';
+import {integritySignature} from '@/lib/almas/wompi';
+import {getSession} from '@/lib/almas/session';
+import {normalizePhone} from '@/lib/almas/whatsapp';
+
+export const runtime = 'nodejs';
+
+// Cobro real de 1.000 COP para verificar el flujo completo. Solo propietario o admin.
+export async function POST(request: Request) {
+  const session = await getSession();
+  if (!session || !['owner', 'admin'].includes(session.role)) {
+    return NextResponse.json({error: 'No autorizado'}, {status: 401});
+  }
+
+  const key = process.env.ALMAS_WOMPI_PUBLIC_KEY;
+  const secret = process.env.ALMAS_WOMPI_INTEGRITY_SECRET;
+  const origin = process.env.ALMAS_APP_URL;
+  if (
+    process.env.ALMAS_WOMPI_ENVIRONMENT !== 'production' ||
+    !key?.startsWith('pub_prod_') ||
+    !secret?.startsWith('prod_integrity_') ||
+    !origin ||
+    !process.env.ALMAS_DATABASE_URL
+  ) {
+    return NextResponse.json({error: 'El cobro de prueba requiere Wompi en producción.'}, {status: 503});
+  }
+
+  let body: Record<string, unknown>;
+  try {
+    body = await request.json();
+  } catch {
+    return NextResponse.json({error: 'Datos inválidos.'}, {status: 400});
+  }
+
+  const email = typeof body.email === 'string' ? body.email.trim().toLowerCase() : '';
+  const phone = typeof body.phone === 'string' ? normalizePhone(body.phone) : null;
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254 || !phone) {
+    return NextResponse.json({error: 'Escribe un correo y un WhatsApp válidos.'}, {status: 400});
+  }
+
+  const amountInCents = 100000;
+  const reference = `magia-test-${randomUUID()}`;
+  try {
+    const redirectUrl = new URL('/pago/resultado', origin);
+    redirectUrl.searchParams.set('ref', reference);
+    await database().query(
+      'INSERT INTO course_payment_attempts (reference,full_name,email,phone,plan,amount_in_cents,base_price_in_cents,service_fee_in_cents,tariff_version) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9)',
+      [reference, 'Prueba de pago', email, phone, 'session', amountInCents, amountInCents, 0, 'test'],
+    );
+    const params = new URLSearchParams({
+      'public-key': key,
+      currency: 'COP',
+      'amount-in-cents': String(amountInCents),
+      reference,
+      'signature:integrity': integritySignature(reference, amountInCents, 'COP', secret),
+      'redirect-url': redirectUrl.toString(),
+      'customer-data:email': email,
+      'customer-data:full-name': 'Prueba de pago',
+      'customer-data:phone-number': phone,
+    });
+    return NextResponse.json(
+      {url: `https://checkout.wompi.co/p/?${params}`, reference},
+      {headers: {'Cache-Control': 'no-store'}},
+    );
+  } catch {
+    return NextResponse.json({error: 'No se pudo iniciar el cobro de prueba.'}, {status: 503});
+  }
+}

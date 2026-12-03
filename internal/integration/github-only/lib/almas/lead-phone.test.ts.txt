@@ -1,0 +1,17 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {join} from 'node:path';
+
+test('el formulario del arcano exige un número de WhatsApp', () => {
+  const lead = readFileSync(join(process.cwd(), 'components/almas/magia/LeadOptInDialog.tsx'), 'utf8');
+  assert.doesNotMatch(lead, /WhatsApp \(opcional\)/i);
+  assert.match(lead, /type="tel"[\s\S]{0,200}required/);
+  assert.match(lead, /normalizePhone\(phone\)/);
+});
+
+test('el servidor de leads también rechaza un teléfono inválido', () => {
+  const route = readFileSync(join(process.cwd(), 'app/sites/almas/api/leads/route.ts'), 'utf8');
+  assert.match(route, /normalizePhone/);
+  assert.match(route, /Escribe un número de WhatsApp válido/);
+});

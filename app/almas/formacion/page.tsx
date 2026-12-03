@@ -1,6 +1,5 @@
-import React from 'react';
-import { MagiaTrainingView } from '@/components/almas/MagiaTrainingView';
+import { redirect } from 'next/navigation';
 
 export default function AlmasFormacionPage() {
-  return <MagiaTrainingView />;
+  redirect('/magia-i');
 }
