@@ -1,0 +1,36 @@
+name: Backup
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: backup-main
+  cancel-in-progress: false
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verificar secret
+        run: |
+          if [ -z "${BACKUP_TOKEN:-}" ]; then
+            echo "::error::Falta el secret BACKUP_TOKEN."
+            exit 1
+          fi
+        env:
+          BACKUP_TOKEN: ${{ secrets.BACKUP_TOKEN }}
+
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Copiar main al repositorio de respaldo
+        env:
+          BACKUP_TOKEN: ${{ secrets.BACKUP_TOKEN }}
+        run: |
+          set -euo pipefail
+          git remote add backup https://github.com/nelsonSVG/Gratitud-AI-STUDIO-NC.git
+          git -c credential.helper='!f() { echo username=x-access-token; echo "password=${BACKUP_TOKEN}"; }; f' push --force backup HEAD:main
+          echo "### Respaldo actualizado: $(git rev-parse --short HEAD)" >> "$GITHUB_STEP_SUMMARY"

@@ -54,7 +54,9 @@ Panel: `app/admin/{login,catalogo,inventario,etiquetas,mockups,mapa}/page.tsx`. 
 
 Fuentes transversales: `lib/links.ts` (rutas y activos), `lib/visual-assets.ts` (ilustraciones, procedencia funcional y placeholders), `components/shared/VisualArtwork.tsx`, `lib/commerce.ts` (bolsa y mensajes de pedido), `lib/wompi.ts` (contratos criptográficos), `lib/data/brands.ts`, `lib/data/shared.ts`, `lib/data/coffees.ts`, `lib/catalog-store.tsx`, `lib/catalog-logic.ts`, `lib/label-svg.ts`, `lib/mockup-warp.ts`, `components/shared/BrandFooter.tsx`.
 
-Despliegue: `.github/workflows/deploy.yml` corre pruebas, build y Vercel CLI con token en cada push. `main` publica producción, otras ramas publican vista previa. `vercel.json` desactiva la integración Git. Detalle en `ops/DESPLIEGUE.md`.
+Despliegue: `.github/workflows/deploy.yml` corre pruebas y Vercel CLI con token en cada push. `main` publica producción, otras ramas publican vista previa. La compilación ocurre en Vercel. `vercel.json` desactiva la integración Git. Detalle en `ops/DESPLIEGUE.md`.
+
+Respaldo: `.github/workflows/backup.yml` copia cada push a `main` hacia `nelsonSVG/Gratitud-AI-STUDIO-NC`, rama `main`, con force push del mismo commit. Es una réplica exacta, no una rama de trabajo. No editar el respaldo a mano.
 
 ## Registro de integración local
 

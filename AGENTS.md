@@ -4,6 +4,8 @@ Antes de trabajar, lee `handoff/README.md` y `handoff/sistema-visual.md`. Contra
 
 - Rama de trabajo vigente: `main`, por instrucción del usuario. Por ahora no crear nuevas ramas de desarrollo. `feat/produccion` es histórica; sus cambios ya se integraron en `main`. No borrar ramas existentes sin autorización.
 
+- Respaldo obligatorio: cada push a `main` se copia completo a `nelsonSVG/Gratitud-AI-STUDIO-NC`, rama `main`, mediante `.github/workflows/backup.yml`. El respaldo es una réplica forzada del mismo commit. No editar el repositorio de respaldo a mano ni desactivar ese workflow.
+
 - La autoridad visual es la aprobación del usuario y los originales de marca, no una composición generada completa. Consulta la jerarquía y las exclusiones de `handoff/sistema-visual.md`.
 - Conserva exactamente `StudioBagMockup`, sus fuentes, etiquetas y reglas actuales. No copies bolsas, colores de empaque, locales ni personas de las composiciones.
 - Gratitud y Almas comparten lenguaje gráfico, sin borrar ofertas ni sustituir fotografías reales por escenas inventadas.

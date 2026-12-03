@@ -6,11 +6,11 @@ Gratitud despliega en Vercel con el token de la cuenta, nunca con la integració
 
 | Pieza | Archivo | Función |
 | --- | --- | --- |
-| Workflow | `.github/workflows/deploy.yml` | Cada push corre pruebas y Vercel CLI: `main` a producción, otras ramas a vista previa |
-| Compilación | Vercel | El build ocurre en Vercel, no en el runner. `next/font` falló al descargar fuentes en GitHub Actions |
+| Workflow de despliegue | `.github/workflows/deploy.yml` | Cada push corre pruebas y Vercel CLI: `main` a producción, otras ramas a vista previa |
+| Workflow de respaldo | `.github/workflows/backup.yml` | Cada push a `main` se replica en `nelsonSVG/Gratitud-AI-STUDIO-NC` |
 | Configuración | `vercel.json` | Desactiva el despliegue automático de la integración Git |
-| Secretos | `VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID` | Credenciales del workflow |
-| Verificación | Resumen del job | Publica la URL devuelta por la CLI |
+| Secretos | `VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID`, `BACKUP_TOKEN` | Credenciales de los workflows |
+| Verificación | Resumen del job | Publica la URL de Vercel y el commit respaldado |
 
 ## Datos del proyecto
 
@@ -28,7 +28,10 @@ El token se lee de la bóveda y se envía por stdin, sin imprimirlo ni pasarlo c
 gh secret set VERCEL_TOKEN --repo nelsonSVG/Gratitud
 gh secret set VERCEL_ORG_ID --body "team_Oyi4NKRuMjkpfcctzHMNMrZR" --repo nelsonSVG/Gratitud
 gh secret set VERCEL_PROJECT_ID --body "prj_TQKv8K8gm0AZzGdRyyPv4BS17eMF" --repo nelsonSVG/Gratitud
+gh secret set BACKUP_TOKEN --repo nelsonSVG/Gratitud
 ```
+
+`BACKUP_TOKEN` necesita permiso de escritura sobre `nelsonSVG/Gratitud-AI-STUDIO-NC`. Se envía por stdin, nunca como argumento.
 
 ## Diagnóstico
 
@@ -46,3 +49,13 @@ gh secret set VERCEL_PROJECT_ID --body "prj_TQKv8K8gm0AZzGdRyyPv4BS17eMF" --repo
 - No guardar el token en el repositorio ni en la documentación.
 - Verificar la URL final, no solo la palabra "Production".
 - Las claves de la aplicación viven en Vercel, no en el workflow.
+
+## Respaldo
+
+Cada push a `main` actualiza `nelsonSVG/Gratitud-AI-STUDIO-NC` desde `.github/workflows/backup.yml`:
+
+1. Descarga el repositorio con historial completo.
+2. Fuerza un push de `HEAD` a la rama `main` del respaldo.
+3. Registra el commit respaldado en el resumen del job.
+
+El respaldo es una réplica exacta, no una rama de desarrollo. No se edita a mano ni recibe merges. Si el workflow falla, revisar `BACKUP_TOKEN`. El token se cargó desde la sesión de GitHub por stdin, sin imprimirlo. Al renovarlo, reemplazar el secret con `gh secret set BACKUP_TOKEN`.
