@@ -9,7 +9,7 @@
 - Meditation Kit: contenido actualizado a la lista de Felipe (incluye resina de copal, sin vial ni audio QR), fotos editoriales del kit integradas en `public/assets/gratitud/conceptos/kit-*` y registro `ASSETS.kit`. No se publicaron precios, puntaje SCA ni nombres de productor o finca.
 - Horarios de atención: siguen sin dato confirmado; la web enlaza a WhatsApp en lugar de inventarlos. Pendiente recibirlos para publicarlos.
 - Verificación: 131 pruebas, TypeScript y build correctos, lint sin errores (8 avisos preexistentes). Navegador local: home, espacio (mapa, Waze, reseñas), agenda de dos eventos, catálogo en mayúsculas, catas y kit sin imágenes rotas.
-- Pendiente de publicación en este registro; verificar tras el despliegue.
+- Publicado: commit `ac56c02`, Deploy `47226983450` correcto. Verificado en vivo: home con identidad y hero nuevos, catálogo en mayúsculas, espacio con dirección, mapa, Waze y reseñas, agenda con los dos eventos, catas con el nuevo título y kit con resina de copal y fotos nuevas. Recursos del kit responden 200. Almas sigue publicada en `/magia-i` (200). Sin imágenes rotas ni desbordamiento.
 
 ## Consolidación de carpeta y fuente del curso
 
