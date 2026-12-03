@@ -12,6 +12,7 @@ const NAV_ITEMS = [
   { label: 'Experiencias', href: ROUTES.almas.experiencias },
   { label: 'Formación', href: ROUTES.almas.formacion },
   { label: 'Podcast', href: ROUTES.almas.podcast },
+  { label: 'Gratitud Coffee', href: ROUTES.gratitud.home },
 ];
 
 export function AlmasHeader() {

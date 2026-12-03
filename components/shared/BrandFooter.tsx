@@ -90,7 +90,11 @@ export function BrandFooter({ brandName, brandId, variant = 'light' }: BrandFoot
   return (
     <footer className="mt-12 px-5 pb-10 sm:px-8 lg:px-12">
       <div className="mx-auto max-w-[1320px]">
-        <VisualArtwork name="lunarMountains" className="visual-footer-landscape" />
+        <VisualArtwork
+          name={brandId === 'almas' ? 'holisticHorizonGold' : 'lunarMountains'}
+          expandable={false}
+          className="visual-footer-landscape"
+        />
         <div className={`relative overflow-hidden rounded-[22px] border px-6 py-9 sm:px-10 sm:py-11 ${copy.surface}`}>
           <div className="flex flex-col gap-9 xl:flex-row xl:items-start xl:justify-between">
             <div className="max-w-sm space-y-3">

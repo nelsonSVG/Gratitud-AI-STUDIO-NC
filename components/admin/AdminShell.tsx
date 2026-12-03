@@ -10,6 +10,7 @@ import {
   Info,
   LogOut,
   Network,
+  Palette,
   RotateCcw,
   Tag,
 } from 'lucide-react';
@@ -21,6 +22,7 @@ const ADMIN_NAV = [
   { label: 'Inventario', href: ROUTES.admin.inventario, icon: Boxes },
   { label: 'Etiquetas SVG', href: ROUTES.admin.etiquetas, icon: Tag },
   { label: 'Mockups', href: ROUTES.admin.mockups, icon: ImageIcon },
+  { label: 'Branding', href: ROUTES.admin.branding, icon: Palette },
   { label: 'Mapa', href: ROUTES.admin.mapa, icon: Network },
 ];
 

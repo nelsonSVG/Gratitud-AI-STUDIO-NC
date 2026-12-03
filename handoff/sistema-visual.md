@@ -27,9 +27,15 @@ Cada derivado debe registrar original, zona recortada, transformaciones, dimensi
 
 ## Lenguaje compartido
 
-Grabado editorial de línea fina con trama orgánica, símbolos solares y lunares, café y botánica. Blanco limpio y naranja `#FF6100` para las nuevas ilustraciones. Este naranja define el encargo de las piezas, no autoriza recolorear todo el catálogo ni las bolsas.
+Grabado editorial de línea fina con trama orgánica, símbolos solares y lunares, café y botánica:
+- **Gratitud Coffee**: naranja `#FF6100` sobre papel `#F8F7F2` / blanco, y blanco `#FFFFFF` sobre azul petróleo `#0D3A52` (ej. Catas).
+- **Almas en Gratitud y Almas Aliadas**: dorado `#856632` sobre marfil `#FAF7F2` / blanco, y `#C6A56D` sobre noche cálida `#221E19`.
+- **Gris oficial de logos**: `#444444` (`--brand-gray`).
+- **Favicon oficial**: símbolo Phi (`BRANDING/SVG/SIMBOLO 3.svg`) en `#FF6100` (`app/icon.svg`).
+- **Proporción fotográfica**: relación `1:1` para fotografías editoriales y tarjetas destacadas.
+- **Panel de branding**: documentado en `/admin/branding` (`BrandingAdminView.tsx`).
 
-La taza solar dirige la apertura de Gratitud y el paisaje lunar da cierre. Almas usa el mismo vocabulario con intervenciones leves, sin perder su contenido, retratos, servicios, experiencias, formación ni podcast.
+El Buda meditando con taza Phi dirige la apertura de Gratitud (`buddhaCoffee`), la taza solar (`solarCoffee`) abre `/cafes`, y el horizonte lunar/holístico cierra antes del footer (`lunarMountains` en Gratitud, `holisticHorizonGold` en Almas). Almas cuenta con 7 ilustraciones únicas en `#856632` para sus 7 servicios, bloque propio de Almas Aliadas, Magia I y Podcast en `#856632`, y navegación superior bidireccional hacia Gratitud Coffee.
 
 Las capturas no identifican fuentes tipográficas con certeza. No afirmar que una familia está aprobada ni instalar una fuente por parecido. Revisar el código actual y validar cualquier cambio tipográfico por separado. Las piezas gráficas no contienen textos, logos ni interfaces.
 

@@ -20,8 +20,8 @@ export function PodcastEmptyView() {
             <div className="lg:col-span-5 p-8 sm:p-12 bg-[#FAF7F2] flex flex-col items-center justify-center border-b lg:border-b-0 lg:border-r border-[#856632]/25">
               <div className="relative aspect-square w-full max-w-[380px] rounded-[18px] bg-white border border-[#856632]/25 p-4">
                 <Image
-                  src={ASSETS.editorial.lineartPodcastSoul}
-                  alt="Ilustración line art de micrófono de estudio rodeado por ondas acústicas y luna creciente"
+                  src={ASSETS.editorial.lineartPodcastSoulGold}
+                  alt="Ilustración line art en dorado #856632 de micrófono de estudio rodeado por ondas acústicas y luna creciente"
                   fill
                   priority
                   sizes="380px"
@@ -32,7 +32,7 @@ export function PodcastEmptyView() {
             </div>
 
             <div className="lg:col-span-7 p-6 sm:p-12 flex flex-col justify-center space-y-6">
-              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.06em] text-[#C24600]">
+              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.06em] text-[#856632]">
                 <Headphones className="w-4 h-4" strokeWidth={1.6} aria-hidden="true" />
                 <span>Podcast · Almas en Gratitud</span>
               </div>
@@ -55,7 +55,7 @@ export function PodcastEmptyView() {
                 ni reproductores ficticios.
               </p>
 
-              <CelestialDivider symbol="orbit" />
+              <CelestialDivider brand="almas" symbol="star" />
 
               <div className="pt-1 flex flex-wrap items-center gap-4">
                 <Link

@@ -244,13 +244,13 @@ export function AlmasHomeView() {
             </div>
 
             <div className="lg:col-span-5">
-              <div className="relative aspect-[4/3] w-full rounded-[16px] overflow-hidden border border-[#DFD8CC] bg-[#FAF7F2]">
+              <div className="relative aspect-square w-full max-w-[440px] mx-auto lg:ml-auto rounded-[16px] overflow-hidden border border-[#DFD8CC] bg-[#FAF7F2]">
                 <div data-gsap-parallax="10" className="absolute inset-0 scale-110">
                   <Image
                     src={ASSETS.generated.almasSesionesEspiritual}
                     alt="Mesa de lectura simbólica de tarot terapéutico, cuarzo, sol dorado y taza de café sobre lino natural"
                     fill
-                    sizes="(max-width: 1024px) 100vw, 520px"
+                    sizes="(max-width: 1024px) 100vw, 440px"
                     className="object-cover"
                     referrerPolicy="no-referrer"
                   />
@@ -268,13 +268,13 @@ export function AlmasHomeView() {
                   data-gsap-reveal
                   className="rounded-[16px] border border-[#DFD8CC] bg-[#FAF7F2] p-6 sm:p-7 flex flex-col sm:flex-row items-start gap-6 hover:border-[#856632] transition-colors"
                 >
-                  <div className="relative w-full h-44 sm:w-36 sm:h-36 rounded-[14px] bg-white border border-[#856632]/25 shrink-0 overflow-hidden">
+                  <div className="relative w-full aspect-square sm:w-44 sm:h-44 rounded-[14px] bg-white border border-[#856632]/25 shrink-0 overflow-hidden">
                     <Image
                       src={artwork.src}
                       alt={artwork.alt}
                       fill
                       loading="eager"
-                      sizes="(max-width: 640px) 100vw, 144px"
+                      sizes="(max-width: 640px) 100vw, 176px"
                       className="object-contain p-2.5 engraving-knockout"
                       referrerPolicy="no-referrer"
                     />
@@ -324,12 +324,67 @@ export function AlmasHomeView() {
           <p className="mt-6 text-xs text-[#56554E] max-w-4xl leading-relaxed">
             {FELIPE_PROFILE.disclaimer}
           </p>
+
+          {/* ALMAS ALIADAS */}
+          <div
+            data-gsap-reveal
+            className="mt-12 rounded-[18px] border border-[#856632]/30 bg-[#FAF7F2] p-6 sm:p-10 grid lg:grid-cols-12 gap-8 items-center"
+          >
+            <div className="lg:col-span-5 flex justify-center">
+              <div className="relative aspect-square w-full max-w-[320px] rounded-[16px] bg-white border border-[#856632]/25 p-4">
+                <Image
+                  src={ASSETS.editorial.almasAliadasGold}
+                  alt="Grabado en dorado #856632 de Almas Aliadas: manos abiertas sosteniendo una semilla solar y lunar"
+                  fill
+                  loading="eager"
+                  sizes="(max-width: 1024px) 100vw, 320px"
+                  className="object-contain p-3 engraving-knockout"
+                  referrerPolicy="no-referrer"
+                />
+              </div>
+            </div>
+            <div className="lg:col-span-7 space-y-4">
+              <SectionKicker brand="almas">Red de acompañamiento · Almas Aliadas</SectionKicker>
+              <EditorialHeadline
+                size="section"
+                before="Almas Aliadas:"
+                accent="presencia compartida"
+                accentStyle="italic"
+                accentColorClass="text-[#856632]"
+              />
+              <p className="editorial-body text-sm sm:text-base text-[#56554E] max-w-[54ch]">
+                Junto al acompañamiento de Felipe Trujillo, Almas en Gratitud teje una red de
+                terapeutas, guías y facilitadores afines que comparten la misma ética de escucha,
+                cuidado y encuentro en el refugio de Gratitud Coffee.
+              </p>
+              <div className="pt-1 flex flex-wrap items-center gap-4">
+                <a
+                  href={buildWhatsAppUrl(
+                    'Hola Felipe, quisiera conocer más sobre Almas Aliadas y cómo participar.'
+                  )}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="almas-pill-cta inline-flex items-center gap-2 px-5 py-3 text-xs sm:text-sm whitespace-nowrap"
+                >
+                  Consultar sobre Almas Aliadas
+                  <ArrowRight className="w-4 h-4" strokeWidth={1.6} aria-hidden="true" />
+                </a>
+                <Link
+                  href={ROUTES.gratitud.home}
+                  prefetch={false}
+                  className="text-xs sm:text-sm font-semibold text-[#856632] border-b border-[#856632]/45 pb-1 hover:text-[#26221C] transition-colors"
+                >
+                  Ir a Gratitud Coffee
+                </Link>
+              </div>
+            </div>
+          </div>
         </EditorialSection>
 
         {/* 4. FORMACIÓN MAGIA I + SOLSTICIO (GRABADO ALQUIMIA & FOTO REAL) */}
         <EditorialSection tone="ivory" containerClassName="py-16 lg:py-20">
           <div className="mb-10">
-            <CelestialDivider symbol="star" />
+            <CelestialDivider brand="almas" symbol="star" />
           </div>
 
           <div className="grid lg:grid-cols-12 gap-6 items-stretch">
@@ -337,10 +392,10 @@ export function AlmasHomeView() {
               data-gsap-reveal
               className="lg:col-span-6 rounded-[16px] border border-[#DFD8CC] bg-white overflow-hidden flex flex-col justify-between"
             >
-              <div className="relative aspect-[16/10] w-full bg-[#FAF7F2] flex items-center justify-center p-6">
+              <div className="relative aspect-square w-full max-h-[380px] bg-[#FAF7F2] flex items-center justify-center p-6">
                 <Image
-                  src={ASSETS.editorial.lineartAlchemyMagia}
-                  alt="Grabado editorial con libro abierto de símbolos, astrolabio, luna y constelaciones para Magia I"
+                  src={ASSETS.editorial.lineartAlchemyMagiaGold}
+                  alt="Grabado editorial en dorado #856632 con libro abierto de símbolos, astrolabio, luna y constelaciones para Magia I"
                   fill
                   loading="eager"
                   sizes="(max-width: 1024px) 100vw, 560px"
@@ -351,8 +406,8 @@ export function AlmasHomeView() {
 
               <div className="p-6 sm:p-8 space-y-4 flex-1 flex flex-col justify-between border-t border-[#DFD8CC]">
                 <div className="space-y-3">
-                  <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.06em] text-[#C24600]">
-                    <GraduationCap className="w-4 h-4 text-[#FF6100]" strokeWidth={1.6} aria-hidden="true" />
+                  <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.06em] text-[#856632]">
+                    <GraduationCap className="w-4 h-4 text-[#856632]" strokeWidth={1.6} aria-hidden="true" />
                     Formación exclusiva de Almas en Gratitud
                   </div>
                   <h2 className="editorial-subheading text-2xl sm:text-3xl text-[#26221C]">
@@ -477,7 +532,7 @@ export function AlmasHomeView() {
               data-gsap-reveal
               className="rounded-[16px] bg-[#FAF7F2] border border-[#DFD8CC] overflow-hidden flex flex-col justify-between"
             >
-              <div className="relative aspect-[16/10] w-full bg-[#EFECE3]">
+              <div className="relative aspect-square w-full bg-[#EFECE3]">
                 <Image
                   src={ASSETS.editorial.photoMeditationKit}
                   alt="Taza artesanal, granos de café, salvia y libreta del Meditation Kit"
@@ -516,10 +571,10 @@ export function AlmasHomeView() {
               data-gsap-delay="0.08"
               className="rounded-[16px] bg-[#FAF7F2] border border-[#DFD8CC] overflow-hidden flex flex-col justify-between"
             >
-              <div className="relative aspect-[16/10] w-full bg-[#FAF7F2]">
+              <div className="relative aspect-square w-full bg-[#FAF7F2]">
                 <Image
-                  src={ASSETS.editorial.lineartPodcastSoul}
-                  alt="Ilustración line art de micrófono y ondas acústicas bajo luna creciente para Interiormente"
+                  src={ASSETS.editorial.lineartPodcastSoulGold}
+                  alt="Ilustración line art en dorado #856632 de micrófono y ondas acústicas bajo luna creciente para Interiormente"
                   fill
                   loading="eager"
                   sizes="(max-width: 768px) 100vw, 440px"
@@ -529,7 +584,7 @@ export function AlmasHomeView() {
               </div>
               <div className="p-6 flex-1 flex flex-col justify-between space-y-5 border-t border-[#DFD8CC]">
                 <div className="space-y-2">
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#C24600] flex items-center gap-1.5">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#856632] flex items-center gap-1.5">
                     <Headphones className="w-3.5 h-3.5" strokeWidth={1.6} aria-hidden="true" />
                     Audio y palabra
                   </p>
@@ -541,7 +596,7 @@ export function AlmasHomeView() {
                 </div>
                 <Link
                   href={ROUTES.almas.podcast}
-                  className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#C24600] border-b border-[#C24600]/45 pb-1 self-start hover:text-[#26221C] transition-colors"
+                  className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#856632] border-b border-[#856632]/45 pb-1 self-start hover:text-[#26221C] transition-colors"
                 >
                   Ver estado del podcast
                   <ArrowRight className="w-4 h-4" strokeWidth={1.6} aria-hidden="true" />
@@ -555,7 +610,7 @@ export function AlmasHomeView() {
               data-gsap-delay="0.16"
               className="rounded-[16px] bg-[#FAF7F2] border border-[#DFD8CC] overflow-hidden flex flex-col justify-between"
             >
-              <div className="relative aspect-[16/10] w-full bg-[#EFECE3]">
+              <div className="relative aspect-square w-full bg-[#EFECE3]">
                 <Image
                   src={ASSETS.photos.salaHolisticaWide}
                   alt="Salón real de Gratitud Coffee en Modelia con mural de tarot, mesas y espacio de pausa"

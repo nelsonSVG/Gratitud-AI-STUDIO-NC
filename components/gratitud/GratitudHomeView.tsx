@@ -85,7 +85,7 @@ export function GratitudHomeView() {
             <div className="lg:col-span-6 flex justify-center lg:justify-end">
               <div className="relative w-full max-w-[540px]">
                 <VisualArtwork
-                  name="solarCoffee"
+                  name="buddhaCoffee"
                   priority
                   className="w-full"
                 />
@@ -203,24 +203,30 @@ export function GratitudHomeView() {
             </div>
 
             <div className="lg:col-span-6">
-              <div className="relative pb-10 sm:pb-12">
-                <div className="relative aspect-[16/10] w-full rounded-[18px] overflow-hidden border border-white/20 bg-[#092A3C]">
-                  <div data-gsap-parallax="12" className="absolute inset-0 scale-110">
-                    <Image
-                      src={ASSETS.editorial.photoCatasPour}
-                      alt="Vertido con tetera cuello de ganso sobre dripper Origami de cerámica en barra de madera"
-                      fill
-                      sizes="(max-width: 1024px) 100vw, 620px"
-                      className="object-cover"
-                      referrerPolicy="no-referrer"
-                    />
+              <div className="grid sm:grid-cols-12 gap-6 items-center">
+                <div className="sm:col-span-7">
+                  <div className="relative aspect-square w-full rounded-[18px] overflow-hidden border border-white/20 bg-[#092A3C]">
+                    <div data-gsap-parallax="12" className="absolute inset-0 scale-110">
+                      <Image
+                        src={ASSETS.editorial.photoCatasPour}
+                        alt="Vertido con tetera cuello de ganso sobre dripper Origami de cerámica en barra de madera"
+                        fill
+                        sizes="(max-width: 1024px) 100vw, 460px"
+                        className="object-cover"
+                        referrerPolicy="no-referrer"
+                      />
+                    </div>
                   </div>
                 </div>
 
-                {/* Lámina grabada botánica superpuesta con aire visual */}
-                <div className="mt-4 sm:mt-0 sm:absolute sm:-bottom-2 sm:right-4 w-56 sm:w-64 rounded-[18px] bg-[#F8F7F2] border border-[#DDD8CE] p-4 shadow-xl">
-                  <VisualArtwork name="coffeeBranch" className="w-full" />
-                  <p className="mt-2 text-[11px] font-medium text-[#56554E] leading-snug">
+                {/* Ilustración line-art en blanco directo sobre azul petróleo #0D3A52 */}
+                <div className="sm:col-span-5 flex flex-col items-center text-center sm:text-left sm:items-start gap-3">
+                  <VisualArtwork
+                    name="catasCuppingWhite"
+                    variant="white"
+                    className="w-48 sm:w-full max-w-[260px]"
+                  />
+                  <p className="text-xs font-medium text-[#DFEAEE] leading-relaxed">
                     Catas personales, regalos, familias y mesas privadas para equipos.
                   </p>
                 </div>
@@ -234,13 +240,13 @@ export function GratitudHomeView() {
           <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             <div className="lg:col-span-6 order-2 lg:order-1">
               <figure className="space-y-3">
-                <div className="relative aspect-[16/10] w-full rounded-[16px] overflow-hidden border border-[#DDD8CE] bg-[#EFECE3]">
+                <div className="relative aspect-square w-full max-w-[520px] mx-auto lg:mx-0 rounded-[16px] overflow-hidden border border-[#DDD8CE] bg-[#EFECE3]">
                   <div data-gsap-parallax="12" className="absolute inset-0 scale-110">
                     <Image
                       src={VISUAL_PHOTOS.venue.src}
-                      alt="Barra real de Gratitud Coffee en Modelia, Bogotá, con métodos Origami y vitrina"
+                      alt="Barra de Gratitud Coffee en Modelia, Bogotá, con métodos Origami y vitrina"
                       fill
-                      sizes="(max-width: 1024px) 100vw, 620px"
+                      sizes="(max-width: 1024px) 100vw, 520px"
                       className="object-cover"
                       referrerPolicy="no-referrer"
                     />
@@ -248,7 +254,7 @@ export function GratitudHomeView() {
                 </div>
                 <figcaption className="text-xs text-[#56554E] flex items-center gap-2">
                   <MapPin className="w-3.5 h-3.5 text-[#C24600]" strokeWidth={1.6} aria-hidden="true" />
-                  Fotografía real de nuestra barra en Modelia, Bogotá.
+                  Barra Origami, luz natural y una sala tranquila para encontrarnos en Modelia, Bogotá.
                 </figcaption>
               </figure>
             </div>
@@ -328,7 +334,7 @@ export function GratitudHomeView() {
 
             <div className="lg:col-span-7 grid sm:grid-cols-12 gap-6 items-center">
               <div className="sm:col-span-6">
-                <div className="relative aspect-[4/3] w-full rounded-[16px] overflow-hidden border border-[#DDD8CE] bg-[#EFECE3]">
+                <div className="relative aspect-square w-full rounded-[16px] overflow-hidden border border-[#DDD8CE] bg-[#EFECE3]">
                   <Image
                     src={ASSETS.editorial.photoMeditationKit}
                     alt="Taza de cerámica artesanal, granos de café, salvia blanca, palo santo, cuarzo y libreta bajo luz natural de mañana"

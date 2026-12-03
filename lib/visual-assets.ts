@@ -15,6 +15,15 @@ export interface VisualArt {
 }
 
 export const VISUAL_ARTWORK = {
+  buddhaCoffee: {
+    src: ASSETS.editorial.heroBuddhaCoffeePhi,
+    width: 1024,
+    height: 1024,
+    alt: 'Ilustración line-art de Siddhartha Gautama meditando mientras sostiene una taza de café con el símbolo Phi entre hojas de cafeto y rayos solares',
+    status: 'generated-editorial',
+    prompt: '01-buda-cafe-phi.md',
+    promptId: 'P01B',
+  },
   solarCoffee: {
     src: ASSETS.editorial.heroSolarCoffeePhi,
     width: 480,
@@ -33,6 +42,24 @@ export const VISUAL_ARTWORK = {
     prompt: '02-luna-montanas.md',
     promptId: 'P02',
   },
+  lunarMountainsGold: {
+    src: ASSETS.editorial.footerLunarMountainsGold,
+    width: 330,
+    height: 188,
+    alt: 'Luna creciente y estrellas sobre montañas grabadas en dorado #856632',
+    status: 'extracted-reference',
+    prompt: '02-luna-montanas.md',
+    promptId: 'P02G',
+  },
+  holisticHorizonGold: {
+    src: ASSETS.editorial.footerHolisticHorizonGold,
+    width: 1200,
+    height: 675,
+    alt: 'Horizonte holístico de luna creciente, constelaciones y cafetales en dorado #856632',
+    status: 'generated-editorial',
+    prompt: '02-horizonte-holistico.md',
+    promptId: 'P02H',
+  },
   coffeeBranch: {
     src: ASSETS.editorial.catasBotanicalBranch,
     width: 168,
@@ -41,6 +68,15 @@ export const VISUAL_ARTWORK = {
     status: 'extracted-reference',
     prompt: '03-rama-cafe.md',
     promptId: 'P03',
+  },
+  catasCuppingWhite: {
+    src: ASSETS.editorial.catasCuppingWhite,
+    width: 1024,
+    height: 1024,
+    alt: 'Ilustración line-art en blanco de cuchara de cata, dripper y rama de cafeto',
+    status: 'generated-editorial',
+    prompt: '03-catas-cupping.md',
+    promptId: 'P03W',
   },
   meditation: {
     src: '/assets/visual/generated/lineart_meditation_large.jpg',

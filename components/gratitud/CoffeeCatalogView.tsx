@@ -70,7 +70,7 @@ export function CoffeeCatalogView() {
               </p>
             </div>
             <div className="lg:col-span-4 flex justify-center lg:justify-end">
-              <VisualArtwork name="coffeeBranch" className="w-56 sm:w-64" />
+              <VisualArtwork name="solarCoffee" className="w-64 sm:w-80" />
             </div>
           </div>
 
