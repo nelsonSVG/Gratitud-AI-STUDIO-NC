@@ -1,8 +1,10 @@
 # Handoff de la aplicación
 
-Actualizado: 2 de diciembre de 2026. Directorio `/Users/user/Documents/SVG DEVS/GRATITUD`. Rama de trabajo vigente: `main`. Por instrucción del usuario, por ahora se desarrolla directamente allí, sin crear nuevas ramas. La integración visual partió de `60ff2f5` y llegó a `4588e4d`.
+Actualizado: 2 de diciembre de 2026. Directorio `/Users/user/Documents/SVG DEVS/GRATITUD`. Rama de trabajo vigente: `main`. Por instrucción del usuario, por ahora se desarrolla directamente allí, sin crear nuevas ramas.
 
-La dirección visual aprobada está integrada parcialmente: home de Gratitud, ilustraciones compartidas, cierre lunar y ajustes puntuales de Almas. El usuario autorizó primero el push a `feat/produccion` y después su integración en `main`, realizada sin conflictos por fast-forward. No se ejecutó un despliegue manual ni se verificó una nueva versión productiva.
+El 2 de diciembre se integró una actualización de AI Studio (`a7f5847`) con fichas por café, bolsa de pedido, preparación de Wompi y una nueva pasada visual. La entrega se corrigió antes de publicar: seis imágenes referenciadas no existían en Git, cuatro composiciones completas habían quedado en `public/` y el endpoint de Wompi firmaba montos enviados por el cliente. Esos bloqueos se resolvieron y el despliegue pasa por GitHub Actions con token.
+
+Comprobado en esta sesión: 27 pruebas, lint sin errores, TypeScript y build correctos; 14 rutas públicas con 200, sin imágenes rotas ni desbordamiento horizontal. Wompi sigue en modo WhatsApp, sin cobro real.
 
 ## Leer primero
 
@@ -12,7 +14,11 @@ La dirección visual aprobada está integrada parcialmente: home de Gratitud, il
 
 ## Alcance comprobado por inspección
 
-Next.js App Router con vistas de Gratitud, revisión de Almas y panel. El catálogo y los borradores usan estado React en `lib/catalog-store.tsx`, sin persistencia en base de datos. Recargar o reiniciar el contexto puede perder las ediciones. La existencia de `/api/health/db` no implica que el catálogo esté conectado.
+Next.js App Router con vistas de Gratitud, revisión de Almas y panel. El catálogo y los borradores usan estado React en `lib/catalog-store.tsx`, sin persistencia en base de datos. La bolsa de pedido (`lib/commerce.ts`, `OrderBagDrawer`) también vive en el cliente. Recargar o reiniciar el contexto puede perder selecciones y ediciones.
+
+Hay fichas públicas por café en `/cafes/[slug]` para las 18 referencias. La consulta se arma con presentación, molienda y cantidad, y termina en WhatsApp. No hay checkout productivo ni órdenes persistidas.
+
+`/api/wompi/checkout-intent` permanece siempre en `whatsapp_confirmation`, ignora montos del cliente y no entrega firma ni llave pública. `/api/wompi/webhook` verifica el checksum y responde con `persisted: false`; no confirma pagos ni descuenta inventario. Ver `wompi-ecommerce-plan.md`.
 
 El panel es de uso local en esta etapa. `middleware.ts` exige `ADMIN_ENABLED=true` incluso en localhost; si falta devuelve 404. Una vez habilitado exige sesión, salvo login. Hay login y logout, pero no se afirma una administración productiva activa. No se consultaron variables ni servicios.
 
@@ -29,6 +35,7 @@ Las compras y consultas se orientan a WhatsApp. No atribuir a esta base pagos, m
 | `/agenda` | `app/(gratitud)/agenda/page.tsx` | `AgendaGratitudView.tsx` |
 | `/meditation-kit` | `app/(gratitud)/meditation-kit/page.tsx` | `MeditationKitLandingView.tsx` |
 | `/productos/meditation-kit` | `app/(gratitud)/productos/meditation-kit/page.tsx` | `MeditationKitPdpView.tsx` |
+| `/cafes/[slug]` | `app/(gratitud)/cafes/[slug]/page.tsx` | `CoffeePdpView.tsx` |
 
 Las seis vistas abreviadas anteriores están en `components/gratitud/`.
 
@@ -45,9 +52,17 @@ Las seis vistas abreviadas anteriores están en `components/gratitud/`.
 
 Panel: `app/admin/{login,catalogo,inventario,etiquetas,mockups,mapa}/page.tsx`. `/admin` se resuelve en middleware hacia `/admin/catalogo`. Componentes en `components/admin/`. APIs: `app/api/admin/login/route.ts`, `app/api/admin/logout/route.ts`, `app/api/chat/route.ts` y `app/api/health/db/route.ts`. Su presencia no prueba disponibilidad externa.
 
-Fuentes transversales: `lib/links.ts` (rutas y activos), `lib/visual-assets.ts` (ilustraciones, procedencia funcional y placeholders), `components/shared/VisualArtwork.tsx`, `lib/data/brands.ts`, `lib/data/shared.ts`, `lib/data/coffees.ts`, `lib/catalog-store.tsx`, `lib/catalog-logic.ts`, `lib/label-svg.ts`, `lib/mockup-warp.ts`, `components/shared/BrandFooter.tsx`.
+Fuentes transversales: `lib/links.ts` (rutas y activos), `lib/visual-assets.ts` (ilustraciones, procedencia funcional y placeholders), `components/shared/VisualArtwork.tsx`, `lib/commerce.ts` (bolsa y mensajes de pedido), `lib/wompi.ts` (contratos criptográficos), `lib/data/brands.ts`, `lib/data/shared.ts`, `lib/data/coffees.ts`, `lib/catalog-store.tsx`, `lib/catalog-logic.ts`, `lib/label-svg.ts`, `lib/mockup-warp.ts`, `components/shared/BrandFooter.tsx`.
+
+Despliegue: `.github/workflows/deploy.yml` corre pruebas, build y Vercel CLI con token en cada push. `main` publica producción, otras ramas publican vista previa. `vercel.json` desactiva la integración Git. Detalle en `ops/DESPLIEGUE.md`.
 
 ## Registro de integración local
+
+- Pull del 2 de diciembre de 2026: `a7f5847` trajo fichas por café, bolsa de pedido, preparación de Wompi y una nueva pasada visual de AI Studio. Se conservaron los mockups y el catálogo.
+- Corrección de release: las referencias a `hero_solar_coffee_phi`, `footer_lunar_mountains_art`, `catas_botanical_coffee_branch` y tres piezas de Almas no existían en Git. Se mapearon a las ilustraciones aprobadas ya versionadas; Almas usa sus SVG originales. Cuatro composiciones completas se movieron de `public/assets/aistudio` a `internal/design/references/upstream`, con hashes. La prueba de assets ahora recorre todo `ASSETS` y detecta cualquier archivo registrado que falte.
+- Wompi: el endpoint ya no firma montos del cliente. Sin precios ni órdenes persistidas no hay cobro; la respuesta sigue siendo WhatsApp con `amountInCents: null`. Regresión en `lib/wompi-release.test.ts`.
+- Icono de pestaña: `app/icon.svg` con el sol de marca.
+- Verificación previa al push: 27 pruebas aprobadas; lint sin errores y cinco avisos preexistentes de `<img>`; TypeScript y build correctos. Navegador local en 14 rutas, sin imágenes rotas ni desbordamiento. `/admin` sin sesión redirige al login.
 
 - Confirmado por encargo: cuatro composiciones aprobadas como dirección; el atlas es la referencia principal. Empaques actuales y fotografías reales se preservan.
 - Archivos: cuatro referencias completas en `internal/design/references/`, seis ilustraciones raster PNG extraídas, dos recortes fotográficos conceptuales y dos copias WebP de fotos reales. Procedencia y coordenadas en `internal/design/extraction-manifest.json`.

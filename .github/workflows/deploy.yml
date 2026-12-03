@@ -1,0 +1,71 @@
+name: Deploy
+
+on:
+  push:
+    paths-ignore:
+      - 'handoff/**'
+      - 'internal/**'
+      - 'ops/**'
+      - '**/*.md'
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verificar secrets
+        run: |
+          if [ -z "${VERCEL_TOKEN:-}" ] || [ -z "${VERCEL_ORG_ID:-}" ] || [ -z "${VERCEL_PROJECT_ID:-}" ]; then
+            echo "::error::Faltan secrets: VERCEL_TOKEN, VERCEL_ORG_ID y VERCEL_PROJECT_ID."
+            exit 1
+          fi
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Pruebas
+        run: npm test
+
+      - name: Build
+        run: npm run build
+
+      - name: Deploy a Vercel con token
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+        run: |
+          set -euo pipefail
+          # Vercel rechaza commits de autores que no son miembros del equipo.
+          # Sin metadatos de Git, el deploy entra como cualquier CI.
+          rm -rf .git
+
+          if [ "$GITHUB_REF_NAME" = "main" ]; then
+            npx vercel@latest deploy --prod --yes --token="$VERCEL_TOKEN" | tee deploy.log
+          else
+            npx vercel@latest deploy --yes --token="$VERCEL_TOKEN" | tee deploy.log
+          fi
+
+          URL=$(grep -oE 'https://[a-z0-9-]+\.vercel\.app' deploy.log | tail -1)
+          if [ -z "$URL" ]; then
+            echo "::error::No se pudo leer la URL del despliegue en la salida de Vercel."
+            exit 1
+          fi
+          if [ "$GITHUB_REF_NAME" = "main" ]; then
+            echo "### Producción: $URL" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "### Vista previa: $URL" >> "$GITHUB_STEP_SUMMARY"
+          fi

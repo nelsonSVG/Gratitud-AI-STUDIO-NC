@@ -1,6 +1,6 @@
 # Contexto obligatorio
 
-Antes de trabajar, lee `handoff/README.md` y `handoff/sistema-visual.md`. Contrasta sus afirmaciones con los archivos actuales. La integración visual parte de `60ff2f5`, rama `feat/produccion`, y permanece local. El estado de verificación vigente está en el handoff, no se deduce de la existencia de componentes.
+Antes de trabajar, lee `handoff/README.md` y `handoff/sistema-visual.md`. Contrasta sus afirmaciones con los archivos actuales. `main` es la rama de trabajo y la única que publica producción. El estado vigente está en el handoff, no se deduce de la existencia de componentes.
 
 - Rama de trabajo vigente: `main`, por instrucción del usuario. Por ahora no crear nuevas ramas de desarrollo. `feat/produccion` es histórica; sus cambios ya se integraron en `main`. No borrar ramas existentes sin autorización.
 

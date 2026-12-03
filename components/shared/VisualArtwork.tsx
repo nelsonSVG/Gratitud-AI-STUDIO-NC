@@ -1,6 +1,6 @@
 import React from 'react';
 import Image from 'next/image';
-import { VISUAL_ARTWORK, VisualArtId } from '@/lib/visual-assets';
+import { VISUAL_ARTWORK, VisualArt, VisualArtId } from '@/lib/visual-assets';
 
 export function VisualArtwork({
   name,
@@ -11,7 +11,7 @@ export function VisualArtwork({
   className?: string;
   priority?: boolean;
 }) {
-  const asset = VISUAL_ARTWORK[name];
+  const asset: VisualArt = VISUAL_ARTWORK[name];
   if (!asset.src) {
     return (
       <figure className={`visual-art-pending ${className}`} data-visual-asset={name}>

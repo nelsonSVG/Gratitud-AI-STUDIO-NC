@@ -1,3 +1,5 @@
+import { ASSETS } from './links';
+
 /**
  * Public media registry. Source references and generation prompts stay in handoff/internal.
  * A raster extraction is not a vector original or an approved packaging replacement.
@@ -7,36 +9,36 @@ export interface VisualArt {
   width: number;
   height: number;
   alt: string;
-  status: 'extracted-reference' | 'generated-editorial' | 'pending';
+  status: 'extracted-reference' | 'original-lineart' | 'generated-editorial' | 'pending';
   prompt: string;
   promptId: string;
 }
 
 export const VISUAL_ARTWORK = {
   solarCoffee: {
-    src: '/assets/visual/generated/hero_solar_coffee_phi.jpg',
-    width: 1024,
-    height: 1024,
-    alt: 'Taza de café con el símbolo phi de Gratitud entre hojas y flores de cafeto, con un sol detrás',
-    status: 'generated-editorial',
+    src: ASSETS.editorial.heroSolarCoffeePhi,
+    width: 480,
+    height: 478,
+    alt: 'Taza de café entre hojas y flores de cafeto, con un sol detrás',
+    status: 'extracted-reference',
     prompt: '01-taza-solar.md',
     promptId: 'P01',
   },
   lunarMountains: {
-    src: '/assets/visual/generated/footer_lunar_mountains_art.jpg',
-    width: 1280,
-    height: 720,
+    src: ASSETS.editorial.footerLunarMountains,
+    width: 330,
+    height: 188,
     alt: 'Luna creciente y estrellas sobre montañas grabadas en naranja',
-    status: 'generated-editorial',
+    status: 'extracted-reference',
     prompt: '02-luna-montanas.md',
     promptId: 'P02',
   },
   coffeeBranch: {
-    src: '/assets/visual/generated/catas_botanical_coffee_branch.jpg',
-    width: 1200,
-    height: 900,
-    alt: 'Rama de café con hojas, cerezas, flores y utensilios de cata en grabado naranja',
-    status: 'generated-editorial',
+    src: ASSETS.editorial.catasBotanicalBranch,
+    width: 168,
+    height: 240,
+    alt: 'Rama de café con hojas y cerezas en grabado naranja',
+    status: 'extracted-reference',
     prompt: '03-rama-cafe.md',
     promptId: 'P03',
   },
@@ -77,31 +79,31 @@ export const VISUAL_ARTWORK = {
     promptId: 'P07',
   },
   almasSanacion: {
-    src: '/assets/visual/generated/almas_sanacion_lotus_tarot.jpg',
-    width: 1024,
-    height: 1024,
-    alt: 'Flor de loto sagrada bajo sol y luna con dos cartas de tarot en naranja y oro antiguo',
-    status: 'generated-editorial',
-    prompt: '08-almas-sanacion-tarot.md',
-    promptId: 'P08',
+    src: ASSETS.editorial.almasSanacionLotusTarot,
+    width: 96,
+    height: 96,
+    alt: 'Flor de loto con halo solar en el line art original de Almas',
+    status: 'original-lineart',
+    prompt: '04-meditacion.md',
+    promptId: 'P04',
   },
   almasConstelaciones: {
-    src: '/assets/visual/generated/almas_constelaciones_astrolabio.jpg',
-    width: 1024,
-    height: 1024,
-    alt: 'Astrolabio celeste, geometría sagrada, raíces ancestrales y luna en naranja y oro antiguo',
-    status: 'generated-editorial',
-    prompt: '09-almas-constelaciones.md',
-    promptId: 'P09',
+    src: ASSETS.editorial.almasConstelacionesAstrolabio,
+    width: 96,
+    height: 96,
+    alt: 'Constelación geométrica del line art original de Almas',
+    status: 'original-lineart',
+    prompt: '07-alquimia-formacion.md',
+    promptId: 'P07',
   },
   almasSomatica: {
-    src: '/assets/visual/generated/almas_somatica_energia_cuenco.jpg',
-    width: 1024,
-    height: 1024,
-    alt: 'Cuenco tibetano, salvia, cuarzo y ondas de respiración bajo halo solar-lunar en naranja y oro',
-    status: 'generated-editorial',
-    prompt: '10-almas-somatica-cuenco.md',
-    promptId: 'P10',
+    src: ASSETS.editorial.almasSomaticaCuenco,
+    width: 180,
+    height: 160,
+    alt: 'Cuenco, taza y elementos de pausa del line art original',
+    status: 'original-lineart',
+    prompt: '04-meditacion.md',
+    promptId: 'P04',
   },
 } as const satisfies Record<string, VisualArt>;
 
