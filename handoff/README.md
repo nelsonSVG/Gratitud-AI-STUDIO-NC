@@ -81,9 +81,10 @@ Respaldo: `.github/workflows/backup.yml` copia cada push a `main` hacia `nelsonS
 
 ## Despliegue del 2 de diciembre de 2026
 
-- Commit desplegado: `f578fb6`.
-- Workflow: GitHub Actions ejecución `47014298039`, concluida en verde en 1 min 33 s.
-- URL del despliegue: `https://gratitud-dz0vkcfow-svgs-projects-75254813.vercel.app`.
+- Commit desplegado: `3230fc4`.
+- Workflow: GitHub Actions ejecución `47016106712`, concluida en verde en 1 min 26 s.
+- URL del despliegue: `https://gratitud-lezp2o7ux-svgs-projects-75254813.vercel.app`.
+- Respaldo: ejecución `47016106765` en verde. `nelsonSVG/Gratitud-AI-STUDIO-NC` quedó en el mismo commit que `main`. Se usa una llave de despliegue ed25519 con escritura, guardada como `BACKUP_SSH_KEY`.
 - Producción: `https://www.gratitud.shop`, con alias a `gratitud.shop` y `gratitud-ecosistema.vercel.app`.
 - Pruebas en Actions: 27 aprobadas. La compilación la hace Vercel de forma remota porque `next/font` falló al descargar fuentes en el runner de GitHub; el build local y el de Vercel sí terminan correctos.
 - Verificación en vivo: home, catálogo, ficha de café, catas, espacio, agenda, Meditation Kit y ficha del kit responden 200; `/admin` responde 404 sin sesión; `/almas` redirige 308 a `almasengratitud.com`; sitemap e icono 200.

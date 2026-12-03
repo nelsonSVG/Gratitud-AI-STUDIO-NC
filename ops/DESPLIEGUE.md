@@ -9,7 +9,7 @@ Gratitud despliega en Vercel con el token de la cuenta, nunca con la integració
 | Workflow de despliegue | `.github/workflows/deploy.yml` | Cada push corre pruebas y Vercel CLI: `main` a producción, otras ramas a vista previa |
 | Workflow de respaldo | `.github/workflows/backup.yml` | Cada push a `main` se replica en `nelsonSVG/Gratitud-AI-STUDIO-NC` |
 | Configuración | `vercel.json` | Desactiva el despliegue automático de la integración Git |
-| Secretos | `VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID`, `BACKUP_TOKEN` | Credenciales de los workflows |
+| Secretos | `VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID`, `BACKUP_SSH_KEY` | Credenciales de los workflows |
 | Verificación | Resumen del job | Publica la URL de Vercel y el commit respaldado |
 
 ## Datos del proyecto
@@ -28,10 +28,10 @@ El token se lee de la bóveda y se envía por stdin, sin imprimirlo ni pasarlo c
 gh secret set VERCEL_TOKEN --repo nelsonSVG/Gratitud
 gh secret set VERCEL_ORG_ID --body "team_Oyi4NKRuMjkpfcctzHMNMrZR" --repo nelsonSVG/Gratitud
 gh secret set VERCEL_PROJECT_ID --body "prj_TQKv8K8gm0AZzGdRyyPv4BS17eMF" --repo nelsonSVG/Gratitud
-gh secret set BACKUP_TOKEN --repo nelsonSVG/Gratitud
+gh secret set BACKUP_SSH_KEY --repo nelsonSVG/Gratitud < ruta/a/la/llave_privada
 ```
 
-`BACKUP_TOKEN` necesita permiso de escritura sobre `nelsonSVG/Gratitud-AI-STUDIO-NC`. Se envía por stdin, nunca como argumento.
+`BACKUP_SSH_KEY` es una llave de despliegue ed25519 con permiso de escritura sobre `nelsonSVG/Gratitud-AI-STUDIO-NC`. La llave privada se envía por stdin, nunca como argumento ni al repositorio.
 
 ## Diagnóstico
 
@@ -58,4 +58,4 @@ Cada push a `main` actualiza `nelsonSVG/Gratitud-AI-STUDIO-NC` desde `.github/wo
 2. Fuerza un push de `HEAD` a la rama `main` del respaldo.
 3. Registra el commit respaldado en el resumen del job.
 
-El respaldo es una réplica exacta, no una rama de desarrollo. No se edita a mano ni recibe merges. Si el workflow falla, revisar `BACKUP_TOKEN`. El token se cargó desde la sesión de GitHub por stdin, sin imprimirlo. Al renovarlo, reemplazar el secret con `gh secret set BACKUP_TOKEN`.
+El respaldo es una réplica exacta, no una rama de desarrollo. No se edita a mano ni recibe merges. Si el workflow falla, revisar `BACKUP_SSH_KEY` y la llave de despliegue del repositorio de respaldo. La llave privada se cargó por stdin, sin imprimirla.
