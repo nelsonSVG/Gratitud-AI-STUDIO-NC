@@ -50,6 +50,7 @@ export function GratitudHeader() {
                 <Link
                   key={item.href}
                   href={item.href}
+                  prefetch={item.href === ROUTES.almas.home ? false : undefined}
                   className={`text-sm font-medium whitespace-nowrap shrink-0 transition-colors duration-150 py-1 border-b ${
                     active
                       ? 'text-[#20201D] border-[#C24600]'
@@ -84,6 +85,7 @@ export function GratitudHeader() {
             </button>
             <Link
               href={ROUTES.admin.home}
+              prefetch={false}
               aria-label="Acceso equipo"
               title="Acceso equipo"
               className="hidden sm:inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#DDD8CE] text-[#56554E] opacity-55 transition hover:border-[#20201D] hover:text-[#20201D] hover:opacity-100"
@@ -126,6 +128,7 @@ export function GratitudHeader() {
                 <Link
                   key={item.href}
                   href={item.href}
+                  prefetch={item.href === ROUTES.almas.home ? false : undefined}
                   onClick={() => setMobileOpen(false)}
                   className={`block px-4 py-2.5 rounded-[12px] text-sm font-medium ${
                     active ? 'bg-[#F8F7F2] text-[#20201D]' : 'text-[#56554E]'
@@ -144,6 +147,7 @@ export function GratitudHeader() {
             </Link>
             <Link
               href={ROUTES.admin.home}
+              prefetch={false}
               onClick={() => setMobileOpen(false)}
               className="mt-1 inline-flex items-center gap-2 px-4 py-2.5 text-xs font-medium text-[#56554E]"
             >

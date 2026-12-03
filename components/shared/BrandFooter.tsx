@@ -123,6 +123,7 @@ export function BrandFooter({ brandName, brandId, variant = 'light' }: BrandFoot
               ))}
               <Link
                 href={copy.sibling.href}
+                prefetch={false}
                 className="transition-colors hover:text-[#C24600] whitespace-nowrap"
               >
                 {copy.sibling.label}
@@ -160,6 +161,7 @@ export function BrandFooter({ brandName, brandId, variant = 'light' }: BrandFoot
             </span>
             <Link
               href={ROUTES.admin.home}
+              prefetch={false}
               aria-label="Acceso equipo"
               title="Acceso equipo"
               className="inline-flex h-8 w-8 items-center justify-center rounded-full opacity-50 transition-opacity hover:opacity-100"

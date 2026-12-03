@@ -64,6 +64,7 @@ export function AlmasHeader() {
           </a>
           <Link
             href={ROUTES.admin.home}
+            prefetch={false}
             aria-label="Acceso equipo"
             title="Acceso equipo"
             className="hidden sm:inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#DFD8CC] text-[#5E574D] opacity-55 transition hover:border-[#26221C] hover:text-[#26221C] hover:opacity-100"
@@ -125,6 +126,7 @@ export function AlmasHeader() {
           </a>
           <Link
             href={ROUTES.admin.home}
+            prefetch={false}
             onClick={() => setMobileOpen(false)}
             className="mt-1 inline-flex items-center gap-2 px-4 py-2.5 text-xs font-medium text-[#5E574D]"
           >

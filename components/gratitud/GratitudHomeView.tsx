@@ -488,6 +488,7 @@ export function GratitudHomeView() {
               <div className="pt-2 flex flex-wrap items-center gap-5">
                 <Link
                   href={ROUTES.almas.home}
+                  prefetch={false}
                   className="inline-flex items-center gap-2 text-sm font-semibold text-[#20201D] border-b border-[#856632]/50 pb-1 hover:text-[#856632] transition-colors"
                 >
                   Visitar Almas en Gratitud
