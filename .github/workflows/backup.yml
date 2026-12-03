@@ -31,6 +31,8 @@ jobs:
           BACKUP_TOKEN: ${{ secrets.BACKUP_TOKEN }}
         run: |
           set -euo pipefail
+          printf '%s' "$BACKUP_TOKEN" | gh auth login --with-token
+          gh auth setup-git
           git remote add backup https://github.com/nelsonSVG/Gratitud-AI-STUDIO-NC.git
-          git -c credential.helper='!f() { echo username=x-access-token; echo "password=${BACKUP_TOKEN}"; }; f' push --force backup HEAD:main
+          git push --force backup HEAD:main
           echo "### Respaldo actualizado: $(git rev-parse --short HEAD)" >> "$GITHUB_STEP_SUMMARY"
