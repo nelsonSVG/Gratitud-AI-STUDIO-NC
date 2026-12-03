@@ -39,9 +39,6 @@ jobs:
       - name: Pruebas
         run: npm test
 
-      - name: Build
-        run: npm run build
-
       - name: Deploy a Vercel con token
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
