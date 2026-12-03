@@ -11,6 +11,7 @@ concurrency:
 
 jobs:
   backup:
+    if: github.repository == 'nelsonSVG/Gratitud'
     runs-on: ubuntu-latest
     steps:
       - name: Verificar secret

@@ -15,6 +15,7 @@ concurrency:
 
 jobs:
   deploy:
+    if: github.repository == 'nelsonSVG/Gratitud'
     runs-on: ubuntu-latest
     steps:
       - name: Verificar secrets
