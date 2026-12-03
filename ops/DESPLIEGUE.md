@@ -6,7 +6,8 @@ Gratitud despliega en Vercel con el token de la cuenta, nunca con la integració
 
 | Pieza | Archivo | Función |
 | --- | --- | --- |
-| Workflow | `.github/workflows/deploy.yml` | Cada push corre pruebas, build y Vercel CLI: `main` a producción, otras ramas a vista previa |
+| Workflow | `.github/workflows/deploy.yml` | Cada push corre pruebas y Vercel CLI: `main` a producción, otras ramas a vista previa |
+| Compilación | Vercel | El build ocurre en Vercel, no en el runner. `next/font` falló al descargar fuentes en GitHub Actions |
 | Configuración | `vercel.json` | Desactiva el despliegue automático de la integración Git |
 | Secretos | `VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID` | Credenciales del workflow |
 | Verificación | Resumen del job | Publica la URL devuelta por la CLI |

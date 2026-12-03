@@ -77,6 +77,18 @@ Despliegue: `.github/workflows/deploy.yml` corre pruebas, build y Vercel CLI con
 - Sin credenciales consultadas, cambios de base de datos, pagos o despliegue manual. Entrega de código autorizada por el usuario e integrada en `main`. Verificar su sincronización con `git status -sb` y el remoto antes de continuar.
 - Regla operativa posterior: trabajar directamente en `main` por ahora. No crear nuevas ramas de desarrollo; no borrar las históricas sin autorización.
 
+## Despliegue del 2 de diciembre de 2026
+
+- Commit desplegado: `f578fb6`.
+- Workflow: GitHub Actions ejecución `47014298039`, concluida en verde en 1 min 33 s.
+- URL del despliegue: `https://gratitud-dz0vkcfow-svgs-projects-75254813.vercel.app`.
+- Producción: `https://www.gratitud.shop`, con alias a `gratitud.shop` y `gratitud-ecosistema.vercel.app`.
+- Pruebas en Actions: 27 aprobadas. La compilación la hace Vercel de forma remota porque `next/font` falló al descargar fuentes en el runner de GitHub; el build local y el de Vercel sí terminan correctos.
+- Verificación en vivo: home, catálogo, ficha de café, catas, espacio, agenda, Meditation Kit y ficha del kit responden 200; `/admin` responde 404 sin sesión; `/almas` redirige 308 a `almasengratitud.com`; sitemap e icono 200.
+- Navegador en producción: ocho rutas sin imágenes rotas ni desbordamiento horizontal; cero errores de consola tras desactivar el prefetch de `/admin` y de los enlaces cruzados a Almas.
+- Wompi en producción: `POST /api/wompi/checkout-intent` responde `whatsapp_confirmation`, `wompiReady: false`, `amountInCents: null`, sin firma ni llave pública. No se ejecutó ningún cobro.
+- Secretos del repositorio: `VERCEL_TOKEN`, `VERCEL_ORG_ID` y `VERCEL_PROJECT_ID` cargados. El token se envió por stdin desde la bóveda, sin imprimirlo.
+
 ## Siguiente trabajo
 
 1. El usuario genera y entrega las piezas P01/P02 y P06/P07; revisar escala, transparencia y coherencia antes de actualizar `lib/visual-assets.ts`.
