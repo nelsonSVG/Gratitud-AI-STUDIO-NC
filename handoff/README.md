@@ -1,5 +1,12 @@
 # Handoff de la aplicación
 
+## Panel de administración habilitado con dos usuarios
+
+- `/admin` respondía 404 porque `ADMIN_ENABLED` estaba apagado (cierre seguro). Se habilitó en producción.
+- El panel del café pasó de un usuario por variables a varios usuarios con hash scrypt: `ADMIN_USERS` (mapa usuario → hash), `ADMIN_ENABLED=true` y `ADMIN_SESSION_SECRET` generado. El token de sesión ahora incluye el nombre del usuario y se valida contra los usuarios conocidos.
+- Cuentas creadas: `felipe` y `salvaje`, con contraseñas entregadas por el usuario. Verificado en producción: ambos inician sesión y llegan a `/admin/catalogo`; contraseña incorrecta devuelve error. Las contraseñas no se registran en este documento.
+- Nota del panel actualizada: el catálogo se guarda en el navegador; su persistencia en base de datos sigue pendiente.
+
 ## Ajustes de CTA, alineación y llave Bre-B
 
 - Asistentes con botón en estilo line: Gracia en naranja sobre blanco y Alma en dorado `#856632` sobre blanco. El contenedor flotante usa `items-end`, así el bocadillo y el botón comparten el margen derecho y no se desalinean.

@@ -111,12 +111,12 @@ export function AdminShell({ title, subtitle, children }: AdminShellProps) {
           <div className="bg-white rounded-xl border border-[#E4E2DC] p-4 text-xs text-[#5A5A56] space-y-2">
             <p className="font-semibold text-[#222220] flex items-center gap-1.5">
               <Info className="w-3.5 h-3.5 text-[#FF6100] shrink-0" strokeWidth={1.5} aria-hidden="true" />
-              Persistencia y producción
+              Persistencia del catálogo
             </p>
             <p className="leading-relaxed">
-              Los borradores, precios y etiquetas se guardan en el navegador. En producción, define{' '}
-              <code className="font-data bg-[#F3F2EE] px-1 rounded">ADMIN_ENABLED=true</code> para
-              activar el acceso con contraseña.
+              Los borradores, precios y etiquetas se guardan en este navegador. La persistencia en
+              base de datos del catálogo está pendiente. El acceso con usuario y contraseña está
+              habilitado.
             </p>
           </div>
         </aside>
