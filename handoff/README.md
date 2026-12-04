@@ -7,9 +7,10 @@
 - Migración `db/unified/020_foundation.sql` aplicada. Runner `npm run db:migrate` con `public.schema_migrations`; las migraciones históricas de `db/almas` quedan como baseline y no se reejecutan.
 - Seed `npm run db:seed`: 18 cafés, 18 etiquetas, 2 eventos y 1 programa con 8 módulos. Es idempotente y no sobrescribe registros existentes.
 - Blob store `gratitud-media` creado en Vercel (público, iad1) y conectado a Production, Preview y Development. `BLOB_READ_WRITE_TOKEN` disponible en el proyecto.
-- Panel `Contenido > Medios` en `/admin/medios`: subida de imágenes con texto alternativo, filtro por marca, copia de URL y borrado. Límite 5 MB, JPG, PNG, WebP o AVIF. Probado en local con una imagen real, registro en `shared.media_assets` y borrado posterior.
+- Panel `Contenido > Medios` en `/admin/medios`: subida de imágenes con texto alternativo, filtro por marca, copia de URL y borrado. Límite 5 MB, JPG, PNG, WebP o AVIF. Probado en local y en producción. El afiche del solsticio quedó registrado como primer medio real en Blob.
 - Portada: "Cada taza es" en Archivo y "un ritual" en Bodoni italic naranja, en el hero con video y en la variante sin video.
 - Evento de solsticio: usa el afiche oficial `RITUAL_DEL_SOLSTICIO_245e42b7.jpeg` en la agenda de Gratitud y de Almas, con `imageFit: contain` para no cortar el texto del flyer.
+- Verificado en producción: home con "Cada taza es" y "un ritual", agenda de Gratitud y experiencias de Almas con el afiche, `/admin/medios` con sesión de `felipe`, API de medios en 200 y subida real en Blob.
 - Pendiente de esta fase: conectar catálogo, inventario, eventos y programas a la base (Bloques 2 a 4). Hoy el catálogo del panel sigue leyendo `localStorage`; la base ya tiene los datos pero la interfaz aún no los consume.
 
 ## Hero con video, manifiesto del Buda y panel unificado
