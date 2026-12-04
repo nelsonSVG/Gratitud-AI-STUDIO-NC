@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { scryptSync, timingSafeEqual } from 'node:crypto';
-import { ADMIN_COOKIE, createAdminToken } from '@/lib/admin-auth';
+import { ADMIN_COOKIE, createAdminToken, parseAdminUsers } from '@/lib/admin-auth';
 
 export const runtime = 'nodejs';
 
@@ -19,11 +19,13 @@ function verifyPassword(password: string, stored: string): boolean {
 }
 
 export async function POST(req: NextRequest) {
-  const user = process.env.ADMIN_USER;
-  const passwordHash = process.env.ADMIN_PASSWORD_HASH;
+  const users = parseAdminUsers(process.env.ADMIN_USERS);
+  if (process.env.ADMIN_USER && process.env.ADMIN_PASSWORD_HASH && !users[process.env.ADMIN_USER]) {
+    users[process.env.ADMIN_USER] = process.env.ADMIN_PASSWORD_HASH;
+  }
   const secret = process.env.ADMIN_SESSION_SECRET;
 
-  if (!user || !passwordHash || !secret) {
+  if (Object.keys(users).length === 0 || !secret) {
     return NextResponse.json({ error: 'Administración no configurada.' }, { status: 503 });
   }
 
@@ -35,12 +37,13 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: 'Completa usuario y contraseña.' }, { status: 400 });
   }
 
-  const isValid = username === user && verifyPassword(password, passwordHash);
+  const passwordHash = users[username];
+  const isValid = Boolean(passwordHash) && verifyPassword(password, passwordHash);
   if (!isValid) {
     return NextResponse.json({ error: 'Usuario o contraseña incorrectos.' }, { status: 401 });
   }
 
-  const token = await createAdminToken(secret, user);
+  const token = await createAdminToken(secret, username);
   const response = NextResponse.json({ ok: true });
   response.cookies.set(ADMIN_COOKIE, token, {
     httpOnly: true,

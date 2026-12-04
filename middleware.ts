@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { ADMIN_COOKIE, isValidAdminToken } from '@/lib/admin-auth';
+import { ADMIN_COOKIE, isValidAdminToken, parseAdminUsers } from '@/lib/admin-auth';
 import { adminAccess } from '@/lib/admin-access';
 import { resolveSiteRoute } from '@/lib/domain-routing';
 import { ADMIN_COOKIE as ALMAS_COOKIE, verifyAdminToken } from '@/lib/almas/admin-auth';
@@ -88,10 +88,14 @@ export async function middleware(req: NextRequest) {
 
       if (!isLogin) {
         const token = req.cookies.get(ADMIN_COOKIE)?.value;
+        const users = parseAdminUsers(process.env.ADMIN_USERS);
+        if (process.env.ADMIN_USER && !users[process.env.ADMIN_USER]) {
+          users[process.env.ADMIN_USER] = process.env.ADMIN_PASSWORD_HASH ?? 'legacy';
+        }
         const isValid = await isValidAdminToken(
           token,
           process.env.ADMIN_SESSION_SECRET,
-          process.env.ADMIN_USER
+          users
         );
 
         if (!isValid) {
