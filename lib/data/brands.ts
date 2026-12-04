@@ -17,7 +17,7 @@ export const BRANDS: Record<BrandId, BrandConfig> = {
   gratitud: {
     id: 'gratitud',
     name: 'Gratitud Coffee',
-    tagline: 'SPECIALTY COFFEE, ANCESTRAL & HOLISTIC',
+    tagline: 'COFFEE, ANCESTRAL & HOLISTIC',
     locationLabel: 'Modelia, Bogotá',
     productionDomain: 'gratitud.shop',
     logoPath: ASSETS.logos.gratitud,

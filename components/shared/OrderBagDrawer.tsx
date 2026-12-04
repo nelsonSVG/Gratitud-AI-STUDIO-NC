@@ -1,8 +1,11 @@
 'use client';
 
 import React, { useState } from 'react';
-import { MessageCircle, Minus, Plus, ShoppingBag, Trash2, X } from 'lucide-react';
+import Image from 'next/image';
+import { Minus, Plus, ShoppingBag, Trash2, X } from 'lucide-react';
 import { useCatalogStore } from '@/lib/catalog-store';
+import { WhatsAppIcon } from '@/components/shared/WhatsAppIcon';
+import { COFFEE_PAYMENT, hasCoffeePaymentDetails } from '@/lib/payment-info';
 import {
   buildBagOrderWhatsAppUrl,
   formatCoffeeFormatSummary,
@@ -141,6 +144,37 @@ export function OrderBagDrawer() {
                   className="w-full rounded-[12px] border border-[#DDD8CE] bg-[#F8F7F2] px-3 py-2 text-xs text-[#20201D] focus:outline-none focus:border-[#FF6100]"
                 />
               </div>
+
+              <div className="rounded-[12px] border border-[#DDD8CE] bg-[#FFF1E8] p-4 space-y-2.5">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#FF6100]">
+                  Pago por transferencia
+                </p>
+                {COFFEE_PAYMENT.nequiKey ? (
+                  <p className="text-xs text-[#20201D]">
+                    Nequi: <span className="font-semibold">{COFFEE_PAYMENT.nequiKey}</span>
+                  </p>
+                ) : (
+                  <p className="text-xs text-[#20201D]">
+                    Te compartimos la llave de Nequi o Bre-B por WhatsApp al confirmar el pedido.
+                  </p>
+                )}
+                {COFFEE_PAYMENT.breBQrSrc ? (
+                  <div className="relative h-40 w-40 mx-auto rounded-[10px] overflow-hidden border border-[#DDD8CE] bg-white">
+                    <Image
+                      src={COFFEE_PAYMENT.breBQrSrc}
+                      alt="Código QR de Bre-B de Gratitud Coffee"
+                      fill
+                      sizes="160px"
+                      className="object-contain p-2"
+                      referrerPolicy="no-referrer"
+                    />
+                  </div>
+                ) : null}
+                <p className="text-[11px] leading-relaxed text-[#56554E]">
+                  {COFFEE_PAYMENT.transferNote}
+                  {hasCoffeePaymentDetails() ? '' : ' Confirmamos valor y disponibilidad en el chat.'}
+                </p>
+              </div>
             </>
           )}
         </div>
@@ -152,7 +186,7 @@ export function OrderBagDrawer() {
             rel="noopener noreferrer"
             className="oryzo-pill-cta w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 text-xs whitespace-nowrap"
           >
-            <MessageCircle className="w-4 h-4" strokeWidth={1.6} aria-hidden="true" />
+            <WhatsAppIcon className="w-4 h-4" />
             {orderBag.length > 0
               ? 'Enviar pedido a Felipe por WhatsApp'
               : 'Consultar catálogo por WhatsApp'}
@@ -167,7 +201,8 @@ export function OrderBagDrawer() {
             </button>
           )}
           <p className="text-[11px] text-[#56554E] leading-relaxed text-center">
-            Confirmación directa de precio vigente, stock y enlace de pago Wompi vía WhatsApp.
+            Pago por transferencia Nequi o Bre-B. Envía el comprobante por WhatsApp y confirmamos
+            tu pedido.
           </p>
         </div>
       </div>

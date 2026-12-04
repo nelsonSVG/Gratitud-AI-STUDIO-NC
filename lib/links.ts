@@ -7,6 +7,25 @@ export const PRODUCTION_DOMAINS = {
   almas: 'https://almasengratitud.com',
 } as const;
 
+/**
+ * Enlaces absolutos entre marcas. Los enlaces relativos no cruzan de dominio:
+ * en el dominio de Almas, "/" vuelve a la home de Almas. Usar estos desde la
+ * otra marca para que el hipervínculo siempre abra el sitio correcto.
+ */
+export const CROSS_SITE = {
+  gratitud: {
+    home: 'https://www.gratitud.shop',
+    cafes: 'https://www.gratitud.shop/cafes',
+    espacio: 'https://www.gratitud.shop/espacio',
+    meditationKitLanding: 'https://www.gratitud.shop/meditation-kit',
+  },
+  almas: {
+    home: 'https://www.almasengratitud.com',
+    servicios: 'https://www.almasengratitud.com/servicios',
+    experiencias: 'https://www.almasengratitud.com/experiencias',
+  },
+} as const;
+
 export const ROUTES = {
   gratitud: {
     home: '/',

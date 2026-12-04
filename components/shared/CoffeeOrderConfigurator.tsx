@@ -1,7 +1,8 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Check, Coffee, MessageCircle, Minus, Plus, ShoppingBag, Sparkles } from 'lucide-react';
+import { Check, Coffee, Minus, Plus, ShoppingBag, Sparkles } from 'lucide-react';
+import { WhatsAppIcon } from '@/components/shared/WhatsAppIcon';
 import {
   BeanFormat,
   GRIND_TECHNIQUES,
@@ -136,7 +137,7 @@ export function CoffeeOrderConfigurator({
             rel="noopener noreferrer"
             className="oryzo-pill-cta flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 text-xs whitespace-nowrap"
           >
-            <MessageCircle className="w-3.5 h-3.5" strokeWidth={1.6} aria-hidden="true" />
+            <WhatsAppIcon className="w-3.5 h-3.5" />
             Pedir por WhatsApp
           </a>
         </div>
@@ -300,7 +301,7 @@ export function CoffeeOrderConfigurator({
             rel="noopener noreferrer"
             className="oryzo-pill-cta flex-1 inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm whitespace-nowrap"
           >
-            <MessageCircle className="w-4 h-4" strokeWidth={1.7} aria-hidden="true" />
+            <WhatsAppIcon className="w-4 h-4" />
             Solicitar a Felipe por WhatsApp
           </a>
           <button
@@ -336,8 +337,8 @@ export function CoffeeOrderConfigurator({
         )}
 
         <p className="text-xs text-[#56554E] leading-relaxed">
-          El mensaje hacia WhatsApp lleva lista tu elección ({formatCoffeeFormatSummary(beanFormat, beanFormat === 'molido' ? grindTechniqueId : undefined)}).
-          Próximamente esta configuración conectará directo con el checkout en línea de Wompi.
+          Tu selección queda en el pedido. Confirmamos valor, disponibilidad y pago por
+          transferencia Nequi o Bre-B en WhatsApp, con el comprobante.
         </p>
       </div>
     </div>

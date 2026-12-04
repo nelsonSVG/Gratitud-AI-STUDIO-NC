@@ -9,6 +9,7 @@ import { VisualArtId } from '@/lib/visual-assets';
 import { VisualArtwork } from '@/components/shared/VisualArtwork';
 import {
   ASSETS,
+  CROSS_SITE,
   ROUTES,
   SOCIAL,
   SVG_PARTNER_URL,
@@ -24,7 +25,7 @@ interface BrandFooterProps {
 const GRATITUD_LINKS = [
   { label: 'Cafés', href: ROUTES.gratitud.cafes },
   { label: 'Catas', href: ROUTES.gratitud.catas },
-  { label: 'El espacio', href: ROUTES.gratitud.espacio },
+  { label: 'Nuestro espacio', href: ROUTES.gratitud.espacio },
   { label: 'Agenda', href: ROUTES.gratitud.agenda },
   { label: 'Meditation Kit', href: ROUTES.gratitud.meditationKitLanding },
 ];
@@ -41,7 +42,7 @@ const ALMAS_LINKS = [
 const BRAND_COPY = {
   gratitud: {
     logo: ASSETS.logos.gratitud,
-    tagline: 'SPECIALTY COFFEE, ANCESTRAL & HOLISTIC',
+    tagline: 'COFFEE, ANCESTRAL & HOLISTIC',
     description: '',
     surface: 'border-[#DDD8CE] bg-white text-[#20201D]',
     rule: 'border-[#DDD8CE]',
@@ -52,7 +53,7 @@ const BRAND_COPY = {
     whatsapp: buildWhatsAppUrl(
       'Hola Felipe, quisiera información sobre los cafés y experiencias de Gratitud Coffee.'
     ),
-    sibling: { label: 'Almas en Gratitud', href: ROUTES.almas.home },
+    sibling: { label: 'Almas en Gratitud', href: CROSS_SITE.almas.home },
   },
   almas: {
     logo: ASSETS.logos.almas,
@@ -68,7 +69,7 @@ const BRAND_COPY = {
     whatsapp: buildWhatsAppUrl(
       'Hola Felipe, quisiera información sobre una sesión en Almas en Gratitud.'
     ),
-    sibling: { label: 'Gratitud Coffee', href: ROUTES.gratitud.home },
+    sibling: { label: 'Gratitud Coffee', href: CROSS_SITE.gratitud.home },
   },
 } as const;
 

@@ -38,7 +38,7 @@ export function GratitudHomeView() {
           <div className="grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
             <div className="lg:col-span-5 space-y-6">
               <SectionKicker>
-                SPECIALTY COFFEE, ANCESTRAL & HOLISTIC
+                COFFEE, ANCESTRAL & HOLISTIC
               </SectionKicker>
 
               <EditorialHeadline

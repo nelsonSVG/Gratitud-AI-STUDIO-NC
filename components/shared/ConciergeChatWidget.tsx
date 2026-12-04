@@ -2,7 +2,8 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
-import { MessageCircle, Send, Sparkles, X } from 'lucide-react';
+import { Send, Sparkles, X } from 'lucide-react';
+import { WhatsAppIcon } from '@/components/shared/WhatsAppIcon';
 import { CHAT_SHORTCUTS } from '@/lib/chatbot-knowledge';
 import { WHATSAPP_DISPLAY, buildWhatsAppUrl } from '@/lib/links';
 import { assistantIdentity } from '@/lib/assistant-identity';
@@ -20,6 +21,7 @@ export function ConciergeChatWidget({ brand }: { brand?: 'gratitud' | 'almas' })
   const isAlmasContext = brand === 'almas' || pathname?.startsWith('/almas');
   const identity = assistantIdentity(isAlmasContext ? 'almas' : 'gratitud');
   const [isOpen, setIsOpen] = useState(false);
+  const [bubbleDismissed, setBubbleDismissed] = useState(false);
   const [messages, setMessages] = useState<ChatMessage[]>(() => [{
     id: 'welcome', role: 'model', text: identity.welcome,
   }]);
@@ -133,16 +135,44 @@ export function ConciergeChatWidget({ brand }: { brand?: 'gratitud' | 'almas' })
 
   return (
     <div className="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-40 no-print">
+      {!isOpen && !bubbleDismissed && (
+        <div className="mb-2.5 w-[min(300px,calc(100vw-2rem))] rounded-2xl rounded-br-sm border border-[#D6D1C7] bg-white p-3.5 pr-9 shadow-lg relative">
+          <button
+            type="button"
+            onClick={() => setBubbleDismissed(true)}
+            aria-label="Cerrar mensaje"
+            className="absolute top-2 right-2 w-6 h-6 inline-flex items-center justify-center rounded-full text-[#8A857C] hover:text-[#20201D] hover:bg-[#F3F1EB]"
+          >
+            <X className="w-3.5 h-3.5" strokeWidth={1.6} aria-hidden="true" />
+          </button>
+          <p className={`text-[10px] font-semibold uppercase tracking-[0.08em] ${accentText}`}>
+            {identity.name}
+          </p>
+          <button
+            type="button"
+            onClick={() => {
+              setBubbleDismissed(true);
+              setIsOpen(true);
+            }}
+            className="mt-1 text-left text-[13px] leading-snug text-[#20201D] hover:text-[#20201D]"
+          >
+            {identity.bubble}
+          </button>
+        </div>
+      )}
+
       {!isOpen && (
         <button
           type="button"
-          onClick={() => setIsOpen(true)}
-          aria-label={`Conversar con ${identity.name}, guía y WhatsApp`}
-          className={`${accentBg} text-white h-10 sm:h-11 px-3.5 sm:px-4 rounded-full shadow-lg border ${accentBorder60} inline-flex items-center gap-2 text-[11px] sm:text-xs font-medium tracking-normal transition-all`}
+          onClick={() => {
+            setBubbleDismissed(true);
+            setIsOpen(true);
+          }}
+          aria-label={`Abrir a ${identity.name}, asistente de ${identity.brandName}`}
+          className={`${accentBg} text-white h-10 sm:h-11 px-3.5 sm:px-4 rounded-full shadow-lg border ${accentBorder60} inline-flex items-center gap-2 text-xs font-semibold tracking-normal transition-all`}
         >
-          <MessageCircle className="w-4 h-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
-          <span className="sm:hidden">{identity.name}</span>
-          <span className="hidden sm:inline">{identity.name} · Guía y WhatsApp</span>
+          <WhatsAppIcon className="w-4 h-4 shrink-0" />
+          <span>{identity.name}</span>
         </button>
       )}
 
@@ -156,20 +186,21 @@ export function ConciergeChatWidget({ brand }: { brand?: 'gratitud' | 'almas' })
             <div className="min-w-0">
               <p className={`oryzo-label text-[10px] ${accentText} flex items-center gap-1.5`}>
                 <Sparkles className={`w-3.5 h-3.5 shrink-0 ${accentText}`} strokeWidth={1.5} aria-hidden="true" />
-                Guía consciente & WhatsApp
+                {identity.subtitle}
               </p>
               <h2 className="oryzo-heading-sm text-[13px] text-[#222220] mt-0.5">
-                {identity.name} · {identity.brandName}
+                {identity.name}
               </h2>
             </div>
 
             <div className="flex items-center gap-1.5 shrink-0">
               <a
-                href={buildWhatsAppUrl('Hola Felipe, vengo desde el chat de la web y quisiera atención directa.')}
+                href={buildWhatsAppUrl(identity.whatsappContext)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`px-2.5 py-1.5 rounded-full ${accentFill} text-white text-[10px] font-medium uppercase hover:brightness-90 transition-all whitespace-nowrap`}
+                className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full ${accentFill} text-white text-[10px] font-medium uppercase hover:brightness-90 transition-all whitespace-nowrap`}
               >
+                <WhatsAppIcon className="w-3.5 h-3.5" />
                 WhatsApp
               </a>
               <button
@@ -182,6 +213,29 @@ export function ConciergeChatWidget({ brand }: { brand?: 'gratitud' | 'almas' })
               </button>
             </div>
           </div>
+
+          {messages.length <= 1 && (
+            <div className={`px-4 py-3.5 ${accentSoftBg} border-b border-[#D6D1C7] space-y-3`}>
+              <p className="text-[13px] leading-relaxed text-[#20201D]">{identity.intro}</p>
+              <div className="flex flex-wrap items-center gap-2">
+                <a
+                  href={buildWhatsAppUrl(identity.whatsappContext)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-full ${accentFill} text-white text-[11px] font-semibold hover:brightness-90 transition-all`}
+                >
+                  <WhatsAppIcon className="w-3.5 h-3.5" />
+                  Escribir por WhatsApp
+                </a>
+                <a
+                  href={identity.primaryCta.href}
+                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-white border border-[#D6D1C7] text-[11px] font-semibold text-[#20201D] hover:border-[#20201D] transition-colors"
+                >
+                  {identity.primaryCta.label}
+                </a>
+              </div>
+            </div>
+          )}
 
           {/* Shortcuts rápidos visibles */}
           <div className="px-3 py-2.5 bg-[#FAF7F2] border-b border-dashed border-[#D6D1C7]">
@@ -239,7 +293,7 @@ export function ConciergeChatWidget({ brand }: { brand?: 'gratitud' | 'almas' })
                         rel="noopener noreferrer"
                         className={`inline-flex items-center justify-center gap-1.5 w-full px-3 py-2 rounded-full ${accentFill} text-white text-[11px] font-medium uppercase hover:brightness-90 transition-all`}
                       >
-                        <MessageCircle className="w-3.5 h-3.5" strokeWidth={1.5} aria-hidden="true" />
+                        <WhatsAppIcon className="w-3.5 h-3.5" />
                         Hablar con Felipe · {WHATSAPP_DISPLAY}
                       </a>
                     </div>

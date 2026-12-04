@@ -1,5 +1,6 @@
 import { CoffeeProduct, PublicCoffeeProduct } from './types';
 import { buildWhatsAppUrl } from './links';
+import { coffeePaymentMessageLines } from './payment-info';
 
 export type BeanFormat = 'en-grano' | 'molido';
 
@@ -139,7 +140,7 @@ export function buildCoffeeOrderWhatsAppMessage(selection: CoffeeOrderSelection)
     lines.push(`- Nota adicional: ${selection.notes.trim()}`);
   }
 
-  lines.push('Quedo atento para confirmar valor vigente, disponibilidad y medio de pago / envío.');
+  lines.push('', ...coffeePaymentMessageLines());
   return lines.join('\n');
 }
 
@@ -174,7 +175,7 @@ export function buildBagOrderWhatsAppMessage(
 
   lines.push(
     '',
-    'Quedo atento para confirmar disponibilidad, valor total y enlace de pago o coordinación.'
+    ...coffeePaymentMessageLines()
   );
 
   return lines.join('\n');

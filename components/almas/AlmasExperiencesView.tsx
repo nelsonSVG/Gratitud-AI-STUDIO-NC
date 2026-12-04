@@ -15,7 +15,7 @@ import {
   UserCheck,
 } from 'lucide-react';
 import { SHARED_EVENTS } from '@/lib/data/shared';
-import { ASSETS, ROUTES, buildWhatsAppUrl } from '@/lib/links';
+import { ASSETS, CROSS_SITE, ROUTES, buildWhatsAppUrl } from '@/lib/links';
 import { GsapScrollScope } from '@/components/shared/GsapParallaxLayer';
 import { VisualArtwork } from '@/components/shared/VisualArtwork';
 import {
@@ -305,7 +305,7 @@ export function AlmasExperiencesView() {
                         </a>
                       )}
                       <Link
-                        href={ROUTES.gratitud.espacio}
+                        href={CROSS_SITE.gratitud.espacio}
                         className="text-xs font-semibold text-[#0D3A52] border-b border-[#0D3A52]/45 pb-0.5 hover:text-[#FF6100] transition-colors"
                       >
                         Ver espacio de Gratitud Coffee

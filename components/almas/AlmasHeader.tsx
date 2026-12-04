@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { ArrowUpRight, Lock, Menu, X } from 'lucide-react';
-import { ASSETS, ROUTES, buildWhatsAppUrl } from '@/lib/links';
+import { ASSETS, CROSS_SITE, ROUTES, buildWhatsAppUrl } from '@/lib/links';
 
 const NAV_ITEMS = [
   { label: 'Felipe', href: ROUTES.almas.felipe },
@@ -53,7 +53,7 @@ export function AlmasHeader() {
             );
           })}
           <a
-            href={ROUTES.gratitud.home}
+            href={CROSS_SITE.gratitud.home}
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Abrir Gratitud Coffee en una nueva pestaña"
@@ -128,7 +128,7 @@ export function AlmasHeader() {
             );
           })}
           <a
-            href={ROUTES.gratitud.home}
+            href={CROSS_SITE.gratitud.home}
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => setMobileOpen(false)}

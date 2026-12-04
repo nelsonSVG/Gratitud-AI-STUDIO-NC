@@ -1,5 +1,14 @@
 # Handoff de la aplicación
 
+## Ajustes de marca, enlaces entre dominios y pago por transferencia
+
+- Identidad de Gratitud Coffee ajustada a `COFFEE, ANCESTRAL & HOLISTIC` (sin "SPECIALTY") en home y footer.
+- Corregido el enlace Almas → Gratitud: los hipervínculos relativos volvían a la home de Almas en su propio dominio. Se añadió `CROSS_SITE` con URLs absolutas y se aplicó en header, home, experiencias y footer. Verificado: en Almas el enlace apunta a `https://www.gratitud.shop`, y los enlaces a Meditation Kit y espacio también son absolutos.
+- Asistentes: etiqueta solo `Gracia` / `Alma`, icono de WhatsApp (SVG propio), bocadillo con mensaje corto y panel con introducción y CTA ("Ver cafés" / "Ver sesiones" y "Escribir por WhatsApp"). Se quitó "Guía y WhatsApp".
+- Pedidos de café: el carrito muestra bloque "Pago por transferencia" (Nequi/Bre-B) y el mensaje de WhatsApp incluye medios de pago y la instrucción de enviar el comprobante. No se inventó llave Nequi ni QR: se configuran en `lib/payment-info.ts` cuando el negocio los entregue. Se retiró el texto de "checkout Wompi" del configurador.
+- Wompi del curso: verificado en producción `ALMAS_WOMPI_ENVIRONMENT=production`, checkout habilitado, llave pública de producción y privada/eventos/integridad presentes; webhook `/api/wompi/eventos` responde 401 sin firma. No está en modo test. La URL del webhook no cambió de ruta, así que la configuración anterior del comercio sigue apuntando al mismo endpoint.
+- Verificación local: 131 pruebas, TypeScript y build correctos, lint sin errores (8 avisos preexistentes). Navegador: bocadillo y panel de Gracia, enlaces absolutos desde Almas y bloque de pago en el carrito.
+
 ## Actualización de contenido de Gratitud Coffee (documento de Felipe)
 
 - Implementadas las instrucciones del documento maestro: identidad `SPECIALTY COFFEE, ANCESTRAL & HOLISTIC`, hero "Cada taza es un ritual" y "Todo es energía", catálogo "Cafés con procesos diferenciados", tienda física con dirección `Carrera 82 # 23D-23`, kit con los 7 elementos indicados, agenda reducida a dos eventos, sección corporativa simplificada y bloque de Almas con la nueva frase.

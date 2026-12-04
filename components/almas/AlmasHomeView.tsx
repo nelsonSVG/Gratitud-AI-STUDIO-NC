@@ -14,7 +14,7 @@ import {
   MessageCircle,
   Sparkles,
 } from 'lucide-react';
-import { ASSETS, ROUTES, buildWhatsAppUrl } from '@/lib/links';
+import { ASSETS, CROSS_SITE, ROUTES, buildWhatsAppUrl } from '@/lib/links';
 import { FELIPE_PROFILE } from '@/lib/data/brands';
 import { ALMAS_SERVICES, MAGIA_I_TRAINING, MEDITATION_KIT, SHARED_EVENTS } from '@/lib/data/shared';
 import { GsapScrollScope } from '@/components/shared/GsapParallaxLayer';
@@ -591,7 +591,7 @@ export function AlmasHomeView() {
                   </p>
                 </div>
                 <a
-                  href={ROUTES.gratitud.meditationKitLanding}
+                  href={CROSS_SITE.gratitud.meditationKitLanding}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#FF6100] border-b border-[#FF6100]/45 pb-1 self-start hover:text-[#26221C] transition-colors"
@@ -673,7 +673,7 @@ export function AlmasHomeView() {
                   </p>
                 </div>
                 <a
-                  href={ROUTES.gratitud.espacio}
+                  href={CROSS_SITE.gratitud.espacio}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#FF6100] border-b border-[#FF6100]/45 pb-1 self-start hover:text-[#26221C] transition-colors"
