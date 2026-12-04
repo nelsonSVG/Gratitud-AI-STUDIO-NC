@@ -122,7 +122,7 @@ export function ConciergeChatWidget({ brand }: { brand?: 'gratitud' | 'almas' })
   };
 
   const accentBg = isAlmasContext
-    ? 'bg-[#29251F] hover:bg-[#856632]'
+    ? 'bg-[#856632] hover:brightness-90'
     : 'bg-[#FF6100] hover:brightness-90';
   const accentFill = isAlmasContext ? 'bg-[#856632]' : 'bg-[#FF6100]';
   const accentText = isAlmasContext ? 'text-[#856632]' : 'text-[#FF6100]';
@@ -132,8 +132,8 @@ export function ConciergeChatWidget({ brand }: { brand?: 'gratitud' | 'almas' })
   const accentHoverSoft = isAlmasContext ? 'hover:bg-[#FAF7F2]' : 'hover:bg-[#FFF1E8]';
   const accentFocusBorder = isAlmasContext ? 'focus:border-[#856632]' : 'focus:border-[#FF6100]';
   const launcherStyle = isAlmasContext
-    ? 'bg-white/95 border border-[#856632]/60 text-[#856632] hover:bg-[#FAF7F2]'
-    : 'bg-white/95 border border-[#FF6100]/60 text-[#FF6100] hover:bg-[#FFF1E8]';
+    ? 'bg-[#856632] text-white hover:brightness-90'
+    : 'bg-[#FF6100] text-white hover:brightness-90';
 
   return (
     <div className="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-40 no-print flex flex-col items-end">

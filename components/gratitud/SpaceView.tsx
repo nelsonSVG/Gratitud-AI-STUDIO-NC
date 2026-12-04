@@ -3,6 +3,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, Clock, MapPin, MessageCircle, Star } from 'lucide-react';
 import { ASSETS, ROUTES, buildWhatsAppUrl } from '@/lib/links';
+import { VENUE_HOURS } from '@/lib/data/shared';
 import { GsapScrollScope } from '@/components/shared/GsapParallaxLayer';
 import {
   CelestialDivider,
@@ -71,20 +72,17 @@ export function SpaceView() {
                   </span>
                 </p>
                 <div className="border-t border-[#DDD8CE]" />
-                <p className="flex items-start gap-2.5 text-sm">
+                <div className="flex items-start gap-2.5 text-sm">
                   <Clock className="w-4 h-4 text-[#FF6100] shrink-0 mt-0.5" strokeWidth={1.6} aria-hidden="true" />
-                  <span className="editorial-body text-sm text-[#56554E]">
-                    <span className="font-semibold text-[#20201D] mr-1.5">Horarios de atención:</span>
-                    <a
-                      href={buildWhatsAppUrl('Hola, quisiera confirmar los horarios de atención de Gratitud Coffee en Modelia.')}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="font-semibold text-[#FF6100] hover:underline underline-offset-4"
-                    >
-                      Consultar por WhatsApp
-                    </a>
-                  </span>
-                </p>
+                  <div className="editorial-body text-sm text-[#56554E] space-y-1">
+                    <p className="font-semibold text-[#20201D]">Horarios de atención</p>
+                    {VENUE_HOURS.map((row) => (
+                      <p key={row.days}>
+                        <span className="font-medium text-[#20201D]">{row.days}:</span> {row.hours}
+                      </p>
+                    ))}
+                  </div>
+                </div>
 
                 <div className="relative aspect-[16/9] w-full overflow-hidden rounded-[12px] border border-[#DDD8CE] bg-[#EFECE3]">
                   <iframe

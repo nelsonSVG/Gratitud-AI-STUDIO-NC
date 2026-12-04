@@ -42,7 +42,7 @@ const ALMAS_LINKS = [
 const BRAND_COPY = {
   gratitud: {
     logo: ASSETS.logos.gratitud,
-    tagline: 'COFFEE, ANCESTRAL & HOLISTIC',
+    tagline: 'Specialty Coffee | Ancestral | Holistic',
     description: '',
     surface: 'border-[#DDD8CE] bg-white text-[#20201D]',
     rule: 'border-[#DDD8CE]',

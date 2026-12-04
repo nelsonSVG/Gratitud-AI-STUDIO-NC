@@ -41,7 +41,7 @@ test('Every public media file belongs to a brand and a permitted category', () =
   const files = walk('public');
   assert.ok(files.length > 0);
   for (const file of files) {
-    assert.match(file, /^public\/assets\/(?:gratitud\/(?:ilustraciones|logos|fotos|empaques|conceptos)|almas\/(?:ilustraciones\/arcanos|ilustraciones|logos|fotos|afiches|conceptos))\/[^/]+$/);
+    assert.match(file, /^public\/assets\/(?:gratitud\/(?:ilustraciones|logos|fotos|empaques|conceptos|videos)|almas\/(?:ilustraciones\/arcanos|ilustraciones|logos|fotos|afiches|conceptos))\/[^/]+$/);
   }
 });
 

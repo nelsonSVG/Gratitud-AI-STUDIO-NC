@@ -8,9 +8,13 @@ import { ASSETS, ROUTES, buildWhatsAppUrl } from '@/lib/links';
 import { VISUAL_PHOTOS } from '@/lib/visual-assets';
 import { useCatalogStore } from '@/lib/catalog-store';
 import { labelConfigFromCoffee } from '@/lib/label-svg';
-import { MEDITATION_KIT, SHARED_EVENTS, TASTING_MODALITIES } from '@/lib/data/shared';
+import { MEDITATION_KIT, SHARED_EVENTS, TASTING_MODALITIES, VENUE_HOURS } from '@/lib/data/shared';
 import { StudioBagMockup } from '@/components/shared/StudioBagMockup';
 import { GsapScrollScope } from '@/components/shared/GsapParallaxLayer';
+import { RitualVideoBand } from '@/components/gratitud/RitualVideoBand';
+import { RitualVideoMedia } from '@/components/gratitud/RitualVideoMedia';
+
+const VIDEO_IN_HERO = true;
 import { VisualArtwork } from '@/components/shared/VisualArtwork';
 import {
   CelestialDivider,
@@ -33,67 +37,214 @@ export function GratitudHomeView() {
   return (
     <GsapScrollScope>
       <main className="flex-1 bg-[#F8F7F2] text-[#20201D]">
-        {/* 1. HERO SPLIT — ATLAS DE SÍMBOLOS & RITUAL CONSCIENTE */}
-        <EditorialSection tone="paper" containerClassName="py-10 sm:py-14 lg:py-16">
-          <div className="grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-            <div className="lg:col-span-5 space-y-6">
-              <SectionKicker>
-                COFFEE, ANCESTRAL & HOLISTIC
-              </SectionKicker>
+        {VIDEO_IN_HERO ? (
+          /* HERO CINEMATOGRÁFICO CON VIDEO DE FONDO */
+          <section aria-label="Gratitud Coffee" className="relative isolate overflow-hidden bg-[#20201D]">
+            <RitualVideoMedia />
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 bg-gradient-to-r from-black/78 via-black/42 to-black/15"
+            />
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-black/10"
+            />
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 mix-blend-multiply bg-[radial-gradient(ellipse_at_center,transparent_45%,rgba(0,0,0,0.4)_100%)]"
+            />
 
-              <EditorialHeadline
-                as="h1"
-                size="hero"
-                before="Cada taza es un ritual"
-                accentColorClass="text-[#FF6100]"
-                className="text-[#20201D]"
-              />
+            <div className="relative mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-12 py-14 sm:py-18 lg:py-24">
+              <div className="grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+                <div className="lg:col-span-6 max-w-2xl space-y-6">
+                  <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.18em] text-[#FF6100]">
+                    Specialty Coffee | Ancestral | Holistic
+                  </p>
 
-              <p className="editorial-lead text-lg sm:text-xl text-[#56554E] max-w-[46ch]">
-                Café de ultra especialidad y de competencia, donde la excelencia del grano, la
-                precisión de cada preparación y la experiencia sensorial se encuentran en un mismo
-                espacio.
-              </p>
+                  <h1 className="editorial-display text-[2.35rem] sm:text-[3.4rem] lg:text-[4.25rem] text-white">
+                    Cada taza es un ritual
+                  </h1>
 
-              <p className="editorial-italic text-2xl sm:text-3xl text-[#FF6100] pt-1">
-                Todo es energía
-              </p>
+                  <p className="editorial-lead text-lg sm:text-xl text-white/85 max-w-[46ch]">
+                    Café de ultra especialidad y de competencia, donde la excelencia del grano, la
+                    precisión de cada preparación y la experiencia sensorial se encuentran en un mismo
+                    espacio.
+                  </p>
 
-              <div className="flex flex-wrap items-center gap-3.5 pt-2">
-                <Link
-                  href={ROUTES.gratitud.cafes}
-                  className="oryzo-pill-cta inline-flex items-center gap-2.5 px-7 py-3.5 text-sm whitespace-nowrap"
-                >
-                  Explorar los {publicCoffees.length} cafés
-                  <ArrowRight className="w-4 h-4" strokeWidth={1.6} aria-hidden="true" />
-                </Link>
-                <Link
-                  href={ROUTES.gratitud.catas}
-                  className="oryzo-ghost-btn inline-flex items-center gap-2 px-6 py-3.5 text-sm whitespace-nowrap"
-                >
-                  Vivir una cata guiada
-                </Link>
-              </div>
+                  <p className="editorial-italic text-2xl sm:text-3xl text-[#FF6100]">
+                    Todo es energía
+                  </p>
 
-              <div className="pt-4 border-t border-[#DDD8CE] flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-[#56554E]">
-                <span>18 microlotes documentados</span>
-                <span aria-hidden="true">·</span>
-                <span>En grano o molido según tu método</span>
-                <span aria-hidden="true">·</span>
-                <span>Atención directa con Felipe en WhatsApp</span>
+                  <div className="flex flex-wrap items-center gap-3.5 pt-2">
+                    <Link
+                      href={ROUTES.gratitud.cafes}
+                      className="oryzo-pill-cta inline-flex items-center gap-2.5 px-7 py-3.5 text-sm whitespace-nowrap"
+                    >
+                      Explorar los {publicCoffees.length} cafés
+                      <ArrowRight className="w-4 h-4" strokeWidth={1.6} aria-hidden="true" />
+                    </Link>
+                    <Link
+                      href={ROUTES.gratitud.catas}
+                      className="inline-flex items-center gap-2 rounded-full border border-white/45 px-6 py-3.5 text-sm font-semibold text-white whitespace-nowrap transition-colors hover:bg-white/10"
+                    >
+                      Vivir una cata guiada
+                    </Link>
+                  </div>
+
+                  <div className="pt-4 border-t border-white/20 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-white/70">
+                    <span>{publicCoffees.length} microlotes documentados</span>
+                    <span aria-hidden="true">·</span>
+                    <span>En grano o molido según tu método</span>
+                    <span aria-hidden="true">·</span>
+                    <span>Atención directa con Felipe en WhatsApp</span>
+                  </div>
+                </div>
+
+                <div className="hidden lg:flex lg:col-span-6 justify-end">
+                  <div className="relative flex w-full max-w-[420px] items-center justify-center">
+                    <div
+                      aria-hidden="true"
+                      className="absolute inset-0 rounded-full bg-[radial-gradient(circle,rgba(255,97,0,0.16),transparent_65%)] blur-2xl"
+                    />
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={ASSETS.logos.simbolo}
+                      alt="Símbolo Phi de Gratitud Coffee"
+                      className="relative h-auto w-[220px] lg:w-[280px] drop-shadow-[0_18px_50px_rgba(0,0,0,0.55)]"
+                    />
+                  </div>
+                </div>
               </div>
             </div>
+          </section>
+        ) : (
+          <EditorialSection tone="paper" containerClassName="py-10 sm:py-14 lg:py-16">
+            <div className="grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+              <div className="lg:col-span-5 space-y-6">
+                <SectionKicker>
+                  Specialty Coffee | Ancestral | Holistic
+                </SectionKicker>
 
-            <div className="lg:col-span-7 flex justify-center lg:justify-end">
-              <div className="relative w-full max-w-[660px]">
-                <VisualArtwork
-                  name="buddhaCoffee"
-                  priority
-                  expandable={false}
-                  className="w-full"
+                <EditorialHeadline
+                  as="h1"
+                  size="hero"
+                  before="Cada taza es un ritual"
+                  accentColorClass="text-[#FF6100]"
+                  className="text-[#20201D]"
                 />
+
+                <p className="editorial-lead text-lg sm:text-xl text-[#56554E] max-w-[46ch]">
+                  Café de ultra especialidad y de competencia, donde la excelencia del grano, la
+                  precisión de cada preparación y la experiencia sensorial se encuentran en un mismo
+                  espacio.
+                </p>
+
+                <p className="editorial-italic text-2xl sm:text-3xl text-[#FF6100] pt-1">
+                  Todo es energía
+                </p>
+
+                <div className="flex flex-wrap items-center gap-3.5 pt-2">
+                  <Link
+                    href={ROUTES.gratitud.cafes}
+                    className="oryzo-pill-cta inline-flex items-center gap-2.5 px-7 py-3.5 text-sm whitespace-nowrap"
+                  >
+                    Explorar los {publicCoffees.length} cafés
+                    <ArrowRight className="w-4 h-4" strokeWidth={1.6} aria-hidden="true" />
+                  </Link>
+                  <Link
+                    href={ROUTES.gratitud.catas}
+                    className="oryzo-ghost-btn inline-flex items-center gap-2 px-6 py-3.5 text-sm whitespace-nowrap"
+                  >
+                    Vivir una cata guiada
+                  </Link>
+                </div>
+
+                <div className="pt-4 border-t border-[#DDD8CE] flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-[#56554E]">
+                  <span>{publicCoffees.length} microlotes documentados</span>
+                  <span aria-hidden="true">·</span>
+                  <span>En grano o molido según tu método</span>
+                  <span aria-hidden="true">·</span>
+                  <span>Atención directa con Felipe en WhatsApp</span>
+                </div>
+              </div>
+
+              <div className="lg:col-span-7 flex justify-center lg:justify-end">
+                <div className="relative w-full max-w-[660px]">
+                  <VisualArtwork
+                    name="buddhaCoffee"
+                    priority
+                    expandable={false}
+                    className="w-full"
+                  />
+                </div>
               </div>
             </div>
+          </EditorialSection>
+        )}
+
+        {/* MANIFIESTO: ILUSTRACIÓN DEL BUDA EN NARANJA */}
+        <EditorialSection tone="paper" ariaLabelledBy="home-manifesto" containerClassName="py-12 lg:py-16">
+          <div className="text-center">
+            <SectionKicker>Specialty Coffee | Ancestral | Holistic</SectionKicker>
+          </div>
+
+          <div className="mt-8 grid lg:grid-cols-12 gap-8 lg:gap-6 items-center">
+            {/* Columna izquierda: texto evocador */}
+            <div className="lg:col-span-3 order-2 lg:order-1 lg:text-right">
+              <p
+                id="home-manifesto"
+                className="editorial-italic text-xl sm:text-2xl leading-snug text-[#20201D]"
+              >
+                Un café de ultra especialidad que se encuentra con los saberes
+                ancestrales, la conciencia y la energía.
+              </p>
+              <div className="mt-5 hidden lg:block h-px w-16 bg-[#FF6100]/60 ml-auto" aria-hidden="true" />
+            </div>
+
+            {/* Centro: ilustración protagonista */}
+            <div className="lg:col-span-6 order-1 lg:order-2 flex justify-center">
+              <div className="w-[300px] sm:w-[420px] lg:w-full max-w-[600px]">
+                <VisualArtwork name="buddhaCoffee" expandable={false} className="w-full" />
+              </div>
+            </div>
+
+            {/* Columna derecha: los tres pilares */}
+            <div className="lg:col-span-3 order-3 space-y-5">
+              <div className="space-y-1.5">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#FF6100]">
+                  Café de especialidad
+                </p>
+                <p className="text-sm text-[#56554E]">
+                  Ultra especialidad y de competencia.
+                </p>
+              </div>
+              <div className="space-y-1.5">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#FF6100]">
+                  Saberes ancestrales
+                </p>
+                <p className="text-sm text-[#56554E]">
+                  Tradiciones, rituales y conexión con lo ancestral.
+                </p>
+              </div>
+              <div className="space-y-1.5">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#FF6100]">
+                  Conciencia
+                </p>
+                <p className="text-sm text-[#56554E]">
+                  Espiritualidad, interioridad y experiencias integrales.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div className="mt-8 text-center">
+            <Link
+              href={ROUTES.gratitud.cafes}
+              className="oryzo-ghost-btn inline-flex items-center gap-2 px-6 py-3 text-sm whitespace-nowrap"
+            >
+              Explorar los cafés disponibles
+              <ArrowRight className="w-4 h-4" strokeWidth={1.6} aria-hidden="true" />
+            </Link>
           </div>
         </EditorialSection>
 
@@ -155,6 +306,9 @@ export function GratitudHomeView() {
           </div>
         </EditorialSection>
 
+        {/* BANDA CINEMATOGRÁFICA: solo cuando el video no está en el hero */}
+        {!VIDEO_IN_HERO && <RitualVideoBand />}
+
         {/* 3. BANDA FOCAL AZUL PETRÓLEO DE BOLSA — CATAS GUIADAS */}
         <EditorialSection tone="petrol" ariaLabelledBy="home-tastings" containerClassName="py-16 lg:py-24">
           <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
@@ -204,7 +358,7 @@ export function GratitudHomeView() {
 
             <div className="lg:col-span-6 flex flex-col items-center justify-center text-center gap-4">
               {/* Ilustración protagonista line-art en blanco directo sobre azul petróleo #0D3A52 */}
-              <div className="w-full max-w-[440px]">
+              <div className="w-full max-w-[520px]">
                 <VisualArtwork
                   name="catasCuppingWhite"
                   variant="white"
@@ -251,6 +405,14 @@ export function GratitudHomeView() {
               <p className="text-sm text-[#20201D]">
                 Carrera 82 # 23D-23, Modelia, Bogotá, Colombia.
               </p>
+              <dl className="grid gap-1 text-sm text-[#56554E]">
+                {VENUE_HOURS.map((row) => (
+                  <div key={row.days} className="flex flex-wrap gap-x-2">
+                    <dt className="font-semibold text-[#20201D]">{row.days}:</dt>
+                    <dd>{row.hours}</dd>
+                  </div>
+                ))}
+              </dl>
               <div className="pt-2 flex flex-wrap items-center gap-5">
                 <Link
                   href={ROUTES.gratitud.espacio}

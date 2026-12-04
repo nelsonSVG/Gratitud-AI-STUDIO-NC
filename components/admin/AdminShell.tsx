@@ -6,24 +6,46 @@ import { usePathname, useRouter } from 'next/navigation';
 import {
   Boxes,
   FolderKanban,
+  GraduationCap,
   Image as ImageIcon,
   Info,
   LogOut,
   Network,
   Palette,
   RotateCcw,
+  Settings,
   Tag,
+  Users,
+  Activity,
+  UserRound,
 } from 'lucide-react';
 import { ASSETS, ROUTES } from '@/lib/links';
 import { useCatalogStore } from '@/lib/catalog-store';
 
-const ADMIN_NAV = [
-  { label: 'Catálogo', href: ROUTES.admin.catalogo, icon: FolderKanban },
-  { label: 'Inventario', href: ROUTES.admin.inventario, icon: Boxes },
-  { label: 'Etiquetas SVG', href: ROUTES.admin.etiquetas, icon: Tag },
-  { label: 'Mockups', href: ROUTES.admin.mockups, icon: ImageIcon },
-  { label: 'Branding', href: ROUTES.admin.branding, icon: Palette },
-  { label: 'Mapa', href: ROUTES.admin.mapa, icon: Network },
+const ADMIN_NAV_GROUPS = [
+  {
+    label: 'Café',
+    items: [
+      { label: 'Catálogo', href: ROUTES.admin.catalogo, icon: FolderKanban },
+      { label: 'Inventario', href: ROUTES.admin.inventario, icon: Boxes },
+      { label: 'Etiquetas SVG', href: ROUTES.admin.etiquetas, icon: Tag },
+      { label: 'Mockups', href: ROUTES.admin.mockups, icon: ImageIcon },
+      { label: 'Branding', href: ROUTES.admin.branding, icon: Palette },
+      { label: 'Mapa', href: ROUTES.admin.mapa, icon: Network },
+    ],
+  },
+  {
+    label: 'Almas · Magia',
+    items: [
+      { label: 'Curso Magia I', href: '/admin/curso', icon: GraduationCap },
+      { label: 'Inscritos', href: '/admin/inscritos', icon: Users },
+      { label: 'Leads', href: '/admin/leads', icon: UserRound },
+      { label: 'Medición', href: '/admin/medicion', icon: Activity },
+      { label: 'Configuración', href: '/admin/configuracion', icon: Settings },
+      { label: 'Usuarios', href: '/admin/usuarios', icon: Users },
+      { label: 'Mi cuenta', href: '/admin/mi-cuenta', icon: UserRound },
+    ],
+  },
 ];
 
 interface AdminShellProps {
@@ -66,25 +88,32 @@ export function AdminShell({ title, subtitle, children }: AdminShellProps) {
               </div>
             </div>
 
-            <nav aria-label="Navegación del panel local" className="space-y-1">
-              {ADMIN_NAV.map((item) => {
-                const Icon = item.icon;
-                const active = pathname === item.href;
-                return (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    className={`flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors whitespace-nowrap ${
-                      active
-                        ? 'bg-[#34483C] text-[#F6F5F0]'
-                        : 'text-[#444444] hover:bg-[#F3F2EE] hover:text-[#222220]'
-                    }`}
-                  >
-                    <Icon className="w-4 h-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
-                    <span>{item.label}</span>
-                  </Link>
-                );
-              })}
+            <nav aria-label="Navegación del panel" className="space-y-4">
+              {ADMIN_NAV_GROUPS.map((group) => (
+                <div key={group.label} className="space-y-1">
+                  <p className="px-3 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#8A857C]">
+                    {group.label}
+                  </p>
+                  {group.items.map((item) => {
+                    const Icon = item.icon;
+                    const active = pathname === item.href;
+                    return (
+                      <Link
+                        key={item.href}
+                        href={item.href}
+                        className={`flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors whitespace-nowrap ${
+                          active
+                            ? 'bg-[#34483C] text-[#F6F5F0]'
+                            : 'text-[#444444] hover:bg-[#F3F2EE] hover:text-[#222220]'
+                        }`}
+                      >
+                        <Icon className="w-4 h-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
+                        <span>{item.label}</span>
+                      </Link>
+                    );
+                  })}
+                </div>
+              ))}
             </nav>
 
             <div className="pt-3 border-t border-[#E4E2DC] space-y-2">

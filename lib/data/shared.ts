@@ -304,6 +304,12 @@ export const MAGIA_I_TRAINING: TrainingProgram = {
   whatsappContext: 'Hola Felipe, quisiera recibir información sobre la próxima edición de Magia I (8 módulos por Zoom).',
 };
 
+export const VENUE_HOURS = [
+  { days: 'Lunes a viernes', hours: '8:30 a. m. – 7:00 p. m.' },
+  { days: 'Sábados', hours: '9:00 a. m. – 7:00 p. m.' },
+  { days: 'Domingos y festivos', hours: '10:00 a. m. – 6:00 p. m.' },
+] as const;
+
 export const SHARED_EVENTS: SharedEvent[] = [
   {
     id: 'ritual-solsticio-invierno',

@@ -1,5 +1,14 @@
 # Handoff de la aplicación
 
+## Hero con video, manifiesto del Buda y panel unificado
+
+- Hero de Gratitud con video de fondo (fachada del local) en bucle, silenciado, 1080p/720p con póster; overlay negro atenuado para legibilidad; símbolo Phi oficial naranja a la derecha. Respeta `prefers-reduced-motion`. Interruptor `VIDEO_IN_HERO` en `GratitudHomeView`: `true` para hero, `false` para la banda entre cafés y catas.
+- Manifiesto propio antes de "Cafés con procesos diferenciados": Buda en naranja grande al centro, texto evocador a la izquierda y los tres pilares a la derecha (Café de especialidad, Saberes ancestrales, Conciencia). Botón "Explorar los cafés disponibles". Identidad: Specialty Coffee | Ancestral | Holistic.
+- Horarios reales publicados (lunes a viernes 8:30 a. m. a 7:00 p. m., sábados 9:00 a. m. a 7:00 p. m., domingos y festivos 10:00 a. m. a 6:00 p. m.), tomados del aviso del local visible en el video.
+- Asistentes: botones flotantes con fondo lleno (Gracia naranja, Alma dorado, texto blanco), icono de WhatsApp y bocadillo alineado al margen derecho.
+- Panel unificado en `www.gratitud.shop/admin`: un solo login con la base `app_users` (felipe owner, salvaje admin; la cuenta genérica `admin` quedó desactivada), shell con identidad Gratitud y secciones de café y de Almas/Magia (curso, inscritos, leads, medición, configuración, usuarios). `/admin` de Almas redirige al panel central. APIs del curso reexportadas bajo `/api/admin/*`.
+- Pendiente: backtest de Wompi en sandbox (hoy sigue en llaves de producción), revisión visual final en móvil y cambio de contraseñas por parte de los usuarios.
+
 ## Panel de administración habilitado con dos usuarios
 
 - `/admin` respondía 404 porque `ADMIN_ENABLED` estaba apagado (cierre seguro). Se habilitó en producción.
