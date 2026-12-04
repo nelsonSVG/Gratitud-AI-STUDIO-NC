@@ -51,7 +51,7 @@ const DIMENSION_PRESETS = [
 ];
 
 const ACCENT_SWATCHES = [
-  { label: 'Verde Gratitud', hex: '#34483C' },
+  { label: 'Verde Gratitud', hex: '#0D3A52' },
   { label: 'Naranja HidroHoney', hex: '#FF6100' },
   { label: 'Azul Decaf', hex: '#5B8DF0' },
   { label: 'Rojo Navidad', hex: '#B5121B' },
@@ -195,7 +195,7 @@ export function LabelEditorView() {
       contentOffsetY: prev.contentOffsetY ?? 0,
       stripVariant: prev.stripVariant ?? defaults.stripVariant ?? 'none',
       specialVariant: prev.specialVariant ?? defaults.specialVariant ?? 'none',
-      accentColor: prev.accentColor ?? defaults.accentColor ?? '#34483C',
+      accentColor: prev.accentColor ?? defaults.accentColor ?? '#0D3A52',
       showRightStrip:
         prev.showRightStrip ?? defaults.showRightStrip ?? false,
       customArtworkFit: prev.customArtworkFit ?? 'cover',
@@ -372,7 +372,7 @@ export function LabelEditorView() {
                   onClick={() => handleModeChange(tab.id)}
                   className={`inline-flex items-center justify-center gap-1.5 px-2.5 py-2 text-xs font-semibold rounded-md transition-colors ${
                     active
-                      ? 'bg-[#34483C] text-white'
+                      ? 'bg-[#0D3A52] text-white'
                       : 'text-[#444444] hover:bg-white/70 hover:text-[#222220]'
                   }`}
                 >
@@ -427,7 +427,7 @@ export function LabelEditorView() {
                 <button
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-[#34483C] hover:bg-[#27372D] rounded-lg"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-[#0D3A52] hover:bg-[#27372D] rounded-lg"
                 >
                   <ImagePlus className="w-3.5 h-3.5" strokeWidth={1.5} aria-hidden="true" />
                   {activeLabel.customArtworkDataUrl ? 'Reemplazar archivo' : 'Seleccionar PNG / JPG / SVG'}
@@ -668,7 +668,7 @@ export function LabelEditorView() {
                             title={opt.title}
                             className={`p-1 rounded ${
                               currentLogoAlign === opt.val
-                                ? 'bg-[#34483C] text-white'
+                                ? 'bg-[#0D3A52] text-white'
                                 : 'text-[#444444]'
                             }`}
                           >
@@ -686,7 +686,7 @@ export function LabelEditorView() {
                         aria-label="Alinear texto a la izquierda"
                         className={`p-1 rounded ${
                           (activeLabel.align ?? effDefaults.align ?? 'left') === 'left'
-                            ? 'bg-[#34483C] text-white'
+                            ? 'bg-[#0D3A52] text-white'
                             : 'text-[#444444]'
                         }`}
                       >
@@ -698,7 +698,7 @@ export function LabelEditorView() {
                         aria-label="Centrar texto"
                         className={`p-1 rounded ${
                           (activeLabel.align ?? effDefaults.align) === 'center'
-                            ? 'bg-[#34483C] text-white'
+                            ? 'bg-[#0D3A52] text-white'
                             : 'text-[#444444]'
                         }`}
                       >
@@ -861,7 +861,7 @@ export function LabelEditorView() {
                       step={0.5}
                       value={activeLabel.contentOffsetX ?? 0}
                       onChange={(e) => updateField('contentOffsetX', Number(e.target.value))}
-                      className="w-full accent-[#34483C]"
+                      className="w-full accent-[#0D3A52]"
                     />
                   </label>
 
@@ -877,7 +877,7 @@ export function LabelEditorView() {
                       step={0.5}
                       value={activeLabel.contentOffsetY ?? 0}
                       onChange={(e) => updateField('contentOffsetY', Number(e.target.value))}
-                      className="w-full accent-[#34483C]"
+                      className="w-full accent-[#0D3A52]"
                     />
                   </label>
                 </div>
@@ -890,7 +890,7 @@ export function LabelEditorView() {
                     </span>
                     <div className="flex items-center gap-2">
                       {ACCENT_SWATCHES.map((sw) => {
-                        const currentAccent = activeLabel.accentColor ?? effDefaults.accentColor ?? '#34483C';
+                        const currentAccent = activeLabel.accentColor ?? effDefaults.accentColor ?? '#0D3A52';
                         const selected = currentAccent.toLowerCase() === sw.hex.toLowerCase();
                         return (
                           <button
@@ -968,7 +968,7 @@ export function LabelEditorView() {
                           key={item.key}
                           className={`inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-medium rounded-md border cursor-pointer ${
                             checked
-                              ? 'bg-white border-[#34483C]/40 text-[#222220]'
+                              ? 'bg-white border-[#0D3A52]/40 text-[#222220]'
                               : 'bg-[#F3F2EE] border-[#E4E2DC] text-[#7A7A75]'
                           }`}
                         >
@@ -1076,7 +1076,7 @@ export function LabelEditorView() {
               type="button"
               disabled={isExportingMockup}
               onClick={handleDownloadOfficialMockupPng}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-[#34483C] hover:bg-[#27372D] disabled:opacity-60 rounded-lg transition-colors"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-[#0D3A52] hover:bg-[#27372D] disabled:opacity-60 rounded-lg transition-colors"
             >
               <Download className="w-3.5 h-3.5" strokeWidth={1.5} aria-hidden="true" />
               {isExportingMockup ? 'Componiendo mockup...' : 'Descargar Mockup PNG'}
@@ -1104,7 +1104,7 @@ export function LabelEditorView() {
           </div>
 
           {exportStatus && (
-            <p className="text-xs font-medium text-[#34483C] bg-[#F3F6F4] border border-[#34483C]/20 rounded-lg px-3 py-2">
+            <p className="text-xs font-medium text-[#0D3A52] bg-[#F3F6F4] border border-[#0D3A52]/20 rounded-lg px-3 py-2">
               {exportStatus}
             </p>
           )}
@@ -1116,7 +1116,7 @@ export function LabelEditorView() {
         <div
           className={`rounded-xl border p-4 text-xs flex items-start gap-2.5 no-print ${
             validation.isValid
-              ? 'bg-white border-[#34483C]/25 text-[#34483C]'
+              ? 'bg-white border-[#0D3A52]/25 text-[#0D3A52]'
               : 'bg-[#FFF5F5] border-[#DC2626]/35 text-[#991B1B]'
           }`}
           role="status"
@@ -1159,7 +1159,7 @@ export function LabelEditorView() {
               onClick={() => setPreviewTab('label')}
               className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-colors ${
                 previewTab === 'label'
-                  ? 'bg-[#34483C] text-white'
+                  ? 'bg-[#0D3A52] text-white'
                   : 'text-[#444444] hover:text-[#222220]'
               }`}
             >
@@ -1181,7 +1181,7 @@ export function LabelEditorView() {
           {previewTab === 'label' ? (
             <div className="flex items-center gap-3 text-[11px] text-[#5A5A56]">
               {!isCustomImage && (
-                <span className="inline-flex items-center gap-1 font-medium text-[#34483C]">
+                <span className="inline-flex items-center gap-1 font-medium text-[#0D3A52]">
                   <MousePointerClick className="w-3.5 h-3.5" strokeWidth={1.5} aria-hidden="true" />
                   Clic directo en cualquier texto para editar
                   {activeSlot ? ` (${activeSlot})` : ''}
@@ -1225,7 +1225,7 @@ export function LabelEditorView() {
                     onClick={() => setPreviewBag(item.key)}
                     className={`inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-semibold rounded border transition-colors ${
                       active
-                        ? 'bg-[#34483C] text-white border-[#34483C]'
+                        ? 'bg-[#0D3A52] text-white border-[#0D3A52]'
                         : isLocked
                           ? 'bg-[#F8F8F6] text-[#9A9A95] border-[#E4E2DC] cursor-not-allowed'
                           : 'bg-white text-[#444444] border-[#E4E2DC] hover:border-[#444444]/40'

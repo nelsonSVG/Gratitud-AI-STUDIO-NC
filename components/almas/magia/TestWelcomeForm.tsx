@@ -12,7 +12,7 @@ export default function TestWelcomeForm() {
   const [key, setKey] = useState('');
   const [includeGroup, setIncludeGroup] = useState(false);
   const [confirmed, setConfirmed] = useState(false);
-  const input = 'mt-1 block min-h-11 w-full rounded-lg border border-[#D8D0C4] bg-white px-3 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C74700]';
+  const input = 'mt-1 block min-h-11 w-full rounded-lg border border-[#D8D0C4] bg-white px-3 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF6100]';
   const label = 'block text-sm font-semibold text-[#3B3A37]';
 
   function newIntent() {
@@ -69,7 +69,7 @@ export default function TestWelcomeForm() {
 
   return (
     <div className="space-y-6">
-      <form onSubmit={submit} className="space-y-6 rounded-xl border border-[#E6E0D6] bg-white p-5 sm:p-6">
+      <form onSubmit={submit} className="space-y-6 rounded-xl border border-[#E4E2DC] bg-white p-5 sm:p-6">
         <div className="grid gap-4 sm:grid-cols-2">
           <label className={label}>
             Nombre para la prueba (opcional)
@@ -90,52 +90,52 @@ export default function TestWelcomeForm() {
         </div>
 
         <label className="flex items-start gap-3 text-sm leading-relaxed text-[#3B3A37]">
-          <input type="checkbox" checked={includeGroup} onChange={(event) => setIncludeGroup(event.target.checked)} className="mt-0.5 h-5 w-5 shrink-0 accent-[#C74700]" />
+          <input type="checkbox" checked={includeGroup} onChange={(event) => setIncludeGroup(event.target.checked)} className="mt-0.5 h-5 w-5 shrink-0 accent-[#FF6100]" />
           <span><strong>Incluir el enlace real del grupo</strong><br />La página de prueba mostrará el botón hacia el grupo actual. Quien reciba el correo podrá compartir ese enlace.</span>
         </label>
 
         <label className="flex items-start gap-3 text-sm leading-relaxed text-[#3B3A37]">
-          <input type="checkbox" checked={confirmed} onChange={(event) => setConfirmed(event.target.checked)} className="mt-0.5 h-5 w-5 shrink-0 accent-[#C74700]" />
+          <input type="checkbox" checked={confirmed} onChange={(event) => setConfirmed(event.target.checked)} className="mt-0.5 h-5 w-5 shrink-0 accent-[#FF6100]" />
           <span><strong>Confirmación de prueba autorizada</strong><br />Confirmo que este envío es una prueba interna a un correo de confianza y no corresponde a un alumno.</span>
         </label>
 
         {error && <p role="alert" className="flex items-start gap-2 text-sm text-[#9D2900]"><AlertCircle size={16} className="mt-0.5 shrink-0" aria-hidden="true" />{error}</p>}
-        <button type="submit" disabled={pending || !confirmed} className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-[#C74700] px-5 text-sm font-semibold text-white transition-colors hover:bg-[#A83B00] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C74700] disabled:opacity-60">
+        <button type="submit" disabled={pending || !confirmed} className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-[#FF6100] px-5 text-sm font-semibold text-white transition-colors hover:bg-[#A83B00] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF6100] disabled:opacity-60">
           <Mail size={16} aria-hidden="true" /> {pending ? 'Enviando…' : 'Enviar prueba de bienvenida'}
         </button>
       </form>
 
       {result && (
-        <section aria-live="polite" className="space-y-4 rounded-xl border border-[#E6E0D6] bg-white p-5 sm:p-6">
+        <section aria-live="polite" className="space-y-4 rounded-xl border border-[#E4E2DC] bg-white p-5 sm:p-6">
           {result.replay ? (
-            <p className="text-sm leading-relaxed text-[#5A554E]">{result.message}</p>
+            <p className="text-sm leading-relaxed text-[#56554E]">{result.message}</p>
           ) : (
             <>
               <div>
                 <h2 className="text-lg font-semibold">Prueba creada</h2>
-                <p className="mt-1 text-sm text-[#5A554E]">No se crearon ventas ni alumnos. El enlace de la página vence en {result.expiresDays ?? 7} días.</p>
+                <p className="mt-1 text-sm text-[#56554E]">No se crearon ventas ni alumnos. El enlace de la página vence en {result.expiresDays ?? 7} días.</p>
               </div>
-              <div className="space-y-2 border-t border-[#E6E0D6] pt-4">
+              <div className="space-y-2 border-t border-[#E4E2DC] pt-4">
                 <h3 className="flex items-center gap-2 text-sm font-semibold"><Mail size={16} aria-hidden="true" /> Correo</h3>
-                <p className="text-sm leading-relaxed text-[#5A554E]">{emailCopy}</p>
+                <p className="text-sm leading-relaxed text-[#56554E]">{emailCopy}</p>
               </div>
-              <div className="space-y-2 border-t border-[#E6E0D6] pt-4">
+              <div className="space-y-2 border-t border-[#E4E2DC] pt-4">
                 <h3 className="flex items-center gap-2 text-sm font-semibold"><ExternalLink size={16} aria-hidden="true" /> Página de bienvenida de prueba</h3>
                 {typeof result.welcomeUrl === 'string' && result.welcomeUrl ? (
                   <div className="flex flex-wrap items-center gap-2">
-                    <a href={result.welcomeUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center rounded-lg bg-[#C74700] px-4 text-sm font-semibold text-white hover:bg-[#A83B00]">Abrir página</a>
+                    <a href={result.welcomeUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center rounded-lg bg-[#FF6100] px-4 text-sm font-semibold text-white hover:bg-[#A83B00]">Abrir página</a>
                     <button
                       type="button"
                       onClick={() => navigator.clipboard?.writeText(result.welcomeUrl ?? '')}
-                      className="inline-flex min-h-11 items-center rounded-lg border border-[#D7D0C5] bg-white px-4 text-sm font-semibold text-[#2D2D2C] hover:border-[#C74700] hover:text-[#C74700]"
+                      className="inline-flex min-h-11 items-center rounded-lg border border-[#D7D0C5] bg-white px-4 text-sm font-semibold text-[#20201D] hover:border-[#FF6100] hover:text-[#FF6100]"
                     >
                       Copiar enlace
                     </button>
                   </div>
                 ) : (
-                  <p className="text-sm text-[#6B6862]">El enlace no está disponible en esta respuesta.</p>
+                  <p className="text-sm text-[#56554E]">El enlace no está disponible en esta respuesta.</p>
                 )}
-                <p className="text-sm text-[#5A554E]">El correo no incluye el enlace del grupo; ese botón solo aparece en la página de prueba cuando lo autorizas.</p>
+                <p className="text-sm text-[#56554E]">El correo no incluye el enlace del grupo; ese botón solo aparece en la página de prueba cuando lo autorizas.</p>
               </div>
             </>
           )}

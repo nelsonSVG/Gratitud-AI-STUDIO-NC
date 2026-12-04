@@ -35,6 +35,12 @@ const ADMIN_NAV_GROUPS = [
     ],
   },
   {
+    label: 'Contenido',
+    items: [
+      { label: 'Medios', href: ROUTES.admin.medios, icon: ImageIcon },
+    ],
+  },
+  {
     label: 'Almas · Magia',
     items: [
       { label: 'Curso Magia I', href: '/admin/curso', icon: GraduationCap },
@@ -103,7 +109,7 @@ export function AdminShell({ title, subtitle, children }: AdminShellProps) {
                         href={item.href}
                         className={`flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors whitespace-nowrap ${
                           active
-                            ? 'bg-[#34483C] text-[#F6F5F0]'
+                            ? 'bg-[#0D3A52] text-white'
                             : 'text-[#444444] hover:bg-[#F3F2EE] hover:text-[#222220]'
                         }`}
                       >

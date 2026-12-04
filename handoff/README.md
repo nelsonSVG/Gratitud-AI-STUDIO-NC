@@ -1,5 +1,17 @@
 # Handoff de la aplicación
 
+## Cimientos de base de datos, medios y ajustes de portada
+
+- Base única confirmada: se usa la Neon de Almas, que ya contiene usuarios, pagos e inscripciones. No se creó otra base. El proyecto de Neon se puede renombrar a "Gratitud" en la consola sin cambiar la cadena de conexión.
+- Esquemas nuevos: `gratitud` para cafés, etiquetas e inventario; `shared` para medios, eventos, programas, asistentes, pedidos, leads y auditoría. `public` conserva las tablas de Almas sin cambios.
+- Migración `db/unified/020_foundation.sql` aplicada. Runner `npm run db:migrate` con `public.schema_migrations`; las migraciones históricas de `db/almas` quedan como baseline y no se reejecutan.
+- Seed `npm run db:seed`: 18 cafés, 18 etiquetas, 2 eventos y 1 programa con 8 módulos. Es idempotente y no sobrescribe registros existentes.
+- Blob store `gratitud-media` creado en Vercel (público, iad1) y conectado a Production, Preview y Development. `BLOB_READ_WRITE_TOKEN` disponible en el proyecto.
+- Panel `Contenido > Medios` en `/admin/medios`: subida de imágenes con texto alternativo, filtro por marca, copia de URL y borrado. Límite 5 MB, JPG, PNG, WebP o AVIF. Probado en local con una imagen real, registro en `shared.media_assets` y borrado posterior.
+- Portada: "Cada taza es" en Archivo y "un ritual" en Bodoni italic naranja, en el hero con video y en la variante sin video.
+- Evento de solsticio: usa el afiche oficial `RITUAL_DEL_SOLSTICIO_245e42b7.jpeg` en la agenda de Gratitud y de Almas, con `imageFit: contain` para no cortar el texto del flyer.
+- Pendiente de esta fase: conectar catálogo, inventario, eventos y programas a la base (Bloques 2 a 4). Hoy el catálogo del panel sigue leyendo `localStorage`; la base ya tiene los datos pero la interfaz aún no los consume.
+
 ## Hero con video, manifiesto del Buda y panel unificado
 
 - Hero de Gratitud con video de fondo (fachada del local) en bucle, silenciado, 1080p/720p con póster; overlay negro atenuado para legibilidad; símbolo Phi oficial naranja a la derecha. Respeta `prefers-reduced-motion`. Interruptor `VIDEO_IN_HERO` en `GratitudHomeView`: `true` para hero, `false` para la banda entre cafés y catas.

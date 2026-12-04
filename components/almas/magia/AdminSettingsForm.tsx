@@ -36,7 +36,7 @@ export default function AdminSettingsForm({initial}: {initial: CourseSettings}) 
   const label = 'block text-sm font-semibold text-[#3B3A37]';
 
   return (
-    <form onSubmit={submit} className="space-y-6 rounded-xl border border-[#E6E0D6] bg-white p-5 sm:p-6">
+    <form onSubmit={submit} className="space-y-6 rounded-xl border border-[#E4E2DC] bg-white p-5 sm:p-6">
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         <label className={label}>
           Precio por sesión (COP)
@@ -96,11 +96,11 @@ export default function AdminSettingsForm({initial}: {initial: CourseSettings}) 
         <button
           type="submit"
           disabled={pending}
-          className="inline-flex min-h-11 items-center justify-center rounded-lg bg-[#C74700] px-5 text-sm font-semibold text-white transition-colors hover:bg-[#A83B00] disabled:opacity-60"
+          className="inline-flex min-h-11 items-center justify-center rounded-lg bg-[#FF6100] px-5 text-sm font-semibold text-white transition-colors hover:bg-[#A83B00] disabled:opacity-60"
         >
           {pending ? 'Guardando…' : 'Guardar cambios'}
         </button>
-        {status && <p className="text-sm text-[#5A554E]">{status}</p>}
+        {status && <p className="text-sm text-[#56554E]">{status}</p>}
       </div>
     </form>
   );

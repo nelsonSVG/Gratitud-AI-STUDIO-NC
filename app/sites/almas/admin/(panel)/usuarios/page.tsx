@@ -31,7 +31,7 @@ export default async function AdminUsuarios() {
     <div className="space-y-6">
       <div>
         <h1 className="text-2xl font-semibold">Usuarios y accesos</h1>
-        <p className="mt-1 text-sm text-[#5A554E]">
+        <p className="mt-1 text-sm text-[#56554E]">
           Cada persona entra con su usuario y contraseña. Como propietario puedes crear cuentas, cambiar roles,
           desactivar accesos y restablecer claves.
         </p>
@@ -39,10 +39,10 @@ export default async function AdminUsuarios() {
 
       <AdminUsersForm isOwner={isOwner} />
 
-      <div className="overflow-x-auto rounded-xl border border-[#E6E0D6] bg-white">
+      <div className="overflow-x-auto rounded-xl border border-[#E4E2DC] bg-white">
         <table className="w-full min-w-[980px] text-sm">
           <thead>
-            <tr className="text-left text-xs uppercase tracking-wide text-[#6B6862]">
+            <tr className="text-left text-xs uppercase tracking-wide text-[#56554E]">
               <th className="px-4 py-2">Usuario</th>
               <th className="px-4 py-2">Nombre</th>
               <th className="px-4 py-2">Correo</th>
@@ -54,21 +54,21 @@ export default async function AdminUsuarios() {
           </thead>
           <tbody>
             {rows.map((row) => (
-              <tr key={row.id} className="border-t border-[#F1ECE3] align-top">
+              <tr key={row.id} className="border-t border-[#F3F2EE] align-top">
                 <td className="px-4 py-2 font-mono text-xs">{row.username}</td>
                 <td className="px-4 py-2">{row.name}</td>
-                <td className="px-4 py-2 text-[#5A554E]">{row.email}</td>
+                <td className="px-4 py-2 text-[#56554E]">{row.email}</td>
                 <td className="px-4 py-2">{ROLE_LABELS[row.role as UserRole] ?? row.role}</td>
                 <td className="px-4 py-2">
                   <span
                     className={`rounded-full px-2 py-0.5 text-xs font-semibold ${
-                      row.active ? 'bg-[#E4F3E7] text-[#1E6B34]' : 'bg-[#ECEAE6] text-[#5A554E]'
+                      row.active ? 'bg-[#E4F3E7] text-[#1E6B34]' : 'bg-[#ECEAE6] text-[#56554E]'
                     }`}
                   >
                     {row.active ? 'Activo' : 'Inactivo'}
                   </span>
                 </td>
-                <td className="px-4 py-2 tabular-nums text-[#5A554E]">
+                <td className="px-4 py-2 tabular-nums text-[#56554E]">
                   {row.last_login_at ? new Date(row.last_login_at).toLocaleString('es-CO') : 'Nunca'}
                 </td>
                 <td className="px-4 py-2">
@@ -86,7 +86,7 @@ export default async function AdminUsuarios() {
         </table>
       </div>
 
-      <p className="text-xs leading-relaxed text-[#6B6862]">
+      <p className="text-xs leading-relaxed text-[#56554E]">
         Las contraseñas se guardan cifradas y no se pueden leer, ni siquiera desde el panel. Si alguien la olvida, usa
         «Restablecer clave» y compártele la nueva clave temporal. Propietario y Administrador gestionan usuarios.
         Editor puede cambiar configuración. Docente y Lector solo consultan.

@@ -41,7 +41,7 @@ export default function AdminUsersForm({isOwner}: {isOwner: boolean}) {
   const input = 'mt-1 block min-h-11 w-full rounded-lg border border-[#D8D0C4] bg-white px-3 text-sm';
 
   return (
-    <form onSubmit={submit} className="space-y-4 rounded-xl border border-[#E6E0D6] bg-white p-5">
+    <form onSubmit={submit} className="space-y-4 rounded-xl border border-[#E4E2DC] bg-white p-5">
       <h2 className="font-semibold">Crear usuario</h2>
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <label className="block text-sm font-semibold text-[#3B3A37]">
@@ -83,13 +83,13 @@ export default function AdminUsersForm({isOwner}: {isOwner: boolean}) {
         <button
           type="submit"
           disabled={pending}
-          className="inline-flex min-h-11 items-center justify-center rounded-lg bg-[#C74700] px-5 text-sm font-semibold text-white transition-colors hover:bg-[#A83B00] disabled:opacity-60"
+          className="inline-flex min-h-11 items-center justify-center rounded-lg bg-[#FF6100] px-5 text-sm font-semibold text-white transition-colors hover:bg-[#A83B00] disabled:opacity-60"
         >
           {pending ? 'Creando…' : 'Crear usuario'}
         </button>
-        {status && <p className="text-sm text-[#5A554E]">{status}</p>}
+        {status && <p className="text-sm text-[#56554E]">{status}</p>}
       </div>
-      <p className="text-xs text-[#6B6862]">Comparte la contraseña temporal con la persona. Más adelante podrá cambiarla.</p>
+      <p className="text-xs text-[#56554E]">Comparte la contraseña temporal con la persona. Más adelante podrá cambiarla.</p>
     </form>
   );
 }

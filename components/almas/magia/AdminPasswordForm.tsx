@@ -38,7 +38,7 @@ export default function AdminPasswordForm() {
   const input = 'mt-1 block min-h-11 w-full rounded-lg border border-[#D8D0C4] bg-white px-3 text-sm';
 
   return (
-    <form onSubmit={submit} className="max-w-lg space-y-4 rounded-xl border border-[#E6E0D6] bg-white p-5">
+    <form onSubmit={submit} className="max-w-lg space-y-4 rounded-xl border border-[#E4E2DC] bg-white p-5">
       <h2 className="font-semibold">Cambiar mi contraseña</h2>
       <label className="block text-sm font-semibold text-[#3B3A37]">
         Contraseña actual
@@ -56,11 +56,11 @@ export default function AdminPasswordForm() {
         <button
           type="submit"
           disabled={pending}
-          className="inline-flex min-h-11 items-center justify-center rounded-lg bg-[#C74700] px-5 text-sm font-semibold text-white transition-colors hover:bg-[#A83B00] disabled:opacity-60"
+          className="inline-flex min-h-11 items-center justify-center rounded-lg bg-[#FF6100] px-5 text-sm font-semibold text-white transition-colors hover:bg-[#A83B00] disabled:opacity-60"
         >
           {pending ? 'Guardando…' : 'Cambiar contraseña'}
         </button>
-        {status && <p className="text-sm text-[#5A554E]">{status}</p>}
+        {status && <p className="text-sm text-[#56554E]">{status}</p>}
       </div>
     </form>
   );

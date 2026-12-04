@@ -21,13 +21,13 @@ export default async function AdminLeads() {
     <div className="space-y-6">
       <div>
         <h1 className="text-2xl font-semibold">Leads del arcano</h1>
-        <p className="mt-1 text-sm text-[#5A554E]">Personas que pidieron su lectura completa y aceptaron o no comunicaciones.</p>
+        <p className="mt-1 text-sm text-[#56554E]">Personas que pidieron su lectura completa y aceptaron o no comunicaciones.</p>
       </div>
 
-      <div className="overflow-x-auto rounded-xl border border-[#E6E0D6] bg-white">
+      <div className="overflow-x-auto rounded-xl border border-[#E4E2DC] bg-white">
         <table className="w-full min-w-[760px] text-sm">
           <thead>
-            <tr className="text-left text-xs uppercase tracking-wide text-[#6B6862]">
+            <tr className="text-left text-xs uppercase tracking-wide text-[#56554E]">
               <th className="px-4 py-2">Nombre</th>
               <th className="px-4 py-2">Correo</th>
               <th className="px-4 py-2">WhatsApp</th>
@@ -39,23 +39,23 @@ export default async function AdminLeads() {
           <tbody>
             {rows.length === 0 && (
               <tr>
-                <td colSpan={6} className="px-4 py-6 text-center text-[#6B6862]">
+                <td colSpan={6} className="px-4 py-6 text-center text-[#56554E]">
                   Todavía no hay leads registrados.
                 </td>
               </tr>
             )}
             {rows.map((row) => (
-              <tr key={row.id} className="border-t border-[#F1ECE3]">
+              <tr key={row.id} className="border-t border-[#F3F2EE]">
                 <td className="px-4 py-2">{row.full_name || '—'}</td>
-                <td className="px-4 py-2 text-[#5A554E]">{row.email}</td>
-                <td className="px-4 py-2 text-[#5A554E]">{row.phone || '—'}</td>
+                <td className="px-4 py-2 text-[#56554E]">{row.email}</td>
+                <td className="px-4 py-2 text-[#56554E]">{row.phone || '—'}</td>
                 <td className="px-4 py-2">{row.arcano_name}</td>
                 <td className="px-4 py-2">
-                  <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${row.consent_marketing ? 'bg-[#E4F3E7] text-[#1E6B34]' : 'bg-[#ECEAE6] text-[#5A554E]'}`}>
+                  <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${row.consent_marketing ? 'bg-[#E4F3E7] text-[#1E6B34]' : 'bg-[#ECEAE6] text-[#56554E]'}`}>
                     {row.consent_marketing ? 'Sí' : 'No'}
                   </span>
                 </td>
-                <td className="px-4 py-2 tabular-nums text-[#5A554E]">
+                <td className="px-4 py-2 tabular-nums text-[#56554E]">
                   {new Date(row.created_at).toLocaleString('es-CO')}
                 </td>
               </tr>

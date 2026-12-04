@@ -33,15 +33,15 @@ export default function AdminLoginPage() {
   }
 
   const input =
-    'block min-h-12 w-full rounded-lg border border-[#D8D0C4] bg-white px-3 text-base text-[#232322] outline-none focus-visible:border-[#C74700]';
+    'block min-h-12 w-full rounded-lg border border-[#D8D0C4] bg-white px-3 text-base text-[#232322] outline-none focus-visible:border-[#FF6100]';
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-[#FAF8F4] px-5 py-16">
+    <main className="flex min-h-screen items-center justify-center bg-[#F8F7F2] px-5 py-16">
       <form
         onSubmit={submit}
         className="w-full max-w-sm rounded-2xl border border-[#E2DCD0] bg-white p-8 shadow-[0_20px_60px_rgba(48,37,30,0.08)]"
       >
-        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#C74700]">Almas en Gratitud</p>
+        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#FF6100]">Almas en Gratitud</p>
         <h1 className="mt-2 font-sans text-2xl font-semibold text-[#232322]">Panel de administración</h1>
         <p className="mt-2 text-sm text-[#5E5A54]">Entra con tu usuario y contraseña.</p>
 
@@ -75,7 +75,7 @@ export default function AdminLoginPage() {
               onClick={() => setShowPassword((current) => !current)}
               aria-label={showPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'}
               aria-pressed={showPassword}
-              className="absolute right-1 top-1/2 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-lg text-[#6B6862] transition-colors hover:text-[#C74700] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C74700]"
+              className="absolute right-1 top-1/2 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-lg text-[#56554E] transition-colors hover:text-[#FF6100] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF6100]"
             >
               {showPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
             </button>
@@ -91,7 +91,7 @@ export default function AdminLoginPage() {
         <button
           type="submit"
           disabled={pending}
-          className="mt-6 inline-flex min-h-12 w-full items-center justify-center rounded-lg bg-[#C74700] px-5 text-base font-semibold text-white transition-colors hover:bg-[#A83B00] disabled:opacity-60"
+          className="mt-6 inline-flex min-h-12 w-full items-center justify-center rounded-lg bg-[#FF6100] px-5 text-base font-semibold text-white transition-colors hover:bg-[#A83B00] disabled:opacity-60"
         >
           {pending ? 'Entrando…' : 'Entrar'}
         </button>

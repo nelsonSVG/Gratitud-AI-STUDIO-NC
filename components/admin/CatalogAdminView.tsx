@@ -125,7 +125,7 @@ export function CatalogAdminView() {
             onClick={() => setActiveTab('gratitud')}
             className={`px-4 py-2 text-xs font-semibold rounded-md transition-colors ${
               activeTab === 'gratitud'
-                ? 'bg-[#34483C] text-white'
+                ? 'bg-[#0D3A52] text-white'
                 : 'text-[#444444] hover:text-[#222220]'
             }`}
           >
@@ -159,13 +159,13 @@ export function CatalogAdminView() {
       </div>
 
       {createdBanner && (
-        <div className="bg-white border border-[#34483C]/30 rounded-xl p-4 flex flex-wrap items-center justify-between gap-3 text-xs text-[#222220]">
+        <div className="bg-white border border-[#0D3A52]/30 rounded-xl p-4 flex flex-wrap items-center justify-between gap-3 text-xs text-[#222220]">
           <span>{createdBanner}</span>
           <div className="flex flex-wrap gap-2">
             <button
               type="button"
               onClick={() => router.push(ROUTES.admin.etiquetas)}
-              className="px-3 py-1.5 font-semibold text-white bg-[#34483C] rounded-lg"
+              className="px-3 py-1.5 font-semibold text-white bg-[#0D3A52] rounded-lg"
             >
               Editar / imprimir etiqueta
             </button>
@@ -371,7 +371,7 @@ export function CatalogAdminView() {
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 text-xs font-semibold text-white bg-[#34483C] hover:bg-[#27372D] rounded-lg"
+                  className="px-4 py-2 text-xs font-semibold text-white bg-[#0D3A52] hover:bg-[#27372D] rounded-lg"
                 >
                   Crear borrador y generar etiqueta
                 </button>
@@ -476,7 +476,7 @@ export function CatalogAdminView() {
                             <button
                               type="button"
                               onClick={() => handleOpenLabel(c.id)}
-                              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold text-[#34483C] bg-[#ECEAE2] hover:bg-[#E0DDD3] rounded-lg whitespace-nowrap"
+                              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold text-[#0D3A52] bg-[#ECEAE2] hover:bg-[#E0DDD3] rounded-lg whitespace-nowrap"
                             >
                               <Tag className="w-3.5 h-3.5" strokeWidth={1.5} aria-hidden="true" />
                               Etiqueta

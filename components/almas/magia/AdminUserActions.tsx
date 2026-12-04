@@ -78,7 +78,7 @@ export default function AdminUserActions({
       >
         Restablecer clave
       </button>
-      {message && <span className="text-xs text-[#5A554E]">{message}</span>}
+      {message && <span className="text-xs text-[#56554E]">{message}</span>}
     </div>
   );
 }

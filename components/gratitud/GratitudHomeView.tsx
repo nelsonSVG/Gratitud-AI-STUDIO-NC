@@ -55,17 +55,28 @@ export function GratitudHomeView() {
             />
 
             <div className="relative mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-12 py-14 sm:py-18 lg:py-24">
+              {/* Phi en móvil y tablet: arriba y centrado */}
+              <div className="flex justify-center lg:hidden mb-8">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={ASSETS.logos.simbolo}
+                  alt="Símbolo Phi de Gratitud Coffee"
+                  className="h-auto w-[120px] sm:w-[150px] drop-shadow-[0_14px_40px_rgba(0,0,0,0.55)]"
+                />
+              </div>
+
               <div className="grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-                <div className="lg:col-span-6 max-w-2xl space-y-6">
+                <div className="lg:col-span-6 max-w-2xl space-y-6 text-center lg:text-left mx-auto lg:mx-0">
                   <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.18em] text-[#FF6100]">
                     Specialty Coffee | Ancestral | Holistic
                   </p>
 
                   <h1 className="editorial-display text-[2.35rem] sm:text-[3.4rem] lg:text-[4.25rem] text-white">
-                    Cada taza es un ritual
+                    Cada taza es{' '}
+                    <span className="editorial-italic font-normal text-[#FF6100]">un ritual</span>
                   </h1>
 
-                  <p className="editorial-lead text-lg sm:text-xl text-white/85 max-w-[46ch]">
+                  <p className="editorial-lead text-lg sm:text-xl text-white/85 max-w-[46ch] mx-auto lg:mx-0">
                     Café de ultra especialidad y de competencia, donde la excelencia del grano, la
                     precisión de cada preparación y la experiencia sensorial se encuentran en un mismo
                     espacio.
@@ -75,7 +86,7 @@ export function GratitudHomeView() {
                     Todo es energía
                   </p>
 
-                  <div className="flex flex-wrap items-center gap-3.5 pt-2">
+                  <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3.5 pt-2">
                     <Link
                       href={ROUTES.gratitud.cafes}
                       className="oryzo-pill-cta inline-flex items-center gap-2.5 px-7 py-3.5 text-sm whitespace-nowrap"
@@ -91,7 +102,7 @@ export function GratitudHomeView() {
                     </Link>
                   </div>
 
-                  <div className="pt-4 border-t border-white/20 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-white/70">
+                  <div className="pt-4 border-t border-white/20 flex flex-wrap items-center justify-center lg:justify-start gap-x-5 gap-y-2 text-xs text-white/70">
                     <span>{publicCoffees.length} microlotes documentados</span>
                     <span aria-hidden="true">·</span>
                     <span>En grano o molido según tu método</span>
@@ -128,7 +139,9 @@ export function GratitudHomeView() {
                 <EditorialHeadline
                   as="h1"
                   size="hero"
-                  before="Cada taza es un ritual"
+                  before="Cada taza es"
+                  accent="un ritual"
+                  accentStyle="italic"
                   accentColorClass="text-[#FF6100]"
                   className="text-[#20201D]"
                 />
@@ -256,7 +269,9 @@ export function GratitudHomeView() {
               <EditorialHeadline
                 id="home-coffees"
                 size="section"
-                before="Cafés con procesos diferenciados"
+                before="Cafés con procesos"
+                accent="diferenciados"
+                accentStyle="italic"
                 accentColorClass="text-[#FF6100]"
               />
               <p className="editorial-body text-base text-[#56554E]">
@@ -395,7 +410,9 @@ export function GratitudHomeView() {
               <EditorialHeadline
                 id="home-venue"
                 size="section"
-                before="Un lugar para hacer del café un ritual"
+                before="Un lugar para hacer del café"
+                accent="un ritual"
+                accentStyle="italic"
                 accentColorClass="text-[#FF6100]"
               />
               <p className="editorial-body text-base sm:text-lg text-[#56554E] max-w-[50ch]">
@@ -451,12 +468,12 @@ export function GratitudHomeView() {
 
           <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             <div className="lg:col-span-6 space-y-5">
-              <EditorialHeadline
+              <h2
                 id="home-kit"
-                size="section"
-                before="Meditation Kit"
-                accentColorClass="text-[#FF6100]"
-              />
+                className="editorial-heading text-[1.95rem] sm:text-[2.65rem] lg:text-[3.15rem]"
+              >
+                <span className="editorial-italic font-normal text-[#FF6100]">Meditation</span> Kit
+              </h2>
               <p className="editorial-body text-base sm:text-lg text-[#56554E] max-w-[48ch]">
                 Una experiencia que integra café de especialidad, elementos rituales y prácticas
                 meditativas. Incluye café de especialidad de 250 g, sahumerio de salvia blanca,
@@ -506,7 +523,9 @@ export function GratitudHomeView() {
               <EditorialHeadline
                 id="home-agenda"
                 size="section"
-                before="Agenda de ciclos y encuentros"
+                before="Agenda de"
+                accent="ciclos y encuentros"
+                accentStyle="italic"
                 accentColorClass="text-[#FF6100]"
               />
               <div className="w-full max-w-[460px] pt-1">

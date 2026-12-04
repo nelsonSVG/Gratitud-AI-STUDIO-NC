@@ -68,7 +68,7 @@ export function AdminLoginForm({ nextPath }: { nextPath: string }) {
               required
               value={username}
               onChange={(event) => setUsername(event.target.value)}
-              className="w-full min-h-11 px-3 py-2 text-sm bg-[#F8F8F6] border border-[#E4E2DC] rounded-lg focus:outline-none focus:border-[#34483C]"
+              className="w-full min-h-11 px-3 py-2 text-sm bg-[#F8F8F6] border border-[#E4E2DC] rounded-lg focus:outline-none focus:border-[#0D3A52]"
             />
           </div>
 
@@ -85,7 +85,7 @@ export function AdminLoginForm({ nextPath }: { nextPath: string }) {
                 required
                 value={password}
                 onChange={(event) => setPassword(event.target.value)}
-                className="w-full min-h-11 pl-3 pr-14 py-2 text-sm bg-[#F8F8F6] border border-[#E4E2DC] rounded-lg focus:outline-none focus:border-[#34483C]"
+                className="w-full min-h-11 pl-3 pr-14 py-2 text-sm bg-[#F8F8F6] border border-[#E4E2DC] rounded-lg focus:outline-none focus:border-[#0D3A52]"
               />
               <button
                 type="button"
@@ -112,7 +112,7 @@ export function AdminLoginForm({ nextPath }: { nextPath: string }) {
           <button
             type="submit"
             disabled={submitting}
-            className="w-full min-h-11 inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold text-[#F6F5F0] bg-[#34483C] hover:bg-[#27372D] disabled:opacity-60 rounded-lg transition-colors"
+            className="w-full min-h-11 inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold text-white bg-[#0D3A52] hover:bg-[#27372D] disabled:opacity-60 rounded-lg transition-colors"
           >
             <LogIn className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
             {submitting ? 'Ingresando…' : 'Ingresar'}

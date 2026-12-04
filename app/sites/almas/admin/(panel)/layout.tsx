@@ -22,17 +22,17 @@ export default async function PanelLayout({children}: {children: React.ReactNode
   nav.push({href: '/admin/mi-cuenta', label: 'Mi cuenta'});
 
   return (
-    <div className="min-h-screen bg-[#F6F2EA] text-[#2D2D2C]">
-      <header className="border-b border-[#E6E0D6] bg-white">
+    <div className="min-h-screen bg-[#F8F8F6] text-[#20201D]">
+      <header className="border-b border-[#E4E2DC] bg-white">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
-            <span className="text-sm font-bold tracking-tight text-[#1B1526]">Almas en Gratitud · Panel</span>
+            <span className="text-sm font-bold tracking-tight text-[#20201D]">Almas en Gratitud · Panel</span>
             <nav aria-label="Panel" className="flex flex-wrap gap-x-5 gap-y-1">
               {nav.map((item) => (
                 <Link
                   key={item.href}
                   href={item.href}
-                  className="text-sm font-medium text-[#5A554E] underline-offset-4 transition-colors hover:text-[#C74700] hover:underline"
+                  className="text-sm font-medium text-[#56554E] underline-offset-4 transition-colors hover:text-[#FF6100] hover:underline"
                 >
                   {item.label}
                 </Link>
@@ -40,15 +40,15 @@ export default async function PanelLayout({children}: {children: React.ReactNode
             </nav>
           </div>
           <div className="flex items-center gap-3">
-            <span className="text-right text-xs text-[#6B6862]">
-              <span className="block font-semibold text-[#2D2D2C]">{user.name}</span>
+            <span className="text-right text-xs text-[#56554E]">
+              <span className="block font-semibold text-[#20201D]">{user.name}</span>
               {ROLE_LABELS[user.role as UserRole] ?? user.role}
             </span>
             <Link
               href="/magia-i"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-sm font-medium text-[#5A554E] underline-offset-4 hover:text-[#C74700] hover:underline"
+              className="text-sm font-medium text-[#56554E] underline-offset-4 hover:text-[#FF6100] hover:underline"
             >
               Ver sitio
             </Link>

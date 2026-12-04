@@ -100,7 +100,7 @@ function FlowCard({
   const Icon = step.icon;
   const toneClass =
     tone === 'admin'
-      ? 'bg-[#34483C] text-[#F6F5F0]'
+      ? 'bg-[#0D3A52] text-white'
       : tone === 'client'
         ? 'bg-[#FFF1E8] text-[#FF6100]'
         : 'bg-[#F3F1EB] text-[#5A5A56]';
@@ -122,7 +122,7 @@ function FlowCard({
             </span>
           )}
         </p>
-        <p className="mt-1 text-xs leading-relaxed text-[#6B6862]">{step.detail}</p>
+        <p className="mt-1 text-xs leading-relaxed text-[#56554E]">{step.detail}</p>
       </div>
     </div>
   );
@@ -130,7 +130,7 @@ function FlowCard({
   return step.href ? (
     <Link
       href={step.href}
-      className="block rounded-xl border border-[#E4E2DC] bg-white p-4 transition-colors hover:border-[#34483C]"
+      className="block rounded-xl border border-[#E4E2DC] bg-white p-4 transition-colors hover:border-[#0D3A52]"
     >
       {content}
     </Link>
@@ -262,7 +262,7 @@ export default function AdminMapPage() {
           </div>
         </section>
 
-        <section className="rounded-2xl border border-[#E4E2DC] bg-[#34483C] p-6 text-[#F6F5F0]">
+        <section className="rounded-2xl border border-[#E4E2DC] bg-[#0D3A52] p-6 text-white">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div className="space-y-1">
               <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#C6A56D]">
@@ -278,7 +278,7 @@ export default function AdminMapPage() {
             </div>
             <Link
               href={ROUTES.gratitud.home}
-              className="inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-[#F6F5F0] px-4 py-2.5 text-xs font-semibold text-[#34483C] transition-colors hover:bg-white"
+              className="inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-[#F6F5F0] px-4 py-2.5 text-xs font-semibold text-[#0D3A52] transition-colors hover:bg-white"
             >
               Ver sitio público
               <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />

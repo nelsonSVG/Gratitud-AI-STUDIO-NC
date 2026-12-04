@@ -54,6 +54,7 @@ export const ROUTES = {
     mockups: '/admin/mockups',
     branding: '/admin/branding',
     mapa: '/admin/mapa',
+    medios: '/admin/medios',
   },
 } as const;
 

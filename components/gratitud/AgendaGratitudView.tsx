@@ -218,7 +218,7 @@ export function AgendaGratitudView({ initialEventId }: { initialEventId?: string
                         fill
                         priority={idx === 0}
                         sizes="(max-width: 1024px) 100vw, 440px"
-                        className="object-cover"
+                        className={ev.imageFit === 'contain' ? 'object-contain p-3 sm:p-4' : 'object-cover'}
                         referrerPolicy="no-referrer"
                       />
                     )}

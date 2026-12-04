@@ -248,7 +248,7 @@ export function MockupsStudioView() {
                       }}
                       className={`inline-flex items-center justify-center gap-1 px-2.5 py-2 text-xs font-semibold rounded-lg border transition-colors ${
                         active
-                          ? 'bg-[#34483C] text-white border-[#34483C]'
+                          ? 'bg-[#0D3A52] text-white border-[#0D3A52]'
                           : isLocked
                             ? 'bg-[#F8F8F6] text-[#9A9A95] border-[#E4E2DC] cursor-not-allowed'
                             : 'bg-[#F8F8F6] text-[#444444] border-[#E4E2DC] hover:border-[#444444]/40'
@@ -283,7 +283,7 @@ export function MockupsStudioView() {
                   type="button"
                   disabled={isExportingLabelPng}
                   onClick={handleDownloadLabelPng}
-                  className="inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-semibold text-white bg-[#34483C] hover:bg-[#27372D] disabled:opacity-60 rounded-lg transition-colors"
+                  className="inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-semibold text-white bg-[#0D3A52] hover:bg-[#27372D] disabled:opacity-60 rounded-lg transition-colors"
                 >
                   <FileImage className="w-3.5 h-3.5" strokeWidth={1.5} aria-hidden="true" />
                   {isExportingLabelPng ? 'Exportando...' : 'Etiqueta PNG'}
@@ -304,7 +304,7 @@ export function MockupsStudioView() {
               </div>
 
               {statusMessage && (
-                <p className="text-xs font-medium text-[#34483C] bg-[#F3F6F4] border border-[#34483C]/20 rounded-lg px-3 py-2">
+                <p className="text-xs font-medium text-[#0D3A52] bg-[#F3F6F4] border border-[#0D3A52]/20 rounded-lg px-3 py-2">
                   {statusMessage}
                 </p>
               )}

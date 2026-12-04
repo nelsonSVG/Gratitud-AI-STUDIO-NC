@@ -54,7 +54,7 @@ export function InventoryAdminView() {
         </div>
         <div className="bg-white rounded-xl border border-[#E4E2DC] p-5">
           <p className="text-xs text-[#5A5A56]">Disponibles (borrador local)</p>
-          <p className="font-data text-2xl font-bold text-[#34483C] mt-1">{availableCount}</p>
+          <p className="font-data text-2xl font-bold text-[#0D3A52] mt-1">{availableCount}</p>
         </div>
         <div className="bg-white rounded-xl border border-[#E4E2DC] p-5">
           <p className="text-xs text-[#5A5A56]">Agotados marcados</p>
@@ -80,7 +80,7 @@ export function InventoryAdminView() {
           <button
             type="button"
             onClick={handleExportJson}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-[#34483C] bg-[#ECEAE2] hover:bg-[#E0DDD3] rounded-lg transition-colors"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-[#0D3A52] bg-[#ECEAE2] hover:bg-[#E0DDD3] rounded-lg transition-colors"
           >
             <Download className="w-3.5 h-3.5" strokeWidth={1.6} aria-hidden="true" />
             Exportar JSON
@@ -118,7 +118,7 @@ export function InventoryAdminView() {
           />
           <div className="flex flex-wrap items-center justify-between gap-3">
             {bulkResult ? (
-              <p className="text-xs font-medium text-[#34483C] inline-flex items-center gap-1.5">
+              <p className="text-xs font-medium text-[#0D3A52] inline-flex items-center gap-1.5">
                 <CheckCircle2 className="w-4 h-4 shrink-0" strokeWidth={1.6} aria-hidden="true" />
                 {bulkResult.updatedCount} referencias actualizadas.
                 {bulkResult.unmatchedLines.length > 0 &&
@@ -129,7 +129,7 @@ export function InventoryAdminView() {
             )}
             <button
               type="submit"
-              className="px-4 py-2 text-xs font-semibold text-white bg-[#34483C] hover:bg-[#27372D] rounded-lg transition-colors"
+              className="px-4 py-2 text-xs font-semibold text-white bg-[#0D3A52] hover:bg-[#27372D] rounded-lg transition-colors"
             >
               Aplicar precios al catálogo
             </button>

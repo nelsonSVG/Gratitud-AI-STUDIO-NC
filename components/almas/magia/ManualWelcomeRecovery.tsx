@@ -33,7 +33,7 @@ export default function ManualWelcomeRecovery({id}: {id: string}) {
     } finally { setPending(false); }
   }
   return <div className="space-y-2 text-sm">
-    <button type="button" onClick={recover} disabled={pending} className="min-h-11 rounded-lg border border-[#D8D0C4] px-3 font-semibold hover:bg-[#F6F2EA] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C74700] disabled:opacity-60">{pending ? 'Procesando…' : 'Regenerar enlace'}</button>
+    <button type="button" onClick={recover} disabled={pending} className="min-h-11 rounded-lg border border-[#D8D0C4] px-3 font-semibold hover:bg-[#F8F8F6] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF6100] disabled:opacity-60">{pending ? 'Procesando…' : 'Regenerar enlace'}</button>
     {message && <p role="status">{message}</p>}
     {text && <><p className="max-w-sm whitespace-pre-wrap break-all">{text}</p><button type="button" onClick={async () => {
       try { await navigator.clipboard.writeText(text); setMessage('Mensaje copiado. No se ha enviado.'); }

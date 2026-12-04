@@ -111,6 +111,7 @@ export interface SharedEvent {
   dateShortDay?: string;
   dateShortMonth?: string;
   imagePath?: string;
+  imageFit?: 'cover' | 'contain';
   yearStatus: string;
   priceLabel: string;
   capacityLabel: string;

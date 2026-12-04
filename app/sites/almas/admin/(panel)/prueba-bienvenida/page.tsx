@@ -11,7 +11,7 @@ export default async function AdminPruebaBienvenida() {
     <div className="space-y-6">
       <div>
         <h1 className="text-2xl font-semibold">Prueba de bienvenida</h1>
-        <p className="mt-1 text-sm text-[#5A554E]">
+        <p className="mt-1 text-sm text-[#56554E]">
           Envía la experiencia de bienvenida a un correo que elijas para revisarla sin crear ventas ni registrar alumnos.
         </p>
       </div>
@@ -24,7 +24,7 @@ export default async function AdminPruebaBienvenida() {
         </p>
       )}
 
-      <div className="rounded-xl border border-[#E6E0D6] bg-white p-5 text-sm text-[#5A554E]">
+      <div className="rounded-xl border border-[#E4E2DC] bg-white p-5 text-sm text-[#56554E]">
         <h2 className="text-base font-semibold text-[#232322]">Qué hace y qué no hace</h2>
         <ul className="mt-2 list-disc space-y-1 pl-5">
           <li>Envía un correo marcado como <strong>prueba</strong> al destinatario que escribas.</li>

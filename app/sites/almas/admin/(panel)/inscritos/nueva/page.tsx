@@ -14,13 +14,13 @@ export default async function NuevaInscripcion() {
 
   return (
     <div className="max-w-3xl space-y-6">
-      <Link href="/admin/inscritos" className="inline-flex items-center gap-2 text-sm font-medium text-[#5A554E] underline-offset-4 hover:text-[#C74700] hover:underline">
+      <Link href="/admin/inscritos" className="inline-flex items-center gap-2 text-sm font-medium text-[#56554E] underline-offset-4 hover:text-[#FF6100] hover:underline">
         <ArrowLeft size={16} aria-hidden="true" /> Volver a inscritos
       </Link>
       <div>
         <p className="text-xs font-semibold uppercase tracking-wider text-[#9A4A20]">Magia I</p>
         <h1 className="mt-2 text-2xl font-semibold">Agregar inscripción manual</h1>
-        <p className="mt-2 text-sm leading-relaxed text-[#5A554E]">
+        <p className="mt-2 text-sm leading-relaxed text-[#56554E]">
           Registra un pago recibido fuera de Wompi. Verifica el comprobante antes de marcarlo como confirmado.
         </p>
       </div>

@@ -25,7 +25,7 @@ const STATUS_STYLES: Record<string, string> = {
   PENDING: 'bg-[#FBF0D8] text-[#8A5A00]',
   DECLINED: 'bg-[#FBE3DE] text-[#9D2900]',
   ERROR: 'bg-[#FBE3DE] text-[#9D2900]',
-  VOIDED: 'bg-[#ECEAE6] text-[#5A554E]',
+  VOIDED: 'bg-[#ECEAE6] text-[#56554E]',
 };
 
 const PLAN_LABELS: Record<string, string> = {
@@ -65,26 +65,26 @@ export default async function AdminDashboard() {
     <div className="space-y-8">
       <div>
         <h1 className="text-2xl font-semibold">Resumen</h1>
-        <p className="mt-1 text-sm text-[#5A554E]">Estado del embudo y de los últimos intentos de pago.</p>
+        <p className="mt-1 text-sm text-[#56554E]">Estado del embudo y de los últimos intentos de pago.</p>
       </div>
 
       <section className="grid grid-cols-2 gap-4 md:grid-cols-3">
         {cards.map((card) => (
-          <div key={card.label} className="rounded-xl border border-[#E6E0D6] bg-white p-4">
-            <p className="text-xs font-medium text-[#6B6862]">{card.label}</p>
+          <div key={card.label} className="rounded-xl border border-[#E4E2DC] bg-white p-4">
+            <p className="text-xs font-medium text-[#56554E]">{card.label}</p>
             <p className="mt-2 text-xl font-bold tabular-nums">{card.value}</p>
           </div>
         ))}
       </section>
 
-      <section className="rounded-xl border border-[#E6E0D6] bg-white">
+      <section className="rounded-xl border border-[#E4E2DC] bg-white">
         <div className="flex items-center justify-between border-b border-[#EFEAE1] px-4 py-3">
           <h2 className="font-semibold">Intentos de pago recientes</h2>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full min-w-[640px] text-sm">
             <thead>
-              <tr className="text-left text-xs uppercase tracking-wide text-[#6B6862]">
+              <tr className="text-left text-xs uppercase tracking-wide text-[#56554E]">
                 <th className="px-4 py-2">Referencia</th>
                 <th className="px-4 py-2">Plan</th>
                 <th className="px-4 py-2">Monto</th>
@@ -95,22 +95,22 @@ export default async function AdminDashboard() {
             <tbody>
               {recentResult.rows.length === 0 && (
                 <tr>
-                  <td colSpan={5} className="px-4 py-6 text-center text-[#6B6862]">
+                  <td colSpan={5} className="px-4 py-6 text-center text-[#56554E]">
                     Todavía no hay intentos de pago.
                   </td>
                 </tr>
               )}
               {recentResult.rows.map((row) => (
-                <tr key={row.reference} className="border-t border-[#F1ECE3]">
+                <tr key={row.reference} className="border-t border-[#F3F2EE]">
                   <td className="px-4 py-2 font-mono text-xs">{row.reference.slice(-12)}</td>
                   <td className="px-4 py-2">{PLAN_LABELS[row.plan] ?? row.plan}</td>
                   <td className="px-4 py-2 tabular-nums">{formatCOP(row.amount_in_cents / 100)}</td>
                   <td className="px-4 py-2">
-                    <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${STATUS_STYLES[row.status] ?? 'bg-[#ECEAE6] text-[#5A554E]'}`}>
+                    <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${STATUS_STYLES[row.status] ?? 'bg-[#ECEAE6] text-[#56554E]'}`}>
                       {row.status}
                     </span>
                   </td>
-                  <td className="px-4 py-2 tabular-nums text-[#5A554E]">
+                  <td className="px-4 py-2 tabular-nums text-[#56554E]">
                     {new Date(row.created_at).toLocaleString('es-CO')}
                   </td>
                 </tr>
