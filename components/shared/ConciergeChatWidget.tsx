@@ -126,15 +126,17 @@ export function ConciergeChatWidget({ brand }: { brand?: 'gratitud' | 'almas' })
     : 'bg-[#FF6100] hover:brightness-90';
   const accentFill = isAlmasContext ? 'bg-[#856632]' : 'bg-[#FF6100]';
   const accentText = isAlmasContext ? 'text-[#856632]' : 'text-[#FF6100]';
-  const accentBorder60 = isAlmasContext ? 'border-[#856632]/60' : 'border-[#FF6100]/60';
   const accentBorder30 = isAlmasContext ? 'border-[#856632]/30' : 'border-[#FF6100]/30';
   const accentSoftBg = isAlmasContext ? 'bg-[#FAF7F2]' : 'bg-[#FFF1E8]';
   const accentHoverBorder = isAlmasContext ? 'hover:border-[#856632]' : 'hover:border-[#FF6100]';
   const accentHoverSoft = isAlmasContext ? 'hover:bg-[#FAF7F2]' : 'hover:bg-[#FFF1E8]';
   const accentFocusBorder = isAlmasContext ? 'focus:border-[#856632]' : 'focus:border-[#FF6100]';
+  const launcherStyle = isAlmasContext
+    ? 'bg-white/95 border border-[#856632]/60 text-[#856632] hover:bg-[#FAF7F2]'
+    : 'bg-white/95 border border-[#FF6100]/60 text-[#FF6100] hover:bg-[#FFF1E8]';
 
   return (
-    <div className="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-40 no-print">
+    <div className="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-40 no-print flex flex-col items-end">
       {!isOpen && !bubbleDismissed && (
         <div className="mb-2.5 w-[min(300px,calc(100vw-2rem))] rounded-2xl rounded-br-sm border border-[#D6D1C7] bg-white p-3.5 pr-9 shadow-lg relative">
           <button
@@ -169,7 +171,7 @@ export function ConciergeChatWidget({ brand }: { brand?: 'gratitud' | 'almas' })
             setIsOpen(true);
           }}
           aria-label={`Abrir a ${identity.name}, asistente de ${identity.brandName}`}
-          className={`${accentBg} text-white h-10 sm:h-11 px-3.5 sm:px-4 rounded-full shadow-lg border ${accentBorder60} inline-flex items-center gap-2 text-xs font-semibold tracking-normal transition-all`}
+          className={`${launcherStyle} h-10 sm:h-11 px-3.5 sm:px-4 rounded-full shadow-lg backdrop-blur inline-flex items-center gap-2 text-xs font-semibold tracking-normal transition-all`}
         >
           <WhatsAppIcon className="w-4 h-4 shrink-0" />
           <span>{identity.name}</span>

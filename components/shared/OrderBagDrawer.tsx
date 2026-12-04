@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import Image from 'next/image';
-import { Minus, Plus, ShoppingBag, Trash2, X } from 'lucide-react';
+import { Check, Copy, Minus, Plus, ShoppingBag, Trash2, X } from 'lucide-react';
 import { useCatalogStore } from '@/lib/catalog-store';
 import { WhatsAppIcon } from '@/components/shared/WhatsAppIcon';
 import { COFFEE_PAYMENT, hasCoffeePaymentDetails } from '@/lib/payment-info';
@@ -22,6 +22,18 @@ export function OrderBagDrawer() {
     clearOrderBag,
   } = useCatalogStore();
   const [customerNote, setCustomerNote] = useState('');
+  const [copiedKey, setCopiedKey] = useState(false);
+
+  const copyBreBKey = async () => {
+    if (!COFFEE_PAYMENT.breBKey) return;
+    try {
+      await navigator.clipboard.writeText(COFFEE_PAYMENT.breBKey);
+      setCopiedKey(true);
+      setTimeout(() => setCopiedKey(false), 2000);
+    } catch {
+      // Sin permiso de portapapeles, la llave sigue visible para copiar a mano.
+    }
+  };
 
   if (!isBagOpen) return null;
 
@@ -149,13 +161,38 @@ export function OrderBagDrawer() {
                 <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#FF6100]">
                   Pago por transferencia
                 </p>
-                {COFFEE_PAYMENT.nequiKey ? (
-                  <p className="text-xs text-[#20201D]">
-                    Nequi: <span className="font-semibold">{COFFEE_PAYMENT.nequiKey}</span>
-                  </p>
+                {COFFEE_PAYMENT.breBKey ? (
+                  <div className="flex items-center justify-between gap-3 rounded-[10px] bg-white border border-[#DDD8CE] px-3 py-2">
+                    <div className="min-w-0">
+                      <p className="text-[10px] font-semibold uppercase tracking-[0.06em] text-[#56554E]">
+                        Llave Bre-B
+                      </p>
+                      <p className="font-data text-sm font-semibold text-[#20201D] select-all">
+                        {COFFEE_PAYMENT.breBKey}
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={copyBreBKey}
+                      aria-label="Copiar llave Bre-B"
+                      className="shrink-0 inline-flex items-center gap-1.5 min-h-[40px] px-3 rounded-full bg-[#FF6100] text-white text-[11px] font-semibold hover:brightness-90 transition-all"
+                    >
+                      {copiedKey ? (
+                        <>
+                          <Check className="w-3.5 h-3.5" strokeWidth={2} aria-hidden="true" />
+                          Copiada
+                        </>
+                      ) : (
+                        <>
+                          <Copy className="w-3.5 h-3.5" strokeWidth={1.7} aria-hidden="true" />
+                          Copiar
+                        </>
+                      )}
+                    </button>
+                  </div>
                 ) : (
                   <p className="text-xs text-[#20201D]">
-                    Te compartimos la llave de Nequi o Bre-B por WhatsApp al confirmar el pedido.
+                    Te compartimos la llave de pago por WhatsApp al confirmar el pedido.
                   </p>
                 )}
                 {COFFEE_PAYMENT.breBQrSrc ? (

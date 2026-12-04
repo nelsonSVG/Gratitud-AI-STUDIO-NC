@@ -1,5 +1,11 @@
 # Handoff de la aplicación
 
+## Ajustes de CTA, alineación y llave Bre-B
+
+- Asistentes con botón en estilo line: Gracia en naranja sobre blanco y Alma en dorado `#856632` sobre blanco. El contenedor flotante usa `items-end`, así el bocadillo y el botón comparten el margen derecho y no se desalinean.
+- Carrito de café: se agregó la llave Bre-B `0091999955` visible con botón "Copiar" y texto seleccionable. El mensaje de WhatsApp incluye la llave y la solicitud del comprobante. El QR de Bre-B queda pendiente de la imagen.
+- Verificación local: 131 pruebas, TypeScript, lint y build correctos. Navegador: borde derecho de bocadillo y botón coinciden en Gracia y Alma; colores correctos; carrito con llave y botón de copiar.
+
 ## Ajustes de marca, enlaces entre dominios y pago por transferencia
 
 - Identidad de Gratitud Coffee ajustada a `COFFEE, ANCESTRAL & HOLISTIC` (sin "SPECIALTY") en home y footer.
