@@ -46,7 +46,7 @@ export function createProgramsRepository(pool: Pool) {
        where pm.program_id=$1 and u.active=true order by u.username`, [id]);
     const enrollments = await connection.query(
       `select id::text,full_name,email,phone,status,'manual' as source from shared.program_enrollments where program_id=$1
-       union all select id::text,coalesce(full_name,''),email,phone,status,'Wompi' as source
+       union all select reference,coalesce(full_name,''),email,phone,status,'Wompi' as source
        from public.course_payment_attempts where program_id=$1 and reference not like 'magia-demo-%'
        union all select id::text,full_name,email,phone,status,'Pago manual' as source
        from public.manual_payments where program_id=$1 and coalesce(reference,'') not like 'magia-demo-%'

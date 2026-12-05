@@ -16,4 +16,5 @@ test('product detail keeps Products active without matching unrelated paths', ()
   assert.equal(isAdminNavActive('/admin/productos/123', '/admin/productos'), true);
   assert.equal(isAdminNavActive('/admin/productos-extra', '/admin/productos'), false);
   assert.equal(isAdminNavActive('/admin', '/admin'), true);
+  assert.equal(isAdminNavActive('/admin/productos', '/admin'), false);
 });

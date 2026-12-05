@@ -36,7 +36,7 @@ export function CoffeeCatalogView() {
   const [bagOverride, setBagOverride] = useState<BagFinish | 'auto'>('auto');
 
   const filterTabs: { key: FilterTab; label: string }[] = [
-    { key: 'all', label: `Todos (${publicCoffees.length})` },
+    { key: 'all', label: 'Todos' },
     ...BASE_FILTER_TABS,
   ];
 

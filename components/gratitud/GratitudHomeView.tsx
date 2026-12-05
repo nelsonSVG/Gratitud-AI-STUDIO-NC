@@ -91,7 +91,7 @@ export function GratitudHomeView() {
                       href={ROUTES.gratitud.cafes}
                       className="oryzo-pill-cta inline-flex items-center gap-2.5 px-7 py-3.5 text-sm whitespace-nowrap"
                     >
-                      Explorar los {publicCoffees.length} cafés
+                      Explorar nuestros cafés
                       <ArrowRight className="w-4 h-4" strokeWidth={1.6} aria-hidden="true" />
                     </Link>
                     <Link
@@ -103,7 +103,7 @@ export function GratitudHomeView() {
                   </div>
 
                   <div className="pt-4 border-t border-white/20 flex flex-wrap items-center justify-center lg:justify-start gap-x-5 gap-y-2 text-xs text-white/70">
-                    <span>{publicCoffees.length} microlotes documentados</span>
+                    <span>Microlotes documentados</span>
                     <span aria-hidden="true">·</span>
                     <span>En grano o molido según tu método</span>
                     <span aria-hidden="true">·</span>
@@ -161,7 +161,7 @@ export function GratitudHomeView() {
                     href={ROUTES.gratitud.cafes}
                     className="oryzo-pill-cta inline-flex items-center gap-2.5 px-7 py-3.5 text-sm whitespace-nowrap"
                   >
-                    Explorar los {publicCoffees.length} cafés
+                    Explorar nuestros cafés
                     <ArrowRight className="w-4 h-4" strokeWidth={1.6} aria-hidden="true" />
                   </Link>
                   <Link
@@ -173,7 +173,7 @@ export function GratitudHomeView() {
                 </div>
 
                 <div className="pt-4 border-t border-[#DDD8CE] flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-[#56554E]">
-                  <span>{publicCoffees.length} microlotes documentados</span>
+                  <span>Microlotes documentados</span>
                   <span aria-hidden="true">·</span>
                   <span>En grano o molido según tu método</span>
                   <span aria-hidden="true">·</span>
@@ -282,7 +282,7 @@ export function GratitudHomeView() {
               href={ROUTES.gratitud.cafes}
               className="inline-flex items-center gap-2 text-sm font-semibold text-[#0D3A52] border-b border-[#0D3A52]/40 pb-1 hover:text-[#FF6100] hover:border-[#FF6100] transition-colors whitespace-nowrap self-start md:self-auto"
             >
-              Ver catálogo completo ({publicCoffees.length})
+              Ver catálogo completo
               <ArrowRight className="w-4 h-4" strokeWidth={1.6} aria-hidden="true" />
             </Link>
           </div>

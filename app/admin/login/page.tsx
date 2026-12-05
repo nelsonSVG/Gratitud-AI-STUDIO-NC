@@ -17,7 +17,7 @@ export default async function AdminLoginPage({
   const nextPath =
     requested.startsWith('/admin') && !requested.startsWith('/admin/login')
       ? requested
-      : '/admin/catalogo';
+      : '/admin';
 
   return <AdminLoginForm nextPath={nextPath} />;
 }

@@ -3,11 +3,11 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { Boxes, CalendarDays, GraduationCap, LogOut, Settings, UserRound } from 'lucide-react';
+import { Boxes, CalendarDays, GraduationCap, Home, LogOut, Settings, UserRound } from 'lucide-react';
 import { ASSETS } from '@/lib/links';
 import { ADMIN_NAV_GROUPS, isAdminNavActive } from '@/lib/admin-navigation';
 
-const NAV_ICONS = { products: Boxes, events: CalendarDays, programs: GraduationCap, settings: Settings };
+const NAV_ICONS = { home: Home, products: Boxes, events: CalendarDays, programs: GraduationCap, settings: Settings };
 
 interface AdminShellProps {
   title: string;
@@ -33,7 +33,7 @@ export function AdminShell({ title, subtitle, children }: AdminShellProps) {
         {/* Sidebar de administración unificada */}
         <aside className="lg:w-64 shrink-0 space-y-4 no-print">
           <div className="bg-white rounded-xl border border-[#E4E2DC] p-5 space-y-4">
-            <div className="flex items-center gap-3 pb-3 border-b border-[#E4E2DC]">
+            <Link href="/admin" className="flex min-h-11 items-center gap-3 rounded-lg pb-3 border-b border-[#E4E2DC] transition-opacity hover:opacity-80">
               <img
                 src={ASSETS.logos.simbolo}
                 alt="Símbolo Gratitud"
@@ -46,7 +46,7 @@ export function AdminShell({ title, subtitle, children }: AdminShellProps) {
                 </p>
                 <p className="text-[11px] text-[#5A5A56]">Gratitud Coffee · Almas en Gratitud</p>
               </div>
-            </div>
+            </Link>
 
             <nav aria-label="Navegación del panel" className="space-y-4">
               {ADMIN_NAV_GROUPS.map((group) => (

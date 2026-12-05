@@ -16,6 +16,9 @@ import { headers } from 'next/headers';
 import { getMeditationKit } from '@/lib/meditation-kit';
 import { listPublishedCoffees } from '@/lib/products';
 import { listPublicProductLabels } from '@/lib/public-product-labels';
+import { INITIAL_COFFEES } from '@/lib/data/coffees';
+import type { LabelConfig } from '@/lib/types';
+import type { MeditationKitRuntime } from '@/lib/kit-client';
 
 const poppins = Poppins({
   subsets: ['latin'],
@@ -107,9 +110,22 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const requestHeaders = await headers();
   const isAlmas = requestHeaders.get('x-gratitud-site') === 'almas';
   const course = requestHeaders.get('x-gratitud-surface') === 'course';
-  const coffees = course || isAlmas ? [] : await listPublishedCoffees();
-  const labels = await listPublicProductLabels(coffees);
-  const kit = course ? null : await getMeditationKit();
+  let coffees = course || isAlmas ? [] : INITIAL_COFFEES;
+  let labels: Record<string, LabelConfig> = {};
+  let kit: MeditationKitRuntime | null = null;
+  if (!course && !isAlmas) {
+    try {
+      coffees = await listPublishedCoffees();
+      labels = await listPublicProductLabels(coffees);
+    } catch {
+      coffees = INITIAL_COFFEES;
+    }
+    try {
+      kit = await getMeditationKit();
+    } catch {
+      kit = null;
+    }
+  }
   return (
     <html
       lang="es"

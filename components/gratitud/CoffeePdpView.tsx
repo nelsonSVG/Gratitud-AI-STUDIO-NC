@@ -59,7 +59,7 @@ export function CoffeePdpView({ slug }: { slug: string }) {
             accentStyle="italic"
           />
           <p className="editorial-body text-base text-[#56554E] max-w-md mx-auto">
-            Puedes volver al catálogo para explorar las 18 referencias vigentes en grano o molido.
+            Puedes volver al catálogo para explorar nuestros cafés en grano o molido.
           </p>
           <div>
             <Link

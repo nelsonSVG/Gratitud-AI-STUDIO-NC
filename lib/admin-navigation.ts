@@ -1,5 +1,9 @@
 export const ADMIN_NAV_GROUPS = [
   {
+    label: 'Panel',
+    items: [{ label: 'Inicio', href: '/admin', icon: 'home' }],
+  },
+  {
     label: 'Gratitud Coffee',
     items: [{ label: 'Productos', href: '/admin/productos', icon: 'products' }],
   },
@@ -18,5 +22,6 @@ export const ADMIN_NAV_GROUPS = [
 ] as const;
 
 export function isAdminNavActive(pathname: string, href: string): boolean {
+  if (href === '/admin') return pathname === '/admin';
   return pathname === href || pathname.startsWith(`${href}/`);
 }

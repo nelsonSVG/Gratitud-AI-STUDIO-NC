@@ -398,7 +398,7 @@ export function CatalogAdminView() {
                 />
               </div>
               <p className="text-xs text-[#5A5A56]">
-                Fuente: catálogo interno de 18 referencias · Salida pública sanitizada
+                Fuente: catálogo interno de cafés · Salida pública sanitizada
               </p>
             </div>
 

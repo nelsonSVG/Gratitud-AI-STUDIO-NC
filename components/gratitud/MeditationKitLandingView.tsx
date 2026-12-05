@@ -19,6 +19,7 @@ import {
 export function MeditationKitLandingView({ kit }: { kit: MeditationKitRuntime }) {
   const MEDITATION_KIT = kit.product;
   const { added, canOrder, handleAddKit, selection } = useKitOrder(kit);
+  const selectedCoffee = kit.coffeeChoices.find(coffee => coffee.id === selection.coffeeId);
 
   return (
     <GsapScrollScope>
@@ -40,36 +41,24 @@ export function MeditationKitLandingView({ kit }: { kit: MeditationKitRuntime })
               <p className="text-xs font-medium text-[#56554E]">
                 {MEDITATION_KIT.commercialStatus} · {MEDITATION_KIT.priceStatus}
               </p>
-              <KitCoffeeSelection kit={kit} selection={selection} />
 
               <div className="flex flex-wrap items-center gap-3.5 pt-1">
+                <a
+                  href="#comprar"
+                  className="oryzo-pill-cta inline-flex items-center gap-2 px-6 py-3.5 text-sm whitespace-nowrap"
+                >
+                  Elegir mi kit
+                  <ArrowRight className="w-4 h-4" strokeWidth={1.6} aria-hidden="true" />
+                </a>
                 <a
                   href={buildWhatsAppUrl(MEDITATION_KIT.whatsappContext)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="oryzo-pill-cta inline-flex items-center gap-2 px-6 py-3.5 text-sm whitespace-nowrap"
-                >
-                  <MessageCircle className="w-4 h-4" strokeWidth={1.6} aria-hidden="true" />
-                  {MEDITATION_KIT.ctaLabel}
-                </a>
-                <button
-                  type="button"
-                  onClick={handleAddKit}
-                  disabled={!canOrder}
                   className="oryzo-ghost-btn inline-flex items-center gap-2 px-5 py-3.5 text-sm whitespace-nowrap"
                 >
-                  {added ? (
-                    <>
-                      <Check className="w-4 h-4 text-[#0D3A52]" strokeWidth={2} aria-hidden="true" />
-                      En tu pedido
-                    </>
-                  ) : (
-                    <>
-                      <ShoppingBag className="w-4 h-4" strokeWidth={1.6} aria-hidden="true" />
-                      Agregar al pedido
-                    </>
-                  )}
-                </button>
+                  <MessageCircle className="w-4 h-4" strokeWidth={1.6} aria-hidden="true" />
+                  Consultar por WhatsApp
+                </a>
               </div>
 
               <div>
@@ -220,7 +209,69 @@ export function MeditationKitLandingView({ kit }: { kit: MeditationKitRuntime })
           </div>
         </EditorialSection>
 
-        {/* 03. PREGUNTAS FRECUENTES Y CONSULTA */}
+        {/* 03. OFERTA Y CONFIGURACIÓN DEL PEDIDO */}
+        <EditorialSection tone="paper" containerClassName="py-16 lg:py-20">
+          <div id="comprar" className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-start scroll-mt-24">
+            <div className="lg:col-span-5 space-y-5">
+              <SectionKicker>03. Elige tu kit</SectionKicker>
+              <EditorialHeadline
+                size="section"
+                before="Una edición"
+                accent="para tu ritual"
+                accentStyle="italic"
+                accentColorClass="text-[#FF6100]"
+              />
+              <p className="editorial-body text-base text-[#56554E]">
+                {MEDITATION_KIT.commercialStatus}. {MEDITATION_KIT.priceStatus}. {MEDITATION_KIT.availabilityStatus}.
+              </p>
+              {selectedCoffee && (
+                <div className="rounded-[12px] border border-[#DDD8CE] bg-white p-4 space-y-1">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#FF6100]">Café incluido</p>
+                  <p className="editorial-subheading text-lg text-[#20201D]">{selectedCoffee.commercialName} · 250 g</p>
+                  <p className="text-sm text-[#56554E]">{selectedCoffee.tastingNotes}</p>
+                  {selectedCoffee.region && <p className="text-xs text-[#56554E]">{selectedCoffee.region}, {selectedCoffee.country}</p>}
+                </div>
+              )}
+              <ul className="space-y-2 border-t border-[#DDD8CE] pt-4">
+                {MEDITATION_KIT.contents.map(item => (
+                  <li key={item} className="flex items-start gap-2 text-sm text-[#56554E]">
+                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#FF6100]" strokeWidth={1.7} aria-hidden="true" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="lg:col-span-7 rounded-[16px] border border-[#DDD8CE] bg-white p-6 sm:p-8 space-y-5">
+              <KitCoffeeSelection kit={kit} selection={selection} />
+              <div className="flex flex-col gap-3 border-t border-[#DDD8CE] pt-5 sm:flex-row">
+                <button
+                  type="button"
+                  onClick={handleAddKit}
+                  disabled={!canOrder}
+                  className="oryzo-pill-cta inline-flex flex-1 items-center justify-center gap-2 px-6 py-3.5 text-sm disabled:opacity-50"
+                >
+                  <ShoppingBag className="h-4 w-4" strokeWidth={1.6} aria-hidden="true" />
+                  {added ? 'En tu pedido' : 'Agregar al pedido'}
+                </button>
+                <a
+                  href={buildWhatsAppUrl(MEDITATION_KIT.whatsappContext)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="oryzo-ghost-btn inline-flex flex-1 items-center justify-center gap-2 px-6 py-3.5 text-sm"
+                >
+                  <MessageCircle className="h-4 w-4" strokeWidth={1.6} aria-hidden="true" />
+                  Pedir por WhatsApp
+                </a>
+              </div>
+              <p className="text-xs text-[#56554E]">
+                {MEDITATION_KIT.shippingStatus}. Felipe confirma disponibilidad, envío y pago por transferencia.
+              </p>
+            </div>
+          </div>
+        </EditorialSection>
+
+        {/* 04. PREGUNTAS FRECUENTES Y CONSULTA */}
         <EditorialSection tone="white" borderBottom={false} containerClassName="py-16 lg:py-20">
           <div className="mb-10">
             <CelestialDivider symbol="sun-moon" />
@@ -228,7 +279,7 @@ export function MeditationKitLandingView({ kit }: { kit: MeditationKitRuntime })
 
           <div className="grid lg:grid-cols-12 gap-8 items-start">
             <div className="lg:col-span-7 space-y-5">
-              <SectionKicker>03. Preguntas frecuentes</SectionKicker>
+              <SectionKicker>04. Preguntas frecuentes</SectionKicker>
               <EditorialHeadline
                 size="section"
                 before="Información actual"

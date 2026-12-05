@@ -83,11 +83,11 @@ export async function middleware(req: NextRequest) {
       process.env.ALMAS_ADMIN_SESSION_SECRET ?? ''
     );
 
-    if (pathname === '/admin') {
+    if (pathname === '/admin' && !session) {
       const url = req.nextUrl.clone();
-      url.pathname = session ? '/admin/catalogo' : '/admin/login';
+      url.pathname = '/admin/login';
       url.search = '';
-      if (!session) url.searchParams.set('next', '/admin/catalogo');
+      url.searchParams.set('next', '/admin');
       return NextResponse.redirect(url);
     }
 
@@ -104,7 +104,7 @@ export async function middleware(req: NextRequest) {
 
     if (isLogin && session && pathname === '/admin/login') {
       const url = req.nextUrl.clone();
-      url.pathname = '/admin/catalogo';
+      url.pathname = '/admin';
       url.search = '';
       return NextResponse.redirect(url);
     }

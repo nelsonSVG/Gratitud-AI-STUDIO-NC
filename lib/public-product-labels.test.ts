@@ -55,12 +55,30 @@ test('missing, malformed, restricted or overflowing configs fall back per coffee
   assert.deepEqual(projectPublicProductLabel(coffee, 'invalid', {}), defaults);
 });
 
-test('opaque custom artwork is not published through the label config channel', () => {
+test('safe raster custom artwork is published without internal filenames', () => {
   const label = projectPublicProductLabel(coffee, coffee.templateStyle, {
-    designMode: 'custom_image', customArtworkDataUrl: 'data:image/svg+xml;base64,PRIVATE',
-    customArtworkName: 'internal.svg',
+    designMode: 'custom_image',
+    customArtworkDataUrl: 'data:image/png;base64,iVBORw0KGgo=',
+    customArtworkName: 'internal-canva-export.png',
+    customArtworkFit: 'contain',
   });
-  assert.deepEqual(label, defaults);
+  assert.equal(label.designMode, 'custom_image');
+  assert.equal(label.customArtworkDataUrl, 'data:image/png;base64,iVBORw0KGgo=');
+  assert.equal(label.customArtworkFit, 'contain');
+  assert.equal(label.customArtworkName, undefined);
+  assert.doesNotMatch(JSON.stringify(label), /internal-canva/);
+});
+
+test('unsafe or oversized custom artwork falls back safely', () => {
+  for (const config of [
+    { designMode: 'custom_image', customArtworkDataUrl: 'data:image/svg+xml;base64,PRIVATE' },
+    { designMode: 'custom_image', customArtworkDataUrl: 'https://example.com/private.png' },
+    { designMode: 'custom_image', customArtworkDataUrl: 'data:text/html;base64,PRIVATE' },
+    { designMode: 'custom_image', customArtworkDataUrl: `data:image/png;base64,${'A'.repeat(2_100_000)}` },
+    { designMode: 'custom_image' },
+  ]) {
+    assert.deepEqual(projectPublicProductLabel(coffee, coffee.templateStyle, config), defaults);
+  }
 });
 
 test('server read scopes labels to published coffee slugs and returns only projected configs', async () => {

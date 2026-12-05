@@ -11,7 +11,7 @@ const textFields = [
 ] as const;
 const enums = {
   language: ['es', 'en'],
-  designMode: ['template', 'canvas'],
+  designMode: ['template', 'canvas', 'custom_image'],
   align: ['left', 'center'],
   logoAlign: ['left', 'center', 'right'],
   titleWeight: ['light', 'regular', 'bold', 'black'],
@@ -67,6 +67,12 @@ export function projectPublicProductLabel(coffee: CoffeeProduct, templateStyle: 
   if (has('accentColor')) {
     if (typeof config.accentColor !== 'string' || !/^#[0-9a-f]{6}$/i.test(config.accentColor)) return fallback;
     projected.accentColor = config.accentColor;
+  }
+  if (projected.designMode === 'custom_image') {
+    const artwork = config.customArtworkDataUrl;
+    if (typeof artwork !== 'string' || artwork.length > 2_000_000 ||
+        !/^data:image\/(png|jpeg|webp);base64,[a-z0-9+/=\s]+$/i.test(artwork)) return fallback;
+    projected.customArtworkDataUrl = artwork;
   }
   if (has('visibleSections')) {
     if (!record(config.visibleSections)) return fallback;

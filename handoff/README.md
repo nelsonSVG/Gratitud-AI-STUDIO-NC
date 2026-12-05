@@ -1,5 +1,18 @@
 # Handoff de la aplicación
 
+## Navegación, home del panel, programas y ajustes de portada
+
+- Copy pública sin conteos de cafés: "Explorar nuestros cafés", "Microlotes documentados" y "Ver catálogo completo". El filtro del catálogo dice "Todos" sin número.
+- `/admin` ya no redirige a Catálogo. El middleware permite renderizar el nuevo inicio y el login regresa a `/admin`. El encabezado del sidebar enlaza al inicio y se añadió "Inicio" a la navegación.
+- Nuevo inicio modular con tarjetas reales: Productos, Eventos, Programas, Medios, Pedidos en borrador y Configuración. Incluye accesos rápidos y actividad reciente de auditoría.
+- Programas: listado y creación de un programa nuevo con título, enlace, descripción, modalidad, fecha, horario, duración, precio y módulos. Se crea como borrador. Verificado con un programa temporal creado por API y eliminado después.
+- Corregido el error de lectura de inscritos en programas: `course_payment_attempts` no tiene columna `id`, usa `reference`.
+- Etiquetas con imagen personalizada ya se publican en la ficha del café. Se validan solo PNG, JPEG o WebP como data URL, con límite de tamaño; se rechazan SVG, HTML y URLs externas. Se probó en SAMSARA y se restauró la etiqueta original.
+- Eventos: flujo completo verificado con un evento temporal, crear, editar, publicar, ver en la lista y retirar. El evento de prueba se eliminó.
+- Landing del kit: nueva sección de oferta con selección de café, molienda, siete elementos y CTA a WhatsApp. El hero ahora lleva a "Elegir mi kit" en lugar de agregar directamente.
+- La portada y las páginas públicas usan un respaldo si la base falla, para no tumbar todo el sitio por una consulta.
+- Verificación: 219 pruebas, TypeScript correcto, lint con 0 errores (10 avisos) y build correcto.
+
 ## Cierre del Bloque 2: productos, etiquetas y Meditation Kit
 
 - Flujo completo verificado en local: crear accesorio, subir imagen a Blob, vincular galería, publicar, abrir su ficha pública y retirarlo. Tras retirarlo, la ficha responde 404. El producto y la imagen de prueba se eliminaron.
