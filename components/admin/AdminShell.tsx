@@ -7,7 +7,7 @@ import { Bot, Boxes, CalendarClock, CalendarDays, GraduationCap, Home, LogOut, S
 import { ASSETS } from '@/lib/links';
 import { ADMIN_NAV_GROUPS, isAdminNavActive } from '@/lib/admin-navigation';
 
-const NAV_ICONS = { home: Home, products: Boxes, events: CalendarDays, programs: GraduationCap, sessions: Sparkles, appointments: CalendarClock, assistants: Bot, settings: Settings };
+const NAV_ICONS = { home: Home, copilot: Sparkles, products: Boxes, events: CalendarDays, programs: GraduationCap, sessions: Sparkles, appointments: CalendarClock, assistants: Bot, settings: Settings };
 
 interface AdminShellProps {
   title: string;

@@ -1,7 +1,10 @@
 export const ADMIN_NAV_GROUPS = [
   {
     label: 'Panel',
-    items: [{ label: 'Inicio', href: '/admin', icon: 'home' }],
+    items: [
+      { label: 'Inicio', href: '/admin', icon: 'home' },
+      { label: 'Copilot', href: '/admin/copilot', icon: 'copilot' },
+    ],
   },
   {
     label: 'Gratitud Coffee',

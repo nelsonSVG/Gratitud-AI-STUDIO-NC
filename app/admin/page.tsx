@@ -204,6 +204,9 @@ export default async function AdminHomePage() {
           <Link href="/admin/programas" className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-[#E4E2DC] px-4 text-sm font-semibold text-[#0D3A52] transition hover:border-[#0D3A52]">
             <Plus className="h-4 w-4" strokeWidth={1.6} aria-hidden="true" />Nuevo programa
           </Link>
+          <Link href="/admin/copilot" className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-[#E4E2DC] px-4 text-sm font-semibold text-[#0D3A52] transition hover:border-[#0D3A52]">
+            <Sparkles className="h-4 w-4" strokeWidth={1.6} aria-hidden="true" />Abrir Copilot
+          </Link>
         </div>
       </section>
 

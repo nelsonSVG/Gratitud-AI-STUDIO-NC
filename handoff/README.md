@@ -1,5 +1,14 @@
 # Handoff de la aplicación
 
+## Copilot interno Gracia: primera fase
+
+- `/admin/copilot` con Gracia interna, conversaciones persistentes por usuario y contexto del panel: productos, eventos, programas, sesiones y medios.
+- La conversación se guarda en `shared.admin_conversations` y `shared.admin_messages`, aislada por usuario. Migración `028_admin_copilot` aplicada.
+- El system prompt prohíbe inventar datos, revelar credenciales y afirmar que ejecutó cambios. Entrega pasos y enlaces al panel.
+- Si no hay llave y modelo configurados, la API responde 503 con `setupRequired` antes de crear una conversación vacía. El panel enlaza a Asistentes.
+- Verificado: página, atajos y manejo de configuración pendiente. Sin llaves reales todavía no se puede probar una respuesta del modelo.
+- Pendiente: propuestas de escritura con confirmación humana, generación de landings por layouts, adjuntar imágenes y transcripción de audio.
+
 ## Sesiones y agenda de citas
 
 - Migración `027_sessions_calendar.sql` preparada para revisión. No ejecutada en esta sesión y sin despliegue.
