@@ -99,7 +99,8 @@ export function ProgramsAdminView({ programs, canEdit }: { programs: ProgramCard
         </div>
         <h3 className="mt-4 text-lg font-semibold text-[#20201D]">{program.title}</h3>
         <p className="mt-1 text-xs text-[#56554E]">{program.modules_count} módulo(s) · {program.slug}</p>
-        {program.slug === 'magia-i' && <Link href="/admin/curso" className="mt-4 inline-flex items-center gap-1.5 py-2 text-sm font-semibold text-[#0D3A52] transition hover:text-[#FF6100]">Abrir contenido <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.6} aria-hidden="true" /></Link>}
+        <Link href={`/admin/programas/${program.id}`} className="mt-4 inline-flex items-center gap-1.5 py-2 text-sm font-semibold text-[#0D3A52] transition hover:text-[#FF6100]">Abrir programa <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.6} aria-hidden="true" /></Link>
+        {program.slug === 'magia-i' && <Link href="/admin/curso" className="ml-4 inline-flex items-center gap-1.5 py-2 text-sm font-semibold text-[#56554E] transition hover:text-[#FF6100]">Ver curso actual</Link>}
       </li>)}
       {!programs.length && <li className="rounded-xl border border-dashed border-[#D8D3C8] bg-white p-8 text-center text-sm text-[#56554E] md:col-span-2">Todavía no hay programas. Crea el primero.</li>}
     </ul>

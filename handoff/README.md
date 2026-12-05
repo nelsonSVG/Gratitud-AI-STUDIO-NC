@@ -6,6 +6,8 @@
 - `/admin` ya no redirige a Catálogo. El middleware permite renderizar el nuevo inicio y el login regresa a `/admin`. El encabezado del sidebar enlaza al inicio y se añadió "Inicio" a la navegación.
 - Nuevo inicio modular con tarjetas reales: Productos, Eventos, Programas, Medios, Pedidos en borrador y Configuración. Incluye accesos rápidos y actividad reciente de auditoría.
 - Programas: listado y creación de un programa nuevo con título, enlace, descripción, modalidad, fecha, horario, duración, precio y módulos. Se crea como borrador. Verificado con un programa temporal creado por API y eliminado después.
+- Espacio de trabajo por programa en `/admin/programas/[id]` con pestañas Resumen, Contenido, Inscritos, Interesados, Resultados y Ajustes. Edición de módulos y lecciones con guardado y control de revisión. Registro manual de inscritos e interesados con consentimiento. Verificado con un programa temporal: edición de módulo persistida y alta de interesado correcta; el registro temporal se eliminó.
+- Magia I conserva su flujo histórico de inscripción y pagos, y enlaza a su curso actual desde el espacio de trabajo.
 - Corregido el error de lectura de inscritos en programas: `course_payment_attempts` no tiene columna `id`, usa `reference`.
 - Etiquetas con imagen personalizada ya se publican en la ficha del café. Se validan solo PNG, JPEG o WebP como data URL, con límite de tamaño; se rechazan SVG, HTML y URLs externas. Se probó en SAMSARA y se restauró la etiqueta original.
 - Eventos: flujo completo verificado con un evento temporal, crear, editar, publicar, ver en la lista y retirar. El evento de prueba se eliminó.
