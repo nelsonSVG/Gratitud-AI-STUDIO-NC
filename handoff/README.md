@@ -10,6 +10,7 @@
 - Solicitudes públicas en `/api/appointments/requests`, con consentimiento explícito y estado `requested`, nunca confirmado.
 - Verificación de esta sesión: 244 pruebas correctas, TypeScript sin errores y lint sin errores (10 avisos preexistentes de `<img>`). Las pruebas de disponibilidad y API usan datos simulados, no una base real. Sin build ni verificación en navegador.
 - Pendiente: aplicar la migración en el entorno autorizado, ejecutar el seed, probar contra PostgreSQL real, integrar la disponibilidad en la conversación pública de Alma y conectar Google Calendar en solo lectura cuando Felipe autorice el acceso.
+- Pendiente de privacidad: definir retención y borrado de solicitudes y un límite de envíos para el formulario público.
 
 ## Asistentes públicos: configuración de llaves y modelos
 

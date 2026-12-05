@@ -220,7 +220,11 @@ export function AppointmentsAdminView({
   }
 
   async function toggleService(service: SessionOffering) {
-    await call(`/api/admin/appointments/services/${service.id}`, 'PATCH', { is_published: !service.is_published });
+    const nextPublished = !service.is_published;
+    const result = await call(`/api/admin/appointments/services/${service.id}`, 'PATCH', { is_published: nextPublished });
+    if (result && editingId === service.id) {
+      setServiceForm(previous => ({ ...previous, isPublished: nextPublished }));
+    }
   }
 
   async function removeWindow(slotWindow: AvailabilityWindow) {
