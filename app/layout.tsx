@@ -13,6 +13,9 @@ import './globals.css';
 import { CatalogProvider } from '@/lib/catalog-store';
 import { ConciergeChatWidget } from '@/components/shared/ConciergeChatWidget';
 import { headers } from 'next/headers';
+import { getMeditationKit } from '@/lib/meditation-kit';
+import { listPublishedCoffees } from '@/lib/products';
+import { listPublicProductLabels } from '@/lib/public-product-labels';
 
 const poppins = Poppins({
   subsets: ['latin'],
@@ -104,6 +107,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const requestHeaders = await headers();
   const isAlmas = requestHeaders.get('x-gratitud-site') === 'almas';
   const course = requestHeaders.get('x-gratitud-surface') === 'course';
+  const coffees = course || isAlmas ? [] : await listPublishedCoffees();
+  const labels = await listPublicProductLabels(coffees);
+  const kit = course ? null : await getMeditationKit();
   return (
     <html
       lang="es"
@@ -111,7 +117,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     >
       <body suppressHydrationWarning className="min-h-screen flex flex-col antialiased">
         {course ? children : (
-          <CatalogProvider>
+          <CatalogProvider key={JSON.stringify({ coffees, labels, kit })} initialCoffees={coffees} initialLabels={labels} initialKit={kit}>
             {children}
             <ConciergeChatWidget key={isAlmas ? 'almas' : 'gratitud'} brand={isAlmas ? 'almas' : 'gratitud'} />
           </CatalogProvider>

@@ -1,10 +1,9 @@
 import React from 'react';
-import { INITIAL_COFFEES } from '@/lib/data/coffees';
+import { listPublishedCoffees } from '@/lib/products';
+import { notFound } from 'next/navigation';
 import { CoffeePdpView } from '@/components/gratitud/CoffeePdpView';
 
-export function generateStaticParams() {
-  return INITIAL_COFFEES.map((c) => ({ slug: c.id }));
-}
+export const dynamic = 'force-dynamic';
 
 export default async function CoffeeDetailPage({
   params,
@@ -12,5 +11,6 @@ export default async function CoffeeDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
+  if (!(await listPublishedCoffees()).some(coffee => coffee.id === slug)) notFound();
   return <CoffeePdpView slug={slug} />;
 }

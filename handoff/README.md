@@ -1,5 +1,40 @@
 # Handoff de la aplicación
 
+## Cierre del Bloque 2: productos, etiquetas y Meditation Kit
+
+- Flujo completo verificado en local: crear accesorio, subir imagen a Blob, vincular galería, publicar, abrir su ficha pública y retirarlo. Tras retirarlo, la ficha responde 404. El producto y la imagen de prueba se eliminaron.
+- Las etiquetas guardadas se reflejan en la ficha pública del café. Se probó un cambio temporal en SAMSARA, se confirmó en `/cafes/samsara-ombligon` y se restauró la etiqueta original.
+- Meditation Kit integrado al catálogo genérico y al inventario. Usa `gratitud.kit_settings`, conserva sus 7 elementos y su landing y ficha propias. La selección de café usa productos publicados con presentación de 250 g; el inventario del kit es independiente y no descuenta café. La landing muestra el café elegido y la preparación, y el pedido se confirma por WhatsApp.
+- Migraciones aplicadas: `023_meditation_kit`, `024_event_channels`, `025_program_management`, `026_assistant_configuration`. El seed del kit quedó ejecutado.
+- Editor de eventos disponible en `/admin/eventos`, con lectura verificada de los 2 eventos. Se añadió al menú como `Eventos > Calendario`.
+- Verificación final: 218 pruebas correctas, TypeScript correcto, lint con 0 errores (10 avisos) y build correcto.
+- Pendiente inmediato: interfaz de reglas del kit, etiquetas `custom_image` en público (hoy usan fallback seguro), escritura completa de eventos, espacio de trabajo multiprograma, sesiones y citas, y panel de asistentes. Los archivos parciales de esos bloques existen y compilan, pero no deben presentarse como funciones terminadas.
+- Esta tanda queda lista para commit y despliegue.
+
+## Navegación pública y modalidades de cata: ajustes locales
+
+- Menú de Gratitud Coffee: Cafés, Catas, Visítanos, Agenda y Almas en Gratitud. Tienda deja de competir como entrada principal. Cafés incluye un desplegable con todos los cafés, Meditation Kit y todos los productos; en móvil estos enlaces quedan anidados.
+- Catálogo de cafés conserva su protagonismo, con enlaces secundarios al Meditation Kit y a las catas después de los productos. La tienda general deja de usar "Objetos para tu ritual".
+- Header y footer de Almas muestran "Almas aliadas". Header y footer de Gratitud usan "Visítanos".
+- Las cuatro modalidades de cata tienen imágenes en marcos cuadrados 1:1, sin padding ni texto superpuesto. Se usa `object-contain` para conservar las ilustraciones completas. Se añadió estado de selección accesible.
+- Verificado en navegador local: cuatro marcos de 449 × 449 px en escritorio y 333 × 333 px a 390 px de ancho, sin desbordamiento horizontal en móvil. TypeScript correcto, 173 pruebas correctas y lint con 0 errores (8 avisos existentes).
+- Sin commit ni despliegue de estos ajustes. La integración completa del Meditation Kit al catálogo persistente sigue pendiente.
+
+## Bloque 2 en desarrollo: productos y navegación
+
+- Cambios de aplicación todavía locales, sin commit ni despliegue de esta tanda.
+- El encabezado del panel se llama **Panel de administración**, con `Gratitud Coffee · Almas en Gratitud` debajo. No usar "Administración unificada" como nombre visible.
+- Navegación simplificada: Gratitud Coffee > Productos, Almas en Gratitud > Programas y Configuración. No se muestran herramientas independientes de etiquetas, mockups o medios en el sidebar. Marca y biblioteca quedan accesibles desde Configuración.
+- Productos admite café, kit, accesorio y otro. Ficha con información, precio y existencias por presentación, imágenes, etiqueta, mockup y publicación. El editor de etiqueta y el mockup existentes se reutilizan sin cambiar las fuentes protegidas.
+- Migraciones aditivas `021_products.sql` y `022_product_media.sql` aplicadas a la misma base Neon. Los 18 cafés conservan slugs e identificadores. Tablas históricas sin borrar. Las pruebas de API crearon un accesorio técnico y lo archivaron, nunca se publicó.
+- APIs de productos y galerías con sesión, validación y auditoría transaccional. Mutaciones limitadas a owner/admin. Borrado de medios bloqueado cuando un producto, evento o programa lo usa.
+- El código local del catálogo público, fichas de café y sitemap lee productos publicados desde la base. `localStorage` conserva solo el carrito; no importa ni sobrescribe borradores antiguos. Se conserva la clave antigua para poder rescatar esos borradores manualmente.
+- Tienda general local en `/tienda` y `/tienda/[slug]`, con presentaciones y solicitud por WhatsApp, sin cobros ni reservas automáticas.
+- Verificación: 171 pruebas correctas, TypeScript correcto y lint sin errores (8 avisos existentes). Navegador local: nombre del panel, 18 productos, ficha con editor embebido, tienda y creación/actualización/archivo de un accesorio contra la API.
+- Pendiente: verificación completa del formulario y galería, adaptación de etiquetas personalizadas a las vistas públicas, migración del Meditation Kit actual y sus páginas estáticas, pruebas de regresión y build final antes de publicar. Eventos, sesiones, agenda de citas, programas multi-curso y asistentes siguen en sus bloques posteriores; no presentar estos editores como activos.
+
+Backend local del Bloque 2: ver [contrato de productos genéricos](products-backend.md). Migración preparada sin ejecutar, sin despliegue. El registro detalla permisos, adaptadores y límites de verificación.
+
 ## Cimientos de base de datos, medios y ajustes de portada
 
 - Base única confirmada: se usa la Neon de Almas, que ya contiene usuarios, pagos e inscripciones. No se creó otra base. El proyecto de Neon se puede renombrar a "Gratitud" en la consola sin cambiar la cadena de conexión.

@@ -1,10 +1,12 @@
 import type { MetadataRoute } from 'next';
-import { INITIAL_COFFEES } from '@/lib/data/coffees';
+import { listPublishedCoffees } from '@/lib/products';
+import { listPublishedProducts } from '@/lib/products';
 import { headers } from 'next/headers';
 
 const BASE_URL = 'https://www.gratitud.shop';
 
 const STATIC_PATHS = [
+  { path: '/tienda', priority: 0.9, changeFrequency: 'weekly' as const },
   { path: '', priority: 1, changeFrequency: 'weekly' as const },
   { path: '/cafes', priority: 0.9, changeFrequency: 'weekly' as const },
   { path: '/catas', priority: 0.8, changeFrequency: 'monthly' as const },
@@ -33,12 +35,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority,
   }));
 
-  const coffeeEntries = INITIAL_COFFEES.map((coffee) => ({
+  const coffeeEntries = (await listPublishedCoffees()).map((coffee) => ({
     url: `${BASE_URL}/cafes/${coffee.id}`,
     lastModified: now,
     changeFrequency: 'weekly' as const,
     priority: 0.8,
   }));
 
-  return [...staticEntries, ...coffeeEntries];
+  const productEntries = (await listPublishedProducts()).map(product => ({
+    url: `${BASE_URL}/tienda/${product.slug}`,
+    lastModified: now,
+    changeFrequency: 'weekly' as const,
+    priority: 0.7,
+  }));
+  return [...staticEntries, ...coffeeEntries, ...productEntries];
 }

@@ -101,6 +101,7 @@ export function TastingsView() {
                     <button
                       key={mod.id}
                       type="button"
+                      aria-pressed={isSelected}
                       data-gsap-reveal
                       onClick={() => setSelectedModality(mod.id)}
                       className={`text-left rounded-[16px] border overflow-hidden transition-all flex flex-col justify-between ${
@@ -109,23 +110,16 @@ export function TastingsView() {
                           : 'bg-[#F8F7F2] text-[#20201D] border-[#DDD8CE] hover:border-[#FF6100]'
                       }`}
                     >
-                      <div className="relative h-40 w-full bg-white flex items-center justify-center p-4 border-b border-[#DDD8CE]">
+                      <div data-tasting-artwork className="relative aspect-square w-full shrink-0 bg-white border-b border-[#DDD8CE]">
                         <Image
                           src={MODALITY_ENGRAVING[mod.id]}
                           alt={`Ilustración grabada para modalidad de cata ${mod.title}`}
                           fill
                           loading="eager"
-                          sizes="300px"
-                          className="object-contain p-3 engraving-knockout"
+                          sizes="(max-width: 639px) calc(100vw - 40px), (max-width: 1023px) 45vw, 350px"
+                          className="object-contain engraving-knockout"
                           referrerPolicy="no-referrer"
                         />
-                        <span
-                          className={`absolute top-3 right-3 text-[10px] font-semibold uppercase tracking-[0.06em] ${
-                            isSelected ? 'text-[#0D3A52]' : 'text-[#FF6100]'
-                          }`}
-                        >
-                          Modalidad
-                        </span>
                       </div>
 
                       <div className="p-6 flex-1 flex flex-col justify-between">

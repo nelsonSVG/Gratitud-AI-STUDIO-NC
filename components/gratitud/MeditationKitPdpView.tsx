@@ -1,12 +1,12 @@
 'use client';
 
-import React, { useState } from 'react';
+import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, Check, Info, MessageCircle, ShoppingBag } from 'lucide-react';
-import { MEDITATION_KIT } from '@/lib/data/shared';
 import { ASSETS, ROUTES, buildWhatsAppUrl } from '@/lib/links';
-import { useCatalogStore } from '@/lib/catalog-store';
+import type { MeditationKitRuntime } from '@/lib/kit-client';
+import { KitCoffeeSelection, useKitOrder } from '@/components/shared/KitOrderConfigurator';
 import { GsapScrollScope } from '@/components/shared/GsapParallaxLayer';
 import {
   EditorialBreadcrumbs,
@@ -15,23 +15,9 @@ import {
   SectionKicker,
 } from '@/components/shared/EditorialSystem';
 
-export function MeditationKitPdpView() {
-  const { addToOrderBag, setIsBagOpen } = useCatalogStore();
-  const [added, setAdded] = useState(false);
-
-  const handleAddKit = () => {
-    addToOrderBag({
-      productType: 'meditation-kit',
-      productId: MEDITATION_KIT.id,
-      title: MEDITATION_KIT.name,
-      subtitle: 'Edición ritual de 7 elementos',
-      presentation: 'Caja ritual',
-      quantity: 1,
-    });
-    setAdded(true);
-    setIsBagOpen(true);
-    setTimeout(() => setAdded(false), 2200);
-  };
+export function MeditationKitPdpView({ kit }: { kit: MeditationKitRuntime }) {
+  const MEDITATION_KIT = kit.product;
+  const { added, canOrder, handleAddKit, selection } = useKitOrder(kit);
 
   return (
     <GsapScrollScope>
@@ -121,6 +107,7 @@ export function MeditationKitPdpView() {
                 </ul>
               </div>
 
+              <KitCoffeeSelection kit={kit} selection={selection} />
               <div className="pt-5 border-t border-[#DDD8CE] flex flex-col sm:flex-row gap-3">
                 <a
                   href={buildWhatsAppUrl(MEDITATION_KIT.whatsappContext)}
@@ -134,6 +121,7 @@ export function MeditationKitPdpView() {
                 <button
                   type="button"
                   onClick={handleAddKit}
+                  disabled={!canOrder}
                   className="oryzo-ghost-btn inline-flex items-center justify-center gap-2 px-5 py-3.5 text-sm whitespace-nowrap"
                 >
                   {added ? (

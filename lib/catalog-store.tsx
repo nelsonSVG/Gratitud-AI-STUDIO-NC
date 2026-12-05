@@ -11,6 +11,7 @@ import {
 } from './catalog-logic';
 import { resolveAllowedBagFinish } from './mockup-warp';
 import { OrderBagItem, buildOrderLineId } from './commerce';
+import type { MeditationKitRuntime } from './kit-client';
 
 const STORAGE_KEY = 'gratitud_catalog_state_v1';
 
@@ -21,6 +22,7 @@ interface PersistedCatalogState {
 }
 
 interface CatalogContextValue {
+  meditationKit: MeditationKitRuntime | null;
   /** Catálogo completo (uso exclusivo del panel de administración) */
   adminCoffees: CoffeeProduct[];
   /** Catálogo sanitizado sin CREATOR/FARM para vistas públicas de Gratitud Coffee */
@@ -93,11 +95,19 @@ function buildDefaultDrafts(): Record<string, LabelConfig> {
   return initial;
 }
 
-export function CatalogProvider({ children }: { children: React.ReactNode }) {
-  const [adminCoffees, setAdminCoffees] = useState<CoffeeProduct[]>(INITIAL_COFFEES);
-  const [labelDrafts, setLabelDrafts] = useState<Record<string, LabelConfig>>(buildDefaultDrafts);
+export function CatalogProvider({ children, initialCoffees = INITIAL_COFFEES, initialLabels, initialKit = null, isolated = false }: {
+  children: React.ReactNode;
+  initialCoffees?: CoffeeProduct[];
+  initialLabels?: Record<string, LabelConfig>;
+  initialKit?: MeditationKitRuntime | null;
+  isolated?: boolean;
+}) {
+  const [adminCoffees, setAdminCoffees] = useState<CoffeeProduct[]>(initialCoffees);
+  const [labelDrafts, setLabelDrafts] = useState<Record<string, LabelConfig>>(
+    () => initialLabels ?? Object.fromEntries(initialCoffees.map(coffee => [coffee.id, labelConfigFromCoffee(coffee, 'es')]))
+  );
   const [activeLabel, setActiveLabel] = useState<LabelConfig>(() =>
-    labelConfigFromCoffee(INITIAL_COFFEES[0], 'es')
+    initialLabels?.[initialCoffees[0]?.id] ?? labelConfigFromCoffee(initialCoffees[0] ?? INITIAL_COFFEES[0], 'es')
   );
 
   const [orderBag, setOrderBag] = useState<OrderBagItem[]>([]);
@@ -109,15 +119,9 @@ export function CatalogProvider({ children }: { children: React.ReactNode }) {
     queueMicrotask(() => {
       if (cancelled) return;
       try {
-        const raw = window.localStorage.getItem(STORAGE_KEY);
+        const raw = isolated ? null : window.localStorage.getItem(STORAGE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw) as PersistedCatalogState;
-          if (Array.isArray(parsed.adminCoffees) && parsed.adminCoffees.length > 0) {
-            setAdminCoffees(parsed.adminCoffees);
-          }
-          if (parsed.labelDrafts && typeof parsed.labelDrafts === 'object') {
-            setLabelDrafts((prev) => ({ ...prev, ...parsed.labelDrafts }));
-          }
           if (Array.isArray(parsed.orderBag)) {
             setOrderBag(parsed.orderBag);
           }
@@ -131,21 +135,19 @@ export function CatalogProvider({ children }: { children: React.ReactNode }) {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [isolated]);
 
   useEffect(() => {
-    if (!hydrated) return;
+    if (!hydrated || isolated) return;
     try {
       const payload: PersistedCatalogState = {
-        adminCoffees,
-        labelDrafts,
         orderBag,
       };
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
     } catch {
       // Cuota de localStorage alcanzada o no disponible
     }
-  }, [hydrated, adminCoffees, labelDrafts, orderBag]);
+  }, [hydrated, isolated, orderBag]);
 
   const publicCoffees = sanitizeCatalogForPublic(adminCoffees);
   const totalBagCount = orderBag.reduce((sum, item) => sum + item.quantity, 0);
@@ -344,6 +346,7 @@ export function CatalogProvider({ children }: { children: React.ReactNode }) {
   return (
     <CatalogContext.Provider
       value={{
+        meditationKit: initialKit,
         adminCoffees,
         publicCoffees,
         labelDrafts,

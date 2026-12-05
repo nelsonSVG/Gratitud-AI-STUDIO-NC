@@ -3,56 +3,11 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import {
-  Boxes,
-  FolderKanban,
-  GraduationCap,
-  Image as ImageIcon,
-  Info,
-  LogOut,
-  Network,
-  Palette,
-  RotateCcw,
-  Settings,
-  Tag,
-  Users,
-  Activity,
-  UserRound,
-} from 'lucide-react';
-import { ASSETS, ROUTES } from '@/lib/links';
-import { useCatalogStore } from '@/lib/catalog-store';
+import { Boxes, CalendarDays, GraduationCap, LogOut, Settings, UserRound } from 'lucide-react';
+import { ASSETS } from '@/lib/links';
+import { ADMIN_NAV_GROUPS, isAdminNavActive } from '@/lib/admin-navigation';
 
-const ADMIN_NAV_GROUPS = [
-  {
-    label: 'Café',
-    items: [
-      { label: 'Catálogo', href: ROUTES.admin.catalogo, icon: FolderKanban },
-      { label: 'Inventario', href: ROUTES.admin.inventario, icon: Boxes },
-      { label: 'Etiquetas SVG', href: ROUTES.admin.etiquetas, icon: Tag },
-      { label: 'Mockups', href: ROUTES.admin.mockups, icon: ImageIcon },
-      { label: 'Branding', href: ROUTES.admin.branding, icon: Palette },
-      { label: 'Mapa', href: ROUTES.admin.mapa, icon: Network },
-    ],
-  },
-  {
-    label: 'Contenido',
-    items: [
-      { label: 'Medios', href: ROUTES.admin.medios, icon: ImageIcon },
-    ],
-  },
-  {
-    label: 'Almas · Magia',
-    items: [
-      { label: 'Curso Magia I', href: '/admin/curso', icon: GraduationCap },
-      { label: 'Inscritos', href: '/admin/inscritos', icon: Users },
-      { label: 'Leads', href: '/admin/leads', icon: UserRound },
-      { label: 'Medición', href: '/admin/medicion', icon: Activity },
-      { label: 'Configuración', href: '/admin/configuracion', icon: Settings },
-      { label: 'Usuarios', href: '/admin/usuarios', icon: Users },
-      { label: 'Mi cuenta', href: '/admin/mi-cuenta', icon: UserRound },
-    ],
-  },
-];
+const NAV_ICONS = { products: Boxes, events: CalendarDays, programs: GraduationCap, settings: Settings };
 
 interface AdminShellProps {
   title: string;
@@ -64,7 +19,6 @@ export function AdminShell({ title, subtitle, children }: AdminShellProps) {
   const pathname = usePathname();
   const router = useRouter();
   const [loggingOut, setLoggingOut] = useState(false);
-  const { resetCatalogState } = useCatalogStore();
 
   async function handleLogout() {
     setLoggingOut(true);
@@ -88,9 +42,9 @@ export function AdminShell({ title, subtitle, children }: AdminShellProps) {
               />
               <div>
                 <p className="font-gratitud-display text-sm font-bold text-[#222220]">
-                  Administración unificada
+                  Panel de administración
                 </p>
-                <p className="text-[11px] text-[#5A5A56]">Gratitud · Almas</p>
+                <p className="text-[11px] text-[#5A5A56]">Gratitud Coffee · Almas en Gratitud</p>
               </div>
             </div>
 
@@ -101,12 +55,13 @@ export function AdminShell({ title, subtitle, children }: AdminShellProps) {
                     {group.label}
                   </p>
                   {group.items.map((item) => {
-                    const Icon = item.icon;
-                    const active = pathname === item.href;
+                    const Icon = NAV_ICONS[item.icon];
+                    const active = isAdminNavActive(pathname, item.href);
                     return (
                       <Link
                         key={item.href}
-                        href={item.href}
+                         href={item.href}
+                         aria-current={active ? 'page' : undefined}
                         className={`flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors whitespace-nowrap ${
                           active
                             ? 'bg-[#0D3A52] text-white'
@@ -123,14 +78,10 @@ export function AdminShell({ title, subtitle, children }: AdminShellProps) {
             </nav>
 
             <div className="pt-3 border-t border-[#E4E2DC] space-y-2">
-              <button
-                type="button"
-                onClick={resetCatalogState}
-                className="w-full flex items-center justify-center gap-2 px-3 py-2 text-xs font-semibold text-[#444444] bg-[#F3F2EE] hover:bg-[#E7E5DE] rounded-lg transition-colors"
-              >
-                <RotateCcw className="w-3.5 h-3.5" strokeWidth={1.5} aria-hidden="true" />
-                Restablecer borradores
-              </button>
+              <Link href="/admin/mi-cuenta" className="flex min-h-11 items-center gap-2 rounded-lg px-3 text-xs font-semibold text-[#444444] transition-colors hover:bg-[#F3F2EE]">
+                <UserRound className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
+                Mi cuenta
+              </Link>
               <button
                 type="button"
                 onClick={handleLogout}
@@ -143,17 +94,6 @@ export function AdminShell({ title, subtitle, children }: AdminShellProps) {
             </div>
           </div>
 
-          <div className="bg-white rounded-xl border border-[#E4E2DC] p-4 text-xs text-[#5A5A56] space-y-2">
-            <p className="font-semibold text-[#222220] flex items-center gap-1.5">
-              <Info className="w-3.5 h-3.5 text-[#FF6100] shrink-0" strokeWidth={1.5} aria-hidden="true" />
-              Persistencia del catálogo
-            </p>
-            <p className="leading-relaxed">
-              Los borradores, precios y etiquetas se guardan en este navegador. La persistencia en
-              base de datos del catálogo está pendiente. El acceso con usuario y contraseña está
-              habilitado.
-            </p>
-          </div>
         </aside>
 
         {/* Contenido principal */}

@@ -1,0 +1,22 @@
+export const ADMIN_NAV_GROUPS = [
+  {
+    label: 'Gratitud Coffee',
+    items: [{ label: 'Productos', href: '/admin/productos', icon: 'products' }],
+  },
+  {
+    label: 'Eventos',
+    items: [{ label: 'Calendario', href: '/admin/eventos', icon: 'events' }],
+  },
+  {
+    label: 'Almas en Gratitud',
+    items: [{ label: 'Programas', href: '/admin/programas', icon: 'programs' }],
+  },
+  {
+    label: 'Administración',
+    items: [{ label: 'Configuración', href: '/admin/ajustes', icon: 'settings' }],
+  },
+] as const;
+
+export function isAdminNavActive(pathname: string, href: string): boolean {
+  return pathname === href || pathname.startsWith(`${href}/`);
+}

@@ -1,14 +1,18 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import { MeditationKitLandingView } from '@/components/gratitud/MeditationKitLandingView';
+import { getMeditationKit } from '@/lib/meditation-kit';
+import { notFound } from 'next/navigation';
 
 export const metadata: Metadata = {
   title: 'Meditation Kit',
   description:
-    'Un ritual cotidiano con café de especialidad, elementos de meditación y una guía de audio.',
+    'Café de especialidad y siete elementos para acompañar tu práctica de meditación.',
   alternates: { canonical: '/meditation-kit' },
 };
 
-export default function MeditationKitLandingPage() {
-  return <MeditationKitLandingView />;
+export default async function MeditationKitLandingPage() {
+  const kit = await getMeditationKit();
+  if (!kit) notFound();
+  return <MeditationKitLandingView kit={kit} />;
 }

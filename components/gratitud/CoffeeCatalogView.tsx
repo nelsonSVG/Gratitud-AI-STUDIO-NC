@@ -237,6 +237,17 @@ export function CoffeeCatalogView() {
             </div>
           )}
 
+          <div className="mt-12 flex flex-col justify-between gap-5 border-t border-[var(--color-rule)] pt-8 sm:flex-row sm:items-center">
+            <div>
+              <h2 className="editorial-subheading text-xl">También en Gratitud Coffee</h2>
+              <p className="mt-2 text-sm text-[var(--color-ink-muted)]">Conoce el Meditation Kit o descubre una cata guiada con Felipe.</p>
+            </div>
+            <div className="flex flex-wrap gap-5 text-sm font-semibold text-[var(--brand-petrol)]">
+              <Link href={ROUTES.gratitud.meditationKitLanding} className="py-3 transition-colors hover:text-[var(--brand-orange)]">Meditation Kit</Link>
+              <Link href={ROUTES.gratitud.catas} className="py-3 transition-colors hover:text-[var(--brand-orange)]">Explorar catas</Link>
+            </div>
+          </div>
+
           {/* Bloque institucional / internacional */}
           <div className="mt-16">
             <CelestialDivider symbol="orbit" />

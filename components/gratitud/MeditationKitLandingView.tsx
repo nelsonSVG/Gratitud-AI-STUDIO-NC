@@ -1,12 +1,12 @@
 'use client';
 
-import React, { useState } from 'react';
+import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, Check, HelpCircle, MessageCircle, ShoppingBag } from 'lucide-react';
-import { MEDITATION_KIT } from '@/lib/data/shared';
 import { ASSETS, ROUTES, buildWhatsAppUrl } from '@/lib/links';
-import { useCatalogStore } from '@/lib/catalog-store';
+import type { MeditationKitRuntime } from '@/lib/kit-client';
+import { KitCoffeeSelection, useKitOrder } from '@/components/shared/KitOrderConfigurator';
 import { GsapScrollScope } from '@/components/shared/GsapParallaxLayer';
 import { VisualArtwork } from '@/components/shared/VisualArtwork';
 import {
@@ -16,23 +16,9 @@ import {
   SectionKicker,
 } from '@/components/shared/EditorialSystem';
 
-export function MeditationKitLandingView() {
-  const { addToOrderBag, setIsBagOpen } = useCatalogStore();
-  const [added, setAdded] = useState(false);
-
-  const handleAddKit = () => {
-    addToOrderBag({
-      productType: 'meditation-kit',
-      productId: MEDITATION_KIT.id,
-      title: MEDITATION_KIT.name,
-      subtitle: 'Edición ritual de 7 elementos',
-      presentation: 'Caja ritual',
-      quantity: 1,
-    });
-    setAdded(true);
-    setIsBagOpen(true);
-    setTimeout(() => setAdded(false), 2200);
-  };
+export function MeditationKitLandingView({ kit }: { kit: MeditationKitRuntime }) {
+  const MEDITATION_KIT = kit.product;
+  const { added, canOrder, handleAddKit, selection } = useKitOrder(kit);
 
   return (
     <GsapScrollScope>
@@ -54,6 +40,7 @@ export function MeditationKitLandingView() {
               <p className="text-xs font-medium text-[#56554E]">
                 {MEDITATION_KIT.commercialStatus} · {MEDITATION_KIT.priceStatus}
               </p>
+              <KitCoffeeSelection kit={kit} selection={selection} />
 
               <div className="flex flex-wrap items-center gap-3.5 pt-1">
                 <a
@@ -68,6 +55,7 @@ export function MeditationKitLandingView() {
                 <button
                   type="button"
                   onClick={handleAddKit}
+                  disabled={!canOrder}
                   className="oryzo-ghost-btn inline-flex items-center gap-2 px-5 py-3.5 text-sm whitespace-nowrap"
                 >
                   {added ? (
@@ -282,6 +270,7 @@ export function MeditationKitLandingView() {
                 <button
                   type="button"
                   onClick={handleAddKit}
+                  disabled={!canOrder}
                   className="oryzo-ghost-btn inline-flex w-full items-center justify-center gap-2 px-6 py-3 text-sm"
                 >
                   <ShoppingBag className="w-4 h-4" strokeWidth={1.6} aria-hidden="true" />

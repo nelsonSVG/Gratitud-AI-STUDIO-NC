@@ -51,7 +51,7 @@ const DIMENSION_PRESETS = [
 ];
 
 const ACCENT_SWATCHES = [
-  { label: 'Verde Gratitud', hex: '#0D3A52' },
+  { label: 'Azul petróleo', hex: '#0D3A52' },
   { label: 'Naranja HidroHoney', hex: '#FF6100' },
   { label: 'Azul Decaf', hex: '#5B8DF0' },
   { label: 'Rojo Navidad', hex: '#B5121B' },
@@ -78,7 +78,7 @@ function triggerBlobDownload(blob: Blob, filename: string) {
   URL.revokeObjectURL(url);
 }
 
-export function LabelEditorView() {
+export function LabelEditorView({ onPersist }: { onPersist?: (config: LabelConfig) => Promise<void> }) {
   const {
     adminCoffees,
     activeLabel,
@@ -96,6 +96,7 @@ export function LabelEditorView() {
   const [exportStatus, setExportStatus] = useState<string | null>(null);
   const [isExportingPng, setIsExportingPng] = useState(false);
   const [isExportingMockup, setIsExportingMockup] = useState(false);
+  const [isSaving, setIsSaving] = useState(false);
 
   const designMode: LabelDesignMode = activeLabel.designMode ?? 'template';
   const isCustomImage = designMode === 'custom_image';
@@ -240,11 +241,19 @@ export function LabelEditorView() {
     e.target.value = '';
   };
 
-  const handleSyncAndSave = () => {
-    syncLabelToCoffeeProduct(activeLabel);
-    setExportStatus(
-      'Etiqueta guardada y sincronizada con el catálogo, el mockup oficial y la vista pública (sin CREATOR/FARM).'
-    );
+  const handleSyncAndSave = async () => {
+    if (isSaving) return;
+    setIsSaving(true);
+    try {
+      if (!onPersist) throw new Error('Abre la etiqueta desde la ficha del producto para guardarla.');
+      await onPersist(activeLabel);
+      syncLabelToCoffeeProduct(activeLabel);
+      setExportStatus('Etiqueta guardada en el producto.');
+    } catch (error) {
+      setExportStatus(error instanceof Error ? error.message : 'No se pudo guardar la etiqueta.');
+    } finally {
+      setIsSaving(false);
+    }
   };
 
   const handleDownloadSvg = () => {
@@ -325,10 +334,10 @@ export function LabelEditorView() {
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h2 className="font-gratitud-display text-lg font-bold text-[#222220]">
-                Estudio estandarizado HTML y exportación de etiquetas
+                Etiqueta del producto
               </h2>
               <p className="text-xs text-[#5A5A56] mt-0.5">
-                Tipografías fieles al archivo original (Advent Pro, Poppins, MoreSugar/Decaf y Script) con logotipo apilado oficial.
+                Ajusta los textos y prepara la etiqueta con las fuentes y el logotipo oficiales.
               </p>
             </div>
             {linkedCoffee && (
@@ -360,7 +369,7 @@ export function LabelEditorView() {
           <div className="grid grid-cols-3 gap-1.5 p-1 bg-[#F6F5F0] rounded-lg border border-[#E4E2DC]">
             {[
               { id: 'template' as const, label: 'Plantilla oficial', icon: Layers },
-              { id: 'canvas' as const, label: 'Lienzo HTML flexible', icon: Sliders },
+              { id: 'canvas' as const, label: 'Diseño libre', icon: Sliders },
               { id: 'custom_image' as const, label: 'Imagen subida', icon: ImagePlus },
             ].map((tab) => {
               const Icon = tab.icon;
@@ -1056,10 +1065,11 @@ export function LabelEditorView() {
             <button
               type="button"
               onClick={handleSyncAndSave}
+              disabled={isSaving}
               className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-[#222220] bg-[#ECEAE2] hover:bg-[#E0DDD3] rounded-lg transition-colors"
             >
               <RefreshCw className="w-3.5 h-3.5" strokeWidth={1.5} aria-hidden="true" />
-              Guardar y sincronizar catálogo
+              {isSaving ? 'Guardando...' : 'Guardar etiqueta'}
             </button>
 
             <button
@@ -1132,7 +1142,7 @@ export function LabelEditorView() {
                     : `Composición válida (${activeLabel.widthMm} × ${activeLabel.heightMm} mm · ${validation.estimatedLinesUsed}/${validation.maxSafeLines} líneas)`}
                 </p>
                 <p className="text-[#5A5A56] mt-0.5">
-                  Edición directa en el lienzo HTML y exportación PNG/PDF sin CREATOR ni FARM.
+                  Edita los textos en la vista previa o descarga la etiqueta para impresión.
                 </p>
               </div>
             </>
@@ -1163,7 +1173,7 @@ export function LabelEditorView() {
                   : 'text-[#444444] hover:text-[#222220]'
               }`}
             >
-              Etiqueta HTML imprimible
+              Etiqueta para imprimir
             </button>
             <button
               type="button"

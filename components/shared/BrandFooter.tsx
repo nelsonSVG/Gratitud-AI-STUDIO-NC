@@ -25,7 +25,7 @@ interface BrandFooterProps {
 const GRATITUD_LINKS = [
   { label: 'Cafés', href: ROUTES.gratitud.cafes },
   { label: 'Catas', href: ROUTES.gratitud.catas },
-  { label: 'Nuestro espacio', href: ROUTES.gratitud.espacio },
+  { label: 'Visítanos', href: ROUTES.gratitud.espacio },
   { label: 'Agenda', href: ROUTES.gratitud.agenda },
   { label: 'Meditation Kit', href: ROUTES.gratitud.meditationKitLanding },
 ];
@@ -36,7 +36,7 @@ const ALMAS_LINKS = [
   { label: 'Experiencias', href: ROUTES.almas.experiencias },
   { label: 'Formación', href: ROUTES.almas.formacion },
   { label: 'Podcast', href: ROUTES.almas.podcast },
-  { label: 'Aliadas', href: ROUTES.almas.aliadas },
+  { label: 'Almas aliadas', href: ROUTES.almas.aliadas },
 ];
 
 const BRAND_COPY = {

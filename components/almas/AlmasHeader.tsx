@@ -12,7 +12,7 @@ const NAV_ITEMS = [
   { label: 'Experiencias', href: ROUTES.almas.experiencias },
   { label: 'Formación', href: ROUTES.almas.formacion },
   { label: 'Podcast', href: ROUTES.almas.podcast },
-  { label: 'Aliadas', href: ROUTES.almas.aliadas },
+  { label: 'Almas aliadas', href: ROUTES.almas.aliadas },
 ];
 
 export function AlmasHeader() {

@@ -3,17 +3,13 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { ArrowUpRight, Lock, Menu, ShoppingBag, X } from 'lucide-react';
+import { ArrowUpRight, ChevronDown, Lock, Menu, ShoppingBag, X } from 'lucide-react';
 import { ASSETS, ROUTES } from '@/lib/links';
 import { useCatalogStore } from '@/lib/catalog-store';
 import { OrderBagDrawer } from '@/components/shared/OrderBagDrawer';
+import { GRATITUD_NAV, COFFEE_MORE_LINKS } from '@/lib/public-navigation';
 
-const NAV_ITEMS = [
-  { label: 'Cafés', href: ROUTES.gratitud.cafes },
-  { label: 'Catas', href: ROUTES.gratitud.catas },
-  { label: 'Nuestro espacio', href: ROUTES.gratitud.espacio },
-  { label: 'Agenda', href: ROUTES.gratitud.agenda },
-];
+const NAV_ITEMS = GRATITUD_NAV;
 
 export function GratitudHeader() {
   const pathname = usePathname();
@@ -39,13 +35,14 @@ export function GratitudHeader() {
 
           <nav
             aria-label="Navegación principal Gratitud Coffee"
-            className="hidden md:flex items-center gap-6 lg:gap-7"
+            className="hidden lg:flex items-center gap-6 lg:gap-7"
           >
             {NAV_ITEMS.map((item) => {
               const active =
                 pathname === item.href ||
                 (item.href === ROUTES.gratitud.cafes && pathname?.startsWith('/cafes/'));
               return (
+                <div key={item.href} className="relative flex items-center gap-1">
                 <Link
                   key={item.href}
                   href={item.href}
@@ -57,6 +54,17 @@ export function GratitudHeader() {
                 >
                   {item.label}
                 </Link>
+                {item.href === '/cafes' && <details className="relative" onKeyDown={event => {
+                  if (event.key === 'Escape') { event.currentTarget.open = false; event.currentTarget.querySelector('summary')?.focus(); }
+                }}>
+                  <summary aria-label="Más opciones de Cafés" className="flex h-11 w-11 cursor-pointer list-none items-center justify-center rounded-md text-[var(--brand-gray)] transition-colors hover:bg-[var(--color-surface-soft)] [&::-webkit-details-marker]:hidden">
+                    <ChevronDown className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
+                  </summary>
+                  <div className="absolute left-0 top-full z-40 min-w-56 rounded-xl border border-[var(--color-rule)] bg-white p-2 shadow-lg">
+                    {COFFEE_MORE_LINKS.map(link => <Link key={link.href} href={link.href} onClick={event => event.currentTarget.closest('details')?.removeAttribute('open')} className="block rounded-lg px-4 py-3 text-sm text-[var(--brand-gray)] transition-colors hover:bg-[var(--color-canvas)]">{link.label}</Link>)}
+                  </div>
+                </details>}
+                </div>
               );
             })}
             <a
@@ -103,7 +111,7 @@ export function GratitudHeader() {
             <button
               type="button"
               onClick={() => setMobileOpen((v) => !v)}
-              className="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-[#DDD8CE] bg-white text-[#20201D] transition-colors"
+              className="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-[#DDD8CE] bg-white text-[#20201D] transition-colors"
               aria-label={mobileOpen ? 'Cerrar menú' : 'Abrir menú'}
               aria-expanded={mobileOpen}
             >
@@ -119,7 +127,7 @@ export function GratitudHeader() {
         {mobileOpen && (
           <nav
             aria-label="Menú móvil Gratitud Coffee"
-            className="md:hidden border-t border-[#DDD8CE] bg-white px-5 py-4 space-y-1.5"
+            className="lg:hidden border-t border-[#DDD8CE] bg-white px-5 py-4 space-y-1.5"
           >
             <Link
               href={ROUTES.gratitud.home}
@@ -133,6 +141,7 @@ export function GratitudHeader() {
             {NAV_ITEMS.map((item) => {
               const active = pathname === item.href;
               return (
+                <div key={item.href}>
                 <Link
                   key={item.href}
                   href={item.href}
@@ -143,6 +152,10 @@ export function GratitudHeader() {
                 >
                   {item.label}
                 </Link>
+                {item.href === '/cafes' && <div className="ml-4 border-l border-[var(--color-rule)] pl-3">
+                  {COFFEE_MORE_LINKS.filter(link => link.href !== '/cafes').map(link => <Link key={link.href} href={link.href} onClick={() => setMobileOpen(false)} className="block rounded-lg px-4 py-3 text-sm text-[var(--color-ink-muted)] transition-colors hover:bg-[var(--color-canvas)]">{link.label}</Link>)}
+                </div>}
+                </div>
               );
             })}
             <a
