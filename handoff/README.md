@@ -8,8 +8,8 @@
 - Migraciones aplicadas: `023_meditation_kit`, `024_event_channels`, `025_program_management`, `026_assistant_configuration`. El seed del kit quedó ejecutado.
 - Editor de eventos disponible en `/admin/eventos`, con lectura verificada de los 2 eventos. Se añadió al menú como `Eventos > Calendario`.
 - Verificación final: 218 pruebas correctas, TypeScript correcto, lint con 0 errores (10 avisos) y build correcto.
+- Desplegado y verificado en producción: `/meditation-kit` y `/productos/meditation-kit` muestran el café incluido y los 7 elementos; `/tienda` incluye el kit; SAMSARA y la agenda responden; `/admin/productos` muestra 19 productos y `/admin/eventos` los 2 eventos con sesión de `felipe`.
 - Pendiente inmediato: interfaz de reglas del kit, etiquetas `custom_image` en público (hoy usan fallback seguro), escritura completa de eventos, espacio de trabajo multiprograma, sesiones y citas, y panel de asistentes. Los archivos parciales de esos bloques existen y compilan, pero no deben presentarse como funciones terminadas.
-- Esta tanda queda lista para commit y despliegue.
 
 ## Navegación pública y modalidades de cata: ajustes locales
 
