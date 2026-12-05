@@ -3,11 +3,11 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { Boxes, CalendarDays, GraduationCap, Home, LogOut, Settings, UserRound } from 'lucide-react';
+import { Bot, Boxes, CalendarDays, GraduationCap, Home, LogOut, Settings, UserRound } from 'lucide-react';
 import { ASSETS } from '@/lib/links';
 import { ADMIN_NAV_GROUPS, isAdminNavActive } from '@/lib/admin-navigation';
 
-const NAV_ICONS = { home: Home, products: Boxes, events: CalendarDays, programs: GraduationCap, settings: Settings };
+const NAV_ICONS = { home: Home, products: Boxes, events: CalendarDays, programs: GraduationCap, assistants: Bot, settings: Settings };
 
 interface AdminShellProps {
   title: string;

@@ -17,7 +17,10 @@ export const ADMIN_NAV_GROUPS = [
   },
   {
     label: 'Administración',
-    items: [{ label: 'Configuración', href: '/admin/ajustes', icon: 'settings' }],
+    items: [
+      { label: 'Asistentes', href: '/admin/asistentes', icon: 'assistants' },
+      { label: 'Configuración', href: '/admin/ajustes', icon: 'settings' },
+    ],
   },
 ] as const;
 

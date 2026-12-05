@@ -1,5 +1,14 @@
 # Handoff de la aplicación
 
+## Asistentes públicos: configuración de llaves y modelos
+
+- Panel `/admin/asistentes` con estado de Groq y Google AI Studio, llaves cifradas, prueba de conexión, listado de modelos y ajustes por marca para Gracia y Alma.
+- La llave solo la puede cambiar el propietario. El administrador ve estado y ajustes. El formulario de llave tiene mostrar y ocultar con nombre accesible y área de 44 px.
+- `AI_KEY_ENCRYPTION_SECRET` configurado en Vercel para Production, Preview y Development con el procedimiento ciego, y en `.env.local` local. No se registró su valor.
+- Verificado: guardar una llave temporal devolvió 200, el estado la marcó como configurada y el cifrado se reportó listo. La llave temporal se eliminó de la base.
+- Sin llaves reales todavía no se puede probar el proveedor ni elegir modelo. El chat público sigue respondiendo con el respaldo de WhatsApp hasta configurar un modelo.
+- La memoria persistente y la transcripción de audio todavía no están activas. Los ajustes de retención quedan preparados.
+
 ## Navegación, home del panel, programas y ajustes de portada
 
 - Copy pública sin conteos de cafés: "Explorar nuestros cafés", "Microlotes documentados" y "Ver catálogo completo". El filtro del catálogo dice "Todos" sin número.
