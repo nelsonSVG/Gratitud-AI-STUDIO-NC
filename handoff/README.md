@@ -1,5 +1,16 @@
 # Handoff de la aplicación
 
+## Sesiones y agenda de citas
+
+- Migración `027_sessions_calendar.sql` preparada para revisión. No ejecutada en esta sesión y sin despliegue.
+- Seed `ops/seed-sessions.ts` preparado desde `ALMAS_SERVICES`. No ejecutado. Deja los servicios como borradores hasta confirmar duración, precio y modalidad.
+- Panel `/admin/sesiones` para crear y editar servicios y `/admin/citas` para horarios semanales, fechas bloqueadas y solicitudes.
+- Disponibilidad pública en `/api/appointments/availability?service=<slug>&limit=3..5`, con 24 horas de anticipación, horizonte de 21 días y cupos sin colisión en America/Bogota.
+- La interfaz y la API declaran que la disponibilidad es orientativa y se confirma por WhatsApp. Alma no crea, confirma ni escribe en calendarios externos. Google Calendar queda pendiente en solo lectura, sin credenciales ni estado simulado.
+- Solicitudes públicas en `/api/appointments/requests`, con consentimiento explícito y estado `requested`, nunca confirmado.
+- Verificación de esta sesión: 244 pruebas correctas, TypeScript sin errores y lint sin errores (10 avisos preexistentes de `<img>`). Las pruebas de disponibilidad y API usan datos simulados, no una base real. Sin build ni verificación en navegador.
+- Pendiente: aplicar la migración en el entorno autorizado, ejecutar el seed, probar contra PostgreSQL real, integrar la disponibilidad en la conversación pública de Alma y conectar Google Calendar en solo lectura cuando Felipe autorice el acceso.
+
 ## Asistentes públicos: configuración de llaves y modelos
 
 - Panel `/admin/asistentes` con estado de Groq y Google AI Studio, llaves cifradas, prueba de conexión, listado de modelos y ajustes por marca para Gracia y Alma.

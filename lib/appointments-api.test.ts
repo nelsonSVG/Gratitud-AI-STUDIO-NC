@@ -5,8 +5,57 @@ import {
   AppointmentConflictError,
   AppointmentNotFoundError,
 } from './appointments-validation';
+import type {
+  AppointmentRequestRecord,
+  AvailabilityBlock,
+  AvailabilityWindow,
+  SessionOffering,
+} from './appointments';
 
 const id = '6b6f9e83-8a5d-4e17-9a04-2c4a6c86a001';
+const serviceRecord: SessionOffering = {
+  id,
+  slug: 'tarot-terapeutico-evolutivo',
+  name: 'Tarot terapéutico y evolutivo',
+  description: 'Lectura simbólica.',
+  duration_min: 60,
+  price_cents: null,
+  modality: 'Sesión individual',
+  is_published: false,
+  sort_order: 0,
+  external_booking_url: null,
+  created_at: '2026-03-01T12:00:00.000Z',
+  updated_at: '2026-03-01T12:00:00.000Z',
+};
+const windowRecord: AvailabilityWindow = {
+  id,
+  weekday: 1,
+  start_minute: 540,
+  end_minute: 720,
+  is_active: true,
+};
+const blockRecord: AvailabilityBlock = {
+  id,
+  starts_on: '2026-03-02',
+  ends_on: '2026-03-02',
+  note: '',
+};
+const requestRecord: AppointmentRequestRecord = {
+  id,
+  service_id: id,
+  service_slug: 'tarot-terapeutico-evolutivo',
+  service_name: 'Tarot terapéutico y evolutivo',
+  customer_name: 'Ana Pérez',
+  customer_email: 'ana@example.com',
+  customer_phone: '+57 300 123 4567',
+  notes: '',
+  starts_at: '2026-03-02T14:00:00.000Z',
+  ends_at: '2026-03-02T15:00:00.000Z',
+  status: 'requested',
+  consent: true,
+  created_at: '2026-03-01T12:00:00.000Z',
+};
+
 const availability = {
   timezone: 'America/Bogota',
   generatedAt: '2026-03-01T12:00:00.000Z',
@@ -33,29 +82,15 @@ function makeRepository() {
     writes: () => writes,
     repository: {
       snapshot: async () => ({ services: [], windows: [], blocks: [], requests: [] }),
-      createService: async () => { writes += 1; return { id }; },
-      updateService: async () => { writes += 1; return { id }; },
-      createWindow: async () => { writes += 1; return { id }; },
-      updateWindow: async () => { writes += 1; return { id }; },
-      deleteWindow: async () => { writes += 1; return { id }; },
-      createBlock: async () => { writes += 1; return { id }; },
-      deleteBlock: async () => { writes += 1; return { id }; },
+      createService: async () => { writes += 1; return serviceRecord; },
+      updateService: async () => { writes += 1; return serviceRecord; },
+      createWindow: async () => { writes += 1; return windowRecord; },
+      updateWindow: async () => { writes += 1; return windowRecord; },
+      deleteWindow: async () => { writes += 1; return windowRecord; },
+      createBlock: async () => { writes += 1; return blockRecord; },
+      deleteBlock: async () => { writes += 1; return blockRecord; },
       availability: async () => availability,
-      createRequest: async () => ({
-        id,
-        service_id: id,
-        service_slug: 'tarot-terapeutico-evolutivo',
-        service_name: 'Tarot terapéutico y evolutivo',
-        customer_name: 'Ana Pérez',
-        customer_email: 'ana@example.com',
-        customer_phone: '+57 300 123 4567',
-        notes: '',
-        starts_at: '2026-03-02T14:00:00.000Z',
-        ends_at: '2026-03-02T15:00:00.000Z',
-        status: 'requested' as const,
-        consent: true,
-        created_at: '2026-03-01T12:00:00.000Z',
-      }),
+      createRequest: async () => requestRecord,
     },
   };
 }
@@ -67,9 +102,9 @@ function admin(role: string | null, failure = false) {
     repository: () => ({
       ...fake.repository,
       createService: async () => {
-        fake.repository.createService();
+        const created = await fake.repository.createService();
         if (failure) throw new Error('database private detail');
-        return { id };
+        return created;
       },
     }),
   });
@@ -91,14 +126,19 @@ test('anonymous admin requests cannot read or mutate', async () => {
   assert.equal((await handlers.createService(adminRequest({}))).status, 401);
 });
 
-test('known roles read and only owner/admin mutate', async () => {
-  for (const role of ['owner', 'admin', 'editor', 'docente', 'viewer']) {
+test('operational roles read and only owner/admin mutate', async () => {
+  for (const role of ['owner', 'admin', 'docente']) {
     const db = admin(role);
     assert.equal((await db.handlers.snapshot()).status, 200);
     assert.equal((await db.handlers.createService(adminRequest({}))).status, ['owner', 'admin'].includes(role) ? 201 : 403);
     assert.equal(db.writes(), ['owner', 'admin'].includes(role) ? 1 : 0);
   }
-  assert.equal((await admin('unexpected').handlers.snapshot()).status, 403);
+  for (const role of ['editor', 'viewer', 'unexpected']) {
+    const db = admin(role);
+    assert.equal((await db.handlers.snapshot()).status, 403);
+    assert.equal((await db.handlers.createService(adminRequest({}))).status, 403);
+    assert.equal(db.writes(), 0);
+  }
 });
 
 test('mutations require an explicit same origin and a valid body', async () => {
@@ -206,7 +246,7 @@ test('public requests are stored as requested, never confirmed', async () => {
   assert.equal(body.status, 'requested');
   assert.equal(body.request.status, 'requested');
   assert.match(body.handoff.whatsappUrl, /^https:\/\/wa\.me\//);
-  assert.doesNotMatch(JSON.stringify(body), /confirmed|confirmada/i);
+  assert.match(JSON.stringify(body), /no es una cita confirmada/i);
 });
 
 test('public requests report collisions without inventing a booking', async () => {

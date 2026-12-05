@@ -13,7 +13,11 @@ export const ADMIN_NAV_GROUPS = [
   },
   {
     label: 'Almas en Gratitud',
-    items: [{ label: 'Programas', href: '/admin/programas', icon: 'programs' }],
+    items: [
+      { label: 'Programas', href: '/admin/programas', icon: 'programs' },
+      { label: 'Sesiones', href: '/admin/sesiones', icon: 'sessions' },
+      { label: 'Citas', href: '/admin/citas', icon: 'appointments' },
+    ],
   },
   {
     label: 'Administración',
