@@ -1,0 +1,93 @@
+# Recursos visuales: iconografía, pictogramas y campaña
+
+Actualizado: 9 de diciembre de 2026. Estado: implementado en código y verificado en local. Sin despliegue.
+
+Este documento es la referencia para cualquier agente, incluido Google AI Studio. El registro de datos vive en `lib/asset-registry.ts`; aquí se explican las reglas.
+
+## Las cuatro capas
+
+| Capa | Tecnología | Tamaño | Dónde |
+| --- | --- | --- | --- |
+| Grabado editorial | WebP, alta resolución | 360 a 600 px | Una pieza por sección. Hero secundario y bloques de atmósfera |
+| Pictograma ilustrado | PNG 512 convertido a WebP 256 | 56 a 96 px | Tarjetas de beneficio y bloques expresivos |
+| Icono de línea | SVG 24×24, trazo 1.5 | 16 a 32 px | Fichas, especificaciones, notas de cata |
+| Acción de interfaz | Lucide React | 16 a 24 px | Flechas, menú, candado, carrito, check |
+
+Reglas duras:
+
+1. Nunca mezclar pictograma y icono de línea en la misma fila o tarjeta.
+2. Un pictograma nunca sustituye una acción de Lucide.
+3. Máximo un grabado grande por viewport.
+4. Naranja `#FF6100` en Gratitud. Dorado `#856632` en Almas. Blanco sobre petróleo `#0D3A52`.
+5. Los pictogramas son archivos naranjas: no se tiñen con filtros. Almas conserva su line-art dorado en `HolisticLineArt.tsx`.
+6. `HolisticLineArt.tsx` no se modifica desde este sistema: es grabado conceptual con otra función.
+
+## Componente
+
+`components/shared/BrandIcon.tsx`
+
+- `<BrandIcon name="cherry" size={24} />` hereda color con `currentColor`.
+- `<BrandPictogram name="gift" size={72} />` carga el WebP optimizado.
+- Si no se pasa `title`, el recurso se marca decorativo con `aria-hidden`. Si comunica contenido, pasar `title`.
+
+Los doce nombres de línea: `cherry`, `chocolate`, `coffee-bag`, `coffee-beans`, `crema`, `espresso-cup`, `espresso-machine`, `gift`, `grape`, `mountain`, `travel`, `work`.
+
+Los veintitrés pictogramas añaden: `buddha`, `coffee-branch`, `energy`, `incense`, `lotus`, `mandala`, `meditation`, `moon`, `quartz`, `sun`, `tarot`.
+
+## Dónde se usa
+
+| Pieza | Uso |
+| --- | --- |
+| `regalo-espresso-orbitas` | Sección del Kit Espresso bajo el hero de la home |
+| `taza-notas-ancestros` | Notas de cata de Ancestros en la landing |
+| `brujula-cafe` | Bloque de viaje y libertad en la landing |
+| `regalo-estrellas-botanicas` | Cierre de la landing |
+| `banner-cafe-estrellas` | Reserva: divisor antes del footer, correo |
+| `orbita-cafe-artesanal`, `espresso-sol-luna` | Reserva: anuncios y blog |
+| `post-combo-navidad` | Material interno. Muestra $185.000, no republicar sin actualizar precio |
+
+## Organización de archivos
+
+```text
+public/assets/gratitud/
+  logos/
+  fotos/
+  productos/kit-espresso-viajero/
+  ilustraciones/campana-navidad/
+  iconos/linea/                   SVG originales
+  iconos/pictogramas/             WebP para interfaz
+  iconos/pictogramas/originales/  PNG 512 descargables
+  empaques/
+public/descargas/                 Paquetes de marca e iconografía
+internal/design/campanas/navidad/ Material de campaña que no se publica
+```
+
+Regla de nombres: descriptivo en español o clave estable en inglés para iconos, sin prefijos numéricos ni fechas. Los archivos existentes no se renombran sin autorización.
+
+## Estado de los recursos
+
+`lib/asset-registry.ts` distingue `en-uso`, `reserva`, `sin-uso` e `interno`. Una prueba (`lib/kit-espresso-viajero.test.ts`) verifica que todo recurso `en-uso` exista en disco y que cada pictograma conserve su original. Si un archivo se borra o se renombra, la suite falla.
+
+## Descargas en el panel
+
+`/admin/branding` ofrece:
+
+- `descargas/marca-gratitud-almas.zip`: logos SVG, PNG y PDF de ambas marcas, etiqueta y símbolo Phi.
+- `descargas/iconografia-gratitud.zip`: doce SVG y veintitrés PNG originales.
+
+El archivo editable maestro (`.ai`) no se distribuye. Vive en el material interno del estudio.
+
+## Verde eliminado
+
+- `#34483C` en `lib/label-svg.ts` pasó a `#444444`, gris oficial de logos.
+- `#27372D` en hover de botones petróleo pasó a `#082B3D`.
+- Estados de éxito en el panel usaban `green-*` de Tailwind y pasaron a tintes de petróleo.
+
+Pendiente: los `accentColor` guardados en base de datos conservan el valor anterior. Cambiar el literal no migra etiquetas existentes. Hay que auditar esos registros o volver a guardar cada etiqueta.
+
+## Pendientes
+
+1. Auditar `accentColor` persistidos y migrar los que sigan en verde.
+2. Revisar el LED verde de la máquina en la fotografía de producto. Decidir entre foto apagada y aceptar el verde real del equipo.
+3. Sustituir `01_Espresso` por un original de al menos 2000 px de ancho si aparece.
+4. Autorizar o descartar el uso del banner como divisor de la home.
