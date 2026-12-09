@@ -15,6 +15,7 @@ export default async function ProductStorePage({ params }: { params: Promise<{ s
   const { slug } = await params;
   const product = (await storefrontProducts()).find(item => item.slug === slug);
   if (!product) notFound();
+  if (product.type === 'coffee') redirect(`/cafes/${product.slug}`);
   if (product.slug === 'meditation-kit') redirect('/meditation-kit');
   return <main className="flex-1">
     <EditorialSection tone="paper" containerClassName="py-12 lg:py-16">
@@ -28,8 +29,7 @@ export default async function ProductStorePage({ params }: { params: Promise<{ s
           <SectionKicker>Gratitud Coffee</SectionKicker>
           <EditorialHeadline before={product.name} as="h1" size="section" />
           <p className="editorial-body whitespace-pre-line">{product.description}</p>
-          <ProductPurchase name={product.name} variants={product.variants} coffee={product.type === 'coffee'} />
-          {product.type === 'coffee' && <Link href={`/cafes/${product.slug}`} className="inline-block py-2 text-sm font-semibold text-[var(--brand-petrol)] transition hover:underline">Ver ficha del café</Link>}
+          <ProductPurchase name={product.name} variants={product.variants} />
         </div>
       </div>
     </EditorialSection>

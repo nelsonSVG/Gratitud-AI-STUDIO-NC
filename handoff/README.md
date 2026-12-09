@@ -1,5 +1,14 @@
 # Handoff de la aplicación
 
+## Tienda: imágenes y enlaces de cafés
+
+- La tienda muestra la bolsa oficial con etiqueta para cada café cuando no hay una foto de galería. Usa las etiquetas públicas guardadas y cae en la etiqueta por defecto si falta.
+- Los cafés conservan su categoría, variedad y proceso visible en la tarjeta.
+- Al abrir un café desde la tienda se va a `/cafes/<slug>`, no a la ficha genérica de producto.
+- `/tienda/<slug>` redirige a `/cafes/<slug>` si el producto es café. El kit sigue yendo a su landing.
+- Verificado en local: 19 productos, 18 enlaces a cafés, 22 imágenes sin errores y sin desbordamiento horizontal.
+- 246 pruebas, TypeScript, lint sin errores y build correcto.
+
 ## Copilot interno Gracia: primera fase
 
 - `/admin/copilot` con Gracia interna, conversaciones persistentes por usuario y contexto del panel: productos, eventos, programas, sesiones y medios.
