@@ -13,7 +13,10 @@ Implementado en local, sin despliegue. Verificación: 263 pruebas correctas, Typ
 - Pasos rediseñados: números 01, 02, 03 en naranja pleno y gran escala, encadenados con una línea fina. El primer paso queda marcado como opcional porque la mayoría pide el café molido.
 - Se intercambiaron los grabados: el kit cierra el bloque de pasos y la brújula cierra la landing.
 - Hero reconstruido con cinco capas alineadas y paralaje GSAP: órbitas, taza, máquina y bolsa. La composición desborda el contenedor hacia la derecha y hacia la sección siguiente. Sin sombras ni halos.
-- El mockup anterior pasó a la sección "Arma tu kit". Precio en naranja oficial con etiqueta en carbón.
+- Precio en naranja oficial con etiqueta en carbón.
+- H1 nuevo: "Esta Navidad, regala una máquina de espresso portátil". Nombra el producto y evita que se lea como café suelto.
+- En móvil el orden es titular, composición y precio. El paralaje también corre en móvil con un recorrido del 35%.
+- El mockup completo vive en dos lugares: grande en "Qué incluye" junto a la suma de las dos piezas, y al ancho de la columna en "Arma tu kit". Sin sombras ni halos.
 
 - Nombre comercial: `Kit Navidad`. Ruta: `/regalos/kit-navidad`. El nombre anterior, Kit Espresso Viajero, se retiró del código, las rutas y la copy.
 - Precio único de campaña: `$199.900`. Anterior `$185.000`. Se define solo en `lib/data/kit-navidad.ts`.

@@ -35,8 +35,8 @@ export function KitNavidadView() {
     <main className="flex-1">
       {/* HERO */}
       <section className="relative bg-[#F6F5F0]">
-        <div className="mx-auto w-full max-w-[1320px] px-5 sm:px-8 lg:px-12">
-          <div className="relative z-20 max-w-[620px] py-10 sm:py-14 lg:max-w-[560px] lg:py-16 xl:max-w-[520px] xl:py-20">
+        <div className="mx-auto flex w-full max-w-[1320px] flex-col gap-8 px-5 py-10 sm:px-8 sm:py-14 lg:px-12 xl:grid xl:grid-cols-12 xl:gap-0 xl:py-0">
+          <div className="relative z-20 max-w-[620px] xl:col-span-5 xl:col-start-1 xl:max-w-[540px] xl:py-20">
             <div className="flex flex-wrap items-center gap-2">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FF6100] px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-white">
                 Kit Navidad
@@ -46,21 +46,25 @@ export function KitNavidadView() {
               </span>
             </div>
 
-            <EditorialHeadline
-              as="h1"
-              size="hero"
-              before="Esta Navidad, regala"
-              accent="espresso de especialidad"
-              accentColorClass="text-[#FF6100]"
-              className="mt-4 text-[#20201D]"
-            />
+            <h1 className="editorial-display mt-4 text-[2.45rem] leading-[1.04] tracking-[-0.02em] text-[#20201D] sm:text-[3.5rem] lg:text-[4.3rem] xl:text-[4.6rem]">
+              Esta Navidad, regala una máquina de{' '}
+              <span className="editorial-italic font-normal text-[#FF6100]">
+                espresso portátil
+              </span>
+            </h1>
 
-            <p className="editorial-lead mt-5 max-w-[46ch] text-lg text-[#56554E] sm:text-xl">
-              Máquina portátil y blend Ancestros de 250 g. Para regalar, o para no volver a tomar
-              café de máquina.
+            <p className="editorial-lead mt-5 max-w-[48ch] text-lg text-[#56554E] sm:text-xl">
+              Con blend Ancestros de 250 g incluido. Café de especialidad en el trabajo, de viaje o
+              en casa.
             </p>
+          </div>
 
-            <div className="mt-7 border-y border-[#E4E2DC] py-5">
+          <div className="pointer-events-none relative z-10 mx-auto aspect-[4/5] w-full max-w-[520px] xl:absolute xl:bottom-[-7rem] xl:right-0 xl:top-0 xl:mx-0 xl:aspect-auto xl:w-[53vw] xl:max-w-[880px]">
+            <KitHeroComposition />
+          </div>
+
+          <div className="relative z-20 max-w-[620px] xl:col-span-5 xl:col-start-1 xl:max-w-[540px] xl:pb-20">
+            <div className="border-y border-[#E4E2DC] py-5">
               <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#444444]">
                 Por solo
               </p>
@@ -113,55 +117,64 @@ export function KitNavidadView() {
             </p>
           </div>
         </div>
-
-        <div className="pointer-events-none relative z-10 mx-auto -mt-2 aspect-[4/5] w-full max-w-[520px] px-5 pb-10 sm:px-8 lg:mt-0 lg:max-w-[560px] xl:absolute xl:bottom-[-7rem] xl:right-0 xl:top-0 xl:mx-0 xl:aspect-auto xl:w-[54vw] xl:max-w-[880px] xl:px-0 xl:pb-0">
-          <KitHeroComposition />
-        </div>
       </section>
 
       {/* QUÉ INCLUYE */}
       <EditorialSection tone="paper" containerClassName="py-12 sm:py-16 xl:pt-40">
-        <SectionKicker>Qué incluye</SectionKicker>
-        <EditorialHeadline
-          size="section"
-          before="Dos piezas,"
-          accent="un solo ritual"
-          className="mt-3 max-w-3xl text-[#20201D]"
-        />
+        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+          <div className="lg:col-span-6">
+            <Image
+              src="/assets/gratitud/productos/kit-navidad/combo-completo.webp"
+              alt="Kit Navidad completo: máquina de espresso portátil y bolsa de 250 gramos del blend Ancestros"
+              width={1700}
+              height={1350}
+              sizes="(max-width: 1024px) 94vw, 600px"
+              className="mx-auto h-auto w-full max-w-[600px]"
+            />
+          </div>
 
-        <div className="mt-9 grid grid-cols-1 gap-4 md:grid-cols-[1fr_auto_1fr] md:items-center md:gap-6">
-          {KIT_NAVIDAD.includes.map((item, index) => (
-            <React.Fragment key={item.id}>
-              {index === 1 ? (
-                <div className="flex justify-center py-1 md:py-0" aria-hidden="true">
-                  <span className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-[#FF6100]/35 bg-[#F6F5F0] text-[#FF6100]">
-                    <Plus className="h-5 w-5" strokeWidth={1.5} />
-                  </span>
-                </div>
-              ) : null}
-              <article className="group rounded-[26px] border border-[#E4E2DC] bg-white p-6 sm:p-7">
-                <div className="relative flex h-[260px] items-center justify-center rounded-2xl bg-[#F6F5F0] sm:h-[300px]">
-                  <Image
-                    src={item.image}
-                    alt={item.alt}
-                    width={index === 0 ? 720 : 1426}
-                    height={index === 0 ? 1740 : 1103}
-                    sizes="(max-width: 768px) 80vw, 420px"
-                    className="h-full w-auto object-contain p-4 transition-transform duration-500 group-hover:scale-[1.02]"
-                  />
-                </div>
-                <div className="mt-5 flex items-start gap-3">
-                  <span className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#FFF1E8] text-[#FF6100]">
-                    <Check className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" />
-                  </span>
-                  <div>
-                    <h3 className="editorial-subheading text-lg text-[#20201D]">{item.title}</h3>
-                    <p className="mt-1.5 text-sm leading-relaxed text-[#5A5A56]">{item.detail}</p>
-                  </div>
-                </div>
-              </article>
-            </React.Fragment>
-          ))}
+          <div className="lg:col-span-6">
+            <SectionKicker>Qué incluye</SectionKicker>
+            <EditorialHeadline
+              size="section"
+              before="Dos piezas,"
+              accent="un solo ritual"
+              className="mt-3 text-[#20201D]"
+            />
+            <p className="mt-4 max-w-[46ch] text-base leading-relaxed text-[#56554E]">
+              La máquina y el café llegan juntos, en un solo precio.
+            </p>
+
+            <ul className="mt-8">
+              {KIT_NAVIDAD.includes.map((item, index) => (
+                <React.Fragment key={item.id}>
+                  {index === 1 ? (
+                    <li aria-hidden="true" className="flex justify-center py-2 sm:w-[190px]">
+                      <span className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#FF6100]/35 text-[#FF6100]">
+                        <Plus className="h-4 w-4" strokeWidth={1.5} />
+                      </span>
+                    </li>
+                  ) : null}
+                  <li className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-5">
+                    <div className="flex h-[190px] w-full items-center justify-center sm:w-[190px] sm:shrink-0">
+                      <Image
+                        src={item.image}
+                        alt={item.alt}
+                        width={index === 0 ? 720 : 1426}
+                        height={index === 0 ? 1740 : 1103}
+                        sizes="190px"
+                        className="h-full w-full object-contain"
+                      />
+                    </div>
+                    <div>
+                      <h3 className="editorial-subheading text-lg text-[#20201D]">{item.title}</h3>
+                      <p className="mt-1.5 text-sm leading-relaxed text-[#5A5A56]">{item.detail}</p>
+                    </div>
+                  </li>
+                </React.Fragment>
+              ))}
+            </ul>
+          </div>
         </div>
 
         <div className="mt-10 flex flex-col items-center gap-3 border-t border-[#E4E2DC] pt-6 sm:flex-row sm:justify-start sm:gap-6">
@@ -450,13 +463,13 @@ export function KitNavidadView() {
               Elige cantidad, molienda y entrega. Si quieres cambiar el café por otro del
               catálogo, lo ajustamos por WhatsApp antes de despachar.
             </p>
-            <div className="mt-7 max-w-[340px]">
+            <div className="mt-7 w-full">
               <Image
                 src="/assets/gratitud/productos/kit-navidad/combo-completo.webp"
                 alt="Kit Navidad completo: máquina de espresso portátil y bolsa de 250 gramos del blend Ancestros"
                 width={1700}
                 height={1350}
-                sizes="(max-width: 1024px) 80vw, 340px"
+                sizes="(max-width: 1024px) 92vw, 520px"
                 className="h-auto w-full"
               />
             </div>

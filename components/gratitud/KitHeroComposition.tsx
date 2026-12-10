@@ -60,21 +60,21 @@ export function KitHeroComposition() {
     const wide = window.matchMedia('(min-width: 1280px)');
     const fine = window.matchMedia('(hover: hover) and (pointer: fine)');
 
-    if (wide.matches) {
-      layers.forEach((layer) => {
-        const depth = Number(layer.dataset.depth ?? 0);
-        gsap.to(layer, {
-          yPercent: depth,
-          ease: 'none',
-          scrollTrigger: {
-            trigger,
-            start: 'top top',
-            end: 'bottom top',
-            scrub: 0.6,
-          },
-        });
+    // En movil el recorrido se reduce para no invadir el texto ni el precio.
+    const depthFactor = wide.matches ? 1 : 0.35;
+    layers.forEach((layer) => {
+      const depth = Number(layer.dataset.depth ?? 0) * depthFactor;
+      gsap.to(layer, {
+        yPercent: depth,
+        ease: 'none',
+        scrollTrigger: {
+          trigger,
+          start: 'top top',
+          end: 'bottom top',
+          scrub: 0.6,
+        },
       });
-    }
+    });
 
     if (wide.matches && fine.matches) {
       const movers = layers.map((layer) => ({
