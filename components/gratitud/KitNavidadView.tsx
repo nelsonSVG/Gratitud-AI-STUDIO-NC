@@ -303,7 +303,7 @@ export function KitNavidadView() {
 
       {/* CÓMO SE USA */}
       <EditorialSection tone="white" containerClassName="py-12 sm:py-16">
-        <div className="grid items-center gap-10 lg:grid-cols-12">
+        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-7">
             <SectionKicker>Cómo se usa</SectionKicker>
             <EditorialHeadline
@@ -312,18 +312,32 @@ export function KitNavidadView() {
               accent="y listo"
               className="mt-3 text-[#20201D]"
             />
-            <ol className="mt-8 space-y-6">
+
+            <ol className="mt-10 grid gap-8 sm:grid-cols-3 sm:gap-4">
               {KIT_NAVIDAD.steps.map((step, index) => (
-                <li key={step.title} className="flex gap-4">
-                  <span className="font-gratitud-display text-2xl font-extrabold leading-none text-[#FFD9BF]">
-                    {String(index + 1).padStart(2, '0')}
-                  </span>
-                  <div>
-                    <h3 className="text-base font-semibold text-[#20201D]">{step.title}</h3>
-                    <p className="mt-1 max-w-[52ch] text-sm leading-relaxed text-[#5A5A56]">
-                      {step.detail}
-                    </p>
+                <li key={step.title}>
+                  <div className="flex items-center gap-3">
+                    <span className="font-gratitud-display text-[3.8rem] font-extrabold leading-[0.8] tracking-[-0.05em] text-[#FF6100] tabular-nums sm:text-[4.2rem] lg:text-[4.8rem]">
+                      {String(index + 1).padStart(2, '0')}
+                    </span>
+                    {index < KIT_NAVIDAD.steps.length - 1 ? (
+                      <span
+                        aria-hidden="true"
+                        className="hidden h-px flex-1 bg-[#FFD9BF] sm:block"
+                      />
+                    ) : null}
                   </div>
+
+                  <div className="mt-4 flex flex-wrap items-center gap-2">
+                    <h3 className="text-base font-semibold text-[#20201D]">{step.title}</h3>
+                    {'optional' in step && step.optional ? (
+                      <span className="rounded-full bg-[#FFF1E8] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.1em] text-[#B34400]">
+                        Opcional
+                      </span>
+                    ) : null}
+                  </div>
+
+                  <p className="mt-1.5 text-sm leading-relaxed text-[#5A5A56]">{step.detail}</p>
                 </li>
               ))}
             </ol>
@@ -331,12 +345,12 @@ export function KitNavidadView() {
 
           <div className="lg:col-span-5">
             <Image
-              src="/assets/gratitud/ilustraciones/campana-navidad/brujula-cafe.webp"
-              alt="Grabado de una brújula frente a montañas de café con una taza y el símbolo Phi"
+              src="/assets/gratitud/ilustraciones/campana-navidad/orbita-cafe-artesanal.webp"
+              alt="Grabado del Kit Navidad: la máquina de espresso portátil y la bolsa de café entre ramas de cafeto, el sol y la luna"
               width={1000}
               height={1000}
-              sizes="(max-width: 1024px) 70vw, 400px"
-              className="mx-auto h-auto w-full max-w-[360px]"
+              sizes="(max-width: 1024px) 75vw, 420px"
+              className="mx-auto h-auto w-full max-w-[420px]"
             />
           </div>
         </div>
@@ -497,8 +511,8 @@ export function KitNavidadView() {
         <div className="grid items-center gap-10 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <Image
-              src="/assets/gratitud/ilustraciones/campana-navidad/orbita-cafe-artesanal.webp"
-              alt="Grabado de la máquina de espresso portátil y la bolsa de café entre ramas de cafeto, el sol y la luna"
+              src="/assets/gratitud/ilustraciones/campana-navidad/brujula-cafe.webp"
+              alt="Grabado de una brújula frente a montañas de café con una taza y el símbolo Phi"
               width={1000}
               height={1000}
               sizes="(max-width: 1024px) 75vw, 400px"

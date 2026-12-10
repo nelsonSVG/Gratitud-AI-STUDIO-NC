@@ -82,8 +82,10 @@ export const KIT_NAVIDAD = {
   ],
   steps: [
     {
-      title: 'Muele fino',
-      detail: 'Molienda de espresso. Si pides el café molido, lo enviamos listo para la máquina.',
+      title: 'Prepara el café',
+      detail:
+        'Muele fino en casa o pide tu café ya molido para la máquina. Si lo pides molido, sáltate este paso.',
+      optional: true,
     },
     {
       title: 'Carga la máquina',

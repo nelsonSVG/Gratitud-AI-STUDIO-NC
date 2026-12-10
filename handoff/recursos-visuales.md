@@ -42,10 +42,10 @@ Logística suma seis: `delivery`, `pickup`, `order-confirmed`, `cash-on-delivery
 | --- | --- |
 | `regalo-espresso-orbitas` | Reserva: correo y redes. La home usa la foto del producto |
 | `taza-notas-ancestros` | Notas de cata de Ancestros en la landing |
-| `brujula-cafe` | Bloque de viaje y libertad en la landing |
+| `brujula-cafe` | Cierre de la landing |
 | `regalo-estrellas-botanicas` | Reserva: correo de temporada y redes |
 | `banner-cafe-estrellas` | Divisor grabado en la home y en la landing, uno por página |
-| `orbita-cafe-artesanal` | Cierre de la landing: el kit grabado |
+| `orbita-cafe-artesanal` | Bloque de tres pasos: el kit grabado |
 | `espresso-sol-luna` | Reserva: anuncios y blog |
 | `post-combo-navidad` | Material interno. Muestra $185.000, no republicar sin actualizar precio |
 
