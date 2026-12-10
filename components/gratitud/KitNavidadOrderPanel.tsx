@@ -62,11 +62,11 @@ export function KitNavidadOrderPanel() {
 
   return (
     <div className="rounded-[26px] border border-[#E4E2DC] bg-white p-6 sm:p-8 shadow-[0_18px_50px_rgba(32,32,29,0.06)]">
-      <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#FF6100]">
+      <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#444444]">
         Por solo
       </p>
       <p
-        className="mt-1 font-gratitud-display text-[2.75rem] leading-[1.05] font-extrabold tracking-[-0.03em] text-[#444444] tabular-nums sm:text-[3.4rem]"
+        className="mt-1 font-gratitud-display text-[2.75rem] leading-[1.05] font-extrabold tracking-[-0.03em] text-[#FF6100] tabular-nums sm:text-[3.4rem]"
         aria-label={formatCopSpoken(totalCents)}
       >
         {formatCop(totalCents)}

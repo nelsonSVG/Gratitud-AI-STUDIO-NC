@@ -12,6 +12,8 @@ Implementado en local, sin despliegue. Verificación: 263 pruebas correctas, Typ
 - CTA unificado a "Pedir mi kit" en home y landing. La dedicatoria no existe.
 - Pasos rediseñados: números 01, 02, 03 en naranja pleno y gran escala, encadenados con una línea fina. El primer paso queda marcado como opcional porque la mayoría pide el café molido.
 - Se intercambiaron los grabados: el kit cierra el bloque de pasos y la brújula cierra la landing.
+- Hero reconstruido con cinco capas alineadas y paralaje GSAP: órbitas, taza, máquina y bolsa. La composición desborda el contenedor hacia la derecha y hacia la sección siguiente. Sin sombras ni halos.
+- El mockup anterior pasó a la sección "Arma tu kit". Precio en naranja oficial con etiqueta en carbón.
 
 - Nombre comercial: `Kit Navidad`. Ruta: `/regalos/kit-navidad`. El nombre anterior, Kit Espresso Viajero, se retiró del código, las rutas y la copy.
 - Precio único de campaña: `$199.900`. Anterior `$185.000`. Se define solo en `lib/data/kit-navidad.ts`.

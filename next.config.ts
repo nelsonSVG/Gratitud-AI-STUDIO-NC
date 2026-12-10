@@ -10,6 +10,8 @@ const nextConfig: NextConfig = {
   },
   // Allow access to remote image placeholder.
   images: {
+    // La composicion del hero usa calidad 90 para conservar el detalle del cafe.
+    qualities: [75, 90],
     remotePatterns: [
       {
         protocol: 'https',

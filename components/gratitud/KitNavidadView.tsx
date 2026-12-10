@@ -9,6 +9,7 @@ import {
 } from '@/components/shared/EditorialSystem';
 import { BrandIcon, BrandPictogram } from '@/components/shared/BrandIcon';
 import { EngravedDivider } from '@/components/shared/EngravedDivider';
+import { KitHeroComposition } from '@/components/gratitud/KitHeroComposition';
 import { KitNavidadOrderPanel } from '@/components/gratitud/KitNavidadOrderPanel';
 import {
   KIT_NAVIDAD,
@@ -33,9 +34,9 @@ export function KitNavidadView() {
   return (
     <main className="flex-1">
       {/* HERO */}
-      <EditorialSection tone="ivory" containerClassName="py-10 sm:py-14 lg:py-16">
-        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-8">
-          <div className="lg:col-span-5">
+      <section className="relative bg-[#F6F5F0]">
+        <div className="mx-auto w-full max-w-[1320px] px-5 sm:px-8 lg:px-12">
+          <div className="relative z-20 max-w-[620px] py-10 sm:py-14 lg:max-w-[560px] lg:py-16 xl:max-w-[520px] xl:py-20">
             <div className="flex flex-wrap items-center gap-2">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FF6100] px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-white">
                 Kit Navidad
@@ -60,11 +61,11 @@ export function KitNavidadView() {
             </p>
 
             <div className="mt-7 border-y border-[#E4E2DC] py-5">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#FF6100]">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#444444]">
                 Por solo
               </p>
               <p
-                className="mt-1 font-gratitud-display text-[3rem] leading-[1.02] font-extrabold tracking-[-0.03em] text-[#444444] tabular-nums sm:text-[4rem]"
+                className="mt-1 font-gratitud-display text-[3.2rem] leading-[1.02] font-extrabold tracking-[-0.03em] text-[#FF6100] tabular-nums sm:text-[4.4rem]"
                 aria-label={priceSpoken}
               >
                 {price}
@@ -106,30 +107,20 @@ export function KitNavidadView() {
               <li aria-hidden="true">·</li>
               <li>Recogida en Modelia</li>
             </ul>
-          </div>
 
-          <div className="lg:col-span-7">
-            <div className="relative mx-auto flex w-full max-w-[720px] items-center justify-center lg:max-w-[820px] lg:justify-end">
-              <div
-                aria-hidden="true"
-                className="absolute inset-4 rounded-full bg-[radial-gradient(circle,rgba(255,97,0,0.16),transparent_66%)] blur-3xl"
-              />
-              <Image
-                src="/assets/gratitud/productos/kit-navidad/combo-completo.webp"
-                alt="Kit Navidad: máquina de espresso portátil negra junto a una bolsa de 250 gramos del blend Ancestros"
-                width={1700}
-                height={1350}
-                priority
-                sizes="(max-width: 1024px) 96vw, 820px"
-                className="relative h-auto w-full drop-shadow-[0_36px_80px_rgba(32,32,29,0.18)]"
-              />
-            </div>
+            <p className="mt-4 max-w-[42ch] text-[11px] leading-relaxed text-[#8A857C]">
+              La taza de la foto no está incluida. El kit trae la máquina y el café.
+            </p>
           </div>
         </div>
-      </EditorialSection>
+
+        <div className="pointer-events-none relative z-10 mx-auto -mt-2 aspect-[4/5] w-full max-w-[520px] px-5 pb-10 sm:px-8 lg:mt-0 lg:max-w-[560px] xl:absolute xl:bottom-[-7rem] xl:right-0 xl:top-0 xl:mx-0 xl:aspect-auto xl:w-[54vw] xl:max-w-[880px] xl:px-0 xl:pb-0">
+          <KitHeroComposition />
+        </div>
+      </section>
 
       {/* QUÉ INCLUYE */}
-      <EditorialSection tone="paper" containerClassName="py-12 sm:py-16">
+      <EditorialSection tone="paper" containerClassName="py-12 sm:py-16 xl:pt-40">
         <SectionKicker>Qué incluye</SectionKicker>
         <EditorialHeadline
           size="section"
@@ -459,6 +450,17 @@ export function KitNavidadView() {
               Elige cantidad, molienda y entrega. Si quieres cambiar el café por otro del
               catálogo, lo ajustamos por WhatsApp antes de despachar.
             </p>
+            <div className="mt-7 max-w-[340px]">
+              <Image
+                src="/assets/gratitud/productos/kit-navidad/combo-completo.webp"
+                alt="Kit Navidad completo: máquina de espresso portátil y bolsa de 250 gramos del blend Ancestros"
+                width={1700}
+                height={1350}
+                sizes="(max-width: 1024px) 80vw, 340px"
+                className="h-auto w-full"
+              />
+            </div>
+
             <p className="mt-6 rounded-xl border border-[#E4E2DC] bg-white p-4 text-sm leading-relaxed text-[#5A5A56]">
               {KIT_NAVIDAD.shippingNote}
             </p>

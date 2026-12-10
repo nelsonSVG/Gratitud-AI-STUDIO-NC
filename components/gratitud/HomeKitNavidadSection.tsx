@@ -50,7 +50,7 @@ export function HomeKitNavidadSection() {
 
           <div className="mt-6 flex flex-wrap items-end gap-x-6 gap-y-2">
             <p
-              className="font-gratitud-display text-[2.6rem] font-extrabold leading-none tracking-[-0.03em] text-[#444444] tabular-nums sm:text-[3.1rem]"
+              className="font-gratitud-display text-[2.6rem] font-extrabold leading-none tracking-[-0.03em] text-[#FF6100] tabular-nums sm:text-[3.1rem]"
               aria-label={priceSpoken}
             >
               {price}
@@ -91,17 +91,13 @@ export function HomeKitNavidadSection() {
 
         <div className="lg:col-span-7">
           <div className="relative mx-auto w-full max-w-[600px] lg:max-w-[760px] lg:ml-auto">
-            <div
-              aria-hidden="true"
-              className="absolute inset-6 rounded-full bg-[radial-gradient(circle,rgba(255,97,0,0.14),transparent_68%)] blur-3xl"
-            />
             <Image
               src="/assets/gratitud/productos/kit-navidad/combo-completo.webp"
               alt="Kit Navidad: máquina de espresso portátil y bolsa de 250 gramos del blend Ancestros"
               width={1700}
               height={1350}
               sizes="(max-width: 1024px) 92vw, 760px"
-              className="relative h-auto w-full drop-shadow-[0_30px_70px_rgba(32,32,29,0.16)]"
+              className="relative h-auto w-full"
             />
           </div>
         </div>

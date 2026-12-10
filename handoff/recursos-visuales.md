@@ -49,6 +49,24 @@ Logística suma seis: `delivery`, `pickup`, `order-confirmed`, `cash-on-delivery
 | `espresso-sol-luna` | Reserva: anuncios y blog |
 | `post-combo-navidad` | Material interno. Muestra $185.000, no republicar sin actualizar precio |
 
+## Hero del Kit Navidad
+
+El hero usa cinco capas alineadas al mismo frame 4:5 en `public/assets/gratitud/productos/kit-navidad/hero/`:
+
+| Capa | z | Paralaje |
+| --- | --- | --- |
+| `01-orbita-posterior` | 10 | -8% |
+| `03-maquina` | 30 | -2% |
+| `04-bolsa` | 40 | -7% |
+| `02-taza` | 45 | -12% |
+| `05-orbita-anterior` | 50 | -18% |
+
+La taza va delante de la máquina y la bolsa, y detrás de la órbita frontal. La máquina y la bolsa se mueven a velocidades distintas para que la composición cambie con el scroll sin romper la alineación del frame.
+
+`composicion-completa.webp` es el respaldo plano para redes y Open Graph. Las capas nunca se usan sueltas como producto: la taza de la foto no está incluida en el kit y la página lo aclara.
+
+Reglas: solo transform y opacity, sin sombras ni halos, paralaje de scroll solo en escritorio ancho, puntero solo con mouse fino, y composición estática con movimiento reducido.
+
 ## Organización de archivos
 
 ```text
