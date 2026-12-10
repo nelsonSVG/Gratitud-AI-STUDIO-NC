@@ -23,6 +23,8 @@ Implementado en local, sin despliegue. Verificación: 263 pruebas correctas, Typ
 - El hero del kit sigue al puntero sobre la composición en equipos con mouse fino. Cada capa se desplaza distinto, hasta 18 px en la órbita frontal, y vuelve al centro al salir.
 - En móvil el paralaje usa el mismo recorrido con un factor de 1.5, anclado a la composición, y un zoom de entrada de 0.94 a 1.
 - El checkout pasó de "Arma tu kit" a "Pide tu kit", porque el kit ya está armado.
+- Gracia y Alma tienen una capa de respuestas guionadas en `lib/assistant-script.ts`, separada por marca. Resuelven preguntas frecuentes antes de llamar al modelo y funcionan sin llaves. Lo que no está en el guion se intenta con el modelo; si no hay modelo o falla, se escala a WhatsApp. Nunca se responde que el asistente no está disponible.
+- La conversación se guarda en la pestaña con `sessionStorage`, máximo 10 mensajes, y se envía al modelo como contexto. No se persiste en servidor.
 - Gracia conoce el Kit Navidad: contenido, precio de $199.900, envío contra entrega, recogida en Modelia, enlace de pedido, taza no incluida, cambio de café y garantía pendiente. El bloque solo entra en el prompt de Gratitud; Alma no lo recibe.
 - Gracia y Alma siguen activos como botones flotantes en todo el sitio público. Se retiró el bocadillo automático que cubría contenido; el panel de chat se abre al hacer clic. Elimina el solapamiento con los botones de compra sin perder el acceso al asistente.
 - La sección del Kit Navidad en la home se reorganizó en móvil: primero la imagen, luego badges, titular, precio y botones, con la misma jerarquía de la landing.

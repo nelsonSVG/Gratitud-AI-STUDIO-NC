@@ -8,6 +8,24 @@ import { CHAT_SHORTCUTS } from '@/lib/chatbot-knowledge';
 import { WHATSAPP_DISPLAY, buildWhatsAppUrl } from '@/lib/links';
 import { assistantIdentity } from '@/lib/assistant-identity';
 
+
+/** Memoria de la conversación en la pestaña. Sin servidor ni datos personales. */
+function restoreMessages(storageKey: string, welcome: string): ChatMessage[] {
+  const fallback: ChatMessage[] = [{ id: 'welcome', role: 'model', text: welcome }];
+  if (typeof window === 'undefined') return fallback;
+  try {
+    const raw = window.sessionStorage.getItem(storageKey);
+    if (!raw) return fallback;
+    const saved = JSON.parse(raw) as ChatMessage[];
+    if (!Array.isArray(saved) || !saved.length) return fallback;
+    return saved
+      .filter((message) => message && (message.role === 'user' || message.role === 'model') && typeof message.text === 'string')
+      .slice(-10);
+  } catch {
+    return fallback;
+  }
+}
+
 interface ChatMessage {
   id: string;
   role: 'user' | 'model';
@@ -20,16 +38,25 @@ export function ConciergeChatWidget({ brand }: { brand?: 'gratitud' | 'almas' })
   const pathname = usePathname();
   const isAlmasContext = brand === 'almas' || pathname?.startsWith('/almas');
   const identity = assistantIdentity(isAlmasContext ? 'almas' : 'gratitud');
+  const storageKey = `concierge-chat-${isAlmasContext ? 'almas' : 'gratitud'}`;
   const [isOpen, setIsOpen] = useState(false);
-  const [messages, setMessages] = useState<ChatMessage[]>(() => [{
-    id: 'welcome', role: 'model', text: identity.welcome,
-  }]);
+  const [messages, setMessages] = useState<ChatMessage[]>(() =>
+    restoreMessages(storageKey, identity.welcome),
+  );
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const feedRef = useRef<HTMLDivElement>(null);
-  const nextIdRef = useRef(1);
+  const nextIdRef = useRef(messages.length + 1);
 
   const isHidden = pathname?.startsWith('/admin');
+
+  useEffect(() => {
+    try {
+      window.sessionStorage.setItem(storageKey, JSON.stringify(messages.slice(-10)));
+    } catch {
+      // El navegador puede bloquear el almacenamiento; no afecta la conversación.
+    }
+  }, [messages, storageKey]);
 
   useEffect(() => {
     if (feedRef.current) {
@@ -58,7 +85,8 @@ export function ConciergeChatWidget({ brand }: { brand?: 'gratitud' | 'almas' })
     try {
       const apiMessages = nextMessages
         .filter((m) => m.id !== 'welcome')
-        .map((m) => ({ role: m.role, text: m.text }));
+        .map((m) => ({ role: m.role, text: m.text }))
+        .slice(-10);
 
       const res = await fetch('/api/chat', {
         method: 'POST',
@@ -76,8 +104,9 @@ export function ConciergeChatWidget({ brand }: { brand?: 'gratitud' | 'almas' })
             id: `err-${errSeq}`,
             role: 'model',
             text:
-              data?.error ||
-              'No logramos conectar con el asistente en este momento. Escríbele directamente a Felipe por WhatsApp.',
+              res.status === 429
+                ? 'Espera un minuto antes de continuar.'
+                : 'Prefiero pasarte con el equipo por WhatsApp para responderte bien.',
             showWhatsAppCta: true,
             whatsappUrl:
               data?.whatsappUrl ||
@@ -105,7 +134,7 @@ export function ConciergeChatWidget({ brand }: { brand?: 'gratitud' | 'almas' })
         {
           id: `net-err-${netErrSeq}`,
           role: 'model',
-          text: 'Hubo un problema de conexión. Puedes escribir directamente a Felipe por WhatsApp para recibir atención inmediata.',
+          text: 'No pude conectarme ahora. Te paso con el equipo por WhatsApp para responderte bien.',
           showWhatsAppCta: true,
           whatsappUrl: buildWhatsAppUrl(`Hola Felipe, quiero consultar sobre: ${trimmed}`),
         },
