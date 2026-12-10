@@ -32,7 +32,7 @@ export default async function StorePage() {
       <Link href="/meditation-kit" className="mt-5 inline-block py-2 text-sm font-semibold text-[var(--brand-petrol)] transition hover:underline">Conocer el Meditation Kit</Link>
     </EditorialSection>
     <EditorialSection tone="white" containerClassName="py-10 lg:py-16">
-      <ul className="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+      <ul data-reveal-group className="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
         {products.map(product => {
           const coffee = product.type === 'coffee' ? coffeeBySlug.get(product.slug) : undefined;
           const href = coffee

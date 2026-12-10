@@ -145,7 +145,7 @@ export function KitNavidadView() {
               La máquina y el café llegan juntos, en un solo precio.
             </p>
 
-            <ul className="mt-8">
+            <ul data-reveal-group className="mt-8">
               {KIT_NAVIDAD.includes.map((item, index) => (
                 <React.Fragment key={item.id}>
                   {index === 1 ? (
@@ -203,7 +203,7 @@ export function KitNavidadView() {
           />
         </div>
 
-        <div className="mt-9 grid gap-8 text-center sm:grid-cols-3 sm:text-left">
+        <div data-reveal-group className="mt-9 grid gap-8 text-center sm:grid-cols-3 sm:text-left">
           {KIT_NAVIDAD.uses.map((use) => (
             <div key={use.id} className="flex flex-col items-center gap-3 sm:items-start">
               <BrandPictogram name={use.pictogram} size={64} title="" />
@@ -316,7 +316,7 @@ export function KitNavidadView() {
               className="mt-3 text-[#20201D]"
             />
 
-            <ol className="mt-10 grid gap-8 sm:grid-cols-3 sm:gap-4">
+            <ol data-reveal-group className="mt-10 grid gap-8 sm:grid-cols-3 sm:gap-4">
               {KIT_NAVIDAD.steps.map((step, index) => (
                 <li key={step.title}>
                   <div className="flex items-center gap-3">
@@ -376,7 +376,7 @@ export function KitNavidadView() {
             </p>
           </div>
 
-          <div className="mt-9 grid gap-8 text-center md:grid-cols-3 md:gap-10 md:text-left">
+          <div data-reveal-group className="mt-9 grid gap-8 text-center md:grid-cols-3 md:gap-10 md:text-left">
             <div>
               <BrandPictogram
                 name="delivery"
@@ -498,7 +498,7 @@ export function KitNavidadView() {
             />
           </div>
           <div className="lg:col-span-8">
-            <div className="divide-y divide-[#E4E2DC] border-y border-[#E4E2DC]">
+            <div data-reveal-group className="divide-y divide-[#E4E2DC] border-y border-[#E4E2DC]">
               {KIT_NAVIDAD.faqs.map((faq) => (
                 <details key={faq.question} className="group py-4">
                   <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-base font-medium text-[#20201D] transition-colors hover:text-[#FF6100]">

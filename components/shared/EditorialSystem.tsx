@@ -39,7 +39,7 @@ export function EditorialSection({
       className={`${TONE_CLASSES[tone]} ${borderBottom ? 'border-b' : ''} ${className}`}
     >
       <div
-        data-reveal={reveal ? '' : undefined}
+        data-reveal-group={reveal ? '' : undefined}
         className={`mx-auto w-full max-w-[1320px] px-5 sm:px-8 lg:px-12 ${containerClassName}`}
       >
         {children}

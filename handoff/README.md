@@ -17,7 +17,9 @@ Implementado en local, sin despliegue. Verificación: 263 pruebas correctas, Typ
 - H1 nuevo: "Esta Navidad, regala una máquina de espresso portátil". Nombra el producto y evita que se lea como café suelto.
 - En móvil el orden es titular, composición y precio. El paralaje también corre en móvil con un recorrido del 35%.
 - El mockup completo vive en dos lugares: grande en "Qué incluye" junto a la suma de las dos piezas, y al ancho de la columna en "Arma tu kit". Sin sombras ni halos.
-- Aparición suave en todo el sitio: secciones, encabezado y footer entran con un desplazamiento de 18 px y 620 ms. Usa CSS e IntersectionObserver, se ejecuta una vez por elemento y respeta movimiento reducido. El encabezado usa una animación CSS sin depender de JavaScript.
+- Aparición suave en todo el sitio: las secciones revelan sus elementos internos en cascada (titular, texto, grilla) con un desfase de 55 ms y 560 ms por elemento. Las grillas de tienda, catálogo, home, kit y preguntas escalonan sus tarjetas. Usa CSS e IntersectionObserver, se ejecuta una vez por elemento y respeta movimiento reducido.
+- El encabezado entra con una animación CSS sin depender de JavaScript. El footer aparece al llegar al final.
+- Las clases y atributos son `data-reveal-group` para contenedores en cascada y `data-reveal` para bloques sueltos.
 - En móvil, el hero, "Para quién es" y la logística quedan centrados.
 - En tablet (768 a 1279 px) el hero, la sección del kit en la home y el mockup de "Arma tu kit" quedan centrados y alineados entre sí. El titular y la composición comparten eje. El mockup de la tienda se limita a 520 px para no empujar el formulario.
 

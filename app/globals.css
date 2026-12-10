@@ -396,3 +396,21 @@
     animation: header-reveal-in 520ms cubic-bezier(0.23, 1, 0.32, 1) both;
   }
 }
+
+/* Aparición en cascada de los elementos internos de una sección.
+   El contenedor marca data-reveal-group; sus hijos directos entran con
+   un desfase corto. La clase reveal-ready la pone el script de arranque. */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal-ready [data-reveal-group] > * {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+    transition:
+      opacity 560ms cubic-bezier(0.23, 1, 0.32, 1),
+      transform 560ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .reveal-ready [data-reveal-group].is-visible > * {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}

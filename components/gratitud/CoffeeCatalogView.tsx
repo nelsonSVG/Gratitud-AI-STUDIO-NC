@@ -154,7 +154,7 @@ export function CoffeeCatalogView() {
               </button>
             </div>
           ) : (
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div data-reveal-group className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {filtered.map((coffee, idx) => {
                 const finish = bagOverride === 'auto' ? coffee.recommendedBag : bagOverride;
                 const activeDraft = labelDrafts[coffee.id] ?? labelConfigFromCoffee(coffee, 'es');

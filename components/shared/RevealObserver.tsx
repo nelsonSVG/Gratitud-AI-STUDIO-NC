@@ -22,7 +22,7 @@ export function RevealObserver() {
   useEffect(() => {
     if (typeof IntersectionObserver === 'undefined') {
       document
-        .querySelectorAll<HTMLElement>('[data-reveal]')
+        .querySelectorAll<HTMLElement>('[data-reveal], [data-reveal-group]')
         .forEach((node) => node.classList.add('is-visible'));
       return;
     }
@@ -35,6 +35,14 @@ export function RevealObserver() {
       if (Number.isFinite(delay) && delay > 0) {
         node.style.setProperty('--reveal-delay', `${delay}ms`);
       }
+
+      if (node.hasAttribute('data-reveal-group')) {
+        Array.from(node.children).forEach((child, index) => {
+          if (!(child instanceof HTMLElement)) return;
+          child.style.transitionDelay = `${Math.min(index * 55, 330)}ms`;
+        });
+      }
+
       node.classList.add('is-visible');
     };
 
@@ -50,7 +58,7 @@ export function RevealObserver() {
     );
 
     const scan = () => {
-      document.querySelectorAll<HTMLElement>('[data-reveal]').forEach((node) => {
+      document.querySelectorAll<HTMLElement>('[data-reveal], [data-reveal-group]').forEach((node) => {
         if (tracked.has(node)) return;
         tracked.add(node);
         if (node.classList.contains('is-visible')) return;

@@ -291,7 +291,7 @@ export function GratitudHomeView() {
             </Link>
           </div>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div data-reveal-group className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
             {featuredCoffees.map((coffee) => (
               <Link
                 key={coffee.id}
