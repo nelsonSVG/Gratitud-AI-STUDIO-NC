@@ -386,8 +386,8 @@ export function KitNavidadView() {
               className="mt-3 text-[#20201D]"
             />
             <p className="mt-4 max-w-[46ch] text-base leading-relaxed text-[#56554E]">
-              Elige cantidad y molienda. Si quieres dedicatoria o cambiar el café por otro del
-              catálogo, lo ajustamos por WhatsApp antes de despachar.
+              Elige cantidad y molienda. Si quieres cambiar el café por otro del catálogo, lo
+              ajustamos por WhatsApp antes de despachar.
             </p>
             <p className="mt-6 rounded-xl border border-[#E4E2DC] bg-white p-4 text-sm leading-relaxed text-[#5A5A56]">
               {KIT_NAVIDAD.shippingNote}
@@ -458,8 +458,7 @@ export function KitNavidadView() {
               className="mt-3 text-[#20201D]"
             />
             <p className="mt-4 max-w-[48ch] text-base leading-relaxed text-[#56554E]">
-              Si es para alguien más, agrega una dedicatoria escrita a mano. Si es para ti, empieza
-              mañana.
+              Si es para ti, empieza mañana. Si es para alguien más, lo enviamos a su puerta.
             </p>
             <div className="mt-7 flex flex-col gap-3 sm:flex-row">
               <a

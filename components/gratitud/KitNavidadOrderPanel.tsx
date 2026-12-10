@@ -16,7 +16,6 @@ export function KitNavidadOrderPanel() {
   const [quantity, setQuantity] = useState(1);
   const [grind, setGrind] = useState<GrindOptionId>('grano');
   const [city, setCity] = useState('');
-  const [dedication, setDedication] = useState('');
 
   const totalCents = KIT_NAVIDAD.priceCents * quantity;
 
@@ -27,10 +26,9 @@ export function KitNavidadOrderPanel() {
           quantity,
           grind,
           city,
-          dedication,
         }),
       ),
-    [quantity, grind, city, dedication],
+    [quantity, grind, city],
   );
 
   return (
@@ -115,35 +113,19 @@ export function KitNavidadOrderPanel() {
           </div>
         </fieldset>
 
-        <div className="grid gap-4 sm:grid-cols-2">
-          <div>
-            <label htmlFor="kit-ciudad" className="text-sm font-semibold text-[#20201D]">
-              Ciudad de entrega
-            </label>
-            <input
-              id="kit-ciudad"
-              type="text"
-              autoComplete="address-level2"
-              value={city}
-              onChange={(event) => setCity(event.target.value)}
-              placeholder="Bogotá"
-              className="mt-1.5 min-h-11 w-full rounded-xl border border-[#E4E2DC] bg-white px-3 text-sm text-[#20201D] outline-none transition-colors focus:border-[#FF6100]"
-            />
-          </div>
-          <div>
-            <label htmlFor="kit-dedicatoria" className="text-sm font-semibold text-[#20201D]">
-              Dedicatoria <span className="font-normal text-[#8A857C]">(opcional)</span>
-            </label>
-            <input
-              id="kit-dedicatoria"
-              type="text"
-              maxLength={80}
-              value={dedication}
-              onChange={(event) => setDedication(event.target.value)}
-              placeholder="Para que nunca te falte café"
-              className="mt-1.5 min-h-11 w-full rounded-xl border border-[#E4E2DC] bg-white px-3 text-sm text-[#20201D] outline-none transition-colors focus:border-[#FF6100]"
-            />
-          </div>
+        <div className="max-w-[280px]">
+          <label htmlFor="kit-ciudad" className="text-sm font-semibold text-[#20201D]">
+            Ciudad de entrega
+          </label>
+          <input
+            id="kit-ciudad"
+            type="text"
+            autoComplete="address-level2"
+            value={city}
+            onChange={(event) => setCity(event.target.value)}
+            placeholder="Bogotá"
+            className="mt-1.5 min-h-11 w-full rounded-xl border border-[#E4E2DC] bg-white px-3 text-sm text-[#20201D] outline-none transition-colors focus:border-[#FF6100]"
+          />
         </div>
       </div>
 

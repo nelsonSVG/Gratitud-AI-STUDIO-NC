@@ -40,13 +40,11 @@ test('el mensaje de pedido conserva cantidad, molienda y datos opcionales', () =
     quantity: 2,
     grind: 'espresso',
     city: 'Medellín',
-    dedication: 'Para que nunca te falte café',
   });
 
   assert.match(message, /Cantidad: 2/);
   assert.match(message, /Café: Molido para espresso portátil/);
   assert.match(message, /Ciudad: Medellín/);
-  assert.match(message, /Dedicatoria: Para que nunca te falte café/);
   assert.match(message, /envío se paga contra entrega/);
 });
 

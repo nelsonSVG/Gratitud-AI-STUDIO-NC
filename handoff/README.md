@@ -14,7 +14,7 @@ Implementado en local, sin despliegue. Verificación: 263 pruebas correctas, Typ
 - Sección de la home bajo el hero con copy de compra y el mockup del kit, no una ilustración.
 - El bloque de contenido separa las dos piezas con un signo más en el punto medio.
 - El divisor grabado se usa en la home y en la landing. El grabado del kit cierra la landing. La caja de regalo queda en reserva para correo y redes.
-- El pedido se cierra por WhatsApp con cantidad, molienda, ciudad y dedicatoria. No hay cobro en línea ni pedido persistido. No presentarlo como checkout.
+- El pedido se cierra por WhatsApp con cantidad, molienda y ciudad. No hay cobro en línea ni pedido persistido. No presentarlo como checkout.
 - Order bumps, upsell y downsell quedan preparados como decisión de producto, no implementados: falta el precio de la bolsa sola.
 - Assets de campaña en `public/assets/gratitud/productos/kit-navidad/` y `public/assets/gratitud/ilustraciones/campana-navidad/`, en WebP.
 - Post original guardado en `internal/design/campanas/navidad/`. Muestra `$185.000`; no republicar sin actualizar precio.

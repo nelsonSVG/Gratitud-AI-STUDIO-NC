@@ -186,7 +186,6 @@ export type GrindOptionId = (typeof GRIND_OPTIONS)[number]['id'];
 export interface KitOrderDraft {
   quantity: number;
   grind: GrindOptionId;
-  dedication?: string;
   city?: string;
 }
 
@@ -200,7 +199,6 @@ export function buildKitOrderMessage(draft: KitOrderDraft): string {
   ];
 
   if (draft.city?.trim()) lines.push(`Ciudad: ${draft.city.trim()}`);
-  if (draft.dedication?.trim()) lines.push(`Dedicatoria: ${draft.dedication.trim()}`);
 
   lines.push('', 'Entiendo que el envío se paga contra entrega.');
   return lines.join('\n');
