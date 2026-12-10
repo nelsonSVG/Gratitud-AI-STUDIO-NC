@@ -1,5 +1,19 @@
 # Handoff de la aplicación
 
+## Visibilidad del catálogo (10 de diciembre de 2026)
+
+Implementado, verificado en local y aplicado a la base de datos. Sin desplegar todavía al momento de escribir esta sección.
+
+- Interruptor "Disponible en el catálogo" en la pestaña Publicación del producto. Encendido deja el producto en `published`; apagado lo pasa a `archived` y conserva historial, fotos, etiquetas y ventas. También permite devolverlo a borrador.
+- Regla de existencias: si todas las presentaciones publicadas están en cero, el producto deja de aparecer aunque siga encendido. Al reponer vuelve solo. Cantidad vacía significa "por confirmar" y cuenta como disponible, nunca como agotado.
+- La regla vive en `lib/catalog-availability.ts` y se aplica en la tienda, el catálogo de cafés, sus fichas y el sitemap. Nueve pruebas la cubren.
+- La lista del panel muestra el estado real del cliente: En el catálogo, Agotado oculto, Borrador o Apagado. El filtro abre por defecto en todos los estados para encontrar los apagados.
+- Pentacle queda apagado en la base (`db/unified/030_catalog_visibility.sql`, aplicado con `ops/catalog-visibility.mjs`). Sigue visible y editable en el panel. Retirado del catálogo público, de la tienda y del sitemap. OMBLIGÓN Decaf se conserva.
+- El respaldo estático del sitio excluye los cafés retirados con `lib/catalog-visibility.ts`, para que Pentacle no reaparezca si la base no responde.
+- No se editaron `lib/data/coffees.ts` ni `lib/types.ts`: están en la línea base protegida de empaques.
+- Precios recibidos de Felipe, pendientes de cargar al catálogo. Cafés de 250 g: Ancestros 45.000; Golden y Asis 60.000; Hermetic y Anubis 65.000; Samsara y Ombligón Decaf 75.000; Dharma 85.000; Sacred, Sidra Hidrohoney y Papayo Hidrohoney 95.000. Competencia de 150 g: Papayo y SL28 130.000; Bourbon Ají 145.000; Sudán Rumé y Geisha 175.000. PAPAYO Christmas Edition sigue sin precio confirmado.
+- Verificación: 279 pruebas correctas, TypeScript y lint sin errores, build correcto. En local, `/cafes` y `/tienda` no muestran Pentacle, conservan OMBLIGÓN Decaf y suman 19 productos visibles. La base reporta 1 producto apagado y ninguna variante publicada en cero.
+
 ## Oferta de temporada: Kit Navidad (9 de diciembre de 2026)
 
 Implementado en local, sin despliegue. Verificación: 263 pruebas correctas, TypeScript sin errores, lint sin errores nuevos y build correcto.

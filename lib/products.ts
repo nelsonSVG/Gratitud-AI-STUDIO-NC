@@ -3,6 +3,7 @@ import type { CoffeeProduct } from './types';
 import { productToCoffee } from './product-adapters';
 export { productToCoffee } from './product-adapters';
 import { database } from './db';
+import { isProductAvailable } from './catalog-availability';
 import {
   JsonObject, ProductInput, ProductStatus, ProductType, PRODUCT_ID,
   ProductValidationError, mergeProductJson, parseProductInput, safeProductJson,
@@ -169,5 +170,8 @@ export async function listPublishedProducts() {
 }
 
 export async function listPublishedCoffees(): Promise<CoffeeProduct[]> {
-  return (await listPublishedProducts()).filter(product => product.type === 'coffee').map(productToCoffee);
+  return (await listPublishedProducts())
+    .filter(isProductAvailable)
+    .filter(product => product.type === 'coffee')
+    .map(productToCoffee);
 }

@@ -11,16 +11,27 @@ export interface ProductSummary {
   name: string;
   type: ProductType;
   status: ProductStatus;
-  variants: { price_cents: number | null; stock_units: number | null }[];
+  variants: { price_cents: number | null; stock_units: number | null; status: ProductStatus }[];
 }
 
 export const TYPE_LABELS = { coffee: 'Café', kit: 'Kit', accessory: 'Accesorio', other: 'Otro' };
 export const STATUS_LABELS = { draft: 'Borrador', published: 'Publicado', archived: 'Archivado' };
 
+/**
+ * Estado que ve el cliente, no solo la base: un producto encendido pero sin
+ * existencias no aparece en la tienda.
+ */
+export function catalogStateLabel(product: ProductSummary): string {
+  if (product.status === 'archived') return 'Apagado';
+  if (product.status === 'draft') return 'Borrador';
+  const available = product.variants.some(variant => variant.status === 'published' && variant.stock_units !== 0);
+  return available ? 'En el catálogo' : 'Agotado, oculto';
+}
+
 export function ProductsView({ products }: { products: ProductSummary[] }) {
   const [search, setSearch] = useState('');
   const [type, setType] = useState('');
-  const [status, setStatus] = useState('active');
+  const [status, setStatus] = useState('all');
   const visible = products.filter(product =>
     (status === 'all' || (status === 'active' ? product.status !== 'archived' : product.status === status)) &&
     (!type || product.type === type) &&
@@ -36,7 +47,7 @@ export function ProductsView({ products }: { products: ProductSummary[] }) {
       </label>
       <label><span className="sr-only">Estado del producto</span>
         <select value={status} onChange={event => setStatus(event.target.value)} className="min-h-11 rounded-lg border border-[var(--admin-border)] px-3 text-sm">
-          <option value="active">En uso</option><option value="all">Todos los estados</option>
+          <option value="all">Todos los estados</option><option value="active">En uso</option>
           {Object.entries(STATUS_LABELS).map(([key, label]) => <option key={key} value={key}>{label}</option>)}
         </select>
       </label>
@@ -58,7 +69,15 @@ export function ProductsView({ products }: { products: ProductSummary[] }) {
             <p className="mt-1 text-xs text-[var(--brand-gray)]">{TYPE_LABELS[product.type]} · {product.variants.length} presentación(es)</p>
           </div>
           <div className="text-right text-sm">
-            <span className="rounded-full bg-[var(--color-canvas)] px-3 py-1 text-xs">{STATUS_LABELS[product.status]}</span>
+            <span className={`rounded-full px-3 py-1 text-xs ${
+              product.status === 'archived'
+                ? 'bg-[var(--color-canvas)] text-[var(--brand-gray)]'
+                : product.status === 'draft'
+                  ? 'border border-dashed border-[var(--admin-border)] text-[var(--brand-gray)]'
+                  : catalogStateLabel(product) === 'En el catálogo'
+                    ? 'bg-[#EDF3EC] text-[#2C5138]'
+                    : 'bg-[#FBEFE3] text-[#8A4B00]'
+            }`}>{catalogStateLabel(product)}</span>
             <p className="mt-2 text-xs">{product.variants[0]?.price_cents == null ? 'Precio por definir' : new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP', maximumFractionDigits: 0 }).format(product.variants[0].price_cents / 100)}</p>
           </div>
         </Link>

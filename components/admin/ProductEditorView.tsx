@@ -82,6 +82,7 @@ export function ProductEditorView({ product, coffee }: { product?: EditableProdu
   } as LabelConfig : null;
   const updateVariant = (index: number, patch: Partial<ProductVariantInput>) =>
     setVariants(current => current.map((item, position) => position === index ? { ...item, ...patch } : item));
+  const hasAvailableVariant = variants.some(variant => variant.status === 'published' && variant.stock_units !== 0);
 
   return <div className="space-y-4">
     <Link href="/admin/productos" className="inline-block py-2 text-sm font-semibold text-[var(--brand-petrol)] transition hover:underline">Volver a productos</Link>
@@ -125,9 +126,59 @@ export function ProductEditorView({ product, coffee }: { product?: EditableProdu
         </fieldset>)}
         <button type="button" onClick={() => { setVariants(current => [...current, { name: '', sku: null, price_cents: null, stock_units: null, status: 'draft' }]); setDirty(true); }} className="min-h-11 rounded-lg border border-[var(--brand-petrol)] px-4 text-sm font-semibold text-[var(--brand-petrol)] transition hover:bg-[var(--color-canvas)]">Agregar presentación</button>
       </div>}
-      {tab === 'publicacion' && <div className="max-w-lg space-y-3">
-        <label className="text-sm font-semibold">Estado del producto<select value={status} onChange={event => setStatus(event.target.value as ProductStatus)} className={INPUT}>{Object.entries(STATUS_LABELS).map(([key, title]) => <option key={key} value={key}>{title}</option>)}</select></label>
-        <p className="text-sm">Borrador: solo lo ve el equipo. Publicado: visible en la tienda. Archivado: deja de mostrarse sin borrar su historial.</p>
+      {tab === 'publicacion' && <div className="max-w-lg space-y-5">
+        <div className="rounded-lg border border-[var(--admin-border)] p-4">
+          <div className="flex items-start justify-between gap-4">
+            <div>
+              <p className="text-sm font-semibold">Disponible en el catálogo</p>
+              <p className="mt-1 text-xs text-[var(--brand-gray)]">
+                Encendido aparece en la tienda. Apagado se retira sin borrar su historial, sus fotos ni sus ventas.
+              </p>
+            </div>
+            <button
+              type="button"
+              role="switch"
+              aria-checked={status === 'published'}
+              aria-label="Disponible en el catálogo"
+              onClick={() => { setStatus(status === 'published' ? 'archived' : 'published'); setDirty(true); setMessage(''); }}
+              className={`relative inline-flex h-11 w-[4.25rem] shrink-0 items-center rounded-full border transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-petrol)] motion-reduce:transition-none ${
+                status === 'published'
+                  ? 'border-[var(--brand-orange)] bg-[var(--brand-orange)]'
+                  : 'border-[var(--admin-border)] bg-[var(--color-canvas)]'
+              }`}
+            >
+              <span
+                aria-hidden="true"
+                className={`ml-1.5 h-8 w-8 rounded-full bg-white shadow-sm transition-transform duration-200 motion-reduce:transition-none ${
+                  status === 'published' ? 'translate-x-[2.15rem]' : 'translate-x-0'
+                }`}
+              />
+            </button>
+          </div>
+          <p className="mt-3 text-xs font-semibold text-[var(--brand-gray)]">
+            {status === 'published' ? 'Encendido: visible para clientes' : 'Apagado: oculto para clientes'}
+          </p>
+        </div>
+
+        <div className="space-y-2 rounded-lg bg-[var(--color-canvas)] p-4 text-sm">
+          <p className="font-semibold">Existencias y visibilidad</p>
+          <p className="text-xs text-[var(--brand-gray)]">
+            Si todas las presentaciones están en cero, el producto deja de aparecer en el catálogo aunque siga encendido. Al reponer existencias vuelve solo.
+            Una cantidad vacía significa que falta confirmarla, no que esté agotado.
+          </p>
+          {status === 'published' && !hasAvailableVariant && (
+            <p role="status" className="text-xs font-semibold text-[#8A4B00]">
+              Ahora mismo no se muestra: todas las presentaciones están agotadas o sin publicar.
+            </p>
+          )}
+        </div>
+
+        {status === 'draft' && <p className="text-xs text-[var(--brand-gray)]">Este producto sigue en borrador. Enciéndelo para publicarlo.</p>}
+        {status === 'archived' && (
+          <button type="button" onClick={() => { setStatus('draft'); setDirty(true); setMessage(''); }} className="min-h-11 rounded-lg border border-[var(--admin-border)] px-4 text-sm font-semibold transition hover:bg-[var(--color-canvas)]">
+            Devolver a borrador
+          </button>
+        )}
         {product && <p className="text-xs">Identificador: {product.slug}. {status === 'published' && <a href={`/tienda/${product.slug}`} target="_blank" rel="noopener noreferrer" className="font-semibold text-[var(--brand-petrol)] underline">Ver producto en la tienda</a>}</p>}
       </div>}
       <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-[var(--admin-border)] pt-5">

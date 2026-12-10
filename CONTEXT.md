@@ -9,6 +9,10 @@ Bitácora corta del proyecto para agentes. El detalle vive en `handoff/`. Este a
 - Curso Magia I tiene su propio flujo Wompi, separado del comercio de café.
 - Meta Pixel y CAPI del curso están suspendidos en código. No hay GA4 activo.
 
+## Sesión 2026-12-10
+
+Visibilidad del catálogo. Interruptor de producto en el panel y ocultamiento automático de agotados, con la regla en `lib/catalog-availability.ts`. Pentacle quedó apagado en la base y fuera del catálogo público, la tienda y el sitemap, sin borrar su historial. Precios de Felipe recibidos, todavía sin cargar.
+
 ## Sesión 2026-12-09
 
 Se construyó la oferta de temporada y el sistema de iconografía.

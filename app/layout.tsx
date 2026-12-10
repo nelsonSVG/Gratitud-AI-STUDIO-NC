@@ -19,6 +19,7 @@ import { ConciergeChatWidget } from '@/components/shared/ConciergeChatWidget';
 import { headers } from 'next/headers';
 import { getMeditationKit } from '@/lib/meditation-kit';
 import { listPublishedCoffees } from '@/lib/products';
+import { publicFallbackCoffees } from '@/lib/catalog-visibility';
 import { listPublicProductLabels } from '@/lib/public-product-labels';
 import { INITIAL_COFFEES } from '@/lib/data/coffees';
 import type { LabelConfig } from '@/lib/types';
@@ -114,7 +115,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const requestHeaders = await headers();
   const isAlmas = requestHeaders.get('x-gratitud-site') === 'almas';
   const course = requestHeaders.get('x-gratitud-surface') === 'course';
-  let coffees = course || isAlmas ? [] : INITIAL_COFFEES;
+  let coffees = course || isAlmas ? [] : publicFallbackCoffees(INITIAL_COFFEES);
   let labels: Record<string, LabelConfig> = {};
   let kit: MeditationKitRuntime | null = null;
   if (!course && !isAlmas) {
@@ -122,7 +123,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       coffees = await listPublishedCoffees();
       labels = await listPublicProductLabels(coffees);
     } catch {
-      coffees = INITIAL_COFFEES;
+      coffees = publicFallbackCoffees(INITIAL_COFFEES);
     }
     try {
       kit = await getMeditationKit();
