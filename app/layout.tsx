@@ -12,6 +12,7 @@ import {
 import './globals.css';
 import { CatalogProvider } from '@/lib/catalog-store';
 import { ConciergeChatWidget } from '@/components/shared/ConciergeChatWidget';
+import { RevealObserver } from '@/components/shared/RevealObserver';
 import { headers } from 'next/headers';
 import { getMeditationKit } from '@/lib/meditation-kit';
 import { listPublishedCoffees } from '@/lib/products';
@@ -132,6 +133,13 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       className={`${poppins.variable} ${adventPro.variable} ${archivo.variable} ${bodoniModa.variable} ${sourceSans3.variable} ${dancingScript.variable} ${fredoka.variable} ${jetbrainsMono.variable}`}
     >
       <body suppressHydrationWarning className="min-h-screen flex flex-col antialiased">
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "(function(){try{if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;document.documentElement.classList.add('reveal-ready');window.setTimeout(function(){if(!document.querySelector('[data-reveal].is-visible')){document.documentElement.classList.remove('reveal-ready');}},2500);}catch(e){}})();",
+          }}
+        />
+        <RevealObserver />
         {course ? children : (
           <CatalogProvider key={JSON.stringify({ coffees, labels, kit })} initialCoffees={coffees} initialLabels={labels} initialKit={kit}>
             {children}

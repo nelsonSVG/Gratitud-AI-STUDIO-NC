@@ -17,6 +17,8 @@ Implementado en local, sin despliegue. Verificación: 263 pruebas correctas, Typ
 - H1 nuevo: "Esta Navidad, regala una máquina de espresso portátil". Nombra el producto y evita que se lea como café suelto.
 - En móvil el orden es titular, composición y precio. El paralaje también corre en móvil con un recorrido del 35%.
 - El mockup completo vive en dos lugares: grande en "Qué incluye" junto a la suma de las dos piezas, y al ancho de la columna en "Arma tu kit". Sin sombras ni halos.
+- Aparición suave en todo el sitio: secciones, encabezado y footer entran con un desplazamiento de 18 px y 620 ms. Usa CSS e IntersectionObserver, se ejecuta una vez por elemento y respeta movimiento reducido. El encabezado usa una animación CSS sin depender de JavaScript.
+- En móvil, el hero, "Para quién es" y la logística quedan centrados.
 
 - Nombre comercial: `Kit Navidad`. Ruta: `/regalos/kit-navidad`. El nombre anterior, Kit Espresso Viajero, se retiró del código, las rutas y la copy.
 - Precio único de campaña: `$199.900`. Anterior `$185.000`. Se define solo en `lib/data/kit-navidad.ts`.

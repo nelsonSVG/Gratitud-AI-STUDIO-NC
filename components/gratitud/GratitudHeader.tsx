@@ -20,7 +20,7 @@ export function GratitudHeader({ headerCta }: { headerCta: HeaderCta }) {
   return (
     <>
       <header className="sticky top-0 z-30 bg-[#F8F7F2]/94 backdrop-blur-md border-b border-[#DDD8CE] no-print">
-        <div className="mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-12 h-16 flex items-center justify-between gap-4 lg:gap-8">
+        <div className="header-reveal mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-12 h-16 flex items-center justify-between gap-4 lg:gap-8">
           <Link
             href={ROUTES.gratitud.home}
             className="inline-flex items-center shrink-0"

@@ -20,6 +20,7 @@ export function EditorialSection({
   containerClassName = '',
   id,
   ariaLabelledBy,
+  reveal = true,
 }: {
   children: React.ReactNode;
   tone?: EditorialTone;
@@ -28,6 +29,8 @@ export function EditorialSection({
   containerClassName?: string;
   id?: string;
   ariaLabelledBy?: string;
+  /** Aparición suave al entrar en pantalla. Se puede desactivar por sección. */
+  reveal?: boolean;
 }) {
   return (
     <section
@@ -35,7 +38,10 @@ export function EditorialSection({
       aria-labelledby={ariaLabelledBy}
       className={`${TONE_CLASSES[tone]} ${borderBottom ? 'border-b' : ''} ${className}`}
     >
-      <div className={`mx-auto w-full max-w-[1320px] px-5 sm:px-8 lg:px-12 ${containerClassName}`}>
+      <div
+        data-reveal={reveal ? '' : undefined}
+        className={`mx-auto w-full max-w-[1320px] px-5 sm:px-8 lg:px-12 ${containerClassName}`}
+      >
         {children}
       </div>
     </section>

@@ -104,7 +104,7 @@ export function BrandFooter({ brandName, brandId, variant = 'light' }: BrandFoot
   if (isAdmin || !brandId) {
     return (
       <footer className="mt-auto px-5 pb-8 pt-10">
-        <div className="mx-auto max-w-[1320px] border-t border-[#E4E2DC] pt-5 text-center text-[11px] font-medium uppercase tracking-[0.1em] text-[#8A857C]">
+        <div data-reveal className="mx-auto max-w-[1320px] border-t border-[#E4E2DC] pt-5 text-center text-[11px] font-medium uppercase tracking-[0.1em] text-[#8A857C]">
           © {year} {brandName}. All Rights Reserved. | Built by{' '}
           <a
             href={SVG_PARTNER_URL}
@@ -133,7 +133,7 @@ export function BrandFooter({ brandName, brandId, variant = 'light' }: BrandFoot
             className="w-full h-full flex items-end justify-center [&_img]:max-h-full [&_img]:max-w-full [&_img]:w-auto [&_img]:h-auto"
           />
         </div>
-        <div className={`relative overflow-hidden rounded-[22px] border px-6 py-9 sm:px-10 sm:py-11 ${copy.surface}`}>
+        <div data-reveal className={`relative overflow-hidden rounded-[22px] border px-6 py-9 sm:px-10 sm:py-11 ${copy.surface}`}>
           <div className="flex flex-col gap-9 xl:flex-row xl:items-start xl:justify-between">
             <div className="max-w-sm space-y-3">
               <img

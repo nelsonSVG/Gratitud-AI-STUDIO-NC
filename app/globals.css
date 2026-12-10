@@ -349,3 +349,50 @@
     border: none !important;
   }
 }
+
+/* Aparición suave al entrar en pantalla.
+   La clase reveal-ready la pone un script en línea antes del primer pintado.
+   Sin JavaScript o con movimiento reducido, el contenido queda visible. */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal-ready [data-reveal] {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+    transition:
+      opacity 620ms cubic-bezier(0.23, 1, 0.32, 1),
+      transform 620ms cubic-bezier(0.23, 1, 0.32, 1);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+
+  .reveal-ready [data-reveal='down'] {
+    transform: translate3d(0, -10px, 0);
+  }
+
+  .reveal-ready [data-reveal]:not(.is-visible) {
+    will-change: opacity, transform;
+  }
+
+  .reveal-ready [data-reveal].is-visible {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    will-change: auto;
+  }
+}
+
+
+/* El encabezado entra sin depender de JavaScript: la navegación nunca queda oculta. */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes header-reveal-in {
+    from {
+      opacity: 0;
+      transform: translate3d(0, -10px, 0);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
+  .header-reveal {
+    animation: header-reveal-in 520ms cubic-bezier(0.23, 1, 0.32, 1) both;
+  }
+}
