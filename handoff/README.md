@@ -31,6 +31,7 @@ Implementado en local, sin despliegue. Verificación: 263 pruebas correctas, Typ
 - La suma de las dos piezas usa dos columnas y el signo más se superpone en el centro, de 32 px en móvil y 40 en escritorio. La descripción de cada pieza se muestra en todos los tamaños.
 - Los íconos de navegación y el borde del más quedaron a color pleno, sin opacidad.
 - Las cinco capas del hero se sirven sin recompresión de Next (`unoptimized`) desde sus WebP de 1440 × 1800, para que el móvil no reciba una versión ampliada y borrosa.
+- Modo presentación para grabar video con `?demo=1`: flecha abajo inicia un desplazamiento continuo, flecha arriba o Escape lo detiene, espacio pausa o reanuda. Velocidad opcional con `&velocidad=80`. Solo se activa con el parámetro, no cambia el scroll de los visitantes, y desactiva el encaje por secciones mientras dura.
 - Scroll con encaje suave en modo proximidad en `/`, `/regalos/kit-navidad` y `/meditation-kit`. No secuestra la rueda ni aplica en páginas de producto. La franja corta del kit queda fuera con `data-snap="off"`.
 - Botón "Volver arriba" después de 800 px, por encima del asistente, con movimiento reducido respetado.
 - Enlace "Saltar al contenido" como primer foco y `scroll-padding-top` de 5 rem para que las anclas no queden bajo el encabezado.
