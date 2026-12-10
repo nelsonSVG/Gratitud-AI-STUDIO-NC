@@ -19,6 +19,7 @@ Implementado en local, sin despliegue. Verificación: 263 pruebas correctas, Typ
 - El mockup completo vive en dos lugares: grande en "Qué incluye" junto a la suma de las dos piezas, y al ancho de la columna en "Arma tu kit". Sin sombras ni halos.
 - Aparición suave en todo el sitio: secciones, encabezado y footer entran con un desplazamiento de 18 px y 620 ms. Usa CSS e IntersectionObserver, se ejecuta una vez por elemento y respeta movimiento reducido. El encabezado usa una animación CSS sin depender de JavaScript.
 - En móvil, el hero, "Para quién es" y la logística quedan centrados.
+- En tablet (768 a 1279 px) el hero, la sección del kit en la home y el mockup de "Arma tu kit" quedan centrados y alineados entre sí. El titular y la composición comparten eje. El mockup de la tienda se limita a 520 px para no empujar el formulario.
 
 - Nombre comercial: `Kit Navidad`. Ruta: `/regalos/kit-navidad`. El nombre anterior, Kit Espresso Viajero, se retiró del código, las rutas y la copy.
 - Precio único de campaña: `$199.900`. Anterior `$185.000`. Se define solo en `lib/data/kit-navidad.ts`.

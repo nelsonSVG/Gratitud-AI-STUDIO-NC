@@ -23,8 +23,8 @@ export function HomeKitNavidadSection() {
   return (
     <EditorialSection tone="ivory" ariaLabelledBy="home-kit-navidad" containerClassName="py-12 sm:py-14 lg:py-16">
       <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-10">
-        <div className="lg:col-span-5">
-          <div className="flex flex-wrap items-center gap-2">
+        <div className="text-center lg:col-span-5 lg:text-left">
+          <div className="flex flex-wrap items-center justify-center gap-2 lg:justify-start">
             <span className="inline-flex items-center rounded-full bg-[#FF6100] px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-white">
               Kit Navidad
             </span>
@@ -48,7 +48,7 @@ export function HomeKitNavidadSection() {
             días.
           </p>
 
-          <div className="mt-6 flex flex-wrap items-end gap-x-6 gap-y-2">
+          <div className="mt-6 flex flex-wrap items-end justify-center gap-x-6 gap-y-2 lg:justify-start">
             <p
               className="font-gratitud-display text-[2.6rem] font-extrabold leading-none tracking-[-0.03em] text-[#FF6100] tabular-nums sm:text-[3.1rem]"
               aria-label={priceSpoken}
@@ -67,7 +67,7 @@ export function HomeKitNavidadSection() {
             {getScarcityLine()}
           </p>
 
-          <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
+          <div className="mt-7 flex flex-col items-center gap-3 sm:flex-row sm:justify-center lg:justify-start">
             <Link
               href={KIT_NAVIDAD.route}
               className="oryzo-pill-cta inline-flex min-h-12 items-center justify-center gap-2.5 px-7 py-3.5 text-sm"

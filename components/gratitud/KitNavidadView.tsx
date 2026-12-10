@@ -36,7 +36,7 @@ export function KitNavidadView() {
       {/* HERO */}
       <section className="relative bg-[#F6F5F0]">
         <div className="mx-auto flex w-full max-w-[1320px] flex-col gap-8 px-5 py-10 sm:px-8 sm:py-14 lg:px-12 xl:grid xl:grid-cols-12 xl:gap-0 xl:py-0">
-          <div data-reveal className="relative z-20 max-w-[620px] text-center xl:col-span-5 xl:col-start-1 xl:max-w-[540px] xl:py-20 xl:text-left">
+          <div data-reveal className="relative z-20 mx-auto w-full max-w-[620px] text-center xl:col-span-5 xl:col-start-1 xl:max-w-[540px] xl:py-20 xl:text-left">
             <div className="flex flex-wrap items-center justify-center gap-2 xl:justify-start">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FF6100] px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-white">
                 Kit Navidad
@@ -63,7 +63,7 @@ export function KitNavidadView() {
             <KitHeroComposition />
           </div>
 
-          <div data-reveal data-reveal-delay="120" className="relative z-20 max-w-[620px] text-center xl:col-span-5 xl:col-start-1 xl:max-w-[540px] xl:pb-20 xl:text-left">
+          <div data-reveal data-reveal-delay="120" className="relative z-20 mx-auto w-full max-w-[620px] text-center xl:col-span-5 xl:col-start-1 xl:max-w-[540px] xl:pb-20 xl:text-left">
             <div className="border-y border-[#E4E2DC] py-5">
               <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#444444]">
                 Por solo
@@ -168,7 +168,7 @@ export function KitNavidadView() {
                     </div>
                     <div>
                       <h3 className="editorial-subheading text-lg text-[#20201D]">{item.title}</h3>
-                      <p className="mt-1.5 text-sm leading-relaxed text-[#5A5A56]">{item.detail}</p>
+                      <p className="mt-1.5 max-w-[46ch] text-sm leading-relaxed text-[#5A5A56]">{item.detail}</p>
                     </div>
                   </li>
                 </React.Fragment>
@@ -462,7 +462,7 @@ export function KitNavidadView() {
               Elige cantidad, molienda y entrega. Si quieres cambiar el café por otro del
               catálogo, lo ajustamos por WhatsApp antes de despachar.
             </p>
-            <div className="mt-7 w-full">
+            <div className="mx-auto mt-7 w-full max-w-[520px] lg:mx-0 lg:max-w-none">
               <Image
                 src="/assets/gratitud/productos/kit-navidad/combo-completo.webp"
                 alt="Kit Navidad completo: máquina de espresso portátil y bolsa de 250 gramos del blend Ancestros"
