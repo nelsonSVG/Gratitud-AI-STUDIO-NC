@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { AdminShell } from '@/components/admin/AdminShell';
 
 const SECTIONS = [
+  ['Botón del encabezado', 'Elige qué oferta o producto se destaca en la navegación.', '/admin/ajustes/header-cta'],
   ['Equipo y permisos', 'Administra las cuentas que pueden entrar al panel.', '/admin/usuarios'],
   ['Archivos y sistema de marca', 'Consulta los recursos actuales de Gratitud Coffee y Almas.', '/admin/branding'],
   ['Biblioteca de imágenes', 'Consulta las imágenes cargadas por el equipo.', '/admin/medios'],

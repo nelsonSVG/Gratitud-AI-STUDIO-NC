@@ -6,6 +6,7 @@ import { listPublicProductLabels } from '@/lib/public-product-labels';
 import { labelConfigFromCoffee } from '@/lib/label-svg';
 import { StudioBagMockup } from '@/components/shared/StudioBagMockup';
 import { EditorialSection, EditorialHeadline, SectionKicker } from '@/components/shared/EditorialSystem';
+import { KIT_NAVIDAD } from '@/lib/data/kit-navidad';
 
 export const dynamic = 'force-dynamic';
 export const metadata = {
@@ -34,7 +35,11 @@ export default async function StorePage() {
       <ul className="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
         {products.map(product => {
           const coffee = product.type === 'coffee' ? coffeeBySlug.get(product.slug) : undefined;
-          const href = coffee ? `/cafes/${product.slug}` : `/tienda/${product.slug}`;
+          const href = coffee
+            ? `/cafes/${product.slug}`
+            : product.slug === 'kit-navidad'
+              ? '/regalos/kit-navidad'
+              : `/tienda/${product.slug}`;
           const media = product.media[0];
           return <li key={product.id}>
             <Link href={href} className="group block">
@@ -48,9 +53,11 @@ export default async function StorePage() {
               </div> : media ? <div className="relative mb-4 aspect-square rounded-xl bg-[var(--color-canvas)]">
                 <Image src={media.url} alt={media.alt} fill sizes="(max-width:640px) 100vw, 33vw" className="object-contain p-4 transition-transform group-hover:scale-[1.02] motion-reduce:transform-none" />
               </div> : <div className="mb-4 flex aspect-[4/3] items-end rounded-xl bg-[var(--color-canvas)] p-6"><p className="editorial-subheading text-2xl text-[var(--brand-gray)]">{product.name}</p></div>}
-              <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[var(--brand-orange)]">{coffee ? 'Café de especialidad' : product.type === 'kit' ? 'Kit ritual' : 'Producto'}</p>
+              <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[var(--brand-orange)]">{coffee ? 'Café de especialidad' : product.slug === 'kit-navidad' ? 'Edición Navidad' : product.type === 'kit' ? 'Kit ritual' : 'Producto'}</p>
               <h2 className="editorial-subheading mt-1 text-xl transition-colors group-hover:text-[var(--brand-orange)]">{product.name}</h2>
-              <p className="mt-2 text-sm">{cop(product.variants[0]?.price_cents ?? null)}</p>
+              <p className="mt-2 text-sm">
+                {cop(product.slug === 'kit-navidad' ? KIT_NAVIDAD.priceCents : product.variants[0]?.price_cents ?? null)}
+              </p>
               {coffee && <p className="mt-1 text-xs text-[var(--color-ink-muted)]">{coffee.variety} · {coffee.process.split('·')[0].trim()}</p>}
             </Link>
           </li>;

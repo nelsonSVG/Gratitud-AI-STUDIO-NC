@@ -17,6 +17,7 @@ export default async function ProductStorePage({ params }: { params: Promise<{ s
   if (!product) notFound();
   if (product.type === 'coffee') redirect(`/cafes/${product.slug}`);
   if (product.slug === 'meditation-kit') redirect('/meditation-kit');
+  if (product.slug === 'kit-navidad') redirect('/regalos/kit-navidad');
   return <main className="flex-1">
     <EditorialSection tone="paper" containerClassName="py-12 lg:py-16">
       <Link href="/tienda" className="mb-8 inline-block text-sm text-[var(--brand-petrol)] transition hover:underline">Volver a la tienda</Link>

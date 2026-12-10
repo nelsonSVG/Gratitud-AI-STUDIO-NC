@@ -2,7 +2,11 @@
 
 ## Oferta de temporada: Kit Navidad (9 de diciembre de 2026)
 
-Implementado en local, sin despliegue. Verificación: 258 pruebas correctas, TypeScript sin errores, lint sin errores nuevos y build correcto.
+Implementado en local, sin despliegue. Verificación: 263 pruebas correctas, TypeScript sin errores, lint sin errores nuevos y build correcto.
+
+- Botón del encabezado configurable desde `/admin/ajustes/header-cta`. Se guarda en `shared.site_settings`, clave `header_cta`, con etiqueta, destino interno y visibilidad. Aplica al encabezado de escritorio y al menú móvil.
+- Valor por defecto y actual: `Kit Navidad` hacia `/regalos/kit-navidad`. El layout de Gratitud es dinámico para leer el ajuste en cada petición. Si la base falla, el sitio usa el valor por defecto.
+- El Kit Navidad también vive en el catálogo de productos: migración `029_kit_navidad_catalog.sql`, producto publicado, variante de `$199.900` y su imagen. Aparece al inicio de `/tienda` con la etiqueta "Edición Navidad" y `/tienda/kit-navidad` redirige a la landing.
 
 - Nombre comercial: `Kit Navidad`. Ruta: `/regalos/kit-navidad`. El nombre anterior, Kit Espresso Viajero, se retiró del código, las rutas y la copy.
 - Precio único de campaña: `$199.900`. Anterior `$185.000`. Se define solo en `lib/data/kit-navidad.ts`.

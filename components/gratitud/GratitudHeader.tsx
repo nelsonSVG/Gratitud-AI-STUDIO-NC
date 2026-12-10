@@ -8,10 +8,11 @@ import { ASSETS, ROUTES } from '@/lib/links';
 import { useCatalogStore } from '@/lib/catalog-store';
 import { OrderBagDrawer } from '@/components/shared/OrderBagDrawer';
 import { GRATITUD_NAV, COFFEE_MORE_LINKS } from '@/lib/public-navigation';
+import type { HeaderCta } from '@/lib/header-cta';
 
 const NAV_ITEMS = GRATITUD_NAV;
 
-export function GratitudHeader() {
+export function GratitudHeader({ headerCta }: { headerCta: HeaderCta }) {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
   const { totalBagCount, setIsBagOpen } = useCatalogStore();
@@ -80,12 +81,14 @@ export function GratitudHeader() {
           </nav>
 
           <div className="flex items-center gap-2.5 shrink-0">
-            <Link
-              href={ROUTES.gratitud.meditationKitLanding}
-              className="hidden sm:inline-flex items-center justify-center px-5 py-2.5 text-xs oryzo-pill-cta whitespace-nowrap shrink-0"
-            >
-              Meditation Kit
-            </Link>
+            {headerCta.enabled ? (
+              <Link
+                href={headerCta.href}
+                className="hidden sm:inline-flex items-center justify-center px-5 py-2.5 text-xs oryzo-pill-cta whitespace-nowrap shrink-0"
+              >
+                {headerCta.label}
+              </Link>
+            ) : null}
             <button
               type="button"
               onClick={() => setIsBagOpen(true)}
@@ -168,13 +171,15 @@ export function GratitudHeader() {
               <span>Almas en Gratitud</span>
               <ArrowUpRight className="w-4 h-4 opacity-80" strokeWidth={1.75} aria-hidden="true" />
             </a>
-            <Link
-              href={ROUTES.gratitud.meditationKitLanding}
-              onClick={() => setMobileOpen(false)}
-              className="block px-5 py-3 text-center text-xs oryzo-pill-cta mt-2"
-            >
-              Meditation Kit
-            </Link>
+            {headerCta.enabled ? (
+              <Link
+                href={headerCta.href}
+                onClick={() => setMobileOpen(false)}
+                className="block px-5 py-3 text-center text-xs oryzo-pill-cta mt-2"
+              >
+                {headerCta.label}
+              </Link>
+            ) : null}
             <Link
               href={ROUTES.admin.home}
               prefetch={false}

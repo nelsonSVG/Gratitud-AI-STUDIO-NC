@@ -20,6 +20,8 @@ Se construyó la oferta de temporada y el sistema de iconografía.
 - `lib/asset-registry.ts` es la fuente de verdad de recursos. `handoff/recursos-visuales.md` explica las reglas.
 - Descargas de marca en `/admin/branding`.
 - Verde eliminado de código: `#34483C` a `#444444`, `#27372D` a `#082B3D`, estados `green-*` a petróleo.
+- Botón del encabezado editable en `/admin/ajustes/header-cta`, guardado en `shared.site_settings` (`header_cta`).
+- Kit Navidad publicado en el catálogo de productos. `/tienda/kit-navidad` redirige a la landing.
 
 ## Decisiones vigentes
 
@@ -31,6 +33,8 @@ Se construyó la oferta de temporada y el sistema de iconografía.
 6. Escasez solo con datos reales. `unitsLeft` y `lastOrderDate` vacíos muestran "Mientras dure la temporada". Sin contadores ni fechas inventadas.
 7. CTAs en primera persona y con verbo de acción: "Pedir mi combo", "Pedir con otro café". Nada de "Ver más" ni "Conocer".
 8. El producto ocupa siete de doce columnas en el hero y es el elemento de mayor peso visual después del titular.
+9. El botón del encabezado lo controla el equipo, no el código. Destino interno validado, visible y editable sin desplegar.
+10. El precio público del kit sale de `lib/data/kit-navidad.ts`. La base guarda el mismo valor para el panel; si cambia, actualizar ambos.
 
 ## Pendientes que bloquean
 
