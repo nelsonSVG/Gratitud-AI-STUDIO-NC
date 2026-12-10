@@ -84,16 +84,16 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.gratitud.shop'),
   title: {
-    default: 'Gratitud Coffee · Café de especialidad en Modelia, Bogotá',
+    default: 'Gratitud Coffee | Specialty Coffee. Ancestral. Holistic.',
     template: '%s · Gratitud Coffee',
   },
   description:
-    'Cafés de especialidad, catas guiadas, espacio en Modelia y Meditation Kit.',
+    'Gratitud Coffee es café de especialidad ancestral y holístico en Modelia, Bogotá. Un espacio para el ritual de la taza, la calma y los saberes del origen.',
   applicationName: 'Gratitud Coffee',
   alternates: { canonical: '/' },
   openGraph: {
-    title: 'Gratitud Coffee · Café de especialidad en Modelia, Bogotá',
-    description: 'Cafés de especialidad, catas guiadas, espacio en Modelia y Meditation Kit.',
+    title: 'Gratitud Coffee | Specialty Coffee. Ancestral. Holistic.',
+    description: 'Gratitud Coffee es café de especialidad ancestral y holístico en Modelia, Bogotá. Un espacio para el ritual de la taza, la calma y los saberes del origen.',
     url: 'https://www.gratitud.shop',
     siteName: 'Gratitud Coffee',
     locale: 'es_CO',
@@ -101,8 +101,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Gratitud Coffee · Café de especialidad en Modelia, Bogotá',
-    description: 'Cafés de especialidad, catas guiadas, espacio en Modelia y Meditation Kit.',
+    title: 'Gratitud Coffee | Specialty Coffee. Ancestral. Holistic.',
+    description: 'Gratitud Coffee es café de especialidad ancestral y holístico en Modelia, Bogotá. Un espacio para el ritual de la taza, la calma y los saberes del origen.',
   },
   robots: { index: true, follow: true },
 };

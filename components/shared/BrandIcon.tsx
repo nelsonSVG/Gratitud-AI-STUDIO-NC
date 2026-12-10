@@ -168,6 +168,11 @@ export function BrandIcon({
   );
 }
 
+/** Ajuste óptico por dibujo. El camión es apaisado y ocupa menos masa. */
+const PICTOGRAM_OPTICAL_SCALE: Partial<Record<BrandPictogramName, number>> = {
+  delivery: 1.2,
+};
+
 interface BrandPictogramProps {
   name: BrandPictogramName;
   size?: number;
@@ -184,6 +189,8 @@ export function BrandPictogram({
   priority = false,
   title,
 }: BrandPictogramProps) {
+  const opticalScale = PICTOGRAM_OPTICAL_SCALE[name];
+
   return (
     <Image
       src={`/assets/gratitud/iconos/pictogramas/${name}.webp`}
@@ -193,6 +200,7 @@ export function BrandPictogram({
       className={className}
       priority={priority}
       aria-hidden={title ? undefined : 'true'}
+      style={opticalScale ? { transform: `scale(${opticalScale})` } : undefined}
     />
   );
 }

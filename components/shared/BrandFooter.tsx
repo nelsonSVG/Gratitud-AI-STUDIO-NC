@@ -24,6 +24,7 @@ interface BrandFooterProps {
 
 const GRATITUD_LINKS = [
   { label: 'Cafés', href: ROUTES.gratitud.cafes },
+  { label: 'Kit Navidad', href: ROUTES.gratitud.kitNavidad },
   { label: 'Catas', href: ROUTES.gratitud.catas },
   { label: 'Visítanos', href: ROUTES.gratitud.espacio },
   { label: 'Agenda', href: ROUTES.gratitud.agenda },

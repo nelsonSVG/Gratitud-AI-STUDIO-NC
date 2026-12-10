@@ -11,14 +11,14 @@ import { getHeaderCta } from '@/lib/site-settings';
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: { absolute: 'Gratitud Coffee · Café de especialidad en Modelia, Bogotá' },
+  title: { absolute: 'Gratitud Coffee | Specialty Coffee. Ancestral. Holistic.' },
   description:
-    'Café para encontrarnos. Cafés de especialidad, catas guiadas, espacio en Modelia y Meditation Kit.',
+    'Gratitud Coffee es café de especialidad ancestral y holístico en Modelia, Bogotá. Un espacio para el ritual de la taza, la calma y los saberes del origen.',
   alternates: { canonical: '/' },
   openGraph: {
-    title: 'Gratitud Coffee · Café de especialidad en Modelia, Bogotá',
+    title: 'Gratitud Coffee | Specialty Coffee. Ancestral. Holistic.',
     description:
-      'Cafés de especialidad, catas guiadas, espacio en Modelia y Meditation Kit.',
+      'Gratitud Coffee es café de especialidad ancestral y holístico en Modelia, Bogotá. Un espacio para el ritual de la taza, la calma y los saberes del origen.',
     url: 'https://www.gratitud.shop',
     siteName: 'Gratitud Coffee',
     locale: 'es_CO',

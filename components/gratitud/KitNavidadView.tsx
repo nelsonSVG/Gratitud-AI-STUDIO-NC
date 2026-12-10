@@ -34,7 +34,7 @@ export function KitNavidadView() {
   return (
     <main className="flex-1">
       {/* HERO */}
-      <section className="relative bg-[#F6F5F0]">
+      <section className="relative overflow-x-clip bg-[#F6F5F0] sm:overflow-x-visible">
         <div className="mx-auto flex w-full max-w-[1320px] flex-col gap-8 px-5 py-10 sm:px-8 sm:py-14 lg:px-12 xl:grid xl:grid-cols-12 xl:gap-0 xl:py-0">
           <div data-reveal className="relative z-20 mx-auto w-full max-w-[620px] text-center xl:col-span-5 xl:col-start-1 xl:max-w-[540px] xl:py-20 xl:text-left">
             <div className="flex flex-wrap items-center justify-center gap-2 xl:justify-start">
@@ -59,7 +59,7 @@ export function KitNavidadView() {
             </p>
           </div>
 
-          <div className="pointer-events-none relative z-10 mx-auto aspect-[4/5] w-full max-w-[520px] overflow-hidden xl:absolute xl:bottom-[-7rem] xl:right-0 xl:top-0 xl:mx-0 xl:aspect-auto xl:w-[53vw] xl:max-w-[880px] xl:overflow-visible">
+          <div className="pointer-events-none relative left-1/2 z-10 aspect-[4/5] w-[118vw] max-w-none -translate-x-1/2 overflow-hidden sm:left-auto sm:mx-auto sm:w-full sm:max-w-[520px] sm:translate-x-0 xl:absolute xl:bottom-[-7rem] xl:right-0 xl:top-0 xl:mx-0 xl:aspect-auto xl:w-[53vw] xl:max-w-[880px] xl:overflow-visible">
             <KitHeroComposition />
           </div>
 
@@ -145,35 +145,35 @@ export function KitNavidadView() {
               La máquina y el café llegan juntos, en un solo precio.
             </p>
 
-            <ul data-reveal-group className="mt-8">
-              {KIT_NAVIDAD.includes.map((item, index) => (
-                <React.Fragment key={item.id}>
-                  {index === 1 ? (
-                    <li aria-hidden="true" className="flex justify-center py-2 sm:w-[190px]">
-                      <span className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#FF6100]/35 text-[#FF6100]">
-                        <Plus className="h-4 w-4" strokeWidth={1.5} />
-                      </span>
-                    </li>
-                  ) : null}
-                  <li className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-5">
-                    <div className="flex h-[190px] w-full items-center justify-center sm:w-[190px] sm:shrink-0">
+            <div className="relative mt-8">
+              <ul data-reveal-group className="grid grid-cols-2 items-start gap-6 sm:gap-10">
+                {KIT_NAVIDAD.includes.map((item, index) => (
+                  <li key={item.id} className="flex flex-col items-center text-center">
+                    <div className="flex h-[120px] w-full items-center justify-center sm:h-[180px]">
                       <Image
                         src={item.image}
                         alt={item.alt}
                         width={index === 0 ? 720 : 1426}
                         height={index === 0 ? 1740 : 1103}
-                        sizes="190px"
+                        sizes="(max-width: 640px) 44vw, 180px"
                         className="h-full w-full object-contain"
                       />
                     </div>
-                    <div>
-                      <h3 className="editorial-subheading text-lg text-[#20201D]">{item.title}</h3>
-                      <p className="mt-1.5 max-w-[46ch] text-sm leading-relaxed text-[#5A5A56]">{item.detail}</p>
-                    </div>
+                    <h3 className="mt-3 font-gratitud-display text-sm font-semibold text-[#20201D] sm:text-lg">
+                      {item.title}
+                    </h3>
+                    <p className="mt-1 text-[11px] leading-snug text-[#5A5A56] sm:text-sm sm:leading-relaxed">{item.detail}</p>
                   </li>
-                </React.Fragment>
-              ))}
-            </ul>
+                ))}
+              </ul>
+
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute left-1/2 top-[60px] z-10 flex h-8 w-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-[1.5px] border-[#FF6100] bg-[#F8F7F2] text-[#FF6100] sm:top-[90px] sm:h-10 sm:w-10"
+              >
+                <Plus className="h-4 w-4 sm:h-5 sm:w-5" strokeWidth={2} />
+              </span>
+            </div>
           </div>
         </div>
 
@@ -206,7 +206,7 @@ export function KitNavidadView() {
         <div data-reveal-group className="mt-9 grid gap-8 text-center sm:grid-cols-3 sm:text-left">
           {KIT_NAVIDAD.uses.map((use) => (
             <div key={use.id} className="flex flex-col items-center gap-3 sm:items-start">
-              <BrandPictogram name={use.pictogram} size={64} title="" />
+              <BrandPictogram name={use.pictogram} size={72} title="" />
               <h3 className="editorial-subheading text-lg text-[#20201D]">{use.title}</h3>
               <p className="text-sm leading-relaxed text-[#5A5A56]">{use.detail}</p>
             </div>
@@ -396,7 +396,7 @@ export function KitNavidadView() {
                 name="pickup"
                 size={96}
                 title=""
-                className="h-20 w-20 brightness-0 invert sm:h-24 sm:w-24"
+                className="mx-auto block h-20 w-20 brightness-0 invert sm:h-24 sm:w-24 md:mx-0"
               />
               <h3 className="mt-4 text-lg font-semibold text-white">Recoge en Gratitud</h3>
               <p className="mt-1 text-[13px] font-medium text-[#FFE3D1]">Sin costo</p>
@@ -430,7 +430,7 @@ export function KitNavidadView() {
                 name="order-confirmed"
                 size={96}
                 title=""
-                className="h-20 w-20 brightness-0 invert sm:h-24 sm:w-24"
+                className="mx-auto block h-20 w-20 brightness-0 invert sm:h-24 sm:w-24 md:mx-0"
               />
               <h3 className="mt-4 text-lg font-semibold text-white">Confirmamos contigo</h3>
               <p className="mt-1 text-[13px] font-medium text-[#FFE3D1]">Atención personal</p>

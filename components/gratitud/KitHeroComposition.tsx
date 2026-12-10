@@ -173,8 +173,8 @@ export function KitHeroComposition() {
               alt=""
               fill
               sizes="(max-width: 1279px) 92vw, 54vw"
-              quality={90}
               priority={'priority' in layer ? layer.priority : false}
+              unoptimized
               className={`object-contain ${float ? (float.soft ? 'hero-float-soft' : 'hero-float') : ''}`}
               style={
                 float

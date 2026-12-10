@@ -27,6 +27,11 @@ Implementado en local, sin despliegue. Verificación: 263 pruebas correctas, Typ
 - La conversación se guarda en la pestaña con `sessionStorage`, máximo 10 mensajes, y se envía al modelo como contexto. No se persiste en servidor.
 - Gracia conoce el Kit Navidad: contenido, precio de $199.900, envío contra entrega, recogida en Modelia, enlace de pedido, taza no incluida, cambio de café y garantía pendiente. El bloque solo entra en el prompt de Gratitud; Alma no lo recibe.
 - Gracia y Alma siguen activos como botones flotantes en todo el sitio público. Se retiró el bocadillo automático que cubría contenido; el panel de chat se abre al hacer clic. Elimina el solapamiento con los botones de compra sin perder el acceso al asistente.
+- El Kit Navidad entró al menú de Cafés y al footer. Se retiró "Todos los cafés" del submenú porque el enlace principal ya lleva al catálogo.
+- La suma de las dos piezas usa dos columnas y el signo más se superpone en el centro, de 32 px en móvil y 40 en escritorio. La descripción de cada pieza se muestra en todos los tamaños.
+- Los íconos de navegación y el borde del más quedaron a color pleno, sin opacidad.
+- Las cinco capas del hero se sirven sin recompresión de Next (`unoptimized`) desde sus WebP de 1440 × 1800, para que el móvil no reciba una versión ampliada y borrosa.
+- Los pictogramas de "Para quién es" suben a 72 px y el borde del más baja a 1,5 px. La opacidad calculada era 1; la sensación de palidez venía del grosor del trazo.
 - La sección del Kit Navidad en la home se reorganizó en móvil: primero la imagen, luego badges, titular, precio y botones, con la misma jerarquía de la landing.
 - Flotación ambiental en el hero: las dos órbitas y la taza se mueven entre 6 y 10 px en ciclos de 6,5 a 8 segundos, sin mouse ni scroll. La máquina y la bolsa quedan fijas para no romper la composición. Respeta movimiento reducido.
 - En móvil, el hero, "Para quién es" y la logística quedan centrados.

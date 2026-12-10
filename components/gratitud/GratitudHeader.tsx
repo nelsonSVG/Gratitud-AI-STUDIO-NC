@@ -76,7 +76,7 @@ export function GratitudHeader({ headerCta }: { headerCta: HeaderCta }) {
               className="inline-flex items-center gap-1 text-sm font-semibold whitespace-nowrap shrink-0 text-[#856632] py-1 border-b border-transparent hover:text-[#20201D] hover:border-[#856632] transition-colors duration-150"
             >
               <span>Almas en Gratitud</span>
-              <ArrowUpRight className="w-3.5 h-3.5 opacity-80" strokeWidth={1.75} aria-hidden="true" />
+              <ArrowUpRight className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />
             </a>
           </nav>
 
@@ -156,7 +156,7 @@ export function GratitudHeader({ headerCta }: { headerCta: HeaderCta }) {
                   {item.label}
                 </Link>
                 {item.href === '/cafes' && <div className="ml-4 border-l border-[var(--color-rule)] pl-3">
-                  {COFFEE_MORE_LINKS.filter(link => link.href !== '/cafes').map(link => <Link key={link.href} href={link.href} onClick={() => setMobileOpen(false)} className="block rounded-lg px-4 py-3 text-sm text-[var(--color-ink-muted)] transition-colors hover:bg-[var(--color-canvas)]">{link.label}</Link>)}
+                  {COFFEE_MORE_LINKS.map(link => <Link key={link.href} href={link.href} onClick={() => setMobileOpen(false)} className="block rounded-lg px-4 py-3 text-sm text-[var(--color-ink-muted)] transition-colors hover:bg-[var(--color-canvas)]">{link.label}</Link>)}
                 </div>}
                 </div>
               );
@@ -169,7 +169,7 @@ export function GratitudHeader({ headerCta }: { headerCta: HeaderCta }) {
               className="flex items-center justify-between px-4 py-2.5 rounded-[12px] text-sm font-semibold text-[#856632] hover:bg-[#FAF7F2]"
             >
               <span>Almas en Gratitud</span>
-              <ArrowUpRight className="w-4 h-4 opacity-80" strokeWidth={1.75} aria-hidden="true" />
+              <ArrowUpRight className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
             </a>
             {headerCta.enabled ? (
               <Link
