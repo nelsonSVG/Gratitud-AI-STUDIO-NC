@@ -21,7 +21,6 @@ export function ConciergeChatWidget({ brand }: { brand?: 'gratitud' | 'almas' })
   const isAlmasContext = brand === 'almas' || pathname?.startsWith('/almas');
   const identity = assistantIdentity(isAlmasContext ? 'almas' : 'gratitud');
   const [isOpen, setIsOpen] = useState(false);
-  const [bubbleDismissed, setBubbleDismissed] = useState(false);
   const [messages, setMessages] = useState<ChatMessage[]>(() => [{
     id: 'welcome', role: 'model', text: identity.welcome,
   }]);
@@ -137,39 +136,10 @@ export function ConciergeChatWidget({ brand }: { brand?: 'gratitud' | 'almas' })
 
   return (
     <div className="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-40 no-print flex flex-col items-end">
-      {!isOpen && !bubbleDismissed && (
-        <div className="mb-2.5 w-[min(300px,calc(100vw-2rem))] rounded-2xl rounded-br-sm border border-[#D6D1C7] bg-white p-3.5 pr-9 shadow-lg relative">
-          <button
-            type="button"
-            onClick={() => setBubbleDismissed(true)}
-            aria-label="Cerrar mensaje"
-            className="absolute top-2 right-2 w-6 h-6 inline-flex items-center justify-center rounded-full text-[#8A857C] hover:text-[#20201D] hover:bg-[#F3F1EB]"
-          >
-            <X className="w-3.5 h-3.5" strokeWidth={1.6} aria-hidden="true" />
-          </button>
-          <p className={`text-[10px] font-semibold uppercase tracking-[0.08em] ${accentText}`}>
-            {identity.name}
-          </p>
-          <button
-            type="button"
-            onClick={() => {
-              setBubbleDismissed(true);
-              setIsOpen(true);
-            }}
-            className="mt-1 text-left text-[13px] leading-snug text-[#20201D] hover:text-[#20201D]"
-          >
-            {identity.bubble}
-          </button>
-        </div>
-      )}
-
       {!isOpen && (
         <button
           type="button"
-          onClick={() => {
-            setBubbleDismissed(true);
-            setIsOpen(true);
-          }}
+          onClick={() => setIsOpen(true)}
           aria-label={`Abrir a ${identity.name}, asistente de ${identity.brandName}`}
           className={`${launcherStyle} h-10 sm:h-11 px-3.5 sm:px-4 rounded-full shadow-lg backdrop-blur inline-flex items-center gap-2 text-xs font-semibold tracking-normal transition-all`}
         >
