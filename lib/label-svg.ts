@@ -104,7 +104,7 @@ export function getArchetypeDefaults(
       specialVariant: 'none',
       accentText: '',
       kickerText: '',
-      accentColor: '#34483C',
+      accentColor: '#444444',
       showStars: false,
     };
   }
@@ -210,7 +210,7 @@ export function getArchetypeDefaults(
         specialVariant: 'none',
         accentText: '',
         kickerText: '',
-        accentColor: '#34483C',
+        accentColor: '#444444',
         showStars: false,
       };
   }
@@ -300,7 +300,7 @@ export function resolveEffectiveLabelStyle(config: LabelConfig) {
       : 'left');
   const titleTracking = config.titleTracking ?? defaults.titleTracking ?? 0.26;
   const titleWeight = config.titleWeight ?? defaults.titleWeight ?? 'light';
-  const accentColor = config.accentColor ?? defaults.accentColor ?? '#34483C';
+  const accentColor = config.accentColor ?? defaults.accentColor ?? '#444444';
   const accentText =
     config.accentText !== undefined ? config.accentText : defaults.accentText ?? '';
   const kickerText =

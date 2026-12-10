@@ -98,7 +98,7 @@ export function AssistantsAdminView({ initialStatus, canManageKeys }: { initialS
       </div>
     )}
     {error && <p role="alert" className="rounded-lg border border-red-300 bg-red-50 p-3 text-sm text-red-800">{error}</p>}
-    {notice && <p role="status" className="rounded-lg border border-green-300 bg-green-50 p-3 text-sm text-green-900">{notice}</p>}
+    {notice && <p role="status" className="rounded-lg border border-[#BFD3DE] bg-[#EEF4F7] p-3 text-sm text-[#0D3A52]">{notice}</p>}
 
     <section className={card}>
       <div className="flex items-start gap-3">
@@ -111,7 +111,7 @@ export function AssistantsAdminView({ initialStatus, canManageKeys }: { initialS
         {PROVIDERS.map(provider => <div key={provider.id} className="rounded-lg border border-[#E4E2DC] p-4">
           <div className="flex items-center justify-between gap-3">
             <div><p className="font-semibold text-[#20201D]">{provider.label}</p><p className="text-xs text-[#56554E]">{provider.help}</p></div>
-            <span className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold ${status.keys[provider.id] ? 'bg-green-100 text-green-800' : 'bg-[#F3F2EE] text-[#56554E]'}`}>
+            <span className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold ${status.keys[provider.id] ? 'bg-[#E3EDF2] text-[#0D3A52]' : 'bg-[#F3F2EE] text-[#56554E]'}`}>
               {status.keys[provider.id] ? <Check className="h-3 w-3" strokeWidth={2} aria-hidden="true" /> : <X className="h-3 w-3" strokeWidth={2} aria-hidden="true" />}
               {status.keys[provider.id] ? 'Configurada' : 'Sin llave'}
             </span>

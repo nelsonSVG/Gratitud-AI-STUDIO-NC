@@ -371,7 +371,7 @@ export function CatalogAdminView() {
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 text-xs font-semibold text-white bg-[#0D3A52] hover:bg-[#27372D] rounded-lg"
+                  className="px-4 py-2 text-xs font-semibold text-white bg-[#0D3A52] hover:bg-[#082B3D] rounded-lg"
                 >
                   Crear borrador y generar etiqueta
                 </button>

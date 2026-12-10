@@ -1,0 +1,45 @@
+# CONTEXT
+
+Bitácora corta del proyecto para agentes. El detalle vive en `handoff/`. Este archivo no sustituye la verificación del código.
+
+## Estado actual
+
+- Aplicación: Next.js 15 App Router en `web/`. Rama `main`. Un solo proyecto Vercel `gratitud`.
+- Catálogo de cafés persistido en Neon. Los productos físicos no tienen checkout transaccional: el pedido se cierra por WhatsApp.
+- Curso Magia I tiene su propio flujo Wompi, separado del comercio de café.
+- Meta Pixel y CAPI del curso están suspendidos en código. No hay GA4 activo.
+
+## Sesión 2026-12-09
+
+Se construyó la oferta de temporada y el sistema de iconografía.
+
+- Precio publicado: `$199.900` (antes `$185.000` por lanzamiento). Se define en `lib/data/kit-navidad.ts`.
+- Producto renombrado a `Kit Navidad`. Ruta `/regalos/kit-navidad`. Se retiró "Kit Espresso Viajero" de código, rutas y copy.
+- Landing con hero de producto dominante, badge de edición, urgencia honesta y tres CTAs. Sección de home con el mockup del kit.
+- Iconografía: 12 SVG de línea a `currentColor`, 23 pictogramas WebP con originales PNG.
+- `lib/asset-registry.ts` es la fuente de verdad de recursos. `handoff/recursos-visuales.md` explica las reglas.
+- Descargas de marca en `/admin/branding`.
+- Verde eliminado de código: `#34483C` a `#444444`, `#27372D` a `#082B3D`, estados `green-*` a petróleo.
+
+## Decisiones vigentes
+
+1. Gratitud siempre naranja `#FF6100`. Almas siempre dorado `#856632`.
+2. Un grabado grande por viewport. Pictogramas de 56 a 96 px. Iconos de línea de 16 a 32 px. Lucide para acciones.
+3. El precio se muestra en un solo lugar y sin ancla falsa. No hay precios por separado de máquina ni bolsa.
+4. No se promete compra en línea para el kit. El CTA es WhatsApp con pedido precargado.
+5. `Purchase` no se cuenta al enviar pedido, solo al confirmar entrega y pago.
+6. Escasez solo con datos reales. `unitsLeft` y `lastOrderDate` vacíos muestran "Mientras dure la temporada". Sin contadores ni fechas inventadas.
+7. CTAs en primera persona y con verbo de acción: "Pedir mi combo", "Pedir con otro café". Nada de "Ver más" ni "Conocer".
+8. El producto ocupa siete de doce columnas en el hero y es el elemento de mayor peso visual después del titular.
+
+## Pendientes que bloquean
+
+1. Garantía y marca de la máquina de espresso, a cargo de Felipe.
+2. Transportadora que acepte recaudo contra entrega.
+3. Precio de la bolsa de Ancestros sola, para activar order bumps.
+4. Auditar `accentColor` en base de datos: el verde ya no está en código, pero puede seguir guardado.
+5. Fecha límite de despacho en diciembre.
+
+## Cómo trabajar
+
+Leer `handoff/README.md`, `handoff/sistema-visual.md` y `handoff/recursos-visuales.md` antes de tocar UI. No leer `.env` ni secretos. No desplegar sin autorización explícita.

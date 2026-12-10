@@ -74,7 +74,7 @@ export function ProgramsAdminView({ programs, canEdit }: { programs: ProgramCard
     </div>
 
     {error && <p role="alert" className="rounded-lg border border-red-300 bg-red-50 p-3 text-sm text-red-800">{error}</p>}
-    {message && <p role="status" className="rounded-lg border border-green-300 bg-green-50 p-3 text-sm text-green-900">{message}</p>}
+    {message && <p role="status" className="rounded-lg border border-[#BFD3DE] bg-[#EEF4F7] p-3 text-sm text-[#0D3A52]">{message}</p>}
 
     {open && canEdit && <form onSubmit={create} className="space-y-5 rounded-xl border border-[#E4E2DC] bg-white p-5 sm:p-6">
       <div className="grid gap-4 sm:grid-cols-2">

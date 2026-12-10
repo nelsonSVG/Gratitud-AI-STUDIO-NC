@@ -41,7 +41,18 @@ test('Every public media file belongs to a brand and a permitted category', () =
   const files = walk('public');
   assert.ok(files.length > 0);
   for (const file of files) {
-    assert.match(file, /^public\/assets\/(?:gratitud\/(?:ilustraciones|logos|fotos|empaques|conceptos|videos)|almas\/(?:ilustraciones\/arcanos|ilustraciones|logos|fotos|afiches|conceptos))\/[^/]+$/);
+    assert.match(
+      file,
+      /^public\/(?:assets\/(?:gratitud\/(?:ilustraciones|logos|fotos|empaques|conceptos|videos|productos|iconos)\/.+|almas\/(?:ilustraciones\/arcanos|ilustraciones|logos|fotos|afiches|conceptos)\/.+)|descargas\/[^/]+\.zip)$/
+    );
+  }
+});
+
+test('Los paquetes de descarga solo contienen archivos zip', () => {
+  const downloads = readdirSync('public/descargas');
+  assert.ok(downloads.length > 0);
+  for (const file of downloads) {
+    assert.match(file, /\.zip$/);
   }
 });
 

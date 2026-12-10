@@ -38,12 +38,13 @@ Los veintitrés pictogramas añaden: `buddha`, `coffee-branch`, `energy`, `incen
 
 | Pieza | Uso |
 | --- | --- |
-| `regalo-espresso-orbitas` | Sección del Kit Espresso bajo el hero de la home |
+| `regalo-espresso-orbitas` | Reserva: correo y redes. La home usa la foto del producto |
 | `taza-notas-ancestros` | Notas de cata de Ancestros en la landing |
 | `brujula-cafe` | Bloque de viaje y libertad en la landing |
-| `regalo-estrellas-botanicas` | Cierre de la landing |
-| `banner-cafe-estrellas` | Reserva: divisor antes del footer, correo |
-| `orbita-cafe-artesanal`, `espresso-sol-luna` | Reserva: anuncios y blog |
+| `regalo-estrellas-botanicas` | Reserva: correo de temporada y redes |
+| `banner-cafe-estrellas` | Divisor grabado en la home y en la landing, uno por página |
+| `orbita-cafe-artesanal` | Cierre de la landing: el kit grabado |
+| `espresso-sol-luna` | Reserva: anuncios y blog |
 | `post-combo-navidad` | Material interno. Muestra $185.000, no republicar sin actualizar precio |
 
 ## Organización de archivos
@@ -52,7 +53,7 @@ Los veintitrés pictogramas añaden: `buddha`, `coffee-branch`, `energy`, `incen
 public/assets/gratitud/
   logos/
   fotos/
-  productos/kit-espresso-viajero/
+  productos/kit-navidad/
   ilustraciones/campana-navidad/
   iconos/linea/                   SVG originales
   iconos/pictogramas/             WebP para interfaz
@@ -66,7 +67,7 @@ Regla de nombres: descriptivo en español o clave estable en inglés para iconos
 
 ## Estado de los recursos
 
-`lib/asset-registry.ts` distingue `en-uso`, `reserva`, `sin-uso` e `interno`. Una prueba (`lib/kit-espresso-viajero.test.ts`) verifica que todo recurso `en-uso` exista en disco y que cada pictograma conserve su original. Si un archivo se borra o se renombra, la suite falla.
+`lib/asset-registry.ts` distingue `en-uso`, `reserva`, `sin-uso` e `interno`. Una prueba (`lib/kit-navidad.test.ts`) verifica que todo recurso `en-uso` exista en disco y que cada pictograma conserve su original. Si un archivo se borra o se renombra, la suite falla.
 
 ## Descargas en el panel
 
@@ -84,6 +85,8 @@ El archivo editable maestro (`.ai`) no se distribuye. Vive en el material intern
 - Estados de éxito en el panel usaban `green-*` de Tailwind y pasaron a tintes de petróleo.
 
 Pendiente: los `accentColor` guardados en base de datos conservan el valor anterior. Cambiar el literal no migra etiquetas existentes. Hay que auditar esos registros o volver a guardar cada etiqueta.
+
+Cambio autorizado: el usuario pidió eliminar el verde de todo el sitio. `internal/design/packaging-baseline.json` actualizó el hash de `lib/label-svg.ts`. Los demás archivos protegidos siguen idénticos. La prueba que ordena el árbol público ahora admite `productos`, `iconos` y `descargas`.
 
 ## Pendientes
 

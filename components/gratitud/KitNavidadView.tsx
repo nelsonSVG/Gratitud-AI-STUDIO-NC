@@ -1,0 +1,484 @@
+import React from 'react';
+import Image from 'next/image';
+import Link from 'next/link';
+import { ArrowRight, Check, Clock, MapPin, MessageCircle, Package, Plus, Truck } from 'lucide-react';
+import {
+  EditorialHeadline,
+  EditorialSection,
+  SectionKicker,
+} from '@/components/shared/EditorialSystem';
+import { BrandIcon, BrandPictogram } from '@/components/shared/BrandIcon';
+import { EngravedDivider } from '@/components/shared/EngravedDivider';
+import { KitNavidadOrderPanel } from '@/components/gratitud/KitNavidadOrderPanel';
+import {
+  KIT_NAVIDAD,
+  formatCop,
+  formatCopSpoken,
+  getScarcityLine,
+} from '@/lib/data/kit-navidad';
+import { buildWhatsAppUrl } from '@/lib/links';
+
+const NOTE_ICONS = {
+  'Cuerpo cremoso': 'crema',
+  Cereza: 'cherry',
+  Uva: 'grape',
+  Chocolate: 'chocolate',
+} as const;
+
+export function KitNavidadView() {
+  const price = formatCop(KIT_NAVIDAD.priceCents);
+  const priceSpoken = formatCopSpoken(KIT_NAVIDAD.priceCents);
+
+  return (
+    <main className="flex-1">
+      {/* HERO */}
+      <EditorialSection tone="ivory" containerClassName="py-10 sm:py-14 lg:py-16">
+        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-8">
+          <div className="lg:col-span-5">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FF6100] px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-white">
+                Kit Navidad
+              </span>
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#FF6100]/30 bg-[#FFF6F0] px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#B34400]">
+                {KIT_NAVIDAD.edition}
+              </span>
+            </div>
+
+            <EditorialHeadline
+              as="h1"
+              size="hero"
+              before="Esta Navidad, regala"
+              accent="espresso de especialidad"
+              accentColorClass="text-[#FF6100]"
+              className="mt-4 text-[#20201D]"
+            />
+
+            <p className="editorial-lead mt-5 max-w-[46ch] text-lg text-[#56554E] sm:text-xl">
+              Máquina portátil y blend Ancestros de 250 g. Para regalar, o para no volver a tomar
+              café de máquina.
+            </p>
+
+            <div className="mt-7 border-y border-[#E4E2DC] py-5">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#FF6100]">
+                Por solo
+              </p>
+              <p
+                className="mt-1 font-gratitud-display text-[3rem] leading-[1.02] font-extrabold tracking-[-0.03em] text-[#444444] tabular-nums sm:text-[4rem]"
+                aria-label={priceSpoken}
+              >
+                {price}
+              </p>
+              <p className="mt-2 text-sm text-[#5A5A56]">
+                Incluye máquina de espresso portátil y Blend Ancestros de 250 g
+              </p>
+              <p className="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold text-[#B34400]">
+                <Clock className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
+                {getScarcityLine()}
+              </p>
+            </div>
+
+            <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
+              <a
+                href="#pedido"
+                className="oryzo-pill-cta inline-flex min-h-12 items-center justify-center gap-2.5 px-7 py-3.5 text-sm"
+              >
+                Pedir mi combo
+                <ArrowRight className="h-4 w-4" strokeWidth={1.6} aria-hidden="true" />
+              </a>
+              <a
+                href={buildWhatsAppUrl(
+                  'Hola, quiero el Kit Navidad con un café distinto a Ancestros. ¿Me ayudan con la cotización?',
+                )}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-[#CFC9BD] px-6 py-3.5 text-sm font-semibold text-[#444444] transition-colors hover:bg-[#F6F5F0]"
+              >
+                <MessageCircle className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
+                Pedir con otro café
+              </a>
+            </div>
+
+            <ul className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-[#5A5A56]">
+              <li>Pago contra entrega</li>
+              <li aria-hidden="true">·</li>
+              <li>Envío a toda Colombia</li>
+              <li aria-hidden="true">·</li>
+              <li>Recogida en Modelia</li>
+            </ul>
+          </div>
+
+          <div className="lg:col-span-7">
+            <div className="relative mx-auto flex w-full max-w-[720px] items-center justify-center lg:max-w-[820px] lg:justify-end">
+              <div
+                aria-hidden="true"
+                className="absolute inset-4 rounded-full bg-[radial-gradient(circle,rgba(255,97,0,0.16),transparent_66%)] blur-3xl"
+              />
+              <Image
+                src="/assets/gratitud/productos/kit-navidad/combo-completo.webp"
+                alt="Kit Navidad: máquina de espresso portátil negra junto a una bolsa de 250 gramos del blend Ancestros"
+                width={1700}
+                height={1350}
+                priority
+                sizes="(max-width: 1024px) 96vw, 820px"
+                className="relative h-auto w-full drop-shadow-[0_36px_80px_rgba(32,32,29,0.18)]"
+              />
+            </div>
+          </div>
+        </div>
+      </EditorialSection>
+
+      {/* QUÉ INCLUYE */}
+      <EditorialSection tone="paper" containerClassName="py-12 sm:py-16">
+        <SectionKicker>Qué incluye</SectionKicker>
+        <EditorialHeadline
+          size="section"
+          before="Dos piezas,"
+          accent="un solo ritual"
+          className="mt-3 max-w-3xl text-[#20201D]"
+        />
+
+        <div className="mt-9 grid grid-cols-1 gap-4 md:grid-cols-[1fr_auto_1fr] md:items-center md:gap-6">
+          {KIT_NAVIDAD.includes.map((item, index) => (
+            <React.Fragment key={item.id}>
+              {index === 1 ? (
+                <div className="flex justify-center py-1 md:py-0" aria-hidden="true">
+                  <span className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-[#FF6100]/35 bg-[#F6F5F0] text-[#FF6100]">
+                    <Plus className="h-5 w-5" strokeWidth={1.5} />
+                  </span>
+                </div>
+              ) : null}
+              <article className="group rounded-[26px] border border-[#E4E2DC] bg-white p-6 sm:p-7">
+                <div className="relative flex h-[260px] items-center justify-center rounded-2xl bg-[#F6F5F0] sm:h-[300px]">
+                  <Image
+                    src={item.image}
+                    alt={item.alt}
+                    width={index === 0 ? 720 : 1426}
+                    height={index === 0 ? 1740 : 1103}
+                    sizes="(max-width: 768px) 80vw, 420px"
+                    className="h-full w-auto object-contain p-4 transition-transform duration-500 group-hover:scale-[1.02]"
+                  />
+                </div>
+                <div className="mt-5 flex items-start gap-3">
+                  <span className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#FFF1E8] text-[#FF6100]">
+                    <Check className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" />
+                  </span>
+                  <div>
+                    <h3 className="editorial-subheading text-lg text-[#20201D]">{item.title}</h3>
+                    <p className="mt-1.5 text-sm leading-relaxed text-[#5A5A56]">{item.detail}</p>
+                  </div>
+                </div>
+              </article>
+            </React.Fragment>
+          ))}
+        </div>
+
+        <div className="mt-10 flex flex-col items-center gap-3 border-t border-[#E4E2DC] pt-6 sm:flex-row sm:justify-start sm:gap-6">
+          <p className="text-sm text-[#5A5A56]">
+            <span className="font-semibold text-[#20201D]">{price}</span> · las dos piezas del Kit
+            Navidad
+          </p>
+          <a
+            href="#pedido"
+            className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[#FF6100] px-5 py-2.5 text-sm font-semibold text-[#FF6100] transition-colors hover:bg-[#FFF6F0]"
+          >
+            Pedir mi combo
+            <ArrowRight className="h-4 w-4" strokeWidth={1.6} aria-hidden="true" />
+          </a>
+        </div>
+      </EditorialSection>
+
+      {/* PARA QUIÉN ES */}
+      <EditorialSection tone="white" containerClassName="py-12 sm:py-16">
+        <div className="max-w-2xl">
+          <SectionKicker>Para quién es</SectionKicker>
+          <EditorialHeadline
+            size="section"
+            before="Café real"
+            accent="donde estés"
+            className="mt-3 text-[#20201D]"
+          />
+        </div>
+
+        <div className="mt-9 grid gap-8 sm:grid-cols-3">
+          {KIT_NAVIDAD.uses.map((use) => (
+            <div key={use.id} className="flex flex-col items-start gap-3">
+              <BrandPictogram name={use.pictogram} size={64} title="" />
+              <h3 className="editorial-subheading text-lg text-[#20201D]">{use.title}</h3>
+              <p className="text-sm leading-relaxed text-[#5A5A56]">{use.detail}</p>
+            </div>
+          ))}
+        </div>
+      </EditorialSection>
+
+      {/* CTA INTERMEDIO */}
+      <section className="bg-[#FF6100]">
+        <div className="mx-auto flex w-full max-w-[1320px] flex-col items-center gap-5 px-5 py-9 text-center sm:px-8 lg:px-12">
+          <div>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/80">
+              Kit Navidad · {KIT_NAVIDAD.edition}
+            </p>
+            <p className="mt-1 font-gratitud-display text-2xl font-extrabold tracking-[-0.02em] text-white sm:text-3xl">
+              {price} · el Kit Navidad completo
+            </p>
+            <p className="mt-1.5 text-sm text-white/90">
+              Incluye máquina de espresso portátil y café Ancestros de 250 g
+            </p>
+            <p className="mt-1 text-xs text-white/75">{getScarcityLine()}</p>
+          </div>
+          <a
+            href="#pedido"
+            className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2.5 rounded-full bg-white px-7 py-3.5 text-sm font-semibold text-[#FF6100] transition-colors hover:bg-[#FFF6F0]"
+          >
+            Pedir mi combo
+            <ArrowRight className="h-4 w-4" strokeWidth={1.6} aria-hidden="true" />
+          </a>
+        </div>
+      </section>
+      <EditorialSection tone="paper" containerClassName="py-12 sm:py-16">
+        <div className="grid items-center gap-10 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <div className="relative mx-auto w-full max-w-[460px]">
+              <Image
+                src="/assets/gratitud/ilustraciones/campana-navidad/taza-notas-ancestros.webp"
+                alt="Grabado de una taza con el símbolo Phi rodeada de cerezas, uvas, cacao y ramas de cafeto"
+                width={1000}
+                height={1000}
+                sizes="(max-width: 1024px) 85vw, 460px"
+                className="h-auto w-full"
+              />
+            </div>
+          </div>
+
+          <div className="lg:col-span-7">
+            <SectionKicker>El café incluido</SectionKicker>
+            <EditorialHeadline
+              size="section"
+              before="Blend"
+              accent="Ancestros"
+              className="mt-3 text-[#20201D]"
+            />
+            <p className="mt-4 max-w-[58ch] text-base leading-relaxed text-[#56554E]">
+              {KIT_NAVIDAD.coffee.variety}. {KIT_NAVIDAD.coffee.process}. Una taza de cuerpo
+              cremoso que funciona igual en espresso que en método filtrado.
+            </p>
+
+            <ul className="mt-6 flex flex-wrap gap-2.5">
+              {KIT_NAVIDAD.coffee.notes.map((note) => (
+                <li
+                  key={note}
+                  className="inline-flex items-center gap-2 rounded-full border border-[#E4E2DC] bg-white px-3.5 py-2 text-sm text-[#444444]"
+                >
+                  <BrandIcon
+                    name={NOTE_ICONS[note as keyof typeof NOTE_ICONS]}
+                    size={20}
+                    className="text-[#FF6100]"
+                  />
+                  {note}
+                </li>
+              ))}
+            </ul>
+
+            <dl className="mt-7 grid gap-4 sm:grid-cols-2">
+              <div className="rounded-xl border border-[#E4E2DC] bg-white p-4">
+                <dt className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#8A857C]">
+                  Presentación
+                </dt>
+                <dd className="mt-1 text-sm font-medium text-[#20201D]">
+                  {KIT_NAVIDAD.coffee.presentation}
+                </dd>
+              </div>
+              <div className="rounded-xl border border-[#E4E2DC] bg-white p-4">
+                <dt className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#8A857C]">
+                  Molienda
+                </dt>
+                <dd className="mt-1 text-sm font-medium text-[#20201D]">
+                  En grano o lista para espresso
+                </dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </EditorialSection>
+
+      {/* CÓMO SE USA */}
+      <EditorialSection tone="white" containerClassName="py-12 sm:py-16">
+        <div className="grid items-center gap-10 lg:grid-cols-12">
+          <div className="lg:col-span-7">
+            <SectionKicker>Cómo se usa</SectionKicker>
+            <EditorialHeadline
+              size="section"
+              before="Tres pasos"
+              accent="y listo"
+              className="mt-3 text-[#20201D]"
+            />
+            <ol className="mt-8 space-y-6">
+              {KIT_NAVIDAD.steps.map((step, index) => (
+                <li key={step.title} className="flex gap-4">
+                  <span className="font-gratitud-display text-2xl font-extrabold leading-none text-[#FFD9BF]">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                  <div>
+                    <h3 className="text-base font-semibold text-[#20201D]">{step.title}</h3>
+                    <p className="mt-1 max-w-[52ch] text-sm leading-relaxed text-[#5A5A56]">
+                      {step.detail}
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+
+          <div className="lg:col-span-5">
+            <Image
+              src="/assets/gratitud/ilustraciones/campana-navidad/brujula-cafe.webp"
+              alt="Grabado de una brújula frente a montañas de café con una taza y el símbolo Phi"
+              width={1000}
+              height={1000}
+              sizes="(max-width: 1024px) 70vw, 400px"
+              className="mx-auto h-auto w-full max-w-[360px]"
+            />
+          </div>
+        </div>
+      </EditorialSection>
+
+      {/* ENTREGA */}
+      <EditorialSection tone="petrol" containerClassName="py-10 sm:py-12">
+        <div className="grid gap-6 md:grid-cols-3">
+          <div className="flex gap-3">
+            <Truck className="mt-0.5 h-5 w-5 shrink-0 text-white" strokeWidth={1.5} aria-hidden="true" />
+            <div>
+              <p className="text-sm font-semibold text-white">Envío contra entrega</p>
+              <p className="mt-1 text-sm leading-relaxed text-white/75">
+                A toda Colombia. El valor depende de tu ciudad y lo pagas al recibir.
+              </p>
+            </div>
+          </div>
+          <div className="flex gap-3">
+            <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-white" strokeWidth={1.5} aria-hidden="true" />
+            <div>
+              <p className="text-sm font-semibold text-white">Recogida en Modelia</p>
+              <p className="mt-1 text-sm leading-relaxed text-white/75">
+                Sin costo. Coordinamos día y hora por WhatsApp.
+              </p>
+            </div>
+          </div>
+          <div className="flex gap-3">
+            <Package className="mt-0.5 h-5 w-5 shrink-0 text-white" strokeWidth={1.5} aria-hidden="true" />
+            <div>
+              <p className="text-sm font-semibold text-white">Confirmación previa</p>
+              <p className="mt-1 text-sm leading-relaxed text-white/75">
+                Confirmamos el pedido antes de despachar. Sin cobros automáticos.
+              </p>
+            </div>
+          </div>
+        </div>
+      </EditorialSection>
+
+      {/* PEDIDO */}
+      <EditorialSection tone="ivory" id="pedido" containerClassName="py-12 sm:py-16">
+        <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
+          <div className="lg:col-span-5">
+            <SectionKicker>Tu pedido</SectionKicker>
+            <EditorialHeadline
+              size="section"
+              before="Arma tu"
+              accent="kit"
+              className="mt-3 text-[#20201D]"
+            />
+            <p className="mt-4 max-w-[46ch] text-base leading-relaxed text-[#56554E]">
+              Elige cantidad y molienda. Si quieres dedicatoria o cambiar el café por otro del
+              catálogo, lo ajustamos por WhatsApp antes de despachar.
+            </p>
+            <p className="mt-6 rounded-xl border border-[#E4E2DC] bg-white p-4 text-sm leading-relaxed text-[#5A5A56]">
+              {KIT_NAVIDAD.shippingNote}
+            </p>
+          </div>
+
+          <div className="lg:col-span-7">
+            <KitNavidadOrderPanel />
+          </div>
+        </div>
+      </EditorialSection>
+
+      {/* FAQ */}
+      <EditorialSection tone="paper" containerClassName="py-12 sm:py-16">
+        <EngravedDivider className="mb-10" size="compact" />
+        <div className="grid gap-8 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <SectionKicker>Preguntas</SectionKicker>
+            <EditorialHeadline
+              size="section"
+              before="Antes de"
+              accent="pedir"
+              className="mt-3 text-[#20201D]"
+            />
+          </div>
+          <div className="lg:col-span-8">
+            <div className="divide-y divide-[#E4E2DC] border-y border-[#E4E2DC]">
+              {KIT_NAVIDAD.faqs.map((faq) => (
+                <details key={faq.question} className="group py-4">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-base font-medium text-[#20201D] transition-colors hover:text-[#FF6100]">
+                    {faq.question}
+                    <span
+                      aria-hidden="true"
+                      className="text-xl leading-none text-[#FF6100] transition-transform duration-300 group-open:rotate-45"
+                    >
+                      +
+                    </span>
+                  </summary>
+                  <p className="mt-3 max-w-[62ch] text-sm leading-relaxed text-[#5A5A56]">
+                    {faq.answer}
+                  </p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </div>
+      </EditorialSection>
+
+      {/* CIERRE */}
+      <EditorialSection tone="ivory" borderBottom={false} containerClassName="py-14 sm:py-18">
+        <div className="grid items-center gap-10 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <Image
+              src="/assets/gratitud/ilustraciones/campana-navidad/orbita-cafe-artesanal.webp"
+              alt="Grabado de la máquina de espresso portátil y la bolsa de café entre ramas de cafeto, el sol y la luna"
+              width={1000}
+              height={1000}
+              sizes="(max-width: 1024px) 75vw, 400px"
+              className="mx-auto h-auto w-full max-w-[400px]"
+            />
+          </div>
+          <div className="lg:col-span-7">
+            <SectionKicker>Calidad, sabor y libertad</SectionKicker>
+            <EditorialHeadline
+              size="section"
+              before="El regalo"
+              accent="que se usa a diario"
+              className="mt-3 text-[#20201D]"
+            />
+            <p className="mt-4 max-w-[48ch] text-base leading-relaxed text-[#56554E]">
+              Si es para alguien más, agrega una dedicatoria escrita a mano. Si es para ti, empieza
+              mañana.
+            </p>
+            <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+              <a
+                href="#pedido"
+                className="oryzo-pill-cta inline-flex min-h-12 items-center justify-center gap-2.5 px-7 py-3.5 text-sm"
+              >
+                Pedir mi combo
+                <ArrowRight className="h-4 w-4" strokeWidth={1.6} aria-hidden="true" />
+              </a>
+              <Link
+                href="/cafes"
+                className="inline-flex min-h-12 items-center justify-center rounded-full border border-[#CFC9BD] px-6 py-3.5 text-sm font-semibold text-[#444444] transition-colors hover:bg-white"
+              >
+                Ver los demás cafés
+              </Link>
+            </div>
+          </div>
+        </div>
+      </EditorialSection>
+    </main>
+  );
+}

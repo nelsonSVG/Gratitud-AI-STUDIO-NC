@@ -36,6 +36,7 @@ export const ROUTES = {
     agenda: '/agenda',
     meditationKitProduct: '/productos/meditation-kit',
     meditationKitLanding: '/meditation-kit',
+    kitNavidad: '/regalos/kit-navidad',
   },
   almas: {
     home: '/almas',

@@ -12,6 +12,7 @@ const STATIC_PATHS = [
   { path: '/catas', priority: 0.8, changeFrequency: 'monthly' as const },
   { path: '/espacio', priority: 0.7, changeFrequency: 'monthly' as const },
   { path: '/agenda', priority: 0.7, changeFrequency: 'weekly' as const },
+  { path: '/regalos/kit-navidad', priority: 0.9, changeFrequency: 'weekly' as const },
   { path: '/meditation-kit', priority: 0.8, changeFrequency: 'monthly' as const },
   { path: '/productos/meditation-kit', priority: 0.7, changeFrequency: 'monthly' as const },
   { path: '/almas', priority: 0.8, changeFrequency: 'weekly' as const },

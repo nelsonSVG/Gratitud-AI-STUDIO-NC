@@ -1,6 +1,18 @@
 # Recursos visuales
 
-Reorganización local: 3 de diciembre de 2026. Solo cambian ubicaciones y referencias, no los bytes de las imágenes. Este inventario no acredita un despliegue ni una aprobación visual nueva.
+Reorganización local: 3 de diciembre de 2026. Ampliación: 9 de diciembre de 2026. Solo cambian ubicaciones y referencias, no los bytes de las imágenes. Este inventario no acredita un despliegue ni una aprobación visual nueva.
+
+El estado de cada recurso vive en `lib/asset-registry.ts` (`en-uso`, `reserva`, `sin-uso`, `interno`). Las reglas de iconografía y campaña están en [handoff/recursos-visuales.md](handoff/recursos-visuales.md).
+
+## Campaña Navidad
+
+| Recurso | Ruta | Estado |
+| --- | --- | --- |
+| Producto completo | [kit-navidad](public/assets/gratitud/productos/kit-navidad/) | En uso, landing |
+| Grabados de campaña | [campana-navidad](public/assets/gratitud/ilustraciones/campana-navidad/) | Tres en uso, tres en reserva |
+| Iconos de línea | [linea](public/assets/gratitud/iconos/linea/) | En uso, SVG original |
+| Pictogramas | [pictogramas](public/assets/gratitud/iconos/pictogramas/) | WebP en uso, PNG original en `originales/` |
+| Descargas de marca | [descargas](public/descargas/) | Paquetes para el panel |
 
 ## Acceso rápido
 

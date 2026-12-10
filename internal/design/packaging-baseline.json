@@ -1,7 +1,7 @@
 {
   "components/shared/StudioBagMockup.tsx": "eeff9b10d3ac2ba1d0712ab444947a1a2732faeed6285136abfd159fe67eba15",
   "components/shared/LabelHtmlArtboard.tsx": "96b094c9eb7a0b5a1100bb3b81e0a5b57e7ef1e450299e8fd99c1ba3c88fd133",
-  "lib/label-svg.ts": "4edc20757857ae1997e8be28e4064a2bb4a932f430c7a840068290cc9ec47eb1",
+  "lib/label-svg.ts": "b470a0db591458106f55dd5178b831a9ee9c5ea1ba34659ca1eb16a7905e7154",
   "lib/mockup-warp.ts": "b71e03458d9fca100479853d1c3c69f3e81b8785a983926051b268ebe1dd2633",
   "lib/data/coffees.ts": "bde18f5a9143e5bb0c88c658349203f45111b774c75b7d3dace5b7b429535169",
   "public/assets/gratitud/empaques/gratitud_azul_32f18d1f.png": "32f18d1f1434bf4e0db4c79737d65701ae8d867c2786e1e5eb8baf81638e7229",

@@ -112,7 +112,7 @@ export function AdminLoginForm({ nextPath }: { nextPath: string }) {
           <button
             type="submit"
             disabled={submitting}
-            className="w-full min-h-11 inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold text-white bg-[#0D3A52] hover:bg-[#27372D] disabled:opacity-60 rounded-lg transition-colors"
+            className="w-full min-h-11 inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold text-white bg-[#0D3A52] hover:bg-[#082B3D] disabled:opacity-60 rounded-lg transition-colors"
           >
             <LogIn className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
             {submitting ? 'Ingresando…' : 'Ingresar'}

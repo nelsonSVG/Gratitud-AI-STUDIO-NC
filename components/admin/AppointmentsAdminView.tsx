@@ -273,7 +273,7 @@ export function AppointmentsAdminView({
     </div>
 
     {error && <p role="alert" className="rounded-lg border border-red-300 bg-red-50 p-3 text-sm text-red-800">{error}</p>}
-    {notice && <p role="status" aria-live="polite" className="rounded-lg border border-green-300 bg-green-50 p-3 text-sm text-green-900">{notice}</p>}
+    {notice && <p role="status" aria-live="polite" className="rounded-lg border border-[#BFD3DE] bg-[#EEF4F7] p-3 text-sm text-[#0D3A52]">{notice}</p>}
 
     {tab === 'servicios' && <section id="panel-servicios" role="tabpanel" aria-labelledby="tab-servicios" className="space-y-4">
       <div className="rounded-xl border border-[#E4E2DC] bg-white p-5">
@@ -370,7 +370,7 @@ export function AppointmentsAdminView({
                 <ExternalLink size={16} strokeWidth={2} aria-hidden="true" />Abrir reserva externa
               </a>}
             </div>
-            <span className={`rounded-full px-2.5 py-1 text-[11px] font-semibold ${service.is_published ? 'bg-green-100 text-green-800' : 'bg-[#F3F2EE] text-[#56554E]'}`}>
+            <span className={`rounded-full px-2.5 py-1 text-[11px] font-semibold ${service.is_published ? 'bg-[#E3EDF2] text-[#0D3A52]' : 'bg-[#F3F2EE] text-[#56554E]'}`}>
               {service.is_published ? 'Publicada' : 'Borrador'}
             </span>
           </div>

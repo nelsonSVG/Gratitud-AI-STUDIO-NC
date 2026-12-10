@@ -38,6 +38,7 @@ npm run lint      # Ejecuta ESLint sobre el proyecto
 - `/agenda` Agenda de catas y experiencias
 - `/productos/meditation-kit` Ficha del Meditation Kit
 - `/meditation-kit` Landing del Meditation Kit
+- `/regalos/kit-navidad` Oferta de temporada: Kit Navidad
 - `/api/health/db` Verificación de conexión a Neon
 
 Rutas internas:

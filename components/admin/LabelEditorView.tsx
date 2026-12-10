@@ -436,7 +436,7 @@ export function LabelEditorView({ onPersist }: { onPersist?: (config: LabelConfi
                 <button
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-[#0D3A52] hover:bg-[#27372D] rounded-lg"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-[#0D3A52] hover:bg-[#082B3D] rounded-lg"
                 >
                   <ImagePlus className="w-3.5 h-3.5" strokeWidth={1.5} aria-hidden="true" />
                   {activeLabel.customArtworkDataUrl ? 'Reemplazar archivo' : 'Seleccionar PNG / JPG / SVG'}
@@ -1086,7 +1086,7 @@ export function LabelEditorView({ onPersist }: { onPersist?: (config: LabelConfi
               type="button"
               disabled={isExportingMockup}
               onClick={handleDownloadOfficialMockupPng}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-[#0D3A52] hover:bg-[#27372D] disabled:opacity-60 rounded-lg transition-colors"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-[#0D3A52] hover:bg-[#082B3D] disabled:opacity-60 rounded-lg transition-colors"
             >
               <Download className="w-3.5 h-3.5" strokeWidth={1.5} aria-hidden="true" />
               {isExportingMockup ? 'Componiendo mockup...' : 'Descargar Mockup PNG'}

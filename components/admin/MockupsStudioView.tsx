@@ -283,7 +283,7 @@ export function MockupsStudioView() {
                   type="button"
                   disabled={isExportingLabelPng}
                   onClick={handleDownloadLabelPng}
-                  className="inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-semibold text-white bg-[#0D3A52] hover:bg-[#27372D] disabled:opacity-60 rounded-lg transition-colors"
+                  className="inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-semibold text-white bg-[#0D3A52] hover:bg-[#082B3D] disabled:opacity-60 rounded-lg transition-colors"
                 >
                   <FileImage className="w-3.5 h-3.5" strokeWidth={1.5} aria-hidden="true" />
                   {isExportingLabelPng ? 'Exportando...' : 'Etiqueta PNG'}

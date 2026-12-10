@@ -2,6 +2,7 @@
 
 import React from 'react';
 import Image from 'next/image';
+import { Download } from 'lucide-react';
 import { VISUAL_ARTWORK } from '@/lib/visual-assets';
 import { ASSETS } from '@/lib/links';
 
@@ -164,12 +165,79 @@ export function BrandingAdminView() {
       </section>
 
       <section className="rounded-xl border border-[#E4E2DC] bg-white p-6 space-y-4">
-        <div className="flex items-center justify-between">
-          <h2 className="editorial-subheading text-lg text-[#222220]">
-            Catálogo de ilustraciones line-art ({artworks.length})
-          </h2>
-          <span className="text-xs text-[#5A5A56]">Fuente: lib/visual-assets.ts</span>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 className="editorial-subheading text-lg text-[#222220]">Descargas de marca</h2>
+            <p className="text-xs text-[#5A5A56] mt-0.5">
+              Originales vectoriales y rasterizados de Gratitud Coffee, Almas en Gratitud y el símbolo Phi.
+            </p>
+          </div>
+          <span className="text-xs text-[#5A5A56]">Fuente: lib/asset-registry.ts</span>
         </div>
+
+        <div className="grid gap-4 md:grid-cols-2">
+          <div className="flex flex-col gap-3 rounded-xl border border-[#E4E2DC] bg-[#F8F8F6] p-4">
+            <div>
+              <h3 className="text-sm font-semibold text-[#222220]">Paquete completo de marca</h3>
+              <p className="mt-1 text-xs leading-relaxed text-[#5A5A56]">
+                Logos de Gratitud y Almas en SVG, PNG con transparencia y PDF. Incluye las cuatro variantes de cada marca, la etiqueta y el símbolo Phi.
+              </p>
+            </div>
+            <a
+              href="/descargas/marca-gratitud-almas.zip"
+              download
+              className="inline-flex min-h-11 w-fit items-center gap-2 rounded-lg bg-[#FF6100] px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-[#E65600]"
+            >
+              <Download className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
+              Descargar paquete (2 MB)
+            </a>
+          </div>
+
+          <div className="flex flex-col gap-3 rounded-xl border border-[#E4E2DC] bg-[#F8F8F6] p-4">
+            <div>
+              <h3 className="text-sm font-semibold text-[#222220]">Iconografía</h3>
+              <p className="mt-1 text-xs leading-relaxed text-[#5A5A56]">
+                Doce iconos de línea en SVG 24×24 y veintitrés pictogramas ilustrados en PNG 512×512 con transparencia, en naranja oficial.
+              </p>
+            </div>
+            <a
+              href="/descargas/iconografia-gratitud.zip"
+              download
+              className="inline-flex min-h-11 w-fit items-center gap-2 rounded-lg border border-[#CFC9BD] bg-white px-4 py-2.5 text-xs font-semibold text-[#444444] transition-colors hover:bg-[#F6F5F0]"
+            >
+              <Download className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
+              Descargar iconografía (0.8 MB)
+            </a>
+          </div>
+        </div>
+
+        <div className="grid gap-3 sm:grid-cols-3">
+          {[
+            { label: 'Logo Gratitud', href: ASSETS.logos.gratitud },
+            { label: 'Logo Almas', href: ASSETS.logos.almas },
+            { label: 'Símbolo Phi', href: ASSETS.logos.simbolo },
+          ].map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              download
+              className="flex min-h-11 items-center justify-between gap-2 rounded-lg border border-[#E4E2DC] px-3 text-xs font-semibold text-[#444444] transition-colors hover:border-[#FF6100] hover:text-[#FF6100]"
+            >
+              {item.label}
+              <Download className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
+            </a>
+          ))}
+        </div>
+
+        <p className="text-[11px] leading-relaxed text-[#8A857C]">
+          El archivo editable maestro permanece en el material interno del estudio y no se distribuye aquí. Los pictogramas se usan entre 56 y 96 px; los iconos de línea, entre 16 y 32 px.
+        </p>
+      </section>
+
+      <section className="rounded-xl border border-[#E4E2DC] bg-white p-6 space-y-4">
+        <h2 className="editorial-subheading text-lg text-[#222220]">
+          Catálogo de ilustraciones line-art ({artworks.length})
+        </h2>
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {artworks.map(([key, item]) => (

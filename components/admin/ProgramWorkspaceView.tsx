@@ -109,7 +109,7 @@ export function ProgramWorkspaceView({ program, canEdit }: { program: ProgramDet
     </div>
 
     {error && <p role="alert" className="rounded-lg border border-red-300 bg-red-50 p-3 text-sm text-red-800">{error}</p>}
-    {message && <p role="status" className="rounded-lg border border-green-300 bg-green-50 p-3 text-sm text-green-900">{message}</p>}
+    {message && <p role="status" className="rounded-lg border border-[#BFD3DE] bg-[#EEF4F7] p-3 text-sm text-[#0D3A52]">{message}</p>}
 
     {tab === 'resumen' && <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
       {[['Inscritos', program.metrics.enrollments], ['Interesados', program.metrics.interests], ['Pagos aprobados', program.metrics.approved_payments], ['Ingresos', money(program.metrics.revenue_cents)]].map(([label, value]) =>

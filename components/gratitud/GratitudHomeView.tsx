@@ -13,6 +13,7 @@ import { StudioBagMockup } from '@/components/shared/StudioBagMockup';
 import { GsapScrollScope } from '@/components/shared/GsapParallaxLayer';
 import { RitualVideoBand } from '@/components/gratitud/RitualVideoBand';
 import { RitualVideoMedia } from '@/components/gratitud/RitualVideoMedia';
+import { HomeKitNavidadSection } from '@/components/gratitud/HomeKitNavidadSection';
 
 const VIDEO_IN_HERO = true;
 import { VisualArtwork } from '@/components/shared/VisualArtwork';
@@ -194,6 +195,9 @@ export function GratitudHomeView() {
             </div>
           </EditorialSection>
         )}
+
+        {/* OFERTA DE TEMPORADA: KIT ESPRESSO VIAJERO */}
+        <HomeKitNavidadSection />
 
         {/* MANIFIESTO: ILUSTRACIÓN DEL BUDA EN NARANJA */}
         <EditorialSection tone="paper" ariaLabelledBy="home-manifesto" containerClassName="py-12 lg:py-16">
