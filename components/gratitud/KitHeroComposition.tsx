@@ -22,11 +22,11 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 const LAYERS = [
   // Orden visual: fondo, productos, taza delante de los productos, órbita frontal.
-  { file: '01-orbita-posterior', depth: -8, z: 10, pointer: 10 },
+  { file: '01-orbita-posterior', depth: -8, z: 10, pointer: 10, float: { duration: 8, delay: -1, soft: false } },
   { file: '03-maquina', depth: -2, z: 30, pointer: 5, priority: true },
   { file: '04-bolsa', depth: -7, z: 40, pointer: 8 },
-  { file: '02-taza', depth: -12, z: 45, pointer: 12 },
-  { file: '05-orbita-anterior', depth: -18, z: 50, pointer: 18 },
+  { file: '02-taza', depth: -12, z: 45, pointer: 12, float: { duration: 7, delay: -3, soft: true } },
+  { file: '05-orbita-anterior', depth: -18, z: 50, pointer: 18, float: { duration: 6.5, delay: -2, soft: false } },
 ] as const;
 
 const BASE = '/assets/gratitud/productos/kit-navidad/hero';
@@ -156,26 +156,35 @@ export function KitHeroComposition() {
       aria-label="Composición del Kit Navidad: máquina de espresso portátil, bolsa de café Ancestros de 250 gramos y una taza de espresso rodeados por granos de café en órbita"
       className="relative h-full w-full"
     >
-      {LAYERS.map((layer) => (
-        <div
-          key={layer.file}
-          data-layer
-          data-depth={layer.depth}
-          data-pointer={layer.pointer}
-          className="pointer-events-none absolute inset-0 will-change-transform"
-          style={{ zIndex: layer.z }}
-        >
-          <Image
-            src={`${BASE}/${layer.file}.webp`}
-            alt=""
-            fill
-            sizes="(max-width: 1279px) 92vw, 54vw"
-            quality={90}
-            priority={'priority' in layer ? layer.priority : false}
-            className="object-contain"
-          />
-        </div>
-      ))}
+      {LAYERS.map((layer) => {
+        const float = 'float' in layer ? layer.float : null;
+
+        return (
+          <div
+            key={layer.file}
+            data-layer
+            data-depth={layer.depth}
+            data-pointer={layer.pointer}
+            className="pointer-events-none absolute inset-0 will-change-transform"
+            style={{ zIndex: layer.z }}
+          >
+            <Image
+              src={`${BASE}/${layer.file}.webp`}
+              alt=""
+              fill
+              sizes="(max-width: 1279px) 92vw, 54vw"
+              quality={90}
+              priority={'priority' in layer ? layer.priority : false}
+              className={`object-contain ${float ? (float.soft ? 'hero-float-soft' : 'hero-float') : ''}`}
+              style={
+                float
+                  ? { animationDuration: `${float.duration}s`, animationDelay: `${float.delay}s` }
+                  : undefined
+              }
+            />
+          </div>
+        );
+      })}
     </div>
   );
 }
