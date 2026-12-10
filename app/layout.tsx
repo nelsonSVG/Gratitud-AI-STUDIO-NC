@@ -11,7 +11,6 @@ import {
 } from 'next/font/google';
 import './globals.css';
 import { CatalogProvider } from '@/lib/catalog-store';
-import { ConciergeChatWidget } from '@/components/shared/ConciergeChatWidget';
 import { RevealObserver } from '@/components/shared/RevealObserver';
 import { headers } from 'next/headers';
 import { getMeditationKit } from '@/lib/meditation-kit';
@@ -143,7 +142,6 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         {course ? children : (
           <CatalogProvider key={JSON.stringify({ coffees, labels, kit })} initialCoffees={coffees} initialLabels={labels} initialKit={kit}>
             {children}
-            <ConciergeChatWidget key={isAlmas ? 'almas' : 'gratitud'} brand={isAlmas ? 'almas' : 'gratitud'} />
           </CatalogProvider>
         )}
       </body>
