@@ -210,6 +210,12 @@ const PICTOGRAM_NAMES = [
   'tarot',
   'travel',
   'work',
+  'delivery',
+  'pickup',
+  'order-confirmed',
+  'cash-on-delivery',
+  'location',
+  'whatsapp',
 ] as const;
 
 export const PICTOGRAMS: VisualAsset[] = PICTOGRAM_NAMES.map((name) => ({

@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { ArrowRight, Clock, MapPin, MessageCircle, Star } from 'lucide-react';
 import { ASSETS, ROUTES, buildWhatsAppUrl } from '@/lib/links';
 import { VENUE_HOURS } from '@/lib/data/shared';
+import { VENUE } from '@/lib/venue';
 import { GsapScrollScope } from '@/components/shared/GsapParallaxLayer';
 import {
   CelestialDivider,
@@ -12,15 +13,12 @@ import {
   SectionKicker,
 } from '@/components/shared/EditorialSystem';
 
-const ADDRESS = 'Carrera 82 # 23D-23, Modelia, Bogotá, Colombia';
-const MAPS_DIRECTIONS =
-  'https://www.google.com/maps/dir/?api=1&destination=Carrera+82+%23+23D-23%2C+Modelia%2C+Bogot%C3%A1%2C+Colombia';
-const WAZE_DIRECTIONS =
-  'https://waze.com/ul?q=Carrera%2082%20%2323D-23%2C%20Modelia%2C%20Bogot%C3%A1&navigate=yes';
+const ADDRESS = VENUE.address;
+const MAPS_DIRECTIONS = VENUE.mapsDirections;
+const WAZE_DIRECTIONS = VENUE.waze;
 const MAPS_EMBED =
   'https://maps.google.com/maps?q=Carrera%2082%20%2323D-23%2C%20Modelia%2C%20Bogot%C3%A1&t=&z=16&ie=UTF8&iwloc=&output=embed';
-const MAPS_REVIEWS =
-  'https://www.google.com/maps/search/?api=1&query=Gratitud+Coffee+Modelia+Bogot%C3%A1';
+const MAPS_REVIEWS = VENUE.mapsSearch;
 
 const REAL_ENVIRONMENTS = [
   {

@@ -183,23 +183,39 @@ export const GRIND_OPTIONS = [
 
 export type GrindOptionId = (typeof GRIND_OPTIONS)[number]['id'];
 
+export type FulfillmentMethod = 'shipping' | 'pickup';
+
 export interface KitOrderDraft {
   quantity: number;
   grind: GrindOptionId;
+  fulfillment: FulfillmentMethod;
   city?: string;
+  address?: string;
 }
 
 export function buildKitOrderMessage(draft: KitOrderDraft): string {
   const grind = GRIND_OPTIONS.find((option) => option.id === draft.grind)?.label ?? 'En grano';
+  const pickup = draft.fulfillment === 'pickup';
   const lines = [
     KIT_NAVIDAD.whatsappContext,
     '',
     `Cantidad: ${draft.quantity}`,
     `Café: ${grind}`,
+    `Entrega: ${pickup ? 'Recogida en Gratitud, Modelia' : 'Envío a domicilio'}`,
   ];
 
-  if (draft.city?.trim()) lines.push(`Ciudad: ${draft.city.trim()}`);
+  if (pickup) {
+    lines.push('Lugar: Cra. 82 #23D-23, Modelia, Bogotá');
+  } else {
+    if (draft.city?.trim()) lines.push(`Ciudad: ${draft.city.trim()}`);
+    if (draft.address?.trim()) lines.push(`Dirección: ${draft.address.trim()}`);
+  }
 
-  lines.push('', 'Entiendo que el envío se paga contra entrega.');
+  lines.push(
+    '',
+    pickup
+      ? 'Entiendo que el pago se acuerda al recoger el kit.'
+      : 'Entiendo que el envío se paga contra entrega.',
+  );
   return lines.join('\n');
 }

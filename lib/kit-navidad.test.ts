@@ -39,19 +39,33 @@ test('el mensaje de pedido conserva cantidad, molienda y datos opcionales', () =
   const message = buildKitOrderMessage({
     quantity: 2,
     grind: 'espresso',
+    fulfillment: 'shipping',
     city: 'Medellín',
+    address: 'Calle 10 # 20-30',
   });
 
   assert.match(message, /Cantidad: 2/);
   assert.match(message, /Café: Molido para espresso portátil/);
   assert.match(message, /Ciudad: Medellín/);
+  assert.match(message, /Dirección: Calle 10 # 20-30/);
+  assert.match(message, /Entrega: Envío a domicilio/);
   assert.match(message, /envío se paga contra entrega/);
 });
 
 test('el mensaje de pedido no incluye campos vacíos', () => {
-  const message = buildKitOrderMessage({ quantity: 1, grind: 'grano' });
+  const message = buildKitOrderMessage({ quantity: 1, grind: 'grano', fulfillment: 'shipping' });
   assert.doesNotMatch(message, /Ciudad:/);
+  assert.doesNotMatch(message, /Dirección:/);
   assert.doesNotMatch(message, /Dedicatoria:/);
+});
+
+test('la recogida no pide ciudad ni dirección y muestra el local', () => {
+  const message = buildKitOrderMessage({ quantity: 1, grind: 'grano', fulfillment: 'pickup' });
+  assert.match(message, /Entrega: Recogida en Gratitud, Modelia/);
+  assert.match(message, /Cra\. 82 #23D-23/);
+  assert.match(message, /al recoger el kit/);
+  assert.doesNotMatch(message, /Ciudad:/);
+  assert.doesNotMatch(message, /Dirección:/);
 });
 
 test('cada opción de molienda tiene etiqueta y detalle', () => {

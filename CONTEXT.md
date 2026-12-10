@@ -22,6 +22,9 @@ Se construyó la oferta de temporada y el sistema de iconografía.
 - Verde eliminado de código: `#34483C` a `#444444`, `#27372D` a `#082B3D`, estados `green-*` a petróleo.
 - Botón del encabezado editable en `/admin/ajustes/header-cta`, guardado en `shared.site_settings` (`header_cta`).
 - Kit Navidad publicado en el catálogo de productos. `/tienda/kit-navidad` redirige a la landing.
+- Logística rediseñada: banda naranja con tres bloques, dirección real, enlace a Google Maps y a WhatsApp. Seis pictogramas nuevos de logística en `public/assets/gratitud/iconos/pictogramas/`.
+- El pedido ahora elige entre envío a domicilio y recogida en Gratitud. El envío pide ciudad y dirección; la recogida muestra el local y no pide datos de envío.
+- CTA unificado a "Pedir mi kit" en home y landing.
 
 ## Decisiones vigentes
 

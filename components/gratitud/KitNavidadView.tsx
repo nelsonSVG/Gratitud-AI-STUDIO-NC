@@ -1,7 +1,7 @@
 import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, Check, Clock, MapPin, MessageCircle, Package, Plus, Truck } from 'lucide-react';
+import { ArrowRight, Check, Clock, MapPin, MessageCircle, Plus } from 'lucide-react';
 import {
   EditorialHeadline,
   EditorialSection,
@@ -17,6 +17,7 @@ import {
   getScarcityLine,
 } from '@/lib/data/kit-navidad';
 import { buildWhatsAppUrl } from '@/lib/links';
+import { VENUE } from '@/lib/venue';
 
 const NOTE_ICONS = {
   'Cuerpo cremoso': 'crema',
@@ -82,7 +83,7 @@ export function KitNavidadView() {
                 href="#pedido"
                 className="oryzo-pill-cta inline-flex min-h-12 items-center justify-center gap-2.5 px-7 py-3.5 text-sm"
               >
-                Pedir mi combo
+                Pedir mi kit
                 <ArrowRight className="h-4 w-4" strokeWidth={1.6} aria-hidden="true" />
               </a>
               <a
@@ -181,7 +182,7 @@ export function KitNavidadView() {
             href="#pedido"
             className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[#FF6100] px-5 py-2.5 text-sm font-semibold text-[#FF6100] transition-colors hover:bg-[#FFF6F0]"
           >
-            Pedir mi combo
+            Pedir mi kit
             <ArrowRight className="h-4 w-4" strokeWidth={1.6} aria-hidden="true" />
           </a>
         </div>
@@ -229,7 +230,7 @@ export function KitNavidadView() {
             href="#pedido"
             className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2.5 rounded-full bg-white px-7 py-3.5 text-sm font-semibold text-[#FF6100] transition-colors hover:bg-[#FFF6F0]"
           >
-            Pedir mi combo
+            Pedir mi kit
             <ArrowRight className="h-4 w-4" strokeWidth={1.6} aria-hidden="true" />
           </a>
         </div>
@@ -342,37 +343,92 @@ export function KitNavidadView() {
       </EditorialSection>
 
       {/* ENTREGA */}
-      <EditorialSection tone="petrol" containerClassName="py-10 sm:py-12">
-        <div className="grid gap-6 md:grid-cols-3">
-          <div className="flex gap-3">
-            <Truck className="mt-0.5 h-5 w-5 shrink-0 text-white" strokeWidth={1.5} aria-hidden="true" />
+      <section className="bg-[#FF6100] text-white">
+        <div className="mx-auto w-full max-w-[1320px] px-5 py-12 sm:px-8 sm:py-14 lg:px-12 lg:py-16">
+          <div className="max-w-2xl">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-white/75">
+              De nuestras manos a las tuyas
+            </p>
+            <h2 className="editorial-heading mt-3 text-[1.9rem] text-white sm:text-[2.5rem] lg:text-[2.9rem]">
+              Tu café,{' '}
+              <span className="editorial-italic font-normal text-[#FFE3D1]">a tu manera</span>
+            </h2>
+            <p className="mt-3 max-w-[52ch] text-sm leading-relaxed text-white/85 sm:text-base">
+              Elige cómo quieres recibir tu kit. Te confirmamos cada detalle por WhatsApp antes de
+              prepararlo.
+            </p>
+          </div>
+
+          <div className="mt-9 grid gap-8 md:grid-cols-3 md:gap-10">
             <div>
-              <p className="text-sm font-semibold text-white">Envío contra entrega</p>
-              <p className="mt-1 text-sm leading-relaxed text-white/75">
-                A toda Colombia. El valor depende de tu ciudad y lo pagas al recibir.
+              <BrandPictogram
+                name="delivery"
+                size={96}
+                title=""
+                className="h-20 w-20 brightness-0 invert sm:h-24 sm:w-24"
+              />
+              <h3 className="mt-4 text-lg font-semibold text-white">Envío contra entrega</h3>
+              <p className="mt-1 text-[13px] font-medium text-[#FFE3D1]">Paga al recibir</p>
+              <p className="mt-2 text-sm leading-relaxed text-white/80">
+                Enviamos a toda Colombia. El costo depende de tu ciudad y lo pagas cuando llega.
+              </p>
+            </div>
+
+            <div>
+              <BrandPictogram
+                name="pickup"
+                size={96}
+                title=""
+                className="h-20 w-20 brightness-0 invert sm:h-24 sm:w-24"
+              />
+              <h3 className="mt-4 text-lg font-semibold text-white">Recoge en Gratitud</h3>
+              <p className="mt-1 text-[13px] font-medium text-[#FFE3D1]">Sin costo</p>
+              <p className="mt-2 text-sm leading-relaxed text-white/80">{VENUE.address}</p>
+              <div className="mt-3 flex flex-wrap gap-x-4 gap-y-2">
+                <a
+                  href={VENUE.mapsDirections}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-9 items-center gap-1.5 text-sm font-semibold text-white underline decoration-white/40 underline-offset-4 transition-colors hover:decoration-white"
+                >
+                  <MapPin className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
+                  Cómo llegar
+                </a>
+                <a
+                  href={buildWhatsAppUrl(
+                    'Hola, quiero recoger mi Kit Navidad en el espacio de Gratitud en Modelia. ¿Me confirman horario?',
+                  )}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-9 items-center gap-1.5 text-sm font-semibold text-white underline decoration-white/40 underline-offset-4 transition-colors hover:decoration-white"
+                >
+                  <MessageCircle className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
+                  Coordinar recogida
+                </a>
+              </div>
+            </div>
+
+            <div>
+              <BrandPictogram
+                name="order-confirmed"
+                size={96}
+                title=""
+                className="h-20 w-20 brightness-0 invert sm:h-24 sm:w-24"
+              />
+              <h3 className="mt-4 text-lg font-semibold text-white">Confirmamos contigo</h3>
+              <p className="mt-1 text-[13px] font-medium text-[#FFE3D1]">Atención personal</p>
+              <p className="mt-2 text-sm leading-relaxed text-white/80">
+                Revisamos el pedido, la dirección y la forma de pago antes de despachar.
               </p>
             </div>
           </div>
-          <div className="flex gap-3">
-            <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-white" strokeWidth={1.5} aria-hidden="true" />
-            <div>
-              <p className="text-sm font-semibold text-white">Recogida en Modelia</p>
-              <p className="mt-1 text-sm leading-relaxed text-white/75">
-                Sin costo. Coordinamos día y hora por WhatsApp.
-              </p>
-            </div>
-          </div>
-          <div className="flex gap-3">
-            <Package className="mt-0.5 h-5 w-5 shrink-0 text-white" strokeWidth={1.5} aria-hidden="true" />
-            <div>
-              <p className="text-sm font-semibold text-white">Confirmación previa</p>
-              <p className="mt-1 text-sm leading-relaxed text-white/75">
-                Confirmamos el pedido antes de despachar. Sin cobros automáticos.
-              </p>
-            </div>
-          </div>
+
+          <p className="mt-9 border-t border-white/25 pt-5 text-xs text-white/75">
+            Pago contra entrega o transferencia. Sin cobros automáticos y sin datos de tarjeta en la
+            página.
+          </p>
         </div>
-      </EditorialSection>
+      </section>
 
       {/* PEDIDO */}
       <EditorialSection tone="ivory" id="pedido" containerClassName="py-12 sm:py-16">
@@ -386,8 +442,8 @@ export function KitNavidadView() {
               className="mt-3 text-[#20201D]"
             />
             <p className="mt-4 max-w-[46ch] text-base leading-relaxed text-[#56554E]">
-              Elige cantidad y molienda. Si quieres cambiar el café por otro del catálogo, lo
-              ajustamos por WhatsApp antes de despachar.
+              Elige cantidad, molienda y entrega. Si quieres cambiar el café por otro del
+              catálogo, lo ajustamos por WhatsApp antes de despachar.
             </p>
             <p className="mt-6 rounded-xl border border-[#E4E2DC] bg-white p-4 text-sm leading-relaxed text-[#5A5A56]">
               {KIT_NAVIDAD.shippingNote}
@@ -465,7 +521,7 @@ export function KitNavidadView() {
                 href="#pedido"
                 className="oryzo-pill-cta inline-flex min-h-12 items-center justify-center gap-2.5 px-7 py-3.5 text-sm"
               >
-                Pedir mi combo
+                Pedir mi kit
                 <ArrowRight className="h-4 w-4" strokeWidth={1.6} aria-hidden="true" />
               </a>
               <Link

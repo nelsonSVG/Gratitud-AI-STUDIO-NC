@@ -41,7 +41,13 @@ export type BrandPictogramName =
   | 'moon'
   | 'quartz'
   | 'sun'
-  | 'tarot';
+  | 'tarot'
+  | 'delivery'
+  | 'pickup'
+  | 'order-confirmed'
+  | 'cash-on-delivery'
+  | 'location'
+  | 'whatsapp';
 
 const LINE_ICONS: Record<BrandLineIconName, React.ReactNode> = {
   cherry: (

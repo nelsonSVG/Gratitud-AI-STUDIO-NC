@@ -9,7 +9,7 @@ Este documento es la referencia para cualquier agente, incluido Google AI Studio
 | Capa | Tecnología | Tamaño | Dónde |
 | --- | --- | --- | --- |
 | Grabado editorial | WebP, alta resolución | 360 a 600 px | Una pieza por sección. Hero secundario y bloques de atmósfera |
-| Pictograma ilustrado | PNG 512 convertido a WebP 256 | 56 a 96 px | Tarjetas de beneficio y bloques expresivos |
+| Pictograma ilustrado | PNG 512 convertido a WebP 256 | 40 a 96 px | Tarjetas de beneficio y bloques expresivos |
 | Icono de línea | SVG 24×24, trazo 1.5 | 16 a 32 px | Fichas, especificaciones, notas de cata |
 | Acción de interfaz | Lucide React | 16 a 24 px | Flechas, menú, candado, carrito, check |
 
@@ -32,7 +32,9 @@ Reglas duras:
 
 Los doce nombres de línea: `cherry`, `chocolate`, `coffee-bag`, `coffee-beans`, `crema`, `espresso-cup`, `espresso-machine`, `gift`, `grape`, `mountain`, `travel`, `work`.
 
-Los veintitrés pictogramas añaden: `buddha`, `coffee-branch`, `energy`, `incense`, `lotus`, `mandala`, `meditation`, `moon`, `quartz`, `sun`, `tarot`.
+Los veintitrés pictogramas base añaden: `buddha`, `coffee-branch`, `energy`, `incense`, `lotus`, `mandala`, `meditation`, `moon`, `quartz`, `sun`, `tarot`.
+
+Logística suma seis: `delivery`, `pickup`, `order-confirmed`, `cash-on-delivery`, `location`, `whatsapp`. En el formulario se usan de 40 a 48 px. Sobre el fondo naranja van en blanco, de 80 a 96 px y sin chip: se invierten con `brightness-0 invert`.
 
 ## Dónde se usa
 

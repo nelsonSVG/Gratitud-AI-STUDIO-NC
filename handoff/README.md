@@ -7,6 +7,9 @@ Implementado en local, sin despliegue. Verificación: 263 pruebas correctas, Typ
 - Botón del encabezado configurable desde `/admin/ajustes/header-cta`. Se guarda en `shared.site_settings`, clave `header_cta`, con etiqueta, destino interno y visibilidad. Aplica al encabezado de escritorio y al menú móvil.
 - Valor por defecto y actual: `Kit Navidad` hacia `/regalos/kit-navidad`. El layout de Gratitud es dinámico para leer el ajuste en cada petición. Si la base falla, el sitio usa el valor por defecto.
 - El Kit Navidad también vive en el catálogo de productos: migración `029_kit_navidad_catalog.sql`, producto publicado, variante de `$199.900` y su imagen. Aparece al inicio de `/tienda` con la etiqueta "Edición Navidad" y `/tienda/kit-navidad` redirige a la landing.
+- Logística: banda naranja con tres bloques y seis pictogramas nuevos (`delivery`, `pickup`, `order-confirmed`, `cash-on-delivery`, `location`, `whatsapp`). Dirección y enlaces viven en `lib/venue.ts`, compartido con `/espacio`. Sin fondo petróleo.
+- Pedido con dos modalidades: envío a domicilio, que pide ciudad y dirección, y recogida en Gratitud, que muestra el local y no pide datos de envío. El mensaje de WhatsApp cambia según la modalidad.
+- CTA unificado a "Pedir mi kit" en home y landing. La dedicatoria no existe.
 
 - Nombre comercial: `Kit Navidad`. Ruta: `/regalos/kit-navidad`. El nombre anterior, Kit Espresso Viajero, se retiró del código, las rutas y la copy.
 - Precio único de campaña: `$199.900`. Anterior `$185.000`. Se define solo en `lib/data/kit-navidad.ts`.

@@ -72,7 +72,7 @@ export function HomeKitNavidadSection() {
               href={KIT_NAVIDAD.route}
               className="oryzo-pill-cta inline-flex min-h-12 items-center justify-center gap-2.5 px-7 py-3.5 text-sm"
             >
-              Pedir mi combo
+              Pedir mi kit
               <ArrowRight className="h-4 w-4" strokeWidth={1.6} aria-hidden="true" />
             </Link>
             <a
