@@ -3,7 +3,7 @@ import type { CoffeeProduct } from './types';
 import { productToCoffee } from './product-adapters';
 export { productToCoffee } from './product-adapters';
 import { database } from './db';
-import { isProductAvailable } from './catalog-availability';
+import { isProductListed } from './catalog-availability';
 import {
   JsonObject, ProductInput, ProductStatus, ProductType, PRODUCT_ID,
   ProductValidationError, mergeProductJson, parseProductInput, safeProductJson,
@@ -15,7 +15,7 @@ export type ProductVariant = {
 };
 export type Product = {
   id: string; slug: string; name: string; type: ProductType; description: string;
-  status: ProductStatus; sort_order: number; coffee_metadata: JsonObject;
+  status: ProductStatus; coming_soon: boolean; sort_order: number; coffee_metadata: JsonObject;
   variants: ProductVariant[]; label: { template_style: string; config: JsonObject } | null;
 };
 export type ProductRecord = Product;
@@ -23,7 +23,7 @@ export class ProductNotFoundError extends Error {}
 export class ProductConflictError extends Error {}
 
 type Queryable = Pick<Pool, 'query'> | Pick<PoolClient, 'query'>;
-const columns = `p.id, p.slug, p.name, p.type, p.description, p.status, p.sort_order, p.coffee_metadata`;
+const columns = `p.id, p.slug, p.name, p.type, p.description, p.status, p.coming_soon, p.sort_order, p.coffee_metadata`;
 function selectProducts(published = false) {
   return `select ${columns},
     coalesce((select jsonb_agg(jsonb_build_object(
@@ -40,7 +40,7 @@ function sanitized(row: QueryResultRow): Product {
   const metadata = row.coffee_metadata ?? {};
   return {
     id: row.id, slug: row.slug, name: row.name, type: row.type, description: row.description,
-    status: row.status, sort_order: row.sort_order,
+    status: row.status, coming_soon: row.coming_soon === true, sort_order: row.sort_order,
     coffee_metadata: safeProductJson(metadata) as JsonObject,
     variants: row.variants ?? [],
     label: row.label ? {
@@ -71,9 +71,9 @@ export function createProductsRepository(pool: Pool) {
       let productId = id;
       if (!productId) {
         const { rows } = await client.query(
-          `insert into gratitud.products (slug, name, type, description, status, sort_order, coffee_metadata)
-           values ($1,$2,$3,$4,$5,$6,$7::jsonb) returning id`,
-          [input.slug, input.name, input.type, input.description, input.status, input.sort_order,
+          `insert into gratitud.products (slug, name, type, description, status, coming_soon, sort_order, coffee_metadata)
+           values ($1,$2,$3,$4,$5,$6,$7,$8::jsonb) returning id`,
+          [input.slug, input.name, input.type, input.description, input.status, input.coming_soon ?? false, input.sort_order,
             JSON.stringify(input.coffee_metadata ?? {})],
         );
         productId = rows[0].id;
@@ -84,7 +84,7 @@ export function createProductsRepository(pool: Pool) {
         if (!locked.rows[0]) throw new ProductNotFoundError('Producto no encontrado.');
         const sets: string[] = [];
         const values: unknown[] = [productId];
-        for (const field of ['name', 'type', 'description', 'status', 'sort_order'] as const) {
+        for (const field of ['name', 'type', 'description', 'status', 'coming_soon', 'sort_order'] as const) {
           if (input[field] !== undefined) {
             values.push(input[field]);
             sets.push(`${field} = $${values.length}`);
@@ -171,7 +171,7 @@ export async function listPublishedProducts() {
 
 export async function listPublishedCoffees(): Promise<CoffeeProduct[]> {
   return (await listPublishedProducts())
-    .filter(isProductAvailable)
+    .filter(isProductListed)
     .filter(product => product.type === 'coffee')
     .map(productToCoffee);
 }

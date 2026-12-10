@@ -11,6 +11,7 @@ export interface ProductSummary {
   name: string;
   type: ProductType;
   status: ProductStatus;
+  coming_soon?: boolean;
   variants: { price_cents: number | null; stock_units: number | null; status: ProductStatus }[];
 }
 
@@ -24,6 +25,7 @@ export const STATUS_LABELS = { draft: 'Borrador', published: 'Publicado', archiv
 export function catalogStateLabel(product: ProductSummary): string {
   if (product.status === 'archived') return 'Apagado';
   if (product.status === 'draft') return 'Borrador';
+  if (product.coming_soon) return 'Próximamente';
   const available = product.variants.some(variant => variant.status === 'published' && variant.stock_units !== 0);
   return available ? 'En el catálogo' : 'Agotado, oculto';
 }
@@ -74,9 +76,11 @@ export function ProductsView({ products }: { products: ProductSummary[] }) {
                 ? 'bg-[var(--color-canvas)] text-[var(--brand-gray)]'
                 : product.status === 'draft'
                   ? 'border border-dashed border-[var(--admin-border)] text-[var(--brand-gray)]'
-                  : catalogStateLabel(product) === 'En el catálogo'
-                    ? 'bg-[#EDF3EC] text-[#2C5138]'
-                    : 'bg-[#FBEFE3] text-[#8A4B00]'
+                  : catalogStateLabel(product) === 'Próximamente'
+                    ? 'bg-[#EFEAF6] text-[#4B3B6B]'
+                    : catalogStateLabel(product) === 'En el catálogo'
+                      ? 'bg-[#EDF3EC] text-[#2C5138]'
+                      : 'bg-[#FBEFE3] text-[#8A4B00]'
             }`}>{catalogStateLabel(product)}</span>
             <p className="mt-2 text-xs">{product.variants[0]?.price_cents == null ? 'Precio por definir' : new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP', maximumFractionDigits: 0 }).format(product.variants[0].price_cents / 100)}</p>
           </div>

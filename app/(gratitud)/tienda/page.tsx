@@ -56,7 +56,9 @@ export default async function StorePage() {
               <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[var(--brand-orange)]">{coffee ? 'Café de especialidad' : product.slug === 'kit-navidad' ? 'Edición Navidad' : product.type === 'kit' ? 'Kit ritual' : 'Producto'}</p>
               <h2 className="editorial-subheading mt-1 text-xl transition-colors group-hover:text-[var(--brand-orange)]">{product.name}</h2>
               <p className="mt-2 text-sm">
-                {cop(product.slug === 'kit-navidad' ? KIT_NAVIDAD.priceCents : product.variants[0]?.price_cents ?? null)}
+                {product.coming_soon
+                  ? <span className="inline-flex items-center rounded-full bg-[var(--color-canvas)] px-3 py-1 text-xs font-semibold text-[var(--brand-petrol)]">Disponible próximamente</span>
+                  : cop(product.slug === 'kit-navidad' ? KIT_NAVIDAD.priceCents : product.variants[0]?.price_cents ?? null)}
               </p>
               {coffee && <p className="mt-1 text-xs text-[var(--color-ink-muted)]">{coffee.variety} · {coffee.process.split('·')[0].trim()}</p>}
             </Link>

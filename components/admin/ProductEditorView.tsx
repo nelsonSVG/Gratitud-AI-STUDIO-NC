@@ -17,7 +17,7 @@ const INPUT = 'mt-1 min-h-11 w-full rounded-lg border border-[var(--admin-border
 const slugFromName = (value: string) => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
 type EditableProduct = {
   id: string; slug: string; name: string; type: ProductType; description: string;
-  status: ProductStatus; sort_order: number; coffee_metadata: JsonObject;
+  status: ProductStatus; coming_soon?: boolean; sort_order: number; coffee_metadata: JsonObject;
   variants: ProductVariantInput[]; label?: { template_style: string; config: JsonObject } | null;
 };
 type Tab = 'datos' | 'inventario' | 'imagenes' | 'etiqueta' | 'mockup' | 'publicacion';
@@ -30,6 +30,7 @@ export function ProductEditorView({ product, coffee }: { product?: EditableProdu
   const [type, setType] = useState<ProductType>(product?.type ?? 'coffee');
   const [description, setDescription] = useState(product?.description ?? '');
   const [status, setStatus] = useState<ProductStatus>(product?.status ?? 'draft');
+  const [comingSoon, setComingSoon] = useState<boolean>(product?.coming_soon ?? false);
   const [metadata, setMetadata] = useState<JsonObject>(product?.coffee_metadata ?? {
     presentation: '250g', variety: '', process: '', tasting_notes: '', region: '', country: 'Colombia',
     template_style: 'editorial', recommended_bag: 'azul-petroleo',
@@ -57,7 +58,7 @@ export function ProductEditorView({ product, coffee }: { product?: EditableProdu
     setBusy(true); setError(''); setMessage('');
     try {
       const saved = await persist({
-        ...(!product ? { slug } : {}), name, type, description, status,
+        ...(!product ? { slug } : {}), name, type, description, status, coming_soon: comingSoon,
         sort_order: product?.sort_order ?? 0, variants,
         ...(type === 'coffee' ? { coffee_metadata: metadata } : {}),
       });
@@ -160,15 +161,51 @@ export function ProductEditorView({ product, coffee }: { product?: EditableProdu
           </p>
         </div>
 
+        {status === 'published' && (
+          <div className="rounded-lg border border-[var(--admin-border)] p-4">
+            <div className="flex items-start justify-between gap-4">
+              <div>
+                <p className="text-sm font-semibold">Aviso de disponibilidad próxima</p>
+                <p className="mt-1 text-xs text-[var(--brand-gray)]">
+                  Muestra el producto como &ldquo;Disponible próximamente&rdquo;. Se ve en el catálogo, pero no se puede pedir.
+                  Úsalo para anunciar algo antes de tener existencias.
+                </p>
+              </div>
+              <button
+                type="button"
+                role="switch"
+                aria-checked={comingSoon}
+                aria-label="Aviso de disponibilidad próxima"
+                onClick={() => { setComingSoon(!comingSoon); setDirty(true); setMessage(''); }}
+                className={`relative inline-flex h-11 w-[4.25rem] shrink-0 items-center rounded-full border transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-petrol)] motion-reduce:transition-none ${
+                  comingSoon
+                    ? 'border-[var(--brand-orange)] bg-[var(--brand-orange)]'
+                    : 'border-[var(--admin-border)] bg-[var(--color-canvas)]'
+                }`}
+              >
+                <span
+                  aria-hidden="true"
+                  className={`ml-1.5 h-8 w-8 rounded-full bg-white shadow-sm transition-transform duration-200 motion-reduce:transition-none ${
+                    comingSoon ? 'translate-x-[2.15rem]' : 'translate-x-0'
+                  }`}
+                />
+              </button>
+            </div>
+            <p className="mt-3 text-xs font-semibold text-[var(--brand-gray)]">
+              {comingSoon ? 'Visible como Próximamente, sin pedidos' : 'Sin aviso: se pide normal si hay existencias'}
+            </p>
+          </div>
+        )}
+
         <div className="space-y-2 rounded-lg bg-[var(--color-canvas)] p-4 text-sm">
           <p className="font-semibold">Existencias y visibilidad</p>
           <p className="text-xs text-[var(--brand-gray)]">
             Si todas las presentaciones están en cero, el producto deja de aparecer en el catálogo aunque siga encendido. Al reponer existencias vuelve solo.
             Una cantidad vacía significa que falta confirmarla, no que esté agotado.
           </p>
-          {status === 'published' && !hasAvailableVariant && (
+          {status === 'published' && !comingSoon && !hasAvailableVariant && (
             <p role="status" className="text-xs font-semibold text-[#8A4B00]">
-              Ahora mismo no se muestra: todas las presentaciones están agotadas o sin publicar.
+              Ahora mismo no se muestra: todas las presentaciones están agotadas o sin publicar. Activa el aviso de próximamente si quieres mantenerlo visible.
             </p>
           )}
         </div>

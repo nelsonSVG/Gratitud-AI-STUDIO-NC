@@ -30,7 +30,14 @@ export default async function ProductStorePage({ params }: { params: Promise<{ s
           <SectionKicker>Gratitud Coffee</SectionKicker>
           <EditorialHeadline before={product.name} as="h1" size="section" />
           <p className="editorial-body whitespace-pre-line">{product.description}</p>
-          <ProductPurchase name={product.name} variants={product.variants} />
+          {product.coming_soon ? (
+            <div className="rounded-xl border border-[var(--admin-border)] bg-white p-5">
+              <p className="text-xs font-semibold uppercase tracking-[0.06em] text-[var(--brand-orange)]">Disponible próximamente</p>
+              <p className="mt-2 text-sm text-[var(--brand-gray)]">
+                Todavía no está a la venta. Escríbenos si quieres que te avisemos cuando abramos pedidos.
+              </p>
+            </div>
+          ) : <ProductPurchase name={product.name} variants={product.variants} />}
         </div>
       </div>
     </EditorialSection>

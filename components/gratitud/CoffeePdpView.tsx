@@ -172,8 +172,14 @@ export function CoffeePdpView({ slug }: { slug: string }) {
                 </div>
               </div>
 
-              <CoffeeOrderConfigurator coffee={coffee} variant="full" />
-
+              {coffee.comingSoon ? (
+                <div className="rounded-[16px] border border-[#DDD8CE] bg-white p-5">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#FF6100]">Disponible próximamente</p>
+                  <p className="mt-2 text-sm text-[#56554E]">
+                    Este café todavía no está a la venta. Escríbenos por WhatsApp si quieres que te avisemos cuando llegue.
+                  </p>
+                </div>
+              ) : <CoffeeOrderConfigurator coffee={coffee} variant="full" />}
               <div className="flex items-start gap-3 text-xs text-[#56554E] pt-1">
                 <Sparkles className="w-4 h-4 text-[#FF6100] shrink-0 mt-0.5" strokeWidth={1.6} aria-hidden="true" />
                 <p>

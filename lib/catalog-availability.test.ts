@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { isProductAvailable, isVariantAvailable } from './catalog-availability';
+import { isProductAvailable, isProductListed, isProductPurchasable, isVariantAvailable } from './catalog-availability';
 
 const variant = (stock_units: number | null, status = 'published') => ({ stock_units, status });
 
@@ -27,4 +27,28 @@ test('el producto aparece solo si está publicado y conserva una presentación d
 test('apagado o en borrador no aparece aunque tenga existencias', () => {
   assert.equal(isProductAvailable({ status: 'archived', variants: [variant(9)] }), false);
   assert.equal(isProductAvailable({ status: 'draft', variants: [variant(9)] }), false);
+});
+
+test('próximamente se muestra aunque no haya existencias, pero no se puede comprar', () => {
+  const upcoming = { status: 'published' as const, comingSoon: true, variants: [variant(0)] };
+  assert.equal(isProductListed(upcoming), true);
+  assert.equal(isProductPurchasable(upcoming), false);
+});
+
+test('próximamente con existencias tampoco habilita la compra', () => {
+  const upcoming = { status: 'published' as const, comingSoon: true, variants: [variant(8)] };
+  assert.equal(isProductListed(upcoming), true);
+  assert.equal(isProductPurchasable(upcoming), false);
+});
+
+test('un producto publicado y disponible se lista y se puede comprar', () => {
+  const ready = { status: 'published' as const, comingSoon: false, variants: [variant(3)] };
+  assert.equal(isProductListed(ready), true);
+  assert.equal(isProductPurchasable(ready), true);
+});
+
+test('agotado sin aviso de próximamente no se lista', () => {
+  const soldOut = { status: 'published' as const, variants: [variant(0)] };
+  assert.equal(isProductListed(soldOut), false);
+  assert.equal(isProductPurchasable(soldOut), false);
 });

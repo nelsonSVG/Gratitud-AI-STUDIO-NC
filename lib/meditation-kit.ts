@@ -144,7 +144,7 @@ export function createMeditationKitReader(deps: {
       product: { ...settings.content, name: kit.name, subtitle: kit.description,
         priceStatus: priceCents === null ? 'Precio por consulta' :
           new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP', maximumFractionDigits: 0 }).format(priceCents / 100),
-        availabilityStatus: stockUnits === null ? 'Disponibilidad por consulta' :
+        availabilityStatus: kit.coming_soon ? 'Disponible próximamente' : stockUnits === null ? 'Disponibilidad por consulta' :
           stockUnits === 0 ? 'Agotado' : 'Disponible' },
       productId: kit.id, stockUnits, priceCents, coffeeChoices: coffees.map(p => {
         const coffee = productToCoffee(p);

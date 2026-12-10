@@ -1,5 +1,16 @@
 # Handoff de la aplicación
 
+## Precios, "Próximamente" y control de visibilidad (10 de diciembre de 2026)
+
+- Precios de Felipe cargados en `gratitud.product_variants` con `db/unified/031_catalog_prices.sql` (16 filas). La tarjeta del catálogo ahora muestra el precio; antes solo la ficha lo tenía y por eso "no se veía" el importe. PAPAYO Christmas Edition queda sin precio.
+- `db/unified/032_coming_soon.sql` agrega `gratitud.products.coming_soon`. El Meditation Kit quedó marcado como Próximamente.
+- Segundo interruptor en el panel: "Aviso de disponibilidad próxima". El producto se ve en la tienda como "Disponible próximamente" y no permite pedidos. El primer interruptor sigue siendo encendido/apagado.
+- Reglas en `lib/catalog-availability.ts`: `isProductListed` decide si aparece; `isProductPurchasable` decide si se puede pedir. Próximamente se lista pero no se compra. Agotado sin aviso no se lista.
+- Se retiró del catálogo público la nota interna de revisión de duplicados; ahora dice "Lote de edición limitada".
+- El precio vive solo en la base porque `lib/data/coffees.ts` está en la línea base protegida. Se edita desde el panel.
+- `ops/apply-sql.mjs` aplica un archivo SQL puntual sin correr todas las migraciones pendientes.
+- Verificación: 283 pruebas, TypeScript y lint sin errores, build correcto. En local, 9 precios distintos visibles en `/cafes`, Pentacle ausente, `$45.000` en Ancestros, Meditation Kit con aviso de próximamente y su ficha sin compra.
+
 ## Visibilidad del catálogo (10 de diciembre de 2026)
 
 Implementado, verificado en local y aplicado a la base de datos. Sin desplegar todavía al momento de escribir esta sección.

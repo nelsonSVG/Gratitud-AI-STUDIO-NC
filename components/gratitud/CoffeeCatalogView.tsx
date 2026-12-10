@@ -180,7 +180,7 @@ export function CoffeeCatalogView() {
 
                       <div className="space-y-1.5">
                         <p className="text-[11px] font-semibold uppercase tracking-[0.05em] text-[#FF6100]">
-                          {coffee.edition || 'Selección de especialidad'} · {coffee.presentation}
+                          {coffee.edition || 'Selección de especialidad'}
                         </p>
                         <div className="flex items-baseline justify-between gap-2">
                           <h2 className="editorial-subheading text-2xl uppercase tracking-tight text-[#20201D]">
@@ -198,6 +198,18 @@ export function CoffeeCatalogView() {
                             Ver ficha
                             <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.6} aria-hidden="true" />
                           </Link>
+                        </div>
+                        <div className="flex items-baseline justify-between gap-3 pt-1">
+                          {coffee.comingSoon ? (
+                            <span className="inline-flex items-center rounded-full bg-[#EFEAF6] px-3 py-1 text-xs font-semibold text-[#4B3B6B]">
+                              Disponible próximamente
+                            </span>
+                          ) : (
+                            <p className="font-data text-lg font-semibold tabular-nums text-[#20201D]">
+                              {coffee.priceLabel}
+                            </p>
+                          )}
+                          <p className="text-xs text-[#56554E]">{coffee.presentation}</p>
                         </div>
                         <p className="text-xs font-semibold text-[#20201D]">{coffee.variety}</p>
                         <p className="text-xs text-[#56554E]">{coffee.process}</p>
@@ -222,14 +234,18 @@ export function CoffeeCatalogView() {
                             aria-hidden="true"
                           />
                           <span className="text-xs text-[#56554E]">
-                            Referencia en revisión editorial (posible diseño alterno con otra etiqueta Decaf).
+                            Lote de edición limitada. Consulta disponibilidad antes de pedir.
                           </span>
                         </div>
                       )}
                     </div>
 
                     <div className="mt-5">
-                      <CoffeeOrderConfigurator coffee={coffee} variant="compact" />
+                      {coffee.comingSoon ? (
+                        <p className="rounded-[12px] bg-[#EFEAF6] px-4 py-3 text-xs font-semibold text-[#4B3B6B]">
+                          Disponible próximamente. Escríbenos si quieres que te avisemos.
+                        </p>
+                      ) : <CoffeeOrderConfigurator coffee={coffee} variant="compact" />}
                     </div>
                   </article>
                 );

@@ -20,6 +20,7 @@ export function productToCoffee(product: Product): CoffeeProduct {
     templateStyle: (['editorial', 'blend', 'hidro-honey', 'competencia', 'christmas', 'decaf'].includes(template)
       ? template : 'editorial') as LabelTemplateStyle,
     stockUnits: stock,
+    comingSoon: product.coming_soon === true,
     inventoryStatus: stock === 0 ? 'agotado' : inventory === 'disponible' ? 'disponible'
       : inventory === 'agotado' ? 'agotado' : inventory === 'edicion_limitada' ? 'edicion_limitada' : 'pendiente_registrar',
     priceLabel: price === null ? 'Precio por confirmar' : new Intl.NumberFormat('es-CO', {

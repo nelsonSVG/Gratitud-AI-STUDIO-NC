@@ -1,6 +1,6 @@
 import { cache } from 'react';
 import { listPublishedProducts } from './products';
-import { isProductAvailable } from './catalog-availability';
+import { isProductListed } from './catalog-availability';
 import { database } from './db';
 
 /** Request-local deduplication. A database outage must not revive unpublished products. */
@@ -18,5 +18,5 @@ export const storefrontProducts = cache(async () => {
   ]);
   return products.map(product => ({
     ...product, media: media.rows.filter(asset => asset.product_id === product.id),
-  })).filter(isProductAvailable);
+  })).filter(isProductListed);
 });

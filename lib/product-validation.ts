@@ -16,6 +16,7 @@ export type ProductInput = {
   type?: ProductType;
   description?: string;
   status?: ProductStatus;
+  coming_soon?: boolean;
   sort_order?: number;
   coffee_metadata?: JsonObject;
   variants?: ProductVariantInput[];
@@ -83,7 +84,7 @@ export function mergeProductJson(current: JsonObject, patch: JsonObject): JsonOb
 
 export function parseProductInput(value: unknown, patch = false): ProductInput {
   const input = object(value);
-  const allowed = new Set(['name', 'type', 'description', 'status', 'sort_order', 'coffee_metadata', 'variants', 'label',
+  const allowed = new Set(['name', 'type', 'description', 'status', 'coming_soon', 'sort_order', 'coffee_metadata', 'variants', 'label',
     ...(patch ? [] : ['slug'])]);
   if (!Object.keys(input).length || Object.keys(input).some(key => !allowed.has(key))) return fail();
   const result: ProductInput = {};
@@ -98,6 +99,10 @@ export function parseProductInput(value: unknown, patch = false): ProductInput {
   }
   if (!patch || has(input, 'description')) result.description = text(input.description ?? '', 10000, true);
   if (!patch || has(input, 'status')) result.status = status(input.status === undefined ? 'draft' : input.status);
+  if (has(input, 'coming_soon')) {
+    if (typeof input.coming_soon !== 'boolean') return fail();
+    result.coming_soon = input.coming_soon;
+  }
   if (!patch || has(input, 'sort_order')) {
     result.sort_order = integer(input.sort_order === undefined ? 0 : input.sort_order) ?? fail();
   }
