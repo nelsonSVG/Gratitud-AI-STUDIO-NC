@@ -12,6 +12,8 @@ import {
 import './globals.css';
 import { CatalogProvider } from '@/lib/catalog-store';
 import { RevealObserver } from '@/components/shared/RevealObserver';
+import { SectionSnap } from '@/components/shared/SectionSnap';
+import { BackToTop } from '@/components/shared/BackToTop';
 import { ConciergeChatWidget } from '@/components/shared/ConciergeChatWidget';
 import { headers } from 'next/headers';
 import { getMeditationKit } from '@/lib/meditation-kit';
@@ -140,6 +142,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           }}
         />
         <RevealObserver />
+        <SectionSnap />
+        <BackToTop />
         {course ? children : (
           <CatalogProvider key={JSON.stringify({ coffees, labels, kit })} initialCoffees={coffees} initialLabels={labels} initialKit={kit}>
             {children}

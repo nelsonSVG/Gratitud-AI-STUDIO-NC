@@ -215,7 +215,7 @@ export function KitNavidadView() {
       </EditorialSection>
 
       {/* CTA INTERMEDIO */}
-      <section className="bg-[#FF6100]">
+      <section data-snap="off" className="bg-[#FF6100]">
         <div data-reveal className="mx-auto flex w-full max-w-[1320px] flex-col items-center gap-5 px-5 py-9 text-center sm:px-8 lg:px-12">
           <div>
             <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/80">

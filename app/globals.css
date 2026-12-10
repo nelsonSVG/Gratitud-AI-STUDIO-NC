@@ -446,3 +446,24 @@
     animation: hero-float-soft 7s ease-in-out infinite;
   }
 }
+
+/* Encabezado fijo: cualquier ancla aterriza debajo de la barra. */
+html {
+  scroll-padding-top: 5rem;
+}
+
+/* Encaje suave entre secciones, solo en páginas largas.
+   Proximidad, no obligatorio: no secuestra el scroll ni pelea con formularios. */
+@media (prefers-reduced-motion: no-preference) {
+  html.snap-sections {
+    scroll-snap-type: y proximity;
+  }
+
+  html.snap-sections main > section {
+    scroll-snap-align: start;
+  }
+
+  html.snap-sections main > section[data-snap='off'] {
+    scroll-snap-align: none;
+  }
+}
