@@ -7,7 +7,7 @@ import dynamic from 'next/dynamic';
 import { CatalogProvider } from '@/lib/catalog-store';
 import { labelConfigFromCoffee } from '@/lib/label-svg';
 import type { CoffeeProduct, LabelConfig } from '@/lib/types';
-import type { ProductInput, ProductVariantInput, ProductType, ProductStatus, JsonObject } from '@/lib/product-validation';
+import type { ProductInput, ProductVariantInput, ProductType, ProductStatus, ProductAvailability, JsonObject } from '@/lib/product-validation';
 import { TYPE_LABELS, STATUS_LABELS } from './ProductsView';
 
 const LabelEditor = dynamic(() => import('./LabelEditorView').then(module => module.LabelEditorView));
@@ -17,7 +17,7 @@ const INPUT = 'mt-1 min-h-11 w-full rounded-lg border border-[var(--admin-border
 const slugFromName = (value: string) => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
 type EditableProduct = {
   id: string; slug: string; name: string; type: ProductType; description: string;
-  status: ProductStatus; coming_soon?: boolean; sort_order: number; coffee_metadata: JsonObject;
+  status: ProductStatus; availability?: ProductAvailability; sort_order: number; coffee_metadata: JsonObject;
   variants: ProductVariantInput[]; label?: { template_style: string; config: JsonObject } | null;
 };
 type Tab = 'datos' | 'inventario' | 'imagenes' | 'etiqueta' | 'mockup' | 'publicacion';
@@ -30,8 +30,7 @@ export function ProductEditorView({ product, coffee }: { product?: EditableProdu
   const [type, setType] = useState<ProductType>(product?.type ?? 'coffee');
   const [description, setDescription] = useState(product?.description ?? '');
   const [status, setStatus] = useState<ProductStatus>(product?.status ?? 'draft');
-  const [comingSoon, setComingSoon] = useState<boolean>(product?.coming_soon ?? false);
-  const [metadata, setMetadata] = useState<JsonObject>(product?.coffee_metadata ?? {
+  const [availability, setAvailability] = useState<ProductAvailability>(product?.availability ?? 'available');  const [metadata, setMetadata] = useState<JsonObject>(product?.coffee_metadata ?? {
     presentation: '250g', variety: '', process: '', tasting_notes: '', region: '', country: 'Colombia',
     template_style: 'editorial', recommended_bag: 'azul-petroleo',
   });
@@ -58,7 +57,7 @@ export function ProductEditorView({ product, coffee }: { product?: EditableProdu
     setBusy(true); setError(''); setMessage('');
     try {
       const saved = await persist({
-        ...(!product ? { slug } : {}), name, type, description, status, coming_soon: comingSoon,
+        ...(!product ? { slug } : {}), name, type, description, status, availability,
         sort_order: product?.sort_order ?? 0, variants,
         ...(type === 'coffee' ? { coffee_metadata: metadata } : {}),
       });
@@ -162,39 +161,38 @@ export function ProductEditorView({ product, coffee }: { product?: EditableProdu
         </div>
 
         {status === 'published' && (
-          <div className="rounded-lg border border-[var(--admin-border)] p-4">
-            <div className="flex items-start justify-between gap-4">
-              <div>
-                <p className="text-sm font-semibold">Aviso de disponibilidad próxima</p>
-                <p className="mt-1 text-xs text-[var(--brand-gray)]">
-                  Muestra el producto como &ldquo;Disponible próximamente&rdquo;. Se ve en el catálogo, pero no se puede pedir.
-                  Úsalo para anunciar algo antes de tener existencias.
-                </p>
-              </div>
-              <button
-                type="button"
-                role="switch"
-                aria-checked={comingSoon}
-                aria-label="Aviso de disponibilidad próxima"
-                onClick={() => { setComingSoon(!comingSoon); setDirty(true); setMessage(''); }}
-                className={`relative inline-flex h-11 w-[4.25rem] shrink-0 items-center rounded-full border transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-petrol)] motion-reduce:transition-none ${
-                  comingSoon
-                    ? 'border-[var(--brand-orange)] bg-[var(--brand-orange)]'
-                    : 'border-[var(--admin-border)] bg-[var(--color-canvas)]'
-                }`}
-              >
-                <span
-                  aria-hidden="true"
-                  className={`ml-1.5 h-8 w-8 rounded-full bg-white shadow-sm transition-transform duration-200 motion-reduce:transition-none ${
-                    comingSoon ? 'translate-x-[2.15rem]' : 'translate-x-0'
-                  }`}
-                />
-              </button>
-            </div>
-            <p className="mt-3 text-xs font-semibold text-[var(--brand-gray)]">
-              {comingSoon ? 'Visible como Próximamente, sin pedidos' : 'Sin aviso: se pide normal si hay existencias'}
+          <fieldset className="rounded-lg border border-[var(--admin-border)] p-4">
+            <legend className="px-2 text-sm font-semibold">Disponibilidad</legend>
+            <p className="text-xs text-[var(--brand-gray)]">
+              Elige qué ve el cliente. Próximamente y Agotado se muestran en el catálogo sin permitir pedidos.
             </p>
-          </div>
+            <div className="mt-3 grid gap-2 sm:grid-cols-3">
+              {([
+                ['available', 'En venta'],
+                ['coming_soon', 'Próximamente'],
+                ['sold_out', 'Agotado'],
+              ] as [ProductAvailability, string][]).map(([value, label]) => (
+                <button
+                  key={value}
+                  type="button"
+                  aria-pressed={availability === value}
+                  onClick={() => { setAvailability(value); setDirty(true); setMessage(''); }}
+                  className={`min-h-11 rounded-lg px-4 text-sm font-semibold transition-colors ${
+                    availability === value
+                      ? 'bg-[var(--brand-petrol)] text-white'
+                      : 'bg-[var(--color-canvas)] text-[var(--brand-gray)] hover:text-[var(--brand-petrol)]'
+                  }`}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+            <p className="mt-3 text-xs text-[var(--brand-gray)]">
+              {availability === 'available' && 'Se vende con normalidad. Si todas las presentaciones llegan a cero, se oculta.'}
+              {availability === 'coming_soon' && 'Se muestra como "Disponible próximamente". No permite pedidos.'}
+              {availability === 'sold_out' && 'Se muestra como "Agotado". No permite pedidos y sugiere avisar al cliente.'}
+            </p>
+          </fieldset>
         )}
 
         <div className="space-y-2 rounded-lg bg-[var(--color-canvas)] p-4 text-sm">
@@ -203,9 +201,9 @@ export function ProductEditorView({ product, coffee }: { product?: EditableProdu
             Si todas las presentaciones están en cero, el producto deja de aparecer en el catálogo aunque siga encendido. Al reponer existencias vuelve solo.
             Una cantidad vacía significa que falta confirmarla, no que esté agotado.
           </p>
-          {status === 'published' && !comingSoon && !hasAvailableVariant && (
+          {status === 'published' && availability === 'available' && !hasAvailableVariant && (
             <p role="status" className="text-xs font-semibold text-[#8A4B00]">
-              Ahora mismo no se muestra: todas las presentaciones están agotadas o sin publicar. Activa el aviso de próximamente si quieres mantenerlo visible.
+              Ahora mismo no se muestra: todas las presentaciones están agotadas o sin publicar. Elige Agotado si quieres mantenerlo visible.
             </p>
           )}
         </div>

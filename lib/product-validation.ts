@@ -1,4 +1,5 @@
 export type ProductType = 'coffee' | 'kit' | 'accessory' | 'other';
+export type ProductAvailability = 'available' | 'coming_soon' | 'sold_out';
 export type ProductStatus = 'draft' | 'published' | 'archived';
 export type JsonObject = { [key: string]: JsonValue };
 export type JsonValue = string | number | boolean | null | JsonValue[] | JsonObject;
@@ -16,7 +17,7 @@ export type ProductInput = {
   type?: ProductType;
   description?: string;
   status?: ProductStatus;
-  coming_soon?: boolean;
+  availability?: ProductAvailability;
   sort_order?: number;
   coffee_metadata?: JsonObject;
   variants?: ProductVariantInput[];
@@ -84,7 +85,7 @@ export function mergeProductJson(current: JsonObject, patch: JsonObject): JsonOb
 
 export function parseProductInput(value: unknown, patch = false): ProductInput {
   const input = object(value);
-  const allowed = new Set(['name', 'type', 'description', 'status', 'coming_soon', 'sort_order', 'coffee_metadata', 'variants', 'label',
+  const allowed = new Set(['name', 'type', 'description', 'status', 'availability', 'sort_order', 'coffee_metadata', 'variants', 'label',
     ...(patch ? [] : ['slug'])]);
   if (!Object.keys(input).length || Object.keys(input).some(key => !allowed.has(key))) return fail();
   const result: ProductInput = {};
@@ -99,9 +100,9 @@ export function parseProductInput(value: unknown, patch = false): ProductInput {
   }
   if (!patch || has(input, 'description')) result.description = text(input.description ?? '', 10000, true);
   if (!patch || has(input, 'status')) result.status = status(input.status === undefined ? 'draft' : input.status);
-  if (has(input, 'coming_soon')) {
-    if (typeof input.coming_soon !== 'boolean') return fail();
-    result.coming_soon = input.coming_soon;
+  if (has(input, 'availability')) {
+    if (!['available', 'coming_soon', 'sold_out'].includes(String(input.availability))) return fail();
+    result.availability = input.availability as ProductAvailability;
   }
   if (!patch || has(input, 'sort_order')) {
     result.sort_order = integer(input.sort_order === undefined ? 0 : input.sort_order) ?? fail();

@@ -15,6 +15,8 @@ Visibilidad del catálogo. Interruptor de producto en el panel y ocultamiento au
 
 Precios de Felipe cargados (16 variantes) y visibles en las tarjetas del catálogo. Nuevo estado "Próximamente": segundo interruptor en el panel, se ve en la tienda sin permitir pedidos. Meditation Kit quedó marcado así.
 
+Iconografía original integrada: 33 notas, 7 métodos de preparación y 2 estados, con originales en internal/design/iconografia. Precio de PAPAYO Christmas en $50.000, agotado y visible. Pentacle apagado.
+
 Pendiente de decisiones: persistir solicitudes de WhatsApp como leads, historial de pedidos y analítica (Pixel, CAPI, GA4) con su vista en el panel.
 
 ## Sesión 2026-12-09

@@ -1,17 +1,17 @@
 /**
  * Disponibilidad pública del catálogo.
  *
- * Tres estados visibles para el cliente:
- * - En el catálogo: publicado, sin aviso y con existencias.
- * - Próximamente: publicado con aviso. Se muestra, pero no se puede pedir.
- * - Agotado: publicado sin existencias y sin aviso. Se oculta.
+ * Un solo estado de producto decide qué ve el cliente:
+ * - `available`: se vende si hay existencias. Si todas están en cero, se oculta.
+ * - `coming_soon`: se muestra como "Disponible próximamente", sin pedidos.
+ * - `sold_out`: se muestra como "Agotado", sin pedidos.
  *
- * Además, lo apagado (`archived`) no aparece aunque tenga existencias. El stock
- * desconocido (`null`) no es cero: significa "falta confirmar" y sigue siendo
- * consultable.
+ * Aparte del estado, `archived` significa apagado y nunca aparece.
+ * El stock desconocido (`null`) no es cero: significa "falta confirmar".
  */
 
 export type AvailabilityStatus = 'draft' | 'published' | 'archived';
+export type ProductAvailability = 'available' | 'coming_soon' | 'sold_out';
 
 export type AvailabilityVariant = {
   status: string;
@@ -20,7 +20,7 @@ export type AvailabilityVariant = {
 
 export type AvailabilityProduct = {
   status: AvailabilityStatus;
-  comingSoon?: boolean;
+  availability?: ProductAvailability;
   variants: AvailabilityVariant[];
 };
 
@@ -36,13 +36,15 @@ export function hasAvailableVariant(product: AvailabilityProduct): boolean {
 /** Aparece en la tienda y en el catálogo. */
 export function isProductListed(product: AvailabilityProduct): boolean {
   if (product.status !== 'published') return false;
-  return product.comingSoon === true || hasAvailableVariant(product);
+  const availability = product.availability ?? 'available';
+  if (availability !== 'available') return true;
+  return hasAvailableVariant(product);
 }
 
 /** Se puede agregar a un pedido o iniciar una compra. */
 export function isProductPurchasable(product: AvailabilityProduct): boolean {
   if (product.status !== 'published') return false;
-  if (product.comingSoon === true) return false;
+  if ((product.availability ?? 'available') !== 'available') return false;
   return hasAvailableVariant(product);
 }
 

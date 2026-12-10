@@ -80,7 +80,7 @@ test('public reads exclude unpublished records and never select label configs', 
 
 test('legacy coffee mapping preserves slugs, metadata, zero prices and unknown stock', () => {
   const coffee = productToCoffee({
-    id, slug: 'ritual', name: 'Ritual', type: 'coffee', description: '', status: 'published', coming_soon: false, sort_order: 0,
+    id, slug: 'ritual', name: 'Ritual', type: 'coffee', description: '', status: 'published', availability: 'available', sort_order: 0,
     coffee_metadata: { variety: 'Bourbon', process: 'Honey', presentation: '250g',
       recommended_bag: 'transparente', template_style: 'blend', inventory_status: 'pendiente' },
     variants: [{ id, name: '250g', sku: null, price_cents: 0, stock_units: null, status: 'published' }], label: null,

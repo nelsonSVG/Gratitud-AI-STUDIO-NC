@@ -30,25 +30,25 @@ test('apagado o en borrador no aparece aunque tenga existencias', () => {
 });
 
 test('próximamente se muestra aunque no haya existencias, pero no se puede comprar', () => {
-  const upcoming = { status: 'published' as const, comingSoon: true, variants: [variant(0)] };
+  const upcoming = { status: 'published' as const, availability: 'coming_soon' as const, variants: [variant(0)] };
   assert.equal(isProductListed(upcoming), true);
   assert.equal(isProductPurchasable(upcoming), false);
 });
 
-test('próximamente con existencias tampoco habilita la compra', () => {
-  const upcoming = { status: 'published' as const, comingSoon: true, variants: [variant(8)] };
-  assert.equal(isProductListed(upcoming), true);
-  assert.equal(isProductPurchasable(upcoming), false);
+test('agotado se muestra sin permitir la compra, aunque tenga existencias cargadas', () => {
+  const soldOut = { status: 'published' as const, availability: 'sold_out' as const, variants: [variant(8)] };
+  assert.equal(isProductListed(soldOut), true);
+  assert.equal(isProductPurchasable(soldOut), false);
 });
 
 test('un producto publicado y disponible se lista y se puede comprar', () => {
-  const ready = { status: 'published' as const, comingSoon: false, variants: [variant(3)] };
+  const ready = { status: 'published' as const, availability: 'available' as const, variants: [variant(3)] };
   assert.equal(isProductListed(ready), true);
   assert.equal(isProductPurchasable(ready), true);
 });
 
-test('agotado sin aviso de próximamente no se lista', () => {
-  const soldOut = { status: 'published' as const, variants: [variant(0)] };
-  assert.equal(isProductListed(soldOut), false);
-  assert.equal(isProductPurchasable(soldOut), false);
+test('agotado por existencias en cero y sin aviso no se lista', () => {
+  const zero = { status: 'published' as const, variants: [variant(0)] };
+  assert.equal(isProductListed(zero), false);
+  assert.equal(isProductPurchasable(zero), false);
 });

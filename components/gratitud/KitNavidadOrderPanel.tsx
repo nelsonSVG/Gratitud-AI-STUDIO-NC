@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useMemo, useState } from 'react';
+import Image from 'next/image';
 import { ArrowRight, Info, MapPin, Minus, Plus } from 'lucide-react';
 import { BrandPictogram } from '@/components/shared/BrandIcon';
 import { buildWhatsAppUrl } from '@/lib/links';
@@ -129,6 +130,19 @@ export function KitNavidadOrderPanel() {
                     checked={checked}
                     onChange={() => setGrind(option.id)}
                     className="mt-1 h-4 w-4 accent-[#FF6100]"
+                  />
+                  <Image
+                    src={
+                      option.id === 'grano'
+                        ? '/assets/gratitud/iconos/preparacion/coffee-beans.webp'
+                        : '/assets/gratitud/iconos/preparacion/coffee-ground.webp'
+                    }
+                    alt=""
+                    width={28}
+                    height={28}
+                    unoptimized
+                    aria-hidden="true"
+                    className={`mt-0.5 h-7 w-7 shrink-0 transition-opacity ${checked ? '' : 'opacity-65 grayscale'}`}
                   />
                   <span>
                     <span className="block text-sm font-medium text-[#20201D]">{option.label}</span>

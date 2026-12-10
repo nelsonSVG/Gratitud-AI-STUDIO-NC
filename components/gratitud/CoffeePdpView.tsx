@@ -5,10 +5,13 @@ import Link from 'next/link';
 import { ArrowLeft, ArrowRight, Sparkles } from 'lucide-react';
 import { useCatalogStore } from '@/lib/catalog-store';
 import { labelConfigFromCoffee } from '@/lib/label-svg';
-import { ROUTES } from '@/lib/links';
+import { ROUTES, buildWhatsAppUrl } from '@/lib/links';
+import { WhatsAppIcon } from '@/components/shared/WhatsAppIcon';
 import { StudioBagMockup } from '@/components/shared/StudioBagMockup';
 import { GsapScrollScope } from '@/components/shared/GsapParallaxLayer';
 import { CoffeeOrderConfigurator } from '@/components/shared/CoffeeOrderConfigurator';
+import { TastingNoteBadges } from '@/components/shared/TastingNoteBadges';
+import { ProductAvailabilityBadge } from '@/components/shared/ProductAvailabilityBadge';
 import {
   CelestialDivider,
   EditorialBreadcrumbs,
@@ -140,7 +143,7 @@ export function CoffeePdpView({ slug }: { slug: string }) {
             <div className="lg:col-span-6 space-y-6">
               <div className="space-y-3">
                 <SectionKicker>
-                  {coffee.edition || 'Microlote de especialidad'} · {coffee.priceLabel}
+                  {coffee.edition || 'Microlote de especialidad'}
                 </SectionKicker>
                 <EditorialHeadline
                   as="h1"
@@ -150,6 +153,33 @@ export function CoffeePdpView({ slug }: { slug: string }) {
                   accentStyle="italic"
                   accentColorClass="text-[#FF6100]"
                 />
+
+                <div className="pt-1">
+                  {coffee.availability && coffee.availability !== 'available' ? (
+                    <>
+                      <ProductAvailabilityBadge availability={coffee.availability} />
+                      {coffee.priceLabel.startsWith('$') && (
+                        <div className="mt-3 flex items-baseline gap-2">
+                          <p className="text-[2rem] font-extrabold leading-none tracking-[-0.03em] tabular-nums text-[#56554E]">
+                            {coffee.priceLabel}
+                          </p>
+                          <p className="editorial-italic text-base text-[#56554E]">bolsa de {coffee.presentation}</p>
+                        </div>
+                      )}
+                    </>
+                  ) : coffee.priceLabel.startsWith('$') ? (
+                    <>
+                      <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#56554E]">Precio</p>
+                      <p className="mt-1 text-[2.6rem] font-extrabold leading-[0.95] tracking-[-0.04em] tabular-nums text-[#FF6100] sm:text-[3.2rem]">
+                        {coffee.priceLabel}
+                      </p>
+                      <p className="editorial-italic mt-2 text-lg text-[#56554E]">bolsa de {coffee.presentation}</p>
+                    </>
+                  ) : (
+                    <p className="text-lg text-[#56554E]">{coffee.priceLabel}</p>
+                  )}
+                </div>
+
                 <p className="editorial-lead text-base sm:text-lg text-[#56554E]">
                   {getRitualStoryForCoffee(coffee.variety, coffee.edition)}
                 </p>
@@ -160,9 +190,7 @@ export function CoffeePdpView({ slug }: { slug: string }) {
                   <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#56554E]">
                     Perfil sensorial en taza
                   </p>
-                  <p className="editorial-subheading text-base text-[#20201D] mt-1">
-                    {coffee.tastingNotes}
-                  </p>
+                  <TastingNoteBadges notes={coffee.tastingNotes} className="mt-3" />
                 </div>
                 <div>
                   <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#56554E]">
@@ -172,12 +200,26 @@ export function CoffeePdpView({ slug }: { slug: string }) {
                 </div>
               </div>
 
-              {coffee.comingSoon ? (
-                <div className="rounded-[16px] border border-[#DDD8CE] bg-white p-5">
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#FF6100]">Disponible próximamente</p>
-                  <p className="mt-2 text-sm text-[#56554E]">
-                    Este café todavía no está a la venta. Escríbenos por WhatsApp si quieres que te avisemos cuando llegue.
+              {coffee.availability && coffee.availability !== 'available' ? (
+                <div className="rounded-[16px] bg-[#F1EDE4] p-5">
+                  <p className="text-sm text-[#56554E]">
+                    {coffee.availability === 'sold_out'
+                      ? 'Esta edición se agotó. Si quieres, te avisamos cuando vuelva a estar disponible.'
+                      : 'Todavía no está a la venta. Si quieres, te avisamos cuando abramos pedidos.'}
                   </p>
+                  <a
+                    href={buildWhatsAppUrl(
+                      coffee.availability === 'sold_out'
+                        ? `Hola Felipe, quiero que me avisen cuando vuelva ${coffee.commercialName} (${coffee.presentation}).`
+                        : `Hola Felipe, quiero que me avisen cuando esté disponible ${coffee.commercialName} (${coffee.presentation}).`,
+                    )}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="oryzo-pill-cta mt-4 inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm"
+                  >
+                    <WhatsAppIcon className="w-4 h-4" />
+                    Avísame cuando vuelva
+                  </a>
                 </div>
               ) : <CoffeeOrderConfigurator coffee={coffee} variant="full" />}
               <div className="flex items-start gap-3 text-xs text-[#56554E] pt-1">

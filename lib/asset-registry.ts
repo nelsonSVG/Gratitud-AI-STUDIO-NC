@@ -337,11 +337,63 @@ export const BRAND_ASSETS: VisualAsset[] = [
   },
 ];
 
+/** Iconografía original de notas, preparación y estados (10 de diciembre de 2026). */
+const NOTE_ICON_SLUGS = [
+  'banana', 'blackberry', 'bright-body', 'cardamom', 'cherry', 'chile', 'chocolate', 'cocoa',
+  'coconut', 'creamy-body', 'elderflower', 'grape', 'guava', 'hibiscus', 'honey', 'lemongrass',
+  'mint', 'orange', 'panela', 'passion-fruit', 'passionflower', 'pineapple', 'raspberry',
+  'red-fruits', 'rose', 'saffron', 'silky-body', 'spices', 'strawberry', 'vanilla',
+  'watermelon', 'white-sugar', 'yellow-fruits',
+];
+const BREW_ICON_SLUGS = [
+  'brew-aeropress', 'brew-cold-brew', 'brew-espresso', 'brew-filter', 'brew-french-press',
+  'brew-moka', 'brew-v60', 'coffee-beans', 'coffee-ground',
+];
+
+export const NOTE_ICONS: VisualAsset[] = NOTE_ICON_SLUGS.map((slug) => ({
+  id: `nota-${slug}`,
+  brand: 'gratitud' as const,
+  kind: 'icono' as const,
+  path: `/assets/gratitud/iconos/notas/note-${slug}.webp`,
+  format: 'webp' as const,
+  status: slug === 'mint' ? 'reserva' as const : 'en-uso' as const,
+  usedOn: slug === 'mint' ? [] : ['/cafes/[slug]'],
+  purpose: 'Icono de nota de cata, 24 px. Original rasterizado de 1024 px en internal/design/iconografia.',
+  origin: 'original' as const,
+}));
+
+export const BREW_ICONS: VisualAsset[] = BREW_ICON_SLUGS.map((slug) => ({
+  id: `preparacion-${slug}`,
+  brand: 'gratitud' as const,
+  kind: 'icono' as const,
+  path: `/assets/gratitud/iconos/preparacion/${slug}.webp`,
+  format: 'webp' as const,
+  status: slug === 'coffee-beans' || slug === 'coffee-ground' ? 'reserva' as const : 'en-uso' as const,
+  usedOn: slug === 'coffee-beans' || slug === 'coffee-ground' ? [] : ['/cafes/[slug]'],
+  purpose: 'Icono de método de preparación, 24 px.',
+  origin: 'original' as const,
+}));
+
+export const STATE_ICONS: VisualAsset[] = (['state-coming-soon', 'state-sold-out'] as const).map((slug) => ({
+  id: `estado-${slug.replace('state-', '')}`,
+  brand: 'gratitud' as const,
+  kind: 'icono' as const,
+  path: `/assets/gratitud/iconos/estados/${slug}.webp`,
+  format: 'webp' as const,
+  status: 'en-uso' as const,
+  usedOn: ['/cafes', '/tienda', '/cafes/[slug]', '/tienda/[slug]'],
+  purpose: 'Icono de estado del producto: agotado o próximamente.',
+  origin: 'original' as const,
+}));
+
 export const VISUAL_ASSETS: VisualAsset[] = [
   ...BRAND_ASSETS,
   ...CAMPAIGN_ASSETS,
   ...LINE_ICONS,
   ...PICTOGRAMS,
+  ...NOTE_ICONS,
+  ...BREW_ICONS,
+  ...STATE_ICONS,
 ];
 
 export function assetsByStatus(status: AssetStatus): VisualAsset[] {

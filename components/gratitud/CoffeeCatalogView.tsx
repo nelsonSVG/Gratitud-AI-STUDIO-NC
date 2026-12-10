@@ -11,6 +11,7 @@ import { StudioBagMockup } from '@/components/shared/StudioBagMockup';
 import { GsapScrollScope } from '@/components/shared/GsapParallaxLayer';
 import { VisualArtwork } from '@/components/shared/VisualArtwork';
 import { CoffeeOrderConfigurator } from '@/components/shared/CoffeeOrderConfigurator';
+import { ProductAvailabilityBadge } from '@/components/shared/ProductAvailabilityBadge';
 import {
   CelestialDivider,
   EditorialHeadline,
@@ -200,17 +201,20 @@ export function CoffeeCatalogView() {
                           </Link>
                         </div>
                         <div className="flex items-baseline justify-between gap-3 pt-1">
-                          {coffee.comingSoon ? (
-                            <span className="inline-flex items-center rounded-full bg-[#EFEAF6] px-3 py-1 text-xs font-semibold text-[#4B3B6B]">
-                              Disponible próximamente
-                            </span>
-                          ) : (
-                            <p className="font-data text-lg font-semibold tabular-nums text-[#20201D]">
+                          {coffee.availability && coffee.availability !== 'available' ? (
+                            <ProductAvailabilityBadge availability={coffee.availability} />
+                          ) : coffee.priceLabel.startsWith('$') ? (
+                            <p className="text-xl font-extrabold tracking-[-0.03em] tabular-nums text-[#20201D]">
                               {coffee.priceLabel}
                             </p>
+                          ) : (
+                            <p className="text-sm text-[#56554E]">{coffee.priceLabel}</p>
                           )}
                           <p className="text-xs text-[#56554E]">{coffee.presentation}</p>
                         </div>
+                        {coffee.availability && coffee.availability !== 'available' && coffee.priceLabel.startsWith('$') && (
+                          <p className="text-sm font-semibold tabular-nums text-[#56554E]">{coffee.priceLabel}</p>
+                        )}
                         <p className="text-xs font-semibold text-[#20201D]">{coffee.variety}</p>
                         <p className="text-xs text-[#56554E]">{coffee.process}</p>
                       </div>
@@ -241,10 +245,14 @@ export function CoffeeCatalogView() {
                     </div>
 
                     <div className="mt-5">
-                      {coffee.comingSoon ? (
-                        <p className="rounded-[12px] bg-[#EFEAF6] px-4 py-3 text-xs font-semibold text-[#4B3B6B]">
-                          Disponible próximamente. Escríbenos si quieres que te avisemos.
-                        </p>
+                      {coffee.availability && coffee.availability !== 'available' ? (
+                        <div className="rounded-[12px] bg-[#F1EDE4] px-4 py-3">
+                          <p className="text-xs text-[#56554E]">
+                            {coffee.availability === 'sold_out'
+                              ? 'Se agotó por ahora. Escríbenos y te avisamos cuando vuelva.'
+                              : 'Todavía no está a la venta. Escríbenos si quieres que te avisemos.'}
+                          </p>
+                        </div>
                       ) : <CoffeeOrderConfigurator coffee={coffee} variant="compact" />}
                     </div>
                   </article>

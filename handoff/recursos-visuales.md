@@ -108,6 +108,17 @@ Pendiente: los `accentColor` guardados en base de datos conservan el valor anter
 
 Cambio autorizado: el usuario pidió eliminar el verde de todo el sitio. `internal/design/packaging-baseline.json` actualizó el hash de `lib/label-svg.ts`. Los demás archivos protegidos siguen idénticos. La prueba que ordena el árbol público ahora admite `productos`, `iconos` y `descargas`.
 
+## Iconografía original de notas y preparación
+
+Set nuevo de 44 iconos en línea naranja, generado por el equipo el 10 de diciembre de 2026.
+
+- `public/assets/gratitud/iconos/notas/`: 33 iconos de notas de cata. 32 en uso, `note-mint` en reserva.
+- `public/assets/gratitud/iconos/preparacion/`: siete métodos en uso; `coffee-beans` y `coffee-ground` en reserva.
+- `public/assets/gratitud/iconos/estados/`: agotado y próximamente, usados en catálogo, tienda y fichas.
+- `internal/design/iconografia/originales/`: PNG de 1024 px y lámina de previsualización, fuera de lo público.
+
+Detalle, proceso de derivado y cómo ampliar el set en `handoff/iconografia.md`.
+
 ## Pendientes
 
 1. Auditar `accentColor` persistidos y migrar los que sigan en verde.

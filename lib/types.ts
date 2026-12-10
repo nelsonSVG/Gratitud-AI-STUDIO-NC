@@ -42,8 +42,8 @@ export interface CoffeeProduct {
   /** Estado de inventario (null = pendiente de registrar) */
   stockUnits: number | null;
   inventoryStatus: InventoryStatus;
-  /** Aviso de disponibilidad próxima: visible en el catálogo, sin pedidos */
-  comingSoon?: boolean;
+  /** Aviso de disponibilidad: se muestra sin permitir pedidos */
+  availability?: 'available' | 'coming_soon' | 'sold_out';
   /** Precio confirmado o pendiente */
   priceLabel: string;
   /** Si pertenece a un grupo de posible duplicado para revisión (Pentacle / Ombligón Decaf) */

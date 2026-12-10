@@ -1,8 +1,10 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Check, Coffee, Minus, Plus, ShoppingBag, Sparkles } from 'lucide-react';
+import Image from 'next/image';
+import { Check, Minus, Plus, ShoppingBag } from 'lucide-react';
 import { WhatsAppIcon } from '@/components/shared/WhatsAppIcon';
+import { brewIconPath } from '@/lib/note-icons';
 import {
   BeanFormat,
   GRIND_TECHNIQUES,
@@ -69,23 +71,41 @@ export function CoffeeOrderConfigurator({
           <button
             type="button"
             onClick={() => setBeanFormat('en-grano')}
-            className={`px-3 py-2 rounded-full text-xs font-semibold transition-colors whitespace-nowrap ${
+            className={`inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-full text-xs font-semibold transition-colors whitespace-nowrap ${
               beanFormat === 'en-grano'
                 ? 'bg-white text-[#20201D] shadow-sm'
                 : 'text-[#56554E] hover:text-[#20201D]'
             }`}
           >
+            <Image
+              src="/assets/gratitud/iconos/preparacion/coffee-beans.webp"
+              alt=""
+              width={20}
+              height={20}
+              unoptimized
+              aria-hidden="true"
+              className={`h-5 w-5 shrink-0 transition-opacity ${beanFormat === 'en-grano' ? '' : 'opacity-65 grayscale'}`}
+            />
             En grano
           </button>
           <button
             type="button"
             onClick={() => setBeanFormat('molido')}
-            className={`px-3 py-2 rounded-full text-xs font-semibold transition-colors whitespace-nowrap ${
+            className={`inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-full text-xs font-semibold transition-colors whitespace-nowrap ${
               beanFormat === 'molido'
                 ? 'bg-white text-[#20201D] shadow-sm'
                 : 'text-[#56554E] hover:text-[#20201D]'
             }`}
           >
+            <Image
+              src="/assets/gratitud/iconos/preparacion/coffee-ground.webp"
+              alt=""
+              width={20}
+              height={20}
+              unoptimized
+              aria-hidden="true"
+              className={`h-5 w-5 shrink-0 transition-opacity ${beanFormat === 'molido' ? '' : 'opacity-65 grayscale'}`}
+            />
             Molido
           </button>
         </div>
@@ -180,7 +200,15 @@ export function CoffeeOrderConfigurator({
           >
             <div className="flex items-center justify-between gap-2">
               <span className="editorial-subheading text-sm text-[#20201D]">En grano entero</span>
-              <Coffee className="w-4 h-4 text-[#FF6100]" strokeWidth={1.5} aria-hidden="true" />
+              <Image
+                src="/assets/gratitud/iconos/preparacion/coffee-beans.webp"
+                alt=""
+                width={24}
+                height={24}
+                unoptimized
+                aria-hidden="true"
+                className={`h-7 w-7 shrink-0 transition-opacity ${beanFormat === 'en-grano' ? '' : 'opacity-65 grayscale'}`}
+              />
             </div>
             <p className="text-xs text-[#56554E] mt-1">
               Ideal si cuentas con molino en casa para conservar cada nota volátil.
@@ -200,7 +228,15 @@ export function CoffeeOrderConfigurator({
           >
             <div className="flex items-center justify-between gap-2">
               <span className="editorial-subheading text-sm text-[#20201D]">Molido a la medida</span>
-              <Sparkles className="w-4 h-4 text-[#FF6100]" strokeWidth={1.5} aria-hidden="true" />
+              <Image
+                src="/assets/gratitud/iconos/preparacion/coffee-ground.webp"
+                alt=""
+                width={24}
+                height={24}
+                unoptimized
+                aria-hidden="true"
+                className={`h-7 w-7 shrink-0 transition-opacity ${beanFormat === 'molido' ? '' : 'opacity-65 grayscale'}`}
+              />
             </div>
             <p className="text-xs text-[#56554E] mt-1">
               Calibramos la molienda según tu cafetera o método favorito.
@@ -226,16 +262,27 @@ export function CoffeeOrderConfigurator({
                   key={tech.id}
                   type="button"
                   onClick={() => setGrindTechniqueId(tech.id)}
-                  className={`px-3.5 py-2.5 rounded-[12px] border text-left transition-colors ${
+                  className={`flex items-start gap-2.5 px-3.5 py-2.5 rounded-[12px] border text-left transition-colors ${
                     active
                       ? 'border-[#0D3A52] bg-[#0D3A52] text-white'
                       : 'border-[#DDD8CE] bg-white text-[#20201D] hover:border-[#FF6100]'
                   }`}
                 >
-                  <p className="text-xs font-semibold leading-tight">{tech.shortLabel}</p>
-                  <p className={`text-[11px] mt-0.5 ${active ? 'text-[#C6D9E2]' : 'text-[#56554E]'}`}>
-                    {tech.coarseness}
-                  </p>
+                  <Image
+                    src={brewIconPath(tech.id)}
+                    alt=""
+                    width={28}
+                    height={28}
+                    unoptimized
+                    aria-hidden="true"
+                    className={`mt-0.5 h-6 w-6 shrink-0 ${active ? 'brightness-0 invert' : ''}`}
+                  />
+                  <span>
+                    <span className="block text-xs font-semibold leading-tight">{tech.shortLabel}</span>
+                    <span className={`mt-0.5 block text-[11px] ${active ? 'text-[#C6D9E2]' : 'text-[#56554E]'}`}>
+                      {tech.coarseness}
+                    </span>
+                  </span>
                 </button>
               );
             })}

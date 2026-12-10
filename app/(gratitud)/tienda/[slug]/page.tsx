@@ -4,6 +4,7 @@ import { notFound, redirect } from 'next/navigation';
 import { storefrontProducts } from '@/lib/storefront';
 import { EditorialSection, EditorialHeadline, SectionKicker } from '@/components/shared/EditorialSystem';
 import { ProductPurchase } from '@/components/shared/ProductPurchase';
+import { ProductAvailabilityBadge } from '@/components/shared/ProductAvailabilityBadge';
 
 export const dynamic = 'force-dynamic';
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
@@ -30,11 +31,13 @@ export default async function ProductStorePage({ params }: { params: Promise<{ s
           <SectionKicker>Gratitud Coffee</SectionKicker>
           <EditorialHeadline before={product.name} as="h1" size="section" />
           <p className="editorial-body whitespace-pre-line">{product.description}</p>
-          {product.coming_soon ? (
-            <div className="rounded-xl border border-[var(--admin-border)] bg-white p-5">
-              <p className="text-xs font-semibold uppercase tracking-[0.06em] text-[var(--brand-orange)]">Disponible próximamente</p>
-              <p className="mt-2 text-sm text-[var(--brand-gray)]">
-                Todavía no está a la venta. Escríbenos si quieres que te avisemos cuando abramos pedidos.
+          {product.availability !== 'available' ? (
+            <div className="rounded-xl bg-[var(--color-canvas)] p-5">
+              <ProductAvailabilityBadge availability={product.availability} />
+              <p className="mt-3 text-sm text-[var(--brand-gray)]">
+                {product.availability === 'sold_out'
+                  ? 'Se agotó por ahora. Escríbenos y te avisamos cuando vuelva a estar disponible.'
+                  : 'Todavía no está a la venta. Escríbenos si quieres que te avisemos cuando abramos pedidos.'}
               </p>
             </div>
           ) : <ProductPurchase name={product.name} variants={product.variants} />}

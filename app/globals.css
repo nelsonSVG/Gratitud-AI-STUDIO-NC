@@ -376,6 +376,18 @@
     transform: translate3d(0, 0, 0);
     will-change: auto;
   }
+
+  /* Los grabados JPG se funden con el papel con mix-blend-mode. Cualquier
+     ancestro con opacidad o desplazamiento crea un contexto nuevo y el blanco
+     del archivo se ve hasta que la animación termina. Esos bloques no animan. */
+  .reveal-ready [data-reveal]:has(.engraving-knockout),
+  .reveal-ready [data-reveal-group]:has(.engraving-knockout) > *,
+  .reveal-ready [data-reveal-group]:has(.engraving-knockout) {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    will-change: auto;
+  }
 }
 
 

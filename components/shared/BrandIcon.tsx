@@ -16,17 +16,25 @@ import Image from 'next/image';
  */
 
 export type BrandLineIconName =
+  | 'berry'
   | 'cherry'
   | 'chocolate'
+  | 'citrus'
   | 'coffee-bag'
   | 'coffee-beans'
   | 'crema'
   | 'espresso-cup'
   | 'espresso-machine'
+  | 'floral'
   | 'gift'
   | 'grape'
+  | 'grind'
+  | 'honey'
   | 'mountain'
+  | 'spice'
   | 'travel'
+  | 'tropical'
+  | 'whole-bean'
   | 'work';
 
 export type BrandPictogramName =
@@ -50,6 +58,18 @@ export type BrandPictogramName =
   | 'whatsapp';
 
 const LINE_ICONS: Record<BrandLineIconName, React.ReactNode> = {
+  /** Frutos rojos: mora pequeña con hoja. */
+  berry: (
+    <>
+      <path d="M12 4c4 0 7 3 7 7s-3 7-7 7-7-3-7-7 3-7 7-7z" />
+      <path d="M12 4V2m0 2c2-2 4-1 5 1-2 1-4 1-5-1z" />
+      <circle cx="9.5" cy="10.5" r="1" />
+      <circle cx="14.5" cy="10.5" r="1" />
+      <circle cx="9.5" cy="15" r="1" />
+      <circle cx="14.5" cy="15" r="1" />
+      <circle cx="12" cy="12.8" r="1" />
+    </>
+  ),
   cherry: (
     <>
       <circle cx="7" cy="17" r="5" />
@@ -61,6 +81,13 @@ const LINE_ICONS: Record<BrandLineIconName, React.ReactNode> = {
     <>
       <rect x="5" y="2" width="14" height="20" rx="1" />
       <path d="M12 2v20M5 8.7h14M5 15.3h14" />
+    </>
+  ),
+  /** Cítrico: naranja con gajo. */
+  citrus: (
+    <>
+      <circle cx="12" cy="13" r="8" />
+      <path d="M12 5v16M4 13h16M6.4 7.4l11.2 11.2M17.6 7.4 6.4 18.6" />
     </>
   ),
   'coffee-bag': (
@@ -94,6 +121,13 @@ const LINE_ICONS: Record<BrandLineIconName, React.ReactNode> = {
       <path d="M11 15h2" />
     </>
   ),
+  /** Floral: flor de cinco pétalos. */
+  floral: (
+    <>
+      <circle cx="12" cy="12" r="2.2" />
+      <path d="M12 9.8c0-4 4-4 4-1.4 0 1.2-1.8 3.4-4 3.4zm2 3.4c2.4 2.4 0 5.6-1.8 3.8-.9-.9-1.4-3.6-.2-4.8zm-4 0c-2.4 2.4 0 5.6 1.8 3.8.9-.9 1.4-3.6.2-4.8zM9.8 12c-4 0-4-4-1.4-4 1.2 0 3.4 1.8 3.4 4zm7.8-4.2c1.4 1.4 1.4 3.7 0 5.1M6.4 7.8c-1.4 1.4-1.4 3.7 0 5.1" />
+    </>
+  ),
   gift: (
     <>
       <rect x="3" y="9" width="18" height="4" rx="1" />
@@ -112,14 +146,58 @@ const LINE_ICONS: Record<BrandLineIconName, React.ReactNode> = {
       <circle cx="14" cy="19" r="3" />
     </>
   ),
+  /** Molido: montón de café molido, solo puntos. */
+  grind: (
+    <>
+      <circle cx="7.8" cy="17.4" r="1.8" />
+      <circle cx="12" cy="17.4" r="1.8" />
+      <circle cx="16.2" cy="17.4" r="1.8" />
+      <circle cx="9.9" cy="13.6" r="1.8" />
+      <circle cx="14.1" cy="13.6" r="1.8" />
+      <circle cx="12" cy="9.9" r="1.8" />
+    </>
+  ),
+  /** Miel: frasco con cuchara. */
+  honey: (
+    <>
+      <path d="M8 8h8l1 12a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2z" />
+      <path d="M7 8h10M9 8V5h6v3M9 13h6M9 17h6" />
+      <path d="M12 2v3" />
+    </>
+  ),
   mountain: (
     <>
       <path d="m2 20 7-10 4 6 3-5 6 9zM7 13l2 2 2-2" />
       <circle cx="17" cy="6" r="3" />
     </>
   ),
+  /** Especias: vaina con semillas. */
+  spice: (
+    <>
+      <path d="M9 3c4 0 7 4 7 9s-3 9-7 9-7-4-7-9 3-9 7-9z" transform="rotate(20 9 12)" />
+      <path d="M9 6c2 0 3.6 2.7 3.6 6S11 18 9 18" />
+      <circle cx="17.5" cy="7" r="1.2" />
+      <circle cx="19.5" cy="11" r="1.2" />
+      <circle cx="17.5" cy="15" r="1.2" />
+    </>
+  ),
   travel: (
     <path d="m22 3-7 9 3 8-2 1-5-6-4 3-1 3-2-1 1-4-4-1 1-2 4 1 4-4-7-5 1-2 8 3 8-5z" />
+  ),
+  /** Tropical: piña con hojas y trama. */
+  tropical: (
+    <>
+      <path d="M12 8.4c3.4 0 6.2 2.8 6.2 6.2 0 4.3-2.9 7.4-6.2 7.4s-6.2-3.1-6.2-7.4c0-3.4 2.8-6.2 6.2-6.2z" />
+      <path d="M12 8.4c.2-2.4 1.2-3.9 2.9-4.9M12 8.4c-.4-2.2-1.4-3.6-3.2-4.4M12 8.4c0-2.3.4-3.8 1.2-5" />
+      <path d="M8.2 12.6 15.9 20M15.9 12.6 8.2 20M12 9.6v11.8" />
+    </>
+  ),
+  /** Grano entero: un solo grano con surco. */
+  'whole-bean': (
+    <>
+      <ellipse cx="12" cy="12" rx="6.5" ry="9.5" transform="rotate(35 12 12)" />
+      <path d="M7.6 17.4c5.2-2.4 3.6-8.6 8.8-10.8" />
+    </>
   ),
   work: (
     <>

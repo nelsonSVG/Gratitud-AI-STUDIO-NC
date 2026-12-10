@@ -1,5 +1,19 @@
 # Handoff de la aplicación
 
+## Ficha de café, estados de producto y pedidos (10 de diciembre de 2026)
+
+Trabajo en local, sin desplegar. Verificación: 289 pruebas, TypeScript sin errores, lint con 0 errores (10 avisos preexistentes) y build correcto.
+
+- Cada café muestra sus notas de cata como badges con icono, igual que el Kit Navidad. `lib/tasting-notes.ts` reconoce la nota por palabra clave y `components/shared/TastingNoteBadges.tsx` la dibuja. Si no reconoce una nota, conserva el texto y usa el grano como respaldo.
+- Cinco iconos nuevos de línea: `berry`, `citrus`, `floral`, `honey`, `spice`, `tropical`, más `whole-bean` y `grind` para la molienda. Reemplazan la taza y las estrellas de Lucide, que se veían genéricas.
+- Un solo campo de estado: `gratitud.products.availability` con `available`, `coming_soon` y `sold_out` (`db/unified/033_product_availability.sql`). Reemplaza el booleano `coming_soon` para no tener dos fuentes de verdad.
+- PAPAYO Christmas Edition quedó en Agotado y se mantiene visible, sin precio y sin compra. Meditation Kit quedó en Próximamente. Ambos muestran un enlace de WhatsApp para avisar al cliente.
+- El panel usa un interruptor de visibilidad y un selector de tres estados. Ya no existen dos interruptores que puedan contradecirse.
+- Precio de la ficha con la jerarquía del Kit: etiqueta pequeña, número grande en extrabold con cifras tabulares y la presentación debajo. En las tarjetas, el precio sube de tamaño.
+- `font-gratitud-display` no existe como utilidad de Tailwind: el precio del kit siempre se dibujó con la fuente base. Se replicó ese resultado y no se usó la clase muerta en el código nuevo.
+- Lista de pendientes en `handoff/pendientes.md`.
+- Sin push ni despliegue: pendiente de revisión del usuario en `localhost:3010`.
+
 ## Precios, "Próximamente" y control de visibilidad (10 de diciembre de 2026)
 
 - Precios de Felipe cargados en `gratitud.product_variants` con `db/unified/031_catalog_prices.sql` (16 filas). La tarjeta del catálogo ahora muestra el precio; antes solo la ficha lo tenía y por eso "no se veía" el importe. PAPAYO Christmas Edition queda sin precio.
