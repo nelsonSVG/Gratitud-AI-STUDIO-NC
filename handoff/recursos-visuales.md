@@ -65,7 +65,7 @@ La taza va delante de la máquina y la bolsa, y detrás de la órbita frontal. L
 
 `composicion-completa.webp` es el respaldo plano para redes y Open Graph. Las capas nunca se usan sueltas como producto: la taza de la foto no está incluida en el kit y la página lo aclara.
 
-Reglas: solo transform y opacity, sin sombras ni halos. Paralaje de scroll en todos los tamaños, con recorrido al 35% en móvil y completo desde 1280 px. Puntero solo con mouse fino. Composición estática con movimiento reducido.
+Reglas: solo transform y opacity, sin sombras ni halos. Paralaje de scroll en todos los tamaños, con el 90% del recorrido en móvil (recortado al marco) y completo desde 1280 px. Puntero solo con mouse fino. Composición estática con movimiento reducido.
 
 ## Organización de archivos
 

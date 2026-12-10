@@ -16,12 +16,15 @@ Implementado en local, sin despliegue. Verificación: 263 pruebas correctas, Typ
 - Precio en naranja oficial con etiqueta en carbón.
 - H1 nuevo: "Esta Navidad, regala una máquina de espresso portátil". Nombra el producto y evita que se lea como café suelto.
 - En móvil el orden es titular, composición y precio. El paralaje también corre en móvil con un recorrido del 35%.
-- El mockup completo vive en dos lugares: grande en "Qué incluye" junto a la suma de las dos piezas, y al ancho de la columna en "Arma tu kit". Sin sombras ni halos.
+- El mockup completo vive en dos lugares: grande en "Qué incluye" junto a la suma de las dos piezas, y al ancho de la columna en "Pide tu kit". Sin sombras ni halos.
 - Aparición suave en todo el sitio: las secciones revelan sus elementos internos en cascada (titular, texto, grilla) con un desfase de 55 ms y 560 ms por elemento. Las grillas de tienda, catálogo, home, kit y preguntas escalonan sus tarjetas. Usa CSS e IntersectionObserver, se ejecuta una vez por elemento y respeta movimiento reducido.
 - El encabezado entra con una animación CSS sin depender de JavaScript. El footer aparece al llegar al final.
 - Las clases y atributos son `data-reveal-group` para contenedores en cascada y `data-reveal` para bloques sueltos.
+- El hero del kit sigue al puntero sobre la composición en equipos con mouse fino. Cada capa se desplaza distinto, hasta 18 px en la órbita frontal, y vuelve al centro al salir.
+- En móvil el paralaje usa el mismo recorrido con un factor de 1.5, anclado a la composición, y un zoom de entrada de 0.94 a 1.
+- El checkout pasó de "Arma tu kit" a "Pide tu kit", porque el kit ya está armado.
 - En móvil, el hero, "Para quién es" y la logística quedan centrados.
-- En tablet (768 a 1279 px) el hero, la sección del kit en la home y el mockup de "Arma tu kit" quedan centrados y alineados entre sí. El titular y la composición comparten eje. El mockup de la tienda se limita a 520 px para no empujar el formulario.
+- En tablet (768 a 1279 px) el hero, la sección del kit en la home y el mockup de "Pide tu kit" quedan centrados y alineados entre sí. El titular y la composición comparten eje. El mockup de la tienda se limita a 520 px para no empujar el formulario.
 
 - Nombre comercial: `Kit Navidad`. Ruta: `/regalos/kit-navidad`. El nombre anterior, Kit Espresso Viajero, se retiró del código, las rutas y la copy.
 - Precio único de campaña: `$199.900`. Anterior `$185.000`. Se define solo en `lib/data/kit-navidad.ts`.

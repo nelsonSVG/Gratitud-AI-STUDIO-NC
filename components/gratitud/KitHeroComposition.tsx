@@ -22,11 +22,11 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 const LAYERS = [
   // Orden visual: fondo, productos, taza delante de los productos, órbita frontal.
-  { file: '01-orbita-posterior', depth: -8, z: 10, pointer: 2 },
-  { file: '03-maquina', depth: -2, z: 30, pointer: 1, priority: true },
-  { file: '04-bolsa', depth: -7, z: 40, pointer: 3 },
-  { file: '02-taza', depth: -12, z: 45, pointer: 5 },
-  { file: '05-orbita-anterior', depth: -18, z: 50, pointer: 7 },
+  { file: '01-orbita-posterior', depth: -8, z: 10, pointer: 10 },
+  { file: '03-maquina', depth: -2, z: 30, pointer: 5, priority: true },
+  { file: '04-bolsa', depth: -7, z: 40, pointer: 8 },
+  { file: '02-taza', depth: -12, z: 45, pointer: 12 },
+  { file: '05-orbita-anterior', depth: -18, z: 50, pointer: 18 },
 ] as const;
 
 const BASE = '/assets/gratitud/productos/kit-navidad/hero';
@@ -43,25 +43,31 @@ export function KitHeroComposition() {
     gsap.registerPlugin(ScrollTrigger);
 
     const layers = Array.from(root.querySelectorAll<HTMLElement>('[data-layer]'));
-    const trigger = root.closest('section') ?? root;
+    const wideQuery = window.matchMedia('(min-width: 1280px)');
+    const isWide = wideQuery.matches;
+    const fine = window.matchMedia('(hover: hover) and (pointer: fine)');
+    const section = (root.closest('section') ?? root) as HTMLElement;
+
+    // En escritorio el recorrido acompana la salida del hero completo.
+    // En movil se ancla a la composicion para que el efecto se vea mientras pasa.
+    const trigger = isWide ? section : root;
+    const start = isWide ? 'top top' : 'top bottom';
     let removePointer: (() => void) | undefined;
 
     const ctx = gsap.context(() => {
       gsap.from(layers, {
         opacity: 0,
-        y: 18,
-        scale: 0.99,
-        duration: 0.7,
+        y: 24,
+        scale: 0.97,
+        duration: 0.78,
         ease: 'power3.out',
-        stagger: 0.07,
+        stagger: 0.08,
       });
     }, root);
 
-    const wide = window.matchMedia('(min-width: 1280px)');
-    const fine = window.matchMedia('(hover: hover) and (pointer: fine)');
-
-    // En movil el recorrido se reduce para no invadir el texto ni el precio.
-    const depthFactor = wide.matches ? 1 : 0.35;
+    // Profundidad al hacer scroll. En movil se exagera un poco porque la
+    // composicion es mas pequena y el recorrido se nota menos.
+    const depthFactor = isWide ? 1 : 1.5;
     layers.forEach((layer) => {
       const depth = Number(layer.dataset.depth ?? 0) * depthFactor;
       gsap.to(layer, {
@@ -69,31 +75,72 @@ export function KitHeroComposition() {
         ease: 'none',
         scrollTrigger: {
           trigger,
-          start: 'top top',
+          start,
           end: 'bottom top',
           scrub: 0.6,
         },
       });
     });
 
-    if (wide.matches && fine.matches) {
+    // En movil la composicion entra con un zoom suave mientras aparece.
+    if (!isWide) {
+      gsap.fromTo(
+        root,
+        { scale: 0.94 },
+        {
+          scale: 1,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: root,
+            start: 'top bottom',
+            end: 'center 60%',
+            scrub: 0.5,
+          },
+        },
+      );
+    }
+
+    // Seguimiento del puntero sobre la composicion, solo con mouse fino.
+    // La composicion no captura clics: se escucha en la seccion y se filtra
+    // por el rectangulo de la imagen.
+    if (fine.matches) {
       const movers = layers.map((layer) => ({
-        x: gsap.quickTo(layer, 'x', { duration: 0.6, ease: 'power2.out' }),
-        y: gsap.quickTo(layer, 'y', { duration: 0.6, ease: 'power2.out' }),
-        strength: Number(layer.dataset.pointer ?? 2),
+        x: gsap.quickTo(layer, 'x', { duration: 0.55, ease: 'power2.out' }),
+        y: gsap.quickTo(layer, 'y', { duration: 0.55, ease: 'power2.out' }),
+        strength: Number(layer.dataset.pointer ?? 4),
       }));
 
       const onMove = (event: PointerEvent) => {
-        const nx = event.clientX / window.innerWidth - 0.5;
-        const ny = event.clientY / window.innerHeight - 0.5;
+        const rect = root.getBoundingClientRect();
+        const inside =
+          event.clientX >= rect.left &&
+          event.clientX <= rect.right &&
+          event.clientY >= rect.top &&
+          event.clientY <= rect.bottom;
+        if (!inside) return;
+
+        const nx = (event.clientX - rect.left) / rect.width - 0.5;
+        const ny = (event.clientY - rect.top) / rect.height - 0.5;
+
         movers.forEach((mover) => {
           mover.x(nx * mover.strength * 2);
-          mover.y(ny * mover.strength);
+          mover.y(ny * mover.strength * 1.4);
         });
       };
 
-      window.addEventListener('pointermove', onMove, { passive: true });
-      removePointer = () => window.removeEventListener('pointermove', onMove);
+      const onLeave = () => {
+        movers.forEach((mover) => {
+          mover.x(0);
+          mover.y(0);
+        });
+      };
+
+      section.addEventListener('pointermove', onMove, { passive: true });
+      section.addEventListener('pointerleave', onLeave);
+      removePointer = () => {
+        section.removeEventListener('pointermove', onMove);
+        section.removeEventListener('pointerleave', onLeave);
+      };
     }
 
     return () => {

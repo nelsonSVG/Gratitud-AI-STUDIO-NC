@@ -59,7 +59,7 @@ export function KitNavidadView() {
             </p>
           </div>
 
-          <div className="pointer-events-none relative z-10 mx-auto aspect-[4/5] w-full max-w-[520px] xl:absolute xl:bottom-[-7rem] xl:right-0 xl:top-0 xl:mx-0 xl:aspect-auto xl:w-[53vw] xl:max-w-[880px]">
+          <div className="pointer-events-none relative z-10 mx-auto aspect-[4/5] w-full max-w-[520px] overflow-hidden xl:absolute xl:bottom-[-7rem] xl:right-0 xl:top-0 xl:mx-0 xl:aspect-auto xl:w-[53vw] xl:max-w-[880px] xl:overflow-visible">
             <KitHeroComposition />
           </div>
 
@@ -454,8 +454,8 @@ export function KitNavidadView() {
             <SectionKicker>Tu pedido</SectionKicker>
             <EditorialHeadline
               size="section"
-              before="Arma tu"
-              accent="kit"
+              before="Pide"
+              accent="tu kit"
               className="mt-3 text-[#20201D]"
             />
             <p className="mt-4 max-w-[46ch] text-base leading-relaxed text-[#56554E]">
