@@ -2,12 +2,14 @@ import { FELIPE_PROFILE } from './data/brands';
 import { INITIAL_COFFEES } from './data/coffees';
 import { ALMAS_SERVICES, MEDITATION_KIT, TASTING_MODALITIES } from './data/shared';
 import { PRODUCTION_DOMAINS, WHATSAPP_DISPLAY } from './links';
+import { KIT_NAVIDAD, formatCop } from './data/kit-navidad';
 import { assistantIdentity, type AssistantBrand } from './assistant-identity';
 import type { productLookup } from './assistant-tools';
 
 export interface ChatShortcut { id: string; label: string; prompt: string }
 export const WHATSAPP_ESCALATION_MARKER = '[[WHATSAPP_ESCALATION]]';
 export const CHAT_SHORTCUTS: ChatShortcut[] = [
+  { id: 'kit-navidad', label: 'Kit Navidad', prompt: '¿Qué incluye el Kit Navidad y cuánto cuesta?' },
   { id: 'cafes', label: 'Cafés de especialidad', prompt: '¿Qué cafés tienen publicados y en qué presentaciones?' },
   { id: 'kit', label: 'Meditation Kit', prompt: '¿Qué incluye el Meditation Kit?' },
   { id: 'catas', label: 'Catas y regalos', prompt: '¿Qué modalidades de cata ofrecen?' },
@@ -43,8 +45,9 @@ ${JSON.stringify(products)}
 ${products.length ? '' : `Catálogo base de consulta: ${INITIAL_COFFEES.map(coffee => coffee.commercialName).join(', ')}.`}
 
 DATOS EDITORIALES
-Gratitud Coffee: café, catas, kit y espacio en Modelia, Bogotá.
+Gratitud Coffee: café, catas, Kit Navidad y espacio en Modelia, Bogotá.
 Meditation Kit: ${MEDITATION_KIT.contents.join('; ')}. No incluye audio QR.
+${brand === 'gratitud' ? `Kit Navidad: ${KIT_NAVIDAD.includes.map(i => i.title).join(' y ')}. Precio único ${formatCop(KIT_NAVIDAD.priceCents)}. ${KIT_NAVIDAD.shippingNote} Se pide en https://www.gratitud.shop${KIT_NAVIDAD.route} o por WhatsApp ${WHATSAPP_DISPLAY}. La taza de la foto no está incluida. Cambiar el café por otro del catálogo se cotiza por WhatsApp. La garantía de la máquina está por confirmar.` : ''}
 Catas: ${TASTING_MODALITIES.map(t => `${t.title}: ${t.description}`).join('\n')}
 Felipe: ${FELIPE_PROFILE.name}, ${FELIPE_PROFILE.credential}. ${FELIPE_PROFILE.disclaimer}
 Servicios: ${ALMAS_SERVICES.map(s => `${s.name}: ${s.shortDescription}`).join('\n')}
