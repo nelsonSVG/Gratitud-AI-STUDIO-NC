@@ -23,6 +23,7 @@ Implementado en local, sin despliegue. Verificación: 263 pruebas correctas, Typ
 - El hero del kit sigue al puntero sobre la composición en equipos con mouse fino. Cada capa se desplaza distinto, hasta 18 px en la órbita frontal, y vuelve al centro al salir.
 - En móvil el paralaje usa el mismo recorrido con un factor de 1.5, anclado a la composición, y un zoom de entrada de 0.94 a 1.
 - El checkout pasó de "Arma tu kit" a "Pide tu kit", porque el kit ya está armado.
+- La sección del Kit Navidad en la home se reorganizó en móvil: primero la imagen, luego badges, titular, precio y botones, con la misma jerarquía de la landing.
 - Flotación ambiental en el hero: las dos órbitas y la taza se mueven entre 6 y 10 px en ciclos de 6,5 a 8 segundos, sin mouse ni scroll. La máquina y la bolsa quedan fijas para no romper la composición. Respeta movimiento reducido.
 - En móvil, el hero, "Para quién es" y la logística quedan centrados.
 - En tablet (768 a 1279 px) el hero, la sección del kit en la home y el mockup de "Pide tu kit" quedan centrados y alineados entre sí. El titular y la composición comparten eje. El mockup de la tienda se limita a 520 px para no empujar el formulario.

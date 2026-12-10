@@ -21,9 +21,27 @@ export function HomeKitNavidadSection() {
   const priceSpoken = formatCopSpoken(KIT_NAVIDAD.priceCents);
 
   return (
-    <EditorialSection tone="ivory" ariaLabelledBy="home-kit-navidad" containerClassName="py-12 sm:py-14 lg:py-16">
-      <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-10">
-        <div className="text-center lg:col-span-5 lg:text-left">
+    <EditorialSection
+      tone="ivory"
+      ariaLabelledBy="home-kit-navidad"
+      containerClassName="py-12 sm:py-14 lg:py-16"
+    >
+      <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
+        {/* En mobile la imagen abre la sección; en escritorio va a la derecha. */}
+        <div className="order-1 lg:order-2 lg:col-span-7">
+          <div className="relative mx-auto w-full max-w-[460px] sm:max-w-[560px] lg:ml-auto lg:max-w-[760px]">
+            <Image
+              src="/assets/gratitud/productos/kit-navidad/combo-completo.webp"
+              alt="Kit Navidad: máquina de espresso portátil y bolsa de 250 gramos del blend Ancestros"
+              width={1700}
+              height={1350}
+              sizes="(max-width: 1024px) 92vw, 760px"
+              className="relative h-auto w-full"
+            />
+          </div>
+        </div>
+
+        <div className="order-2 text-center lg:order-1 lg:col-span-5 lg:text-left">
           <div className="flex flex-wrap items-center justify-center gap-2 lg:justify-start">
             <span className="inline-flex items-center rounded-full bg-[#FF6100] px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-white">
               Kit Navidad
@@ -35,39 +53,37 @@ export function HomeKitNavidadSection() {
 
           <h2
             id="home-kit-navidad"
-            className="editorial-heading mt-3 text-[1.95rem] text-[#20201D] sm:text-[2.65rem] lg:text-[3.05rem]"
+            className="editorial-heading mt-4 text-[2.2rem] leading-[1.05] text-[#20201D] sm:text-[2.7rem] lg:text-[3.05rem]"
           >
-            Lleva tu combo{' '}
-            <span className="editorial-italic font-normal text-[#FF6100]">
-              de Navidad
-            </span>
+            Lleva tu{' '}
+            <span className="editorial-italic font-normal text-[#FF6100]">Kit Navidad</span>
           </h2>
 
-          <p className="mt-4 max-w-[48ch] text-base leading-relaxed text-[#56554E]">
-            Máquina de espresso portátil y blend Ancestros de 250 g. El regalo que se usa todos los
-            días.
+          <p className="mx-auto mt-4 max-w-[48ch] text-base leading-relaxed text-[#56554E] sm:text-lg lg:mx-0">
+            Una máquina de espresso portátil y blend Ancestros de 250 g. El regalo que se usa todos
+            los días.
           </p>
 
-          <div className="mt-6 flex flex-wrap items-end justify-center gap-x-6 gap-y-2 lg:justify-start">
+          <div className="mt-6 border-y border-[#E4E2DC] py-5">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#444444]">
+              Por solo
+            </p>
             <p
-              className="font-gratitud-display text-[2.6rem] font-extrabold leading-none tracking-[-0.03em] text-[#FF6100] tabular-nums sm:text-[3.1rem]"
+              className="mt-1 font-gratitud-display text-[3.1rem] leading-[1.02] font-extrabold tracking-[-0.03em] text-[#FF6100] tabular-nums sm:text-[3.6rem]"
               aria-label={priceSpoken}
             >
               {price}
             </p>
-            <p className="pb-1 text-xs leading-snug text-[#8A857C]">
-              Incluye máquina y café
-              <br />
-              Envío contra entrega
+            <p className="mt-2 text-sm text-[#5A5A56]">
+              Incluye máquina de espresso portátil y café Ancestros de 250 g
+            </p>
+            <p className="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold text-[#B34400]">
+              <Clock className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
+              {getScarcityLine()}
             </p>
           </div>
 
-          <p className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-[#B34400]">
-            <Clock className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
-            {getScarcityLine()}
-          </p>
-
-          <div className="mt-7 flex flex-col items-center gap-3 sm:flex-row sm:justify-center lg:justify-start">
+          <div className="mt-6 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:justify-center lg:justify-start">
             <Link
               href={KIT_NAVIDAD.route}
               className="oryzo-pill-cta inline-flex min-h-12 items-center justify-center gap-2.5 px-7 py-3.5 text-sm"
@@ -87,19 +103,10 @@ export function HomeKitNavidadSection() {
               Pedir con otro café
             </a>
           </div>
-        </div>
 
-        <div className="lg:col-span-7">
-          <div className="relative mx-auto w-full max-w-[600px] lg:max-w-[760px] lg:ml-auto">
-            <Image
-              src="/assets/gratitud/productos/kit-navidad/combo-completo.webp"
-              alt="Kit Navidad: máquina de espresso portátil y bolsa de 250 gramos del blend Ancestros"
-              width={1700}
-              height={1350}
-              sizes="(max-width: 1024px) 92vw, 760px"
-              className="relative h-auto w-full"
-            />
-          </div>
+          <p className="mt-4 text-[11px] leading-relaxed text-[#8A857C]">
+            Pago contra entrega · Envío a toda Colombia · Recogida en Modelia
+          </p>
         </div>
       </div>
     </EditorialSection>
