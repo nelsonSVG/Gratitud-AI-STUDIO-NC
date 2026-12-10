@@ -36,8 +36,8 @@ export function KitNavidadView() {
       {/* HERO */}
       <section className="relative bg-[#F6F5F0]">
         <div className="mx-auto flex w-full max-w-[1320px] flex-col gap-8 px-5 py-10 sm:px-8 sm:py-14 lg:px-12 xl:grid xl:grid-cols-12 xl:gap-0 xl:py-0">
-          <div className="relative z-20 max-w-[620px] xl:col-span-5 xl:col-start-1 xl:max-w-[540px] xl:py-20">
-            <div className="flex flex-wrap items-center gap-2">
+          <div className="relative z-20 max-w-[620px] text-center xl:col-span-5 xl:col-start-1 xl:max-w-[540px] xl:py-20 xl:text-left">
+            <div className="flex flex-wrap items-center justify-center gap-2 xl:justify-start">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FF6100] px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-white">
                 Kit Navidad
               </span>
@@ -53,7 +53,7 @@ export function KitNavidadView() {
               </span>
             </h1>
 
-            <p className="editorial-lead mt-5 max-w-[48ch] text-lg text-[#56554E] sm:text-xl">
+            <p className="editorial-lead mx-auto mt-5 max-w-[48ch] text-lg text-[#56554E] sm:text-xl xl:mx-0">
               Con blend Ancestros de 250 g incluido. Café de especialidad en el trabajo, de viaje o
               en casa.
             </p>
@@ -63,7 +63,7 @@ export function KitNavidadView() {
             <KitHeroComposition />
           </div>
 
-          <div className="relative z-20 max-w-[620px] xl:col-span-5 xl:col-start-1 xl:max-w-[540px] xl:pb-20">
+          <div className="relative z-20 max-w-[620px] text-center xl:col-span-5 xl:col-start-1 xl:max-w-[540px] xl:pb-20 xl:text-left">
             <div className="border-y border-[#E4E2DC] py-5">
               <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#444444]">
                 Por solo
@@ -104,7 +104,7 @@ export function KitNavidadView() {
               </a>
             </div>
 
-            <ul className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-[#5A5A56]">
+            <ul className="mt-5 flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-xs text-[#5A5A56] xl:justify-start">
               <li>Pago contra entrega</li>
               <li aria-hidden="true">·</li>
               <li>Envío a toda Colombia</li>
@@ -112,7 +112,7 @@ export function KitNavidadView() {
               <li>Recogida en Modelia</li>
             </ul>
 
-            <p className="mt-4 max-w-[42ch] text-[11px] leading-relaxed text-[#8A857C]">
+            <p className="mx-auto mt-4 max-w-[42ch] text-[11px] leading-relaxed text-[#8A857C] xl:mx-0">
               La taza de la foto no está incluida. El kit trae la máquina y el café.
             </p>
           </div>
@@ -194,8 +194,7 @@ export function KitNavidadView() {
 
       {/* PARA QUIÉN ES */}
       <EditorialSection tone="white" containerClassName="py-12 sm:py-16">
-        <div className="max-w-2xl">
-          <SectionKicker>Para quién es</SectionKicker>
+        <div className="mx-auto max-w-2xl text-center sm:mx-0 sm:text-left">
           <EditorialHeadline
             size="section"
             before="Café real"
@@ -204,9 +203,9 @@ export function KitNavidadView() {
           />
         </div>
 
-        <div className="mt-9 grid gap-8 sm:grid-cols-3">
+        <div className="mt-9 grid gap-8 text-center sm:grid-cols-3 sm:text-left">
           {KIT_NAVIDAD.uses.map((use) => (
-            <div key={use.id} className="flex flex-col items-start gap-3">
+            <div key={use.id} className="flex flex-col items-center gap-3 sm:items-start">
               <BrandPictogram name={use.pictogram} size={64} title="" />
               <h3 className="editorial-subheading text-lg text-[#20201D]">{use.title}</h3>
               <p className="text-sm leading-relaxed text-[#5A5A56]">{use.detail}</p>
@@ -363,7 +362,7 @@ export function KitNavidadView() {
       {/* ENTREGA */}
       <section className="bg-[#FF6100] text-white">
         <div className="mx-auto w-full max-w-[1320px] px-5 py-12 sm:px-8 sm:py-14 lg:px-12 lg:py-16">
-          <div className="max-w-2xl">
+          <div className="mx-auto max-w-2xl text-center md:mx-0 md:text-left">
             <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-white/75">
               De nuestras manos a las tuyas
             </p>
@@ -377,13 +376,13 @@ export function KitNavidadView() {
             </p>
           </div>
 
-          <div className="mt-9 grid gap-8 md:grid-cols-3 md:gap-10">
+          <div className="mt-9 grid gap-8 text-center md:grid-cols-3 md:gap-10 md:text-left">
             <div>
               <BrandPictogram
                 name="delivery"
                 size={96}
                 title=""
-                className="h-20 w-20 brightness-0 invert sm:h-24 sm:w-24"
+                className="mx-auto block h-20 w-20 brightness-0 invert sm:h-24 sm:w-24 md:mx-0"
               />
               <h3 className="mt-4 text-lg font-semibold text-white">Envío contra entrega</h3>
               <p className="mt-1 text-[13px] font-medium text-[#FFE3D1]">Paga al recibir</p>
@@ -402,7 +401,7 @@ export function KitNavidadView() {
               <h3 className="mt-4 text-lg font-semibold text-white">Recoge en Gratitud</h3>
               <p className="mt-1 text-[13px] font-medium text-[#FFE3D1]">Sin costo</p>
               <p className="mt-2 text-sm leading-relaxed text-white/80">{VENUE.address}</p>
-              <div className="mt-3 flex flex-wrap gap-x-4 gap-y-2">
+              <div className="mt-3 flex flex-wrap justify-center gap-x-4 gap-y-2 md:justify-start">
                 <a
                   href={VENUE.mapsDirections}
                   target="_blank"
@@ -441,7 +440,7 @@ export function KitNavidadView() {
             </div>
           </div>
 
-          <p className="mt-9 border-t border-white/25 pt-5 text-xs text-white/75">
+          <p className="mt-9 border-t border-white/25 pt-5 text-center text-xs text-white/75 md:text-left">
             Pago contra entrega o transferencia. Sin cobros automáticos y sin datos de tarjeta en la
             página.
           </p>
