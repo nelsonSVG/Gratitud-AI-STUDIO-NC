@@ -33,7 +33,8 @@ Implementado en local, sin despliegue. Verificación: 263 pruebas correctas, Typ
 - Las cinco capas del hero se sirven sin recompresión de Next (`unoptimized`) desde sus WebP de 1440 × 1800, para que el móvil no reciba una versión ampliada y borrosa.
 - Modo presentación para grabar video con `?demo=1`: flecha abajo inicia un desplazamiento continuo, flecha arriba o Escape lo detiene, espacio pausa o reanuda. Velocidad opcional con `&velocidad=80`. Solo se activa con el parámetro, no cambia el scroll de los visitantes, y desactiva el encaje por secciones mientras dura.
 - Scroll con encaje suave en modo proximidad en `/`, `/regalos/kit-navidad` y `/meditation-kit`. No secuestra la rueda ni aplica en páginas de producto. La franja corta del kit queda fuera con `data-snap="off"`.
-- Botón "Volver arriba" después de 800 px, por encima del asistente, con movimiento reducido respetado.
+- Botón "Volver arriba" después de 800 px, centrado abajo, discreto: 40 px, fondo blanco translúcido, borde neutro e ícono gris que se vuelve naranja al pasar el mouse. Respeta movimiento reducido.
+- Banda naranja del kit rediseñada en líneas: kicker, "Por solo", precio grande en blanco, "el Kit Navidad completo" en serif itálica, qué incluye, urgencia y botón. Todo centrado, con el precio como elemento dominante.
 - Enlace "Saltar al contenido" como primer foco y `scroll-padding-top` de 5 rem para que las anclas no queden bajo el encabezado.
 - Los pictogramas de "Para quién es" suben a 72 px y el borde del más baja a 1,5 px. La opacidad calculada era 1; la sensación de palidez venía del grosor del trazo.
 - La sección del Kit Navidad en la home se reorganizó en móvil: primero la imagen, luego badges, titular, precio y botones, con la misma jerarquía de la landing.

@@ -216,22 +216,33 @@ export function KitNavidadView() {
 
       {/* CTA INTERMEDIO */}
       <section data-snap="off" className="bg-[#FF6100]">
-        <div data-reveal className="mx-auto flex w-full max-w-[1320px] flex-col items-center gap-5 px-5 py-9 text-center sm:px-8 lg:px-12">
-          <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/80">
-              Kit Navidad · {KIT_NAVIDAD.edition}
-            </p>
-            <p className="mt-1 font-gratitud-display text-2xl font-extrabold tracking-[-0.02em] text-white sm:text-3xl">
-              {price} · el Kit Navidad completo
-            </p>
-            <p className="mt-1.5 text-sm text-white/90">
-              Incluye máquina de espresso portátil y café Ancestros de 250 g
-            </p>
-            <p className="mt-1 text-xs text-white/75">{getScarcityLine()}</p>
-          </div>
+        <div data-reveal className="mx-auto w-full max-w-[1320px] px-5 py-10 text-center sm:px-8 sm:py-12 lg:px-12">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-white/80">
+            Kit Navidad · {KIT_NAVIDAD.edition}
+          </p>
+
+          <p className="mt-7 text-[11px] font-semibold uppercase tracking-[0.18em] text-white/85">
+            Por solo
+          </p>
+          <p
+            className="mt-1 font-gratitud-display text-[3.9rem] leading-[0.92] font-extrabold tracking-[-0.045em] tabular-nums text-white sm:text-[5rem] lg:text-[5.6rem]"
+            aria-label={priceSpoken}
+          >
+            {price}
+          </p>
+
+          <p className="editorial-italic mt-3 text-2xl font-normal text-white sm:text-3xl lg:text-[2.1rem]">
+            el Kit Navidad completo
+          </p>
+
+          <p className="mx-auto mt-4 max-w-[46ch] text-sm leading-relaxed text-white/90">
+            Incluye máquina de espresso portátil y café Ancestros de 250 g
+          </p>
+          <p className="mt-1 text-xs text-white/80">{getScarcityLine()}</p>
+
           <a
             href="#pedido"
-            className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2.5 rounded-full bg-white px-7 py-3.5 text-sm font-semibold text-[#FF6100] transition-colors hover:bg-[#FFF6F0]"
+            className="mt-8 inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full bg-white px-7 py-3.5 text-sm font-semibold text-[#FF6100] transition-colors hover:bg-[#FFF6F0]"
           >
             Pedir mi kit
             <ArrowRight className="h-4 w-4" strokeWidth={1.6} aria-hidden="true" />
