@@ -7,8 +7,27 @@
  *
  * Regla del negocio: cambiar el café incluido resta el valor de Ancestros
  * (45.000) y suma el café elegido. Las bolsas extra se cobran a precio de
- * catálogo y el upsell es una unidad del café ofrecido.
+ * catálogo, con su propia molienda, y el upsell es una oferta que también
+ * lleva cantidad y molienda.
  */
+
+export type GrindId = 'grano' | 'espresso';
+
+/** Token del navegador para que el servidor no cree pedidos duplicados. */
+export const CLIENT_TOKEN_PATTERN = /^[a-zA-Z0-9-]{8,64}$/;
+
+export const GRIND_LABEL: Record<GrindId, string> = {
+  grano: 'En grano',
+  espresso: 'Molido',
+};
+
+export function isGrindId(value: unknown): value is GrindId {
+  return value === 'grano' || value === 'espresso';
+}
+
+export function grindLabel(grind: GrindId | null | undefined): string | null {
+  return grind ? GRIND_LABEL[grind] : null;
+}
 
 export type CatalogPrice = {
   slug: string;
@@ -21,6 +40,8 @@ export type KitExtraLine = {
   slug: string;
   name: string;
   quantity: number;
+  /** Molienda de esta bolsa. Si falta, se asume la molienda del kit. */
+  grind?: GrindId;
 };
 
 export type KitSelection = {
@@ -30,6 +51,10 @@ export type KitSelection = {
   extras: KitExtraLine[];
   /** Café de competencia aceptado como upsell. */
   upsellSlug: string | null;
+  /** Bolsas de la oferta aceptada. Por defecto 1. */
+  upsellQuantity?: number;
+  /** Molienda de las bolsas de la oferta aceptada. */
+  upsellGrind?: GrindId;
 };
 
 export type QuoteLine = {
@@ -40,6 +65,10 @@ export type QuoteLine = {
   unitCents: number;
   totalCents: number;
   kind: 'base' | 'swap' | 'extra' | 'upsell';
+  /** Slug del café, para resolver imágenes y acciones en la interfaz. */
+  slug?: string;
+  /** Molienda de la línea, cuando aplica. */
+  grind?: GrindId;
 };
 
 export type KitQuote = {
@@ -72,8 +101,15 @@ function priceOf(context: QuoteContext, slug: string): CatalogPrice | undefined 
   return context.prices.get(slug);
 }
 
+function detailWithGrind(base: string, grind?: GrindId): string {
+  const label = grindLabel(grind);
+  return label ? `${base} · ${label}` : base;
+}
+
 export function quoteKit(selection: KitSelection, context: QuoteContext): KitQuote {
-  const quantity = clampQuantity(selection.quantity, context.maxQuantity ?? 10);
+  const maxQuantity = context.maxQuantity ?? 10;
+  const maxExtras = context.maxExtras ?? 10;
+  const quantity = clampQuantity(selection.quantity, maxQuantity);
   const lines: QuoteLine[] = [];
 
   lines.push({
@@ -102,35 +138,43 @@ export function quoteKit(selection: KitSelection, context: QuoteContext): KitQuo
       unitCents: swap.priceCents - context.includedCoffeeCents,
       totalCents: delta,
       kind: 'swap',
+      slug: swap.slug,
     });
   }
 
   for (const extra of selection.extras) {
     const priced = priceOf(context, extra.slug);
-    const extraQuantity = clampExtraQuantity(extra.quantity);
+    const extraQuantity = clampExtraQuantity(extra.quantity, maxExtras);
     if (!priced || extraQuantity === 0) continue;
+    const grind = isGrindId(extra.grind) ? extra.grind : undefined;
     lines.push({
-      id: `extra-${extra.slug}`,
+      id: `extra-${extra.slug}-${grind ?? 'sin'}`,
       label: `${priced.name} ${priced.presentation}`,
-      detail: 'Bolsa adicional',
+      detail: detailWithGrind('Bolsa adicional', grind),
       quantity: extraQuantity,
       unitCents: priced.priceCents,
       totalCents: priced.priceCents * extraQuantity,
       kind: 'extra',
+      slug: priced.slug,
+      grind,
     });
   }
 
   if (selection.upsellSlug) {
     const upsell = priceOf(context, selection.upsellSlug);
-    if (upsell) {
+    const upsellQuantity = clampExtraQuantity(selection.upsellQuantity ?? 1, maxExtras);
+    if (upsell && upsellQuantity > 0) {
+      const grind = isGrindId(selection.upsellGrind) ? selection.upsellGrind : undefined;
       lines.push({
         id: `upsell-${upsell.slug}`,
         label: `${upsell.name} ${upsell.presentation}`,
-        detail: 'Sumado en la oferta',
-        quantity: 1,
+        detail: detailWithGrind('Sumado en la oferta', grind),
+        quantity: upsellQuantity,
         unitCents: upsell.priceCents,
-        totalCents: upsell.priceCents,
+        totalCents: upsell.priceCents * upsellQuantity,
         kind: 'upsell',
+        slug: upsell.slug,
+        grind,
       });
     }
   }
@@ -156,8 +200,6 @@ export type QuoteDelivery = {
   address?: string;
   grindLabel: string;
   extraNote?: string;
-  /** Preparación del café adicional (upsell), si se eligió. */
-  extraGrindLabel?: string;
   /** Código del pedido guardado, para que el equipo lo cruce con la base. */
   orderCode?: string;
 };
@@ -168,7 +210,7 @@ export function buildQuoteMessage(quote: KitQuote, delivery: QuoteDelivery): str
   const lines = [
     'Hola, quiero pedir el Kit Navidad. Entiendo que incluye la máquina de espresso portátil y el café de 250 g, y que la taza no está incluida.',
     '',
-    `Molienda: ${delivery.grindLabel}`,
+    `Molienda del kit: ${delivery.grindLabel}`,
     `Entrega: ${pickup ? 'Recogida en Gratitud, Modelia' : 'Envío a domicilio'}`,
   ];
 
@@ -200,16 +242,14 @@ export function buildQuoteMessage(quote: KitQuote, delivery: QuoteDelivery): str
       continue;
     }
 
+    const grind = grindLabel(line.grind);
+    const suffix = grind ? ` (${grind})` : '';
     lines.push(
-      `- ${line.label} · ${line.quantity} × ${formatCopFromCents(line.unitCents)} = ${formatCopFromCents(line.totalCents)}`,
+      `- ${line.label}${suffix} · ${line.quantity} × ${formatCopFromCents(line.unitCents)} = ${formatCopFromCents(line.totalCents)}`,
     );
   }
 
   lines.push('', `Total de productos: ${formatCopFromCents(quote.totalCents)}`);
-
-  if (delivery.extraGrindLabel) {
-    lines.push(`Preparación del café adicional: ${delivery.extraGrindLabel}`);
-  }
 
   if (delivery.extraNote?.trim()) {
     lines.push(`Nota: ${delivery.extraNote.trim()}`);

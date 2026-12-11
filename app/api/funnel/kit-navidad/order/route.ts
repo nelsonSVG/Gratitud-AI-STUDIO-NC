@@ -2,15 +2,18 @@ import { listPublishedProducts } from '@/lib/products';
 import { KIT_NAVIDAD } from '@/lib/data/kit-navidad';
 import {
   buildQuoteMessage,
-  formatCopFromCents,
+  CLIENT_TOKEN_PATTERN,
   quoteKit,
+  type GrindId,
 } from '@/lib/funnel/kit-offer';
 import { pricesFromProducts, readSelection } from '@/lib/funnel/selection';
 import {
   createKitOrder,
+  findOrderByClientToken,
   generateOrderCode,
   type KitOrderRecord,
 } from '@/lib/funnel/orders';
+import { FUNNEL_DEFAULT_CONFIG, getActiveConfig } from '@/lib/funnel/store';
 import { buildWhatsAppUrl } from '@/lib/links';
 import { sendKitOrderEmail } from '@/lib/email/gratitud';
 
@@ -59,12 +62,11 @@ export async function POST(request: Request) {
   const note = readText(body.note, 500);
   const fulfillment = body.fulfillment === 'pickup' ? 'pickup' : 'shipping';
   const paymentMethod = 'whatsapp' as const;
-  const grindLabel = body.grind === 'espresso' ? 'Molido' : 'En grano';
-  const upsellGrindLabel = body.upsellGrind === 'espresso'
-    ? 'Molido'
-    : body.upsellGrind === 'grano'
-      ? 'En grano'
-      : undefined;
+  const grind: GrindId = body.grind === 'espresso' ? 'espresso' : 'grano';
+  const grindLabel = grind === 'espresso' ? 'Molido' : 'En grano';
+  const clientToken = typeof body.clientToken === 'string' && CLIENT_TOKEN_PATTERN.test(body.clientToken)
+    ? body.clientToken
+    : '';
   const abVariant = body.abVariant === 'b' ? 'b' : body.abVariant === 'a' ? 'a' : undefined;
 
   const city = fulfillment === 'pickup' ? 'Bogotá' : readText(body.city, 120);
@@ -83,25 +85,65 @@ export async function POST(request: Request) {
     return Response.json({ error: 'Completa ciudad y dirección.' }, { status: 400 });
   }
 
+  // Toda bolsa adicional lleva molienda. Si el navegador no la envía, hereda la
+  // del kit para que el equipo sepa cómo prepararla.
+  const withGrind = {
+    ...selection,
+    extras: selection.extras.map(extra => (extra.grind ? extra : { ...extra, grind })),
+    ...(selection.upsellSlug && !selection.upsellGrind ? { upsellGrind: grind } : {}),
+  };
+
   const products = await listPublishedProducts();
   const prices = pricesFromProducts(products);
-  const quote = quoteKit(selection, {
+  const config = (await getActiveConfig('kit-navidad')) ?? FUNNEL_DEFAULT_CONFIG;
+
+  // El pedido se arma con la configuración publicada: bolsas fuera de catálogo,
+  // cafés excluidos o extras desactivados no llegan a la base aunque el
+  // navegador los envíe.
+  const extras = config.extras.enabled
+    ? withGrind.extras.filter(extra => prices.has(extra.slug) && !config.extras.excludedSlugs.includes(extra.slug))
+    : [];
+  const upsellSlug = config.upsell.enabled && withGrind.upsellSlug && prices.has(withGrind.upsellSlug)
+    ? withGrind.upsellSlug
+    : null;
+  const finalSelection = {
+    ...withGrind,
+    extras,
+    upsellSlug,
+  };
+
+  const quote = quoteKit(finalSelection, {
     kitPriceCents: KIT_NAVIDAD.priceCents,
     includedCoffeeCents: prices.get(INCLUDED_SLUG)?.priceCents ?? FALLBACK_INCLUDED_CENTS,
     includedCoffeeSlug: INCLUDED_SLUG,
     prices,
+    maxQuantity: config.limits.maxQuantity,
+    maxExtras: config.limits.maxExtrasPerCoffee,
   });
 
-  const orderCode = generateOrderCode();
-  const message = buildQuoteMessage(quote, {
+  const baseDelivery = {
     fulfillment,
     city,
     address,
     grindLabel,
     extraNote: note,
-    extraGrindLabel: selection.upsellSlug ? upsellGrindLabel : undefined,
-    orderCode,
-  });
+  } as const;
+
+  // Reintento tras perder la respuesta: devolvemos el pedido ya guardado, sin
+  // insertar otro ni reenviar correos.
+  if (clientToken) {
+    const existing = await findOrderByClientToken(clientToken);
+    if (existing) {
+      const message = buildQuoteMessage(quote, { ...baseDelivery, orderCode: existing.code });
+      return Response.json(
+        { order: existing, whatsappUrl: buildWhatsAppUrl(message), reused: true },
+        { headers: { 'Cache-Control': 'no-store' } },
+      );
+    }
+  }
+
+  const orderCode = generateOrderCode();
+  const message = buildQuoteMessage(quote, { ...baseDelivery, orderCode });
   const whatsappUrl = buildWhatsAppUrl(message);
 
   let order: KitOrderRecord;
@@ -113,14 +155,18 @@ export async function POST(request: Request) {
       city,
       address,
       grindLabel,
-      upsellGrindLabel: selection.upsellSlug ? upsellGrindLabel : undefined,
+      upsellGrindLabel: upsellSlug && withGrind.upsellGrind
+        ? (withGrind.upsellGrind === 'espresso' ? 'Molido' : 'En grano')
+        : undefined,
+      upsellQuantity: upsellSlug ? withGrind.upsellQuantity ?? 1 : undefined,
+      clientToken: clientToken || undefined,
       note,
       customerName,
       customerPhone,
       customerEmail,
       paymentMethod,
       abVariant,
-      upsellAccepted: Boolean(selection.upsellSlug),
+      upsellAccepted: Boolean(upsellSlug),
     });
   } catch {
     return Response.json({ error: 'No pudimos guardar el pedido. Intenta de nuevo.' }, { status: 500 });
@@ -136,7 +182,6 @@ export async function POST(request: Request) {
     city,
     address,
     grindLabel,
-    upsellGrindLabel: selection.upsellSlug ? upsellGrindLabel : undefined,
     note,
     paymentMethod,
   });

@@ -21,6 +21,8 @@ Order bump del Kit Navidad activo en local: otra bolsa de Ancestros por $45.000,
 
 Checkout dedicado en /pedido/kit-navidad sin menú, con pasos, modal de cambio de café y total fijo en móvil. Pendiente: canvas visual, persistir solicitudes y medición, persistir solicitudes de WhatsApp, historial de pedidos y analítica (Pixel, CAPI, GA4) con su vista en el panel.
 
+Carrito editable del Kit Navidad. El paso 2, el resumen y el total permiten subir, bajar y quitar cada línea; la sugerencia acepta cantidad y molienda antes y después de agregarse. Cada bolsa adicional lleva su propia molienda y el carrito se guarda en `localStorage` (`gratitud.kit-navidad.borrador.v1`, 7 días) para retomar el pedido tras una recarga. Un token por borrador evita pedidos duplicados si se pierde la respuesta.
+
 ## Sesión 2026-12-09
 
 Se construyó la oferta de temporada y el sistema de iconografía.

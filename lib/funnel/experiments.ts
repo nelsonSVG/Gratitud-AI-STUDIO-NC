@@ -25,3 +25,25 @@ export function upsellTitle(variant: UpsellCopyVariant, name: string): string {
   const clean = name.replace(' · ', ' ');
   return variant === 'b' ? `Lleva ${clean} con tu kit` : `Súmale un ${clean} a tu kit`;
 }
+
+/**
+ * Lectura de la variante como almacén externo.
+ *
+ * La cookie solo existe en el navegador. `useSyncExternalStore` permite leerla
+ * después de hidratar sin provocar un desajuste de HTML: el servidor siempre
+ * entrega la variante `a` y el navegador la corrige en cuanto monta.
+ */
+let cachedVariant: UpsellCopyVariant | null = null;
+
+export function subscribeUpsellVariant(): () => void {
+  return () => {};
+}
+
+export function getUpsellVariantSnapshot(): UpsellCopyVariant {
+  if (!cachedVariant) cachedVariant = readUpsellVariant();
+  return cachedVariant;
+}
+
+export function getUpsellVariantServerSnapshot(): UpsellCopyVariant {
+  return 'a';
+}

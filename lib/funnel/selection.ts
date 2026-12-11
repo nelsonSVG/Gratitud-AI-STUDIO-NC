@@ -1,11 +1,11 @@
-import type { CatalogPrice, KitSelection } from '@/lib/funnel/kit-offer';
+import { isGrindId, type CatalogPrice, type GrindId, type KitSelection } from '@/lib/funnel/kit-offer';
 import type { Product } from '@/lib/products';
 
 /**
  * Lectura defensiva de la selección que llega por HTTP.
  *
- * El navegador solo envía slugs y cantidades. Los precios nunca se aceptan del
- * cliente: el servidor los vuelve a leer del catálogo.
+ * El navegador solo envía slugs, cantidades y molienda. Los precios nunca se
+ * aceptan del cliente: el servidor los vuelve a leer del catálogo.
  */
 export function readSelection(value: unknown): KitSelection | null {
   if (!value || typeof value !== 'object') return null;
@@ -18,13 +18,14 @@ export function readSelection(value: unknown): KitSelection | null {
     : null;
 
   const extras = Array.isArray(input.extras)
-    ? input.extras.slice(0, 12).flatMap(entry => {
+    ? input.extras.slice(0, 24).flatMap(entry => {
       if (!entry || typeof entry !== 'object') return [];
       const item = entry as Record<string, unknown>;
       const slug = typeof item.slug === 'string' ? item.slug.trim().slice(0, 120) : '';
       const extraQuantity = Number(item.quantity);
       if (!slug || !Number.isFinite(extraQuantity)) return [];
-      return [{ slug, name: slug, quantity: extraQuantity }];
+      const grind: GrindId | undefined = isGrindId(item.grind) ? item.grind : undefined;
+      return [{ slug, name: slug, quantity: extraQuantity, ...(grind ? { grind } : {}) }];
     })
     : [];
 
@@ -32,7 +33,17 @@ export function readSelection(value: unknown): KitSelection | null {
     ? input.upsellSlug.trim().slice(0, 120)
     : null;
 
-  return { quantity, coffeeSlug, extras, upsellSlug };
+  const upsellQuantity = Number(input.upsellQuantity);
+  const upsellGrind: GrindId | undefined = isGrindId(input.upsellGrind) ? input.upsellGrind : undefined;
+
+  return {
+    quantity,
+    coffeeSlug,
+    extras,
+    upsellSlug,
+    ...(Number.isFinite(upsellQuantity) ? { upsellQuantity } : {}),
+    ...(upsellGrind ? { upsellGrind } : {}),
+  };
 }
 
 export function pricesFromProducts(products: Product[]): Map<string, CatalogPrice> {

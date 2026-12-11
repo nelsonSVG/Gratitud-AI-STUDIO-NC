@@ -123,18 +123,77 @@ test('el mensaje incluye el total y aclara que la taza no está incluida', () =>
   assert.match(message, /Recogida en Gratitud/);
 });
 
-test('el mensaje incluye la preparación del café adicional', () => {
+test('el mensaje incluye la molienda de cada bolsa adicional', () => {
   const quote = quoteKit(
-    { quantity: 1, coffeeSlug: null, extras: [], upsellSlug: 'competencia-geisha' },
+    {
+      quantity: 1,
+      coffeeSlug: null,
+      extras: [],
+      upsellSlug: 'competencia-geisha',
+      upsellGrind: 'espresso',
+      upsellQuantity: 2,
+    },
     context,
   );
   const message = buildQuoteMessage(quote, {
     fulfillment: 'pickup',
     grindLabel: 'En grano',
-    extraGrindLabel: 'Molido',
   });
-  assert.match(message, /Preparación del café adicional: Molido/);
-  assert.match(message, /Geisha/);
+  assert.match(message, /Molienda del kit: En grano/);
+  assert.match(message, /Geisha 250 g \(Molido\) · 2/);
+});
+
+test('el upsell multiplica su precio por la cantidad elegida', () => {
+  const quote = quoteKit(
+    { quantity: 1, coffeeSlug: null, extras: [], upsellSlug: 'competencia-geisha', upsellQuantity: 3 },
+    context,
+  );
+  assert.equal(quote.totalCents, 19_990_000 + 17_500_000 * 3);
+  const line = quote.lines.find(item => item.kind === 'upsell');
+  assert.equal(line?.quantity, 3);
+});
+
+test('un upsell en cero no genera línea', () => {
+  const quote = quoteKit(
+    { quantity: 1, coffeeSlug: null, extras: [], upsellSlug: 'competencia-geisha', upsellQuantity: 0 },
+    context,
+  );
+  assert.equal(quote.lines.length, 1);
+});
+
+test('las cantidades adicionales respetan el máximo configurado', () => {
+  const quote = quoteKit(
+    {
+      quantity: 1,
+      coffeeSlug: null,
+      extras: [{ slug: 'golden-blend', name: 'Golden', quantity: 50, grind: 'grano' }],
+      upsellSlug: 'competencia-geisha',
+      upsellQuantity: 50,
+    },
+    { ...context, maxExtras: 3 },
+  );
+  assert.equal(quote.lines.find(line => line.kind === 'extra')?.quantity, 3);
+  assert.equal(quote.lines.find(line => line.kind === 'upsell')?.quantity, 3);
+});
+
+test('la molienda de una bolsa adicional queda en su línea', () => {
+  const quote = quoteKit(
+    {
+      quantity: 1,
+      coffeeSlug: null,
+      extras: [
+        { slug: 'golden-blend', name: 'Golden', quantity: 1, grind: 'grano' },
+        { slug: 'golden-blend', name: 'Golden', quantity: 2, grind: 'espresso' },
+      ],
+      upsellSlug: null,
+    },
+    context,
+  );
+  const extras = quote.lines.filter(line => line.kind === 'extra');
+  assert.equal(extras.length, 2);
+  assert.equal(extras[0].detail, 'Bolsa adicional · En grano');
+  assert.equal(extras[1].detail, 'Bolsa adicional · Molido');
+  assert.notEqual(extras[0].id, extras[1].id);
 });
 
 test('el mensaje presenta el kit cambiado como un solo ítem con su precio final', () => {

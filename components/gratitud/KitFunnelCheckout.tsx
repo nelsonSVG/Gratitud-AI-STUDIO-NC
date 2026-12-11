@@ -1,30 +1,53 @@
 'use client';
 
-import { useEffect, useMemo, useRef, useState } from 'react';
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from 'react';
 import Image from 'next/image';
-import { ArrowLeft, ArrowRight, Check, MapPin, MessageCircle, Minus, Plus, ShoppingBag, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check, MapPin, MessageCircle, Plus, X } from 'lucide-react';
 import {
   formatCopFromCents,
+  grindLabel,
   quoteKit,
-  type CatalogPrice,
+  type GrindId,
   type KitQuote,
+  type KitSelection,
+  type CatalogPrice,
 } from '@/lib/funnel/kit-offer';
 import type { FunnelConfig } from '@/lib/funnel/store';
-import { readUpsellVariant, upsellTitle, type UpsellCopyVariant } from '@/lib/funnel/experiments';
+import {
+  getUpsellVariantServerSnapshot,
+  getUpsellVariantSnapshot,
+  subscribeUpsellVariant,
+  upsellTitle,
+  type UpsellCopyVariant,
+} from '@/lib/funnel/experiments';
+import { buildCart, changeLineGrind, clearSelection, normalizeSelection, removeLine, setLineQuantity, type CartLine } from '@/lib/funnel/cart';
+import {
+  KIT_DRAFT_SCHEMA,
+  clearDraft,
+  createClientToken,
+  draftHasContent,
+  loadDraft,
+  saveDraft,
+  type DraftStorage,
+  type KitDraft,
+} from '@/lib/funnel/draft';
+import type { FunnelCoffee } from '@/lib/funnel/types';
 import { BrandPictogram } from '@/components/shared/BrandIcon';
 import { StudioBagMockup } from '@/components/shared/StudioBagMockup';
-import type { BagFinish, LabelConfig } from '@/lib/types';
+import { DraftNotice } from './checkout/DraftNotice';
+import { GrindToggle } from './checkout/GrindToggle';
+import { OrderLine } from './checkout/OrderLine';
+import { QuantityStepper } from './checkout/QuantityStepper';
+import { SuggestionCard } from './checkout/SuggestionCard';
 
-export type FunnelCoffee = {
-  slug: string;
-  name: string;
-  presentation: string;
-  priceCents: number;
-  purchasable: boolean;
-  finish: BagFinish;
-  label: LabelConfig;
-  notes: string;
-};
+export type { FunnelCoffee };
 
 const STEPS = ['Tu kit', 'Súmale', 'Confirma'] as const;
 const GRIND = [
@@ -43,17 +66,17 @@ export function KitFunnelCheckout({
   includedSlug: string;
   config: FunnelConfig;
 }) {
-  const [step, setStep] = useState(0);
+  const [step, setStep] = useState<0 | 1 | 2>(0);
   const [quantity, setQuantity] = useState(1);
-  const [grind, setGrind] = useState<'grano' | 'espresso'>('grano');
+  const [grind, setGrind] = useState<GrindId>('grano');
   const [coffeeSlug, setCoffeeSlug] = useState<string>(includedSlug);
-  const [modal, setModal] = useState<'swap' | 'extras' | null>(null);
-  const [extras, setExtras] = useState<Record<string, number>>({});
+  const [modal, setModal] = useState<'swap' | 'extras' | 'reset' | null>(null);
+  const [extras, setExtras] = useState<KitSelection['extras']>([]);
   const [upsellSlug, setUpsellSlug] = useState<string | null>(null);
-  const [upsellGrind, setUpsellGrind] = useState<'grano' | 'espresso'>('grano');
+  const [upsellQuantity, setUpsellQuantity] = useState(1);
+  const [upsellGrind, setUpsellGrind] = useState<GrindId>('grano');
   const [suggestionStep, setSuggestionStep] = useState<0 | 1 | 2>(0);
   const [suggestionSeed, setSuggestionSeed] = useState(() => Math.floor(Math.random() * 997));
-  const [abVariant] = useState<UpsellCopyVariant>(() => readUpsellVariant());
   const submittingRef = useRef(false);
   const [fulfillment, setFulfillment] = useState<'shipping' | 'pickup'>('shipping');
   const [city, setCity] = useState('');
@@ -72,9 +95,28 @@ export function KitFunnelCheckout({
     whatsappUrl?: string;
   }>({ status: 'idle' });
   const [loading, setLoading] = useState(false);
+  const [clientToken, setClientToken] = useState('');
+  const [draftNotice, setDraftNotice] = useState<{ dropped: string[] } | null>(null);
+  const [undo, setUndo] = useState<{ message: string; previous: KitSelection } | null>(null);
+  const [modalGrind, setModalGrind] = useState<Record<string, GrindId>>({});
 
   const maxQuantity = config.limits.maxQuantity;
   const maxExtras = config.limits.maxExtrasPerCoffee;
+  const limits = useMemo(() => ({ maxQuantity, maxExtras }), [maxQuantity, maxExtras]);
+
+  const storage = useMemo<DraftStorage | null>(
+    () => (typeof window === 'undefined' ? null : window.localStorage),
+    [],
+  );
+  const loadedRef = useRef(false);
+  const completedRef = useRef(false);
+  const draftRef = useRef<KitDraft | null>(null);
+
+  const abVariant = useSyncExternalStore<UpsellCopyVariant>(
+    subscribeUpsellVariant,
+    getUpsellVariantSnapshot,
+    getUpsellVariantServerSnapshot,
+  );
 
   useEffect(() => {
     if (!modal) return;
@@ -89,6 +131,12 @@ export function KitFunnelCheckout({
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [alert]);
+
+  useEffect(() => {
+    if (!undo) return;
+    const timer = setTimeout(() => setUndo(null), 7000);
+    return () => clearTimeout(timer);
+  }, [undo]);
 
   const prices = useMemo(() => {
     const map = new Map<string, CatalogPrice>();
@@ -105,17 +153,19 @@ export function KitFunnelCheckout({
 
   const includedCents = prices.get(includedSlug)?.priceCents ?? 4_500_000;
   const purchasable = useMemo(() => coffees.filter(coffee => coffee.purchasable), [coffees]);
+  const extrasPool = useMemo(
+    () => purchasable.filter(coffee => !config.extras.excludedSlugs.includes(coffee.slug)),
+    [purchasable, config.extras.excludedSlugs],
+  );
 
-  const selection = useMemo(() => ({
+  const selection = useMemo<KitSelection>(() => ({
     quantity,
     coffeeSlug,
-    extras: Object.entries(extras).map(([slug, qty]) => ({
-      slug,
-      name: prices.get(slug)?.name ?? slug,
-      quantity: qty,
-    })),
+    extras,
     upsellSlug,
-  }), [quantity, coffeeSlug, extras, upsellSlug, prices]);
+    upsellQuantity,
+    upsellGrind,
+  }), [quantity, coffeeSlug, extras, upsellSlug, upsellQuantity, upsellGrind]);
 
   const quote = useMemo(
     () => quoteKit(selection, {
@@ -129,30 +179,86 @@ export function KitFunnelCheckout({
     [selection, kitPriceCents, includedCents, includedSlug, prices, maxQuantity, maxExtras],
   );
 
+  const cart = useMemo(() => buildCart(quote), [quote]);
+  const baseLine = useMemo(() => cart.find(line => line.kind === 'base'), [cart]);
+  const swapLine = useMemo(() => cart.find(line => line.kind === 'swap'), [cart]);
+  const extraLines = useMemo(() => cart.filter(line => line.kind === 'extra'), [cart]);
+  const upsellLine = useMemo(() => cart.find(line => line.kind === 'upsell'), [cart]);
+  const otherLines = useMemo(
+    () => cart.filter(line => line.kind === 'extra' || line.kind === 'upsell'),
+    [cart],
+  );
+
+  function applySelection(next: KitSelection) {
+    setQuantity(next.quantity);
+    setCoffeeSlug(next.coffeeSlug ?? includedSlug);
+    setExtras(next.extras);
+    setUpsellSlug(next.upsellSlug);
+    setUpsellQuantity(next.upsellQuantity ?? 1);
+    setUpsellGrind(next.upsellGrind ?? 'grano');
+    invalidateOrder();
+  }
+
+  function invalidateOrder() {
+    setOrderState(current => (current.status === 'error' ? { status: 'idle' } : current));
+  }
+
+  function updateLineQuantity(line: CartLine, next: number) {
+    if (next <= 0 && line.kind !== 'base' && line.kind !== 'swap') {
+      removeWithUndo(line);
+      return;
+    }
+    applySelection(setLineQuantity(selection, line, next, limits));
+  }
+
+  /** Quitar una línea sin modal: el aviso permite recuperarla durante unos segundos. */
+  function removeWithUndo(line: CartLine) {
+    setUndo({ message: `Quitamos ${line.label} de tu pedido.`, previous: selection });
+    applySelection(removeLine(selection, line, includedSlug));
+  }
+
+  function undoRemoval() {
+    if (!undo) return;
+    applySelection(undo.previous);
+    setUndo(null);
+  }
+
+  function updateLineGrind(line: CartLine, next: GrindId) {
+    applySelection(changeLineGrind(selection, line, next, limits));
+  }
+
+  function removeCartLine(line: CartLine) {
+    removeWithUndo(line);
+  }
+
   const premiumPool = useMemo(() => {
     if (!config.upsell.enabled) return [];
+    const inCart = new Set(extras.map(extra => extra.slug));
     const competition = purchasable.filter(coffee =>
       coffee.slug !== coffeeSlug
+      && !inCart.has(coffee.slug)
       && (coffee.presentation.includes('150') || coffee.priceCents >= 13_000_000));
     const configured = purchasable.find(coffee => coffee.slug === config.upsell.slug);
-    if (configured && configured.slug !== coffeeSlug) {
+    if (configured && configured.slug !== coffeeSlug && !inCart.has(configured.slug)) {
       return [configured, ...competition.filter(coffee => coffee.slug !== configured.slug)];
     }
     return competition.sort((a, b) => a.priceCents - b.priceCents);
-  }, [purchasable, config.upsell, coffeeSlug]);
+  }, [purchasable, config.upsell, coffeeSlug, extras]);
 
   const alternativePool = useMemo(() => {
     if (!config.downsell.enabled) return [];
+    const inCart = new Set(extras.map(extra => extra.slug));
     const configured = purchasable.find(coffee => coffee.slug === config.downsell.slug);
     const base = purchasable.filter(coffee =>
       coffee.slug !== includedSlug
       && coffee.slug !== coffeeSlug
+      && !inCart.has(coffee.slug)
       && !premiumPool.some(premium => premium.slug === coffee.slug));
-    if (configured && configured.slug !== coffeeSlug && !premiumPool.some(premium => premium.slug === configured.slug)) {
+    if (configured && configured.slug !== coffeeSlug && !inCart.has(configured.slug) && !premiumPool.some(premium => premium.slug === configured.slug)) {
       return [configured, ...base.filter(coffee => coffee.slug !== configured.slug)];
     }
     return base;
-  }, [purchasable, config.downsell, includedSlug, coffeeSlug, premiumPool]);
+  }, [purchasable, config.downsell, includedSlug, coffeeSlug, extras, premiumPool]);
 
   const suggested = useMemo(() => {
     if (upsellSlug || suggestionStep >= 2) return undefined;
@@ -163,23 +269,54 @@ export function KitFunnelCheckout({
     return pool[suggestionSeed % pool.length];
   }, [upsellSlug, suggestionStep, suggestionSeed, premiumPool, alternativePool]);
 
+  const acceptedCoffee = useMemo(
+    () => (upsellSlug ? coffees.find(coffee => coffee.slug === upsellSlug) : undefined),
+    [upsellSlug, coffees],
+  );
 
   function declineSuggestion() {
     setUpsellGrind('grano');
+    setUpsellQuantity(1);
     setSuggestionSeed(Math.floor(Math.random() * 997));
     setSuggestionStep(current => (current === 0 ? 1 : 2));
   }
 
-  const extraCount = Object.values(extras).reduce((sum, qty) => sum + qty, 0);
-  const adjustExtra = (slug: string, delta: number) => {
+  function acceptSuggestion() {
+    if (!suggested) return;
+    setUpsellSlug(suggested.slug);
+    invalidateOrder();
+  }
+
+  function removeUpsell() {
+    const label = coffees.find(coffee => coffee.slug === upsellSlug)?.name ?? 'la oferta';
+    setUndo({ message: `Quitamos ${label} de tu pedido.`, previous: selection });
+    setUpsellSlug(null);
+    setUpsellQuantity(1);
+    invalidateOrder();
+  }
+
+  const extraCount = extras.reduce((sum, extra) => sum + extra.quantity, 0);
+
+  function adjustExtra(slug: string, lineGrind: GrindId, delta: number) {
     setExtras(current => {
-      const next = Math.max(0, Math.min(maxExtras, (current[slug] ?? 0) + delta));
-      const copy = { ...current };
-      if (next === 0) delete copy[slug];
-      else copy[slug] = next;
-      return copy;
+      const index = current.findIndex(extra => extra.slug === slug && (extra.grind ?? lineGrind) === lineGrind);
+      if (index < 0) {
+        if (delta <= 0) return current;
+        const name = coffees.find(coffee => coffee.slug === slug)?.name ?? slug;
+        return [...current, { slug, name, quantity: 1, grind: lineGrind }];
+      }
+      const next = Math.max(0, Math.min(maxExtras, current[index].quantity + delta));
+      if (next === 0) return current.filter((_, position) => position !== index);
+      return current.map((extra, position) => (position === index ? { ...extra, quantity: next } : extra));
     });
-  };
+    invalidateOrder();
+  }
+
+  function extraQuantity(slug: string, lineGrind: GrindId): number {
+    return extras
+      .filter(extra => extra.slug === slug && (extra.grind ?? lineGrind) === lineGrind)
+      .reduce((sum, extra) => sum + extra.quantity, 0);
+  }
 
   async function confirmQuote() {
     setLoading(true);
@@ -209,11 +346,15 @@ export function KitFunnelCheckout({
 
   const pickup = fulfillment === 'pickup';
   const deliveryReady = pickup || (city.trim().length > 1 && address.trim().length > 5);
-  const grindLabel = GRIND.find(option => option.id === grind)?.label ?? 'En grano';
+  const grindText = GRIND.find(option => option.id === grind)?.label ?? 'En grano';
   const finalQuote = lockedQuote && lockedQuote.totalCents === quote.totalCents ? lockedQuote : quote;
   const selectedCoffee = coffeeSlug === includedSlug ? null : prices.get(coffeeSlug);
   const selectedCoffeeData = coffees.find(coffee => coffee.slug === coffeeSlug)
     ?? coffees.find(coffee => coffee.slug === includedSlug);
+  const baseQuantity = baseLine?.quantity ?? quantity;
+  /** Un pedido guardado se muestra como resumen: sin edición para no desincronizar el WhatsApp ya generado. */
+  const orderLocked = orderState.status === 'saved';
+
   function validateKitStep(): boolean {
     const missing: string[] = [];
     if (!pickup) {
@@ -236,19 +377,16 @@ export function KitFunnelCheckout({
   }
 
   function goToStep(index: number) {
-    if (index === step) return;
+    if (index === step || orderState.status === 'saved') return;
     if (index >= 1 && !validateKitStep()) return;
-    if (index < 2) resetOrder();
     if (index === 2) {
       goToReview();
       return;
     }
-    setStep(index);
+    if (index < 2) invalidateOrder();
+    setStep(index as 0 | 1);
   }
 
-  const baseLine = finalQuote.lines.find(line => line.kind === 'base');
-  const swapLine = finalQuote.lines.find(line => line.kind === 'swap');
-  const otherLines = finalQuote.lines.filter(line => line.kind !== 'base' && line.kind !== 'swap');
   const kitBaseCents = baseLine?.totalCents ?? kitPriceCents;
   const swapDeltaCents = swapLine?.totalCents ?? 0;
   const kitFinalCents = kitBaseCents + swapDeltaCents;
@@ -258,10 +396,88 @@ export function KitFunnelCheckout({
     return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value.trim());
   }
 
-  function resetOrder() {
-    submittingRef.current = false;
-    setOrderState(current => (current.status === 'saving' ? current : { status: 'idle' }));
-  }
+  const buildDraft = useCallback((): KitDraft => ({
+    schema: KIT_DRAFT_SCHEMA,
+    updatedAt: Date.now(),
+    step,
+    selection,
+    grind,
+    fulfillment,
+    city,
+    address,
+    note,
+    customerName,
+    customerPhone,
+    customerEmail,
+    suggestionSeed,
+    clientToken,
+  }), [
+    step, selection, grind, fulfillment, city, address, note,
+    customerName, customerPhone, customerEmail, suggestionSeed, clientToken,
+  ]);
+
+  // Restaurar antes de guardar: el ref evita que el primer guardado pise el borrador.
+  // Se lee `localStorage` una sola vez al montar; el HTML del servidor no puede
+  // conocer el borrador, así que la restauración ocurre después de hidratar.
+  useEffect(() => {
+    const now = Date.now();
+    const draft = storage ? loadDraft(storage, now) : null;
+    if (draft) {
+      const normalized = normalizeSelection(draft.selection, {
+        prices,
+        includedSlug,
+        maxQuantity,
+        maxExtras,
+      });
+      const { selection: restored } = normalized;
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- Lectura única del borrador al montar; el servidor no puede conocer `localStorage` y restaurarlo antes provocaría un desajuste de hidratación.
+      setQuantity(restored.quantity);
+      setCoffeeSlug(restored.coffeeSlug ?? includedSlug);
+      setExtras(restored.extras);
+      setUpsellSlug(restored.upsellSlug);
+      setUpsellQuantity(restored.upsellQuantity ?? 1);
+      setUpsellGrind(restored.upsellGrind ?? 'grano');
+      setGrind(draft.grind);
+      setFulfillment(draft.fulfillment);
+      setCity(draft.city);
+      setAddress(draft.address);
+      setNote(draft.note);
+      setCustomerName(draft.customerName);
+      setCustomerPhone(draft.customerPhone);
+      setCustomerEmail(draft.customerEmail);
+      setSuggestionSeed(draft.suggestionSeed);
+      setStep(draft.step);
+      setClientToken(draft.clientToken || createClientToken());
+      if (draftHasContent(draft, includedSlug) || normalized.dropped.length > 0) {
+        setDraftNotice({ dropped: normalized.dropped });
+      }
+    } else {
+      setClientToken(createClientToken());
+    }
+    loadedRef.current = true;
+  }, [storage, prices, includedSlug, maxQuantity, maxExtras]);
+
+  useEffect(() => {
+    if (!loadedRef.current || !storage || completedRef.current) return;
+    const draft = buildDraft();
+    if (!draftHasContent(draft, includedSlug)) {
+      draftRef.current = null;
+      clearDraft(storage);
+      return;
+    }
+    draftRef.current = draft;
+    const timer = setTimeout(() => saveDraft(storage, draft), 400);
+    return () => clearTimeout(timer);
+  }, [storage, buildDraft, includedSlug]);
+
+  useEffect(() => {
+    if (!storage) return;
+    const flush = () => {
+      if (draftRef.current && !completedRef.current) saveDraft(storage, draftRef.current);
+    };
+    window.addEventListener('pagehide', flush);
+    return () => window.removeEventListener('pagehide', flush);
+  }, [storage]);
 
   async function submitOrder() {
     if (submittingRef.current || orderState.status === 'saving' || orderState.status === 'saved') return;
@@ -294,18 +510,17 @@ export function KitFunnelCheckout({
           address,
           note,
           grind,
-          upsellGrind: upsellSlug ? upsellGrind : null,
           name: customerName,
           phone: customerPhone,
           email: customerEmail,
           paymentMethod: 'whatsapp',
           abVariant,
+          clientToken,
         }),
       });
       const data = await response.json() as {
         order?: { code: string };
         whatsappUrl?: string;
-        paymentUrl?: string;
         error?: string;
       };
 
@@ -321,6 +536,12 @@ export function KitFunnelCheckout({
         return;
       }
 
+      // El pedido quedó guardado: el borrador ya no sirve y se descarta para
+      // que una recarga no reviva un carrito que ya se convirtió en pedido.
+      completedRef.current = true;
+      draftRef.current = null;
+      if (storage) clearDraft(storage);
+
       setOrderState({ status: 'saved', code: data.order?.code, whatsappUrl: data.whatsappUrl });
       if (pendingTab && data.whatsappUrl) {
         pendingTab.location.href = data.whatsappUrl;
@@ -334,6 +555,48 @@ export function KitFunnelCheckout({
     }
   }
 
+  function startNewOrder() {
+    completedRef.current = false;
+    draftRef.current = null;
+    applySelection(clearSelection(includedSlug));
+    setUpsellQuantity(1);
+    setUpsellSlug(null);
+    setNote('');
+    setClientToken(createClientToken());
+    setStep(0);
+    setLockedQuote(null);
+    setOrderState({ status: 'idle' });
+    if (storage) clearDraft(storage);
+  }
+
+  function resetAll() {
+    completedRef.current = false;
+    draftRef.current = null;
+    setQuantity(1);
+    setCoffeeSlug(includedSlug);
+    setExtras([]);
+    setUpsellSlug(null);
+    setUpsellQuantity(1);
+    setUpsellGrind('grano');
+    setGrind('grano');
+    setSuggestionStep(0);
+    setSuggestionSeed(Math.floor(Math.random() * 997));
+    setFulfillment('shipping');
+    setCity('');
+    setAddress('');
+    setNote('');
+    setCustomerName('');
+    setCustomerPhone('');
+    setCustomerEmail('');
+    setStep(0);
+    setLockedQuote(null);
+    setQuoteError('');
+    setModal(null);
+    setClientToken(createClientToken());
+    setOrderState({ status: 'idle' });
+    if (storage) clearDraft(storage);
+  }
+
   function formatLineTotal(totalCents: number, kind: string): string {
     if (kind === 'swap') {
       const sign = totalCents >= 0 ? '+' : '−';
@@ -342,8 +605,12 @@ export function KitFunnelCheckout({
     return formatCopFromCents(totalCents);
   }
 
-  function lineThumbnail(lineId: string) {
-    if (lineId === 'kit') {
+  function coffeeOf(line: CartLine): FunnelCoffee | undefined {
+    return line.slug ? coffees.find(coffee => coffee.slug === line.slug) : undefined;
+  }
+
+  function lineThumbnail(line: CartLine) {
+    if (line.kind === 'base') {
       return (
         <Image
           src="/assets/gratitud/productos/kit-navidad/combo-completo.webp"
@@ -356,20 +623,19 @@ export function KitFunnelCheckout({
         />
       );
     }
-    const slug = lineId.startsWith('extra-')
-      ? lineId.slice(6)
-      : lineId.startsWith('upsell-')
-        ? lineId.slice(7)
-        : lineId === 'swap'
-          ? coffeeSlug
-          : null;
-    const coffee = slug ? coffees.find(item => item.slug === slug) : undefined;
+    const coffee = coffeeOf(line);
     if (!coffee) return null;
     return <StudioBagMockup labelConfig={coffee.label} finish={coffee.finish} size="sm" className="w-full" />;
   }
 
+  const droppedNames = draftNotice?.dropped.map(slug => coffees.find(coffee => coffee.slug === slug)?.name ?? slug) ?? [];
+
   return (
     <div className="mx-auto w-full max-w-[1180px] px-5 pb-36 pt-5 sm:px-8 lg:pb-16 lg:pt-8">
+      {draftNotice && (
+        <DraftNotice dropped={droppedNames} onDismiss={() => setDraftNotice(null)} />
+      )}
+
       <div className="relative mx-auto flex w-full max-w-[320px] items-center justify-between sm:max-w-[420px]">
         <span aria-hidden="true" className="absolute left-[18px] right-[18px] top-1/2 h-0.5 -translate-y-1/2 bg-[#E4E2DC]" />
         <span
@@ -440,20 +706,20 @@ export function KitFunnelCheckout({
                     <p className="text-base leading-relaxed text-[#56554E]">Incluye café de 250 g. La taza no está incluida.</p>
                     <div className="mt-1">
                       <p className="text-sm font-semibold text-[#56554E]">¿Cuántos kits quieres?</p>
-                      <div className="mt-2 inline-flex items-center gap-3 rounded-full border border-[#E4E2DC] px-2 py-1">
-                        <button type="button" onClick={() => setQuantity(q => Math.max(1, q - 1))} aria-label="Quitar un kit" className="inline-flex h-9 w-9 items-center justify-center rounded-full transition hover:bg-[#F8F7F2]">
-                          <Minus className="h-4 w-4" strokeWidth={1.8} aria-hidden="true" />
-                        </button>
-                        <span className="min-w-5 text-center text-sm font-semibold tabular-nums">{quantity}</span>
-                        <button type="button" onClick={() => setQuantity(q => Math.min(maxQuantity, q + 1))} aria-label="Añadir un kit" className="inline-flex h-9 w-9 items-center justify-center rounded-full transition hover:bg-[#F8F7F2]">
-                          <Plus className="h-4 w-4" strokeWidth={1.8} aria-hidden="true" />
-                        </button>
+                      <div className="mt-2">
+                        <QuantityStepper
+                          value={quantity}
+                          min={1}
+                          max={maxQuantity}
+                          onDecrease={() => { setQuantity(q => Math.max(1, q - 1)); invalidateOrder(); }}
+                          onIncrease={() => { setQuantity(q => Math.min(maxQuantity, q + 1)); invalidateOrder(); }}
+                          label="Kit Navidad"
+                        />
                       </div>
                     </div>
                   </div>
                 </div>
               </section>
-
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <section className="rounded-[22px] border border-[#E4E2DC] bg-white p-5">
@@ -520,11 +786,11 @@ export function KitFunnelCheckout({
                   <div className="grid gap-3 sm:grid-cols-2">
                     <label className="text-sm font-semibold">
                       Ciudad
-                      <input value={city} onChange={event => setCity(event.target.value)} autoComplete="address-level2" className="mt-1 min-h-11 w-full rounded-xl border border-[#E4E2DC] px-3 text-sm font-normal" />
+                      <input value={city} onChange={event => { setCity(event.target.value); invalidateOrder(); }} autoComplete="address-level2" className="mt-1 min-h-11 w-full rounded-xl border border-[#E4E2DC] px-3 text-sm font-normal" />
                     </label>
                     <label className="text-sm font-semibold">
                       Dirección
-                      <input value={address} onChange={event => setAddress(event.target.value)} autoComplete="street-address" className="mt-1 min-h-11 w-full rounded-xl border border-[#E4E2DC] px-3 text-sm font-normal" />
+                      <input value={address} onChange={event => { setAddress(event.target.value); invalidateOrder(); }} autoComplete="street-address" className="mt-1 min-h-11 w-full rounded-xl border border-[#E4E2DC] px-3 text-sm font-normal" />
                     </label>
                   </div>
                 </section>
@@ -573,111 +839,96 @@ export function KitFunnelCheckout({
               <section className="rounded-[22px] border border-[#FF6100] bg-[#FFF6F0] p-5 sm:p-6">
                 <h2 className="text-xl font-bold leading-tight sm:text-2xl">¿Sumamos algo a tu pedido?</h2>
                 <p className="mt-1 text-sm text-[#5A5A56]">Más café para estrenar la máquina, o para tener de reserva.</p>
-                <button
-                  type="button"
-                  onClick={() => setModal('extras')}
-                  className="mt-4 inline-flex min-h-12 items-center gap-2 rounded-full bg-[#FF6100] px-6 text-[15px] font-semibold text-white transition hover:brightness-95"
-                >
-                  <Plus className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
-                  Agregar café
-                </button>
-                {extraCount > 0 && (
-                  <p className="mt-3 text-sm font-semibold text-[#56554E]">
-                    {extraCount === 1 ? 'Una bolsa agregada' : `${extraCount} bolsas agregadas`}
-                  </p>
+                {config.extras.enabled && (
+                  <button
+                    type="button"
+                    onClick={() => setModal('extras')}
+                    className="mt-4 inline-flex min-h-12 items-center gap-2 rounded-full bg-[#FF6100] px-6 text-[15px] font-semibold text-white transition hover:brightness-95"
+                  >
+                    <Plus className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
+                    Agregar café
+                  </button>
                 )}
               </section>
 
-              {suggested && !upsellSlug && (
-                <section className="rounded-[22px] border border-[#E4E2DC] bg-white p-4 sm:p-5">
-                  <div className="flex items-start justify-between gap-3">
-                    <div className="min-w-0">
-                      <p className="text-xs font-bold uppercase tracking-[0.1em] text-[#FF6100]">
-                        {suggestionStep === 0 ? 'Te sugerimos' : 'Otra opción'}
-                      </p>
-                      <h2 className="mt-1 text-xl font-bold leading-tight sm:text-2xl">
-                        {suggestionStep === 0
-                          ? upsellTitle(abVariant, suggested.name)
-                          : `También te puede gustar ${suggested.name.replace(' · ', ' ')}`}
-                      </h2>
-                    </div>
-                    <p className="shrink-0 text-xl font-extrabold leading-tight tabular-nums text-[#FF6100] sm:text-2xl">
-                      +{formatCopFromCents(suggested.priceCents)}
-                      <span className="block text-right text-xs font-medium text-[#8A857C]">{suggested.presentation}</span>
-                    </p>
-                  </div>
-
-                  <div className="mt-3 flex items-center gap-4 sm:gap-5">
-                    <div className="w-24 shrink-0 rounded-[14px] bg-[#F3F1EA] p-2 sm:w-36">
-                      <StudioBagMockup labelConfig={suggested.label} finish={suggested.finish} size="md" className="w-full" />
-                    </div>
-                    <div className="min-w-0 flex-1">
-                      <p className="text-base leading-relaxed text-[#56554E]">
-                        Una bolsa extra para tu kit, además del café que ya incluye.
-                      </p>
-                      {suggested.notes ? (
-                        <p className="mt-1.5 text-sm leading-snug text-[#8A857C]">Notas: {suggested.notes}</p>
-                      ) : null}
-                    </div>
-                  </div>
-
-                  <div className="mt-3 flex flex-wrap items-center gap-2">
-                    <span className="text-sm font-semibold text-[#5A5A56]">Molienda</span>
-                    <div className="inline-flex rounded-full border border-[#E4E2DC] bg-[#F8F7F2] p-1">
-                      {([['grano', 'En grano', '/assets/gratitud/iconos/preparacion/coffee-beans.webp'], ['espresso', 'Molido', '/assets/gratitud/iconos/preparacion/coffee-ground.webp']] as const).map(([id, label, icon]) => (
-                        <button
-                          key={id}
-                          type="button"
-                          aria-pressed={upsellGrind === id}
-                          onClick={() => setUpsellGrind(id)}
-                          className={`inline-flex min-h-9 items-center gap-1.5 rounded-full px-3 text-sm font-semibold transition-colors ${
-                            upsellGrind === id ? 'bg-white text-[#20201D] shadow-sm' : 'text-[#56554E] hover:text-[#20201D]'
-                          }`}
-                        >
-                          <Image
-                            src={icon}
-                            alt=""
-                            width={16}
-                            height={16}
-                            unoptimized
-                            aria-hidden="true"
-                            className={`h-4 w-4 shrink-0 ${upsellGrind === id ? '' : 'opacity-65 grayscale'}`}
-                          />
-                          {label}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="mt-3 flex gap-2 border-t border-[#E4E2DC] pt-3">
-                    <button type="button" onClick={() => setUpsellSlug(suggested.slug)} className="inline-flex min-h-12 flex-1 items-center justify-center rounded-full bg-[#FF6100] px-5 text-base font-semibold text-white transition hover:brightness-95 sm:flex-none">
-                      Sí, agrégala
-                    </button>
-                    <button type="button" onClick={declineSuggestion} className="inline-flex min-h-12 flex-1 items-center justify-center rounded-full border border-[#E4E2DC] px-5 text-base font-semibold text-[#56554E] transition hover:bg-[#FAF9F5] sm:flex-none">
-                      No, gracias
-                    </button>
-                  </div>
+              {extraLines.length > 0 && (
+                <section className="rounded-[22px] border border-[#E4E2DC] bg-white p-5">
+                  <h2 className="text-lg font-semibold sm:text-xl">En tu pedido hasta ahora</h2>
+                  <p className="mt-1 text-sm text-[#5A5A56]">
+                    {extraCount === 1 ? 'Una bolsa adicional' : `${extraCount} bolsas adicionales`}. Ajusta la cantidad o quita lo que no quieras.
+                  </p>
+                  <ul className="mt-2 divide-y divide-[#E4E2DC]">
+                    {extraLines.map(line => (
+                      <li key={line.key} className="py-3">
+                        <OrderLine
+                          line={line}
+                          coffee={coffeeOf(line)}
+                          title={line.label}
+                          detail={line.detail}
+                          max={maxExtras}
+                          onQuantity={next => updateLineQuantity(line, next)}
+                          onGrind={next => updateLineGrind(line, next)}
+                          onRemove={() => removeCartLine(line)}
+                          compact
+                        />
+                      </li>
+                    ))}
+                  </ul>
                 </section>
               )}
 
-              {upsellSlug && (
-                <p className="rounded-xl bg-[#EDF3EC] px-4 py-3 text-sm font-semibold text-[#2C5138]">
-                  {prices.get(upsellSlug)?.name} agregado al pedido · {upsellGrind === 'grano' ? 'En grano' : 'Molido'}.
-                </p>
-              )}
-
+              {acceptedCoffee ? (
+                <SuggestionCard
+                  coffee={acceptedCoffee}
+                  variant={abVariant}
+                  phase={suggestionStep === 0 ? 'primary' : 'alternative'}
+                  quantity={upsellLine?.quantity ?? upsellQuantity}
+                  grind={upsellGrind}
+                  max={maxExtras}
+                  accepted
+                  onQuantity={next => { setUpsellQuantity(next); invalidateOrder(); }}
+                  onGrind={next => { setUpsellGrind(next); invalidateOrder(); }}
+                  onAccept={acceptSuggestion}
+                  onDecline={declineSuggestion}
+                  onRemove={removeUpsell}
+                />
+              ) : suggested ? (
+                <SuggestionCard
+                  coffee={suggested}
+                  variant={abVariant}
+                  phase={suggestionStep === 0 ? 'primary' : 'alternative'}
+                  quantity={upsellQuantity}
+                  grind={upsellGrind}
+                  max={maxExtras}
+                  accepted={false}
+                  onQuantity={next => { setUpsellQuantity(next); invalidateOrder(); }}
+                  onGrind={next => { setUpsellGrind(next); invalidateOrder(); }}
+                  onAccept={acceptSuggestion}
+                  onDecline={declineSuggestion}
+                  onRemove={removeUpsell}
+                />
+              ) : null}
             </>
           )}
 
           {step === 2 && (
             <section className="rounded-[22px] border border-[#E4E2DC] bg-white p-5 sm:p-6">
-              <h2 className="text-xl font-bold sm:text-2xl">Revisa tu pedido</h2>
+              <div className="flex flex-wrap items-start justify-between gap-3">
+                <h2 className="text-xl font-bold sm:text-2xl">Revisa tu pedido</h2>
+                <button
+                  type="button"
+                  onClick={() => setModal('reset')}
+                  className="min-h-11 rounded-full px-2 text-sm font-semibold text-[#8A857C] underline underline-offset-4 transition hover:text-[#20201D]"
+                >
+                  Empezar de nuevo
+                </button>
+              </div>
               <ul className="mt-4 divide-y divide-[#E4E2DC]">
                 {baseLine && (
                   <li className="py-4">
                     <div className="flex items-start gap-3">
                       <span className="flex h-24 w-24 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-[#F3F1EA] p-2">
-                        {lineThumbnail(baseLine.id)}
+                        {lineThumbnail(baseLine)}
                       </span>
                       <div className="min-w-0 flex-1">
                         <p className="text-lg font-semibold leading-tight">{kitLabel}</p>
@@ -685,7 +936,6 @@ export function KitFunnelCheckout({
                           {swapLine ? swapLine.detail : baseLine.detail}
                         </p>
                         <div className="mt-1 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-                          <p className="text-sm font-semibold text-[#20201D]">Cantidad: {baseLine.quantity}</p>
                           {!swapLine && <p className="text-lg font-semibold tabular-nums">{formatCopFromCents(baseLine.totalCents)}</p>}
                         </div>
                         {swapLine && (
@@ -699,28 +949,75 @@ export function KitFunnelCheckout({
                             </span>
                           </div>
                         )}
-                      </div>
-                    </div>
-                  </li>
-                )}
-                {otherLines.map(line => (
-                  <li key={line.id} className="py-4">
-                    <div className="flex items-start gap-3">
-                      <span className="flex h-24 w-24 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-[#F3F1EA] p-2">
-                        {lineThumbnail(line.id)}
-                      </span>
-                      <div className="min-w-0 flex-1">
-                        <p className="text-lg font-semibold leading-tight">{line.label}</p>
-                        <p className="mt-1 text-sm leading-snug text-[#56554E]">{line.detail}</p>
-                        <div className="mt-1 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-                          <p className="text-sm font-semibold text-[#20201D]">Cantidad: {line.quantity}</p>
-                          <p className="text-lg font-semibold tabular-nums">{formatCopFromCents(line.totalCents)}</p>
+
+                        <div className="mt-3 flex flex-wrap items-center gap-2">
+                          {orderLocked ? (
+                            <p className="text-sm font-semibold text-[#56554E]">
+                              {baseQuantity} {baseQuantity === 1 ? 'kit' : 'kits'} · {grindText}
+                            </p>
+                          ) : (
+                            <>
+                              <QuantityStepper
+                                value={baseQuantity}
+                                min={1}
+                                max={maxQuantity}
+                                onDecrease={() => updateLineQuantity(baseLine, baseQuantity - 1)}
+                                onIncrease={() => updateLineQuantity(baseLine, baseQuantity + 1)}
+                                label={kitLabel}
+                                size="sm"
+                              />
+                              <button
+                                type="button"
+                                onClick={() => setModal('swap')}
+                                className="inline-flex min-h-10 items-center rounded-full border border-[#E4E2DC] px-3 text-sm font-semibold text-[#56554E] transition hover:bg-[#FAF9F5]"
+                              >
+                                Cambiar café
+                              </button>
+                              {swapLine && (
+                                <button
+                                  type="button"
+                                  onClick={() => removeCartLine(swapLine)}
+                                  className="inline-flex min-h-10 items-center rounded-full border border-[#E4E2DC] px-3 text-sm font-semibold text-[#56554E] transition hover:bg-[#FAF9F5]"
+                                >
+                                  Volver a Ancestros
+                                </button>
+                              )}
+                            </>
+                          )}
                         </div>
                       </div>
                     </div>
                   </li>
+                )}
+
+                {otherLines.map(line => (
+                  <li key={line.key} className="py-4">
+                    <OrderLine
+                      line={line}
+                      coffee={coffeeOf(line)}
+                      title={line.label}
+                      detail={line.detail}
+                      max={maxExtras}
+                      onQuantity={next => updateLineQuantity(line, next)}
+                      onGrind={next => updateLineGrind(line, next)}
+                      onRemove={() => removeCartLine(line)}
+                      readOnly={orderLocked}
+                    />
+                  </li>
                 ))}
               </ul>
+
+              {config.extras.enabled && !orderLocked && (
+                <button
+                  type="button"
+                  onClick={() => setModal('extras')}
+                  className="mt-1 inline-flex min-h-11 items-center gap-2 rounded-full px-3 text-sm font-semibold text-[#FF6100] transition hover:bg-[#FFF6F0]"
+                >
+                  <Plus className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
+                  Agregar más café
+                </button>
+              )}
+
               <div className="mt-4 flex items-start gap-3 rounded-xl bg-[#F8F7F2] p-3">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#FF6100]" strokeWidth={1.7} aria-hidden="true" />
                 <div className="min-w-0 text-sm">
@@ -730,8 +1027,12 @@ export function KitFunnelCheckout({
                       ? 'Cra. 82 #23D-23, Modelia, Bogotá. Sin costo.'
                       : `${city.trim()} · ${address.trim()}`}
                   </p>
+                  <p className="mt-1 text-[#56554E]">
+                    Molienda del kit: <span className="font-semibold text-[#20201D]">{grindText}</span>
+                  </p>
                 </div>
               </div>
+
               <div className="mt-5">
                 <h3 className="text-base font-semibold">Tus datos</h3>
                 <div className="mt-2 grid gap-3 sm:grid-cols-2">
@@ -739,7 +1040,8 @@ export function KitFunnelCheckout({
                     Nombre
                     <input
                       value={customerName}
-                      onChange={event => { setCustomerName(event.target.value); resetOrder(); }}
+                      readOnly={orderLocked}
+                      onChange={event => { setCustomerName(event.target.value); invalidateOrder(); }}
                       autoComplete="name"
                       className="mt-1 min-h-12 w-full rounded-xl border border-[#E4E2DC] px-3 text-base font-normal"
                     />
@@ -748,7 +1050,8 @@ export function KitFunnelCheckout({
                     Teléfono
                     <input
                       value={customerPhone}
-                      onChange={event => { setCustomerPhone(event.target.value); resetOrder(); }}
+                      readOnly={orderLocked}
+                      onChange={event => { setCustomerPhone(event.target.value); invalidateOrder(); }}
                       type="tel"
                       inputMode="tel"
                       autoComplete="tel"
@@ -759,7 +1062,8 @@ export function KitFunnelCheckout({
                     Correo (opcional)
                     <input
                       value={customerEmail}
-                      onChange={event => { setCustomerEmail(event.target.value); resetOrder(); }}
+                      readOnly={orderLocked}
+                      onChange={event => { setCustomerEmail(event.target.value); invalidateOrder(); }}
                       type="email"
                       inputMode="email"
                       autoComplete="email"
@@ -781,15 +1085,40 @@ export function KitFunnelCheckout({
 
               <label className="mt-5 block text-sm font-semibold">
                 Nota para el pedido (opcional)
-                <textarea value={note} onChange={event => { setNote(event.target.value); resetOrder(); }} rows={2} placeholder="Barrio, fecha de entrega o una indicación" className="mt-1.5 w-full rounded-xl border border-[#E4E2DC] px-3 py-2 text-base font-normal" />
+                <textarea value={note} readOnly={orderLocked} onChange={event => { setNote(event.target.value); invalidateOrder(); }} rows={2} placeholder="Barrio, fecha de entrega o una indicación" className="mt-1.5 w-full rounded-xl border border-[#E4E2DC] px-3 py-2 text-base font-normal" />
               </label>
+
               {quoteError && <p role="alert" className="mt-3 text-sm font-semibold text-[#8A4B00]">{quoteError}</p>}
+
               {orderState.status === 'saved' && (
                 <div className="mt-4 rounded-xl bg-[#EDF3EC] p-3 text-sm text-[#2C5138]">
                   <p className="font-semibold">Pedido {orderState.code} guardado.</p>
                   <p className="mt-0.5">Abrimos WhatsApp para confirmar la entrega y el pago.</p>
+                  <p className="mt-1">
+                    El pedido ya quedó guardado. Si necesitas cambiar algo, empieza un pedido nuevo.
+                  </p>
+                  <div className="mt-2 flex flex-wrap gap-3">
+                    {orderState.whatsappUrl && (
+                      <a
+                        href={orderState.whatsappUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex min-h-10 items-center font-semibold underline underline-offset-4"
+                      >
+                        Abrir WhatsApp
+                      </a>
+                    )}
+                    <button
+                      type="button"
+                      onClick={startNewOrder}
+                      className="inline-flex min-h-10 items-center font-semibold underline underline-offset-4"
+                    >
+                      Hacer un pedido nuevo
+                    </button>
+                  </div>
                 </div>
               )}
+
               {orderState.status === 'error' && (
                 <div role="alert" className="mt-4 rounded-xl bg-[#FFF6F0] p-3 text-sm">
                   <p className="font-semibold text-[#8A4B00]">{orderState.message}</p>
@@ -810,8 +1139,8 @@ export function KitFunnelCheckout({
           )}
 
           <div className="hidden lg:block">
-            {step > 0 && (
-              <button type="button" onClick={() => { resetOrder(); setStep(step - 1); }} className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[#E4E2DC] px-5 text-sm font-semibold text-[#56554E] transition hover:bg-white">
+            {step > 0 && !orderLocked && (
+              <button type="button" onClick={() => { invalidateOrder(); setStep((step - 1) as 0 | 1); }} className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[#E4E2DC] px-5 text-sm font-semibold text-[#56554E] transition hover:bg-white">
                 <ArrowLeft className="h-4 w-4" strokeWidth={1.6} aria-hidden="true" />
                 Atrás
               </button>
@@ -836,10 +1165,11 @@ export function KitFunnelCheckout({
                 <li className="flex items-center justify-between gap-3">
                   <span className="flex min-w-0 items-center gap-2">
                     <span className="flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-md bg-[#F3F1EA] p-0.5">
-                      {lineThumbnail(baseLine.id)}
+                      {lineThumbnail(baseLine)}
                     </span>
                     <span className="min-w-0">
                       <span className="block truncate">{kitLabel} × {baseLine.quantity}</span>
+                      <span className="block text-xs text-[#8A857C]">{grindText}</span>
                       {swapLine && <span className="block text-xs text-[#8A857C]">antes <span className="tabular-nums line-through">{formatCopFromCents(kitBaseCents)}</span></span>}
                       {swapLine && <span className="block text-xs font-semibold text-[#FF6100]">Cambio de café · diferencia {formatLineTotal(swapDeltaCents, 'swap')}</span>}
                     </span>
@@ -848,14 +1178,29 @@ export function KitFunnelCheckout({
                 </li>
               )}
               {otherLines.map(line => (
-                <li key={line.id} className="flex items-center justify-between gap-3">
+                <li key={line.key} className="flex items-center justify-between gap-3">
                   <span className="flex min-w-0 items-center gap-2">
                     <span className="flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-md bg-[#F3F1EA] p-0.5">
-                      {lineThumbnail(line.id)}
+                      {lineThumbnail(line)}
                     </span>
-                    <span className="truncate">{line.label} × {line.quantity}</span>
+                    <span className="min-w-0">
+                      <span className="block truncate">{line.label} × {line.quantity}</span>
+                      {line.grind && <span className="block text-xs text-[#8A857C]">{grindLabel(line.grind)}</span>}
+                    </span>
                   </span>
-                  <span className="shrink-0 tabular-nums">{formatCopFromCents(line.totalCents)}</span>
+                  <span className="flex shrink-0 items-center gap-1">
+                    <span className="tabular-nums">{formatCopFromCents(line.totalCents)}</span>
+                    {!orderLocked && (
+                      <button
+                        type="button"
+                        onClick={() => removeCartLine(line)}
+                        aria-label={`Quitar ${line.label} del pedido`}
+                        className="inline-flex h-9 w-9 items-center justify-center rounded-full text-[#8A857C] transition-colors hover:bg-[#FFF1EA] hover:text-[#8A4B00]"
+                      >
+                        <X className="h-3.5 w-3.5" strokeWidth={1.9} aria-hidden="true" />
+                      </button>
+                    )}
+                  </span>
                 </li>
               ))}
             </ul>
@@ -883,7 +1228,7 @@ export function KitFunnelCheckout({
                 <button
                   type="button"
                   onClick={submitOrder}
-                  disabled={orderState.status === 'saving'}
+                  disabled={orderState.status === 'saving' || orderState.status === 'saved'}
                   className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[#FF6100] px-6 text-base font-semibold text-white transition hover:brightness-95 disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   {orderState.status === 'saving' ? 'Guardando pedido…' : 'Confirmar por WhatsApp'}
@@ -893,6 +1238,15 @@ export function KitFunnelCheckout({
               <p className="mt-3 text-center text-sm leading-relaxed text-[#5E5B54]">
                 No se cobra en línea. Confirmamos la entrega y el pago por WhatsApp.
               </p>
+              {step > 0 && !orderLocked && (
+                <button
+                  type="button"
+                  onClick={() => setModal('reset')}
+                  className="mt-3 w-full rounded-full py-2 text-center text-sm font-semibold text-[#8A857C] underline underline-offset-4 transition hover:text-[#20201D]"
+                >
+                  Empezar de nuevo
+                </button>
+              )}
             </div>
           </div>
         </aside>
@@ -900,10 +1254,10 @@ export function KitFunnelCheckout({
 
       <div className="fixed inset-x-0 bottom-0 z-40 border-t border-[#E4E2DC] bg-white/95 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 backdrop-blur-sm lg:hidden">
         <div className="flex items-center gap-2">
-          {step > 0 && step < 2 && (
+          {step > 0 && step < 2 && !orderLocked && (
             <button
               type="button"
-              onClick={() => { resetOrder(); setStep(step - 1); }}
+              onClick={() => { invalidateOrder(); setStep((step - 1) as 0 | 1); }}
               aria-label="Volver un paso"
               className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[#E4E2DC] text-[#56554E]"
             >
@@ -938,7 +1292,7 @@ export function KitFunnelCheckout({
             <button
               type="button"
               onClick={submitOrder}
-              disabled={orderState.status === 'saving'}
+              disabled={orderState.status === 'saving' || orderState.status === 'saved'}
               className="inline-flex min-h-12 items-center gap-2 rounded-full bg-[#FF6100] px-4 text-[15px] font-semibold text-white disabled:opacity-60"
             >
               {orderState.status === 'saving' ? 'Guardando…' : 'Confirmar por WhatsApp'}
@@ -947,6 +1301,24 @@ export function KitFunnelCheckout({
           )}
         </div>
       </div>
+
+      {undo && (
+        <div className="pointer-events-none fixed inset-x-0 bottom-[92px] z-40 flex justify-center px-4 lg:bottom-6">
+          <div
+            role="status"
+            className="pointer-events-auto flex w-full max-w-md items-center gap-3 rounded-full bg-[#20201D] px-4 py-2.5 text-sm text-white shadow-lg"
+          >
+            <p className="min-w-0 flex-1 truncate">{undo.message}</p>
+            <button
+              type="button"
+              onClick={undoRemoval}
+              className="shrink-0 rounded-full px-3 py-1.5 text-sm font-semibold text-[#FFB27A] underline underline-offset-4 transition hover:text-white"
+            >
+              Deshacer
+            </button>
+          </div>
+        </div>
+      )}
 
       {alert && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#20201D]/50 p-6" role="dialog" aria-modal="true" aria-labelledby="checkout-alert-title">
@@ -968,7 +1340,36 @@ export function KitFunnelCheckout({
         </div>
       )}
 
-      {modal && (
+      {modal === 'reset' && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#20201D]/50 p-6" role="dialog" aria-modal="true" aria-labelledby="checkout-reset-title">
+          <div className="w-full max-w-sm rounded-[22px] bg-white p-6">
+            <p className="text-xs font-bold uppercase tracking-[0.1em] text-[#FF6100]">Empezar de nuevo</p>
+            <h2 id="checkout-reset-title" className="mt-1 text-xl font-bold">¿Vaciar este pedido?</h2>
+            <p className="mt-2 text-base leading-relaxed text-[#56554E]">
+              Se borra lo que llevas: café adicional, entrega y datos de contacto. El kit vuelve a su precio base.
+            </p>
+            <div className="mt-5 flex flex-col gap-2 sm:flex-row">
+              <button
+                type="button"
+                autoFocus
+                onClick={resetAll}
+                className="inline-flex min-h-12 flex-1 items-center justify-center rounded-full bg-[#FF6100] px-5 text-base font-semibold text-white transition hover:brightness-95"
+              >
+                Sí, empezar de nuevo
+              </button>
+              <button
+                type="button"
+                onClick={() => setModal(null)}
+                className="inline-flex min-h-12 flex-1 items-center justify-center rounded-full border border-[#E4E2DC] px-5 text-base font-semibold text-[#56554E] transition hover:bg-[#FAF9F5]"
+              >
+                Seguir con mi pedido
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {modal && modal !== 'reset' && (
         <div className="fixed inset-0 z-50 flex items-end justify-center bg-[#20201D]/50 sm:items-center sm:p-6" role="dialog" aria-modal="true" aria-labelledby="coffee-dialog-title">
           <div className="flex max-h-[85vh] w-full flex-col rounded-t-[22px] bg-white p-5 sm:max-w-lg sm:rounded-[22px]">
             <div className="flex items-start justify-between gap-3">
@@ -979,7 +1380,7 @@ export function KitFunnelCheckout({
                 <p className="mt-1 text-sm text-[#5A5A56]">
                   {modal === 'swap'
                     ? `Ancestros (${formatCopFromCents(includedCents)}) viene incluido. Si eliges otro, restamos ese valor y pagas solo la diferencia.`
-                    : 'Elige cuántas bolsas quieres de cada café.'}
+                    : 'Elige la molienda y cuántas bolsas quieres de cada café.'}
                 </p>
               </div>
               <button type="button" onClick={() => setModal(null)} aria-label="Cerrar" className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#E4E2DC]">
@@ -987,16 +1388,16 @@ export function KitFunnelCheckout({
               </button>
             </div>
 
-            <div className="mt-4 flex-1 overflow-y-auto overscroll-contain pr-1"><ul className="space-y-2">
-              {purchasable.map(coffee => {
-                if (modal === 'swap') {
+            <div className="mt-4 flex-1 overflow-y-auto overscroll-contain pr-1">
+              <ul className="space-y-2">
+                {modal === 'swap' ? purchasable.map(coffee => {
                   const active = coffeeSlug === coffee.slug;
                   const delta = coffee.priceCents - includedCents;
                   return (
                     <li key={coffee.slug}>
                       <button
                         type="button"
-                        onClick={() => { setCoffeeSlug(coffee.slug); setModal(null); }}
+                        onClick={() => { setCoffeeSlug(coffee.slug); setModal(null); invalidateOrder(); }}
                         className={`flex w-full items-center justify-between gap-3 rounded-xl border p-3 text-left transition-colors ${
                           active ? 'border-[#FF6100] bg-[#FFF6F0]' : 'border-[#E4E2DC] hover:bg-[#FAF9F5]'
                         }`}
@@ -1019,32 +1420,43 @@ export function KitFunnelCheckout({
                       </button>
                     </li>
                   );
-                }
-                const current = extras[coffee.slug] ?? 0;
-                return (
-                  <li key={coffee.slug} className={`flex items-center justify-between gap-3 rounded-xl border p-3 ${current > 0 ? 'border-[#FF6100] bg-[#FFF6F0]' : 'border-[#E4E2DC]'}`}>
-                    <div className="flex min-w-0 items-center gap-3">
-                      <span className="h-11 w-11 shrink-0 overflow-hidden rounded-lg bg-[#F3F1EA] p-1">
-                        <StudioBagMockup labelConfig={coffee.label} finish={coffee.finish} size="sm" className="w-full" />
-                      </span>
-                      <div className="min-w-0">
-                        <p className="truncate text-sm font-semibold">{coffee.name}</p>
-                        <p className="text-sm text-[#5A5A56]">{coffee.presentation} · {formatCopFromCents(coffee.priceCents)}</p>
+                }) : extrasPool.map(coffee => {
+                  const lineGrind = modalGrind[coffee.slug] ?? grind;
+                  const current = extraQuantity(coffee.slug, lineGrind);
+                  return (
+                    <li key={coffee.slug} className={`rounded-xl border p-3 ${current > 0 ? 'border-[#FF6100] bg-[#FFF6F0]' : 'border-[#E4E2DC]'}`}>
+                      <div className="flex items-center justify-between gap-3">
+                        <div className="flex min-w-0 items-center gap-3">
+                          <span className="h-11 w-11 shrink-0 overflow-hidden rounded-lg bg-[#F3F1EA] p-1">
+                            <StudioBagMockup labelConfig={coffee.label} finish={coffee.finish} size="sm" className="w-full" />
+                          </span>
+                          <div className="min-w-0">
+                            <p className="truncate text-sm font-semibold">{coffee.name}</p>
+                            <p className="text-sm text-[#5A5A56]">{coffee.presentation} · {formatCopFromCents(coffee.priceCents)}</p>
+                          </div>
+                        </div>
+                        <QuantityStepper
+                          value={current}
+                          min={0}
+                          max={maxExtras}
+                          onDecrease={() => adjustExtra(coffee.slug, lineGrind, -1)}
+                          onIncrease={() => adjustExtra(coffee.slug, lineGrind, 1)}
+                          label={`${coffee.name} ${lineGrind === 'grano' ? 'en grano' : 'molido'}`}
+                          size="sm"
+                        />
                       </div>
-                    </div>
-                    <div className="inline-flex items-center gap-1.5">
-                      <button type="button" onClick={() => adjustExtra(coffee.slug, -1)} aria-label={`Quitar una bolsa de ${coffee.name}`} className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#E4E2DC]">
-                        <Minus className="h-4 w-4" strokeWidth={1.8} aria-hidden="true" />
-                      </button>
-                      <span className="min-w-5 text-center text-sm font-semibold tabular-nums">{current}</span>
-                      <button type="button" onClick={() => adjustExtra(coffee.slug, 1)} aria-label={`Añadir una bolsa de ${coffee.name}`} className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#E4E2DC]">
-                        <Plus className="h-4 w-4" strokeWidth={1.8} aria-hidden="true" />
-                      </button>
-                    </div>
-                  </li>
-                );
-              })}
-            </ul></div>
+                      <div className="mt-2">
+                        <GrindToggle
+                          value={lineGrind}
+                          onChange={next => setModalGrind(currentMap => ({ ...currentMap, [coffee.slug]: next }))}
+                          label={coffee.name}
+                        />
+                      </div>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
 
             {modal === 'swap' && (
               <p className="mt-3 border-t border-[#E4E2DC] pt-3 text-base leading-relaxed text-[#56554E]">

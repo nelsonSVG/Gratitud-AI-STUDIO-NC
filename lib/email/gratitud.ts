@@ -17,7 +17,6 @@ type KitOrderEmailInput = {
   city: string;
   address: string;
   grindLabel: string;
-  upsellGrindLabel?: string;
   note?: string;
   paymentMethod: 'whatsapp';
 };
@@ -60,8 +59,7 @@ export function buildKitOrderEmail(input: KitOrderEmailInput): { subject: string
       <tr><td style="padding:6px 0;color:#777">Teléfono</td><td style="padding:6px 0;text-align:right">${escapeHtml(input.customerPhone)}</td></tr>
       <tr><td style="padding:6px 0;color:#777">Correo</td><td style="padding:6px 0;text-align:right">${escapeHtml(input.customerEmail || 'No indicado')}</td></tr>
       <tr><td style="padding:6px 0;color:#777">Entrega</td><td style="padding:6px 0;text-align:right">${escapeHtml(delivery)}</td></tr>
-      <tr><td style="padding:6px 0;color:#777">Molienda</td><td style="padding:6px 0;text-align:right">${escapeHtml(input.grindLabel)}</td></tr>
-      ${input.upsellGrindLabel ? `<tr><td style="padding:6px 0;color:#777">Molienda del adicional</td><td style="padding:6px 0;text-align:right">${escapeHtml(input.upsellGrindLabel)}</td></tr>` : ''}
+      <tr><td style="padding:6px 0;color:#777">Molienda del kit</td><td style="padding:6px 0;text-align:right">${escapeHtml(input.grindLabel)}</td></tr>
     </table>
 
     <table style="width:100%;border-collapse:collapse;margin-top:16px;background:#fff;border-radius:12px;padding:16px">
@@ -85,10 +83,9 @@ export function buildKitOrderEmail(input: KitOrderEmailInput): { subject: string
     `Teléfono: ${input.customerPhone}`,
     `Correo: ${input.customerEmail || 'No indicado'}`,
     `Entrega: ${delivery}`,
-    `Molienda: ${input.grindLabel}`,
-    input.upsellGrindLabel ? `Molienda del adicional: ${input.upsellGrindLabel}` : '',
+    `Molienda del kit: ${input.grindLabel}`,
     '',
-    ...input.quote.lines.map(line => `${line.label} · ${line.quantity} · ${formatCopFromCents(line.totalCents)}`),
+    ...input.quote.lines.map(line => `${line.label} · ${line.detail} · ${line.quantity} · ${formatCopFromCents(line.totalCents)}`),
     '',
     `Total productos: ${formatCopFromCents(input.quote.totalCents)}`,
     input.note ? `Nota: ${input.note}` : '',

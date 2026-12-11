@@ -1,5 +1,22 @@
 # Handoff de la aplicación
 
+## Carrito editable y borrador del Kit Navidad (10 de diciembre de 2026)
+
+Implementado en local. Sin push, sin despliegue y sin migraciones.
+
+- El carrito deja de ser una lista fija: el paso "Súmale", el resumen "Revisa tu pedido" y el panel "Total de productos" permiten subir, bajar y quitar líneas. Quitar muestra un aviso con "Deshacer" durante 7 segundos; el modal de confirmación queda solo para "Empezar de nuevo".
+- El kit base nunca baja de 1. La acción secundaria "Empezar de nuevo" pide confirmación y devuelve el pedido al paso 1.
+- La sugerencia de café ahora pregunta cuántas bolsas antes de aceptar y deja elegir molienda. Después de aceptada se queda en pantalla para subir, bajar, cambiar la molienda o quitarla.
+- Cada bolsa adicional lleva su propia molienda. La línea del pedido, el mensaje de WhatsApp, el correo y el panel usan la molienda de cada bolsa; el kit conserva una molienda propia. Cambiar una bolsa a una molienda que ya existe suma cantidades en una sola línea.
+- Borrador en `localStorage` con clave `gratitud.kit-navidad.borrador.v1`, esquema 1 y vencimiento a 7 días: carrito, molienda, entrega, ciudad, dirección, nota, nombre, teléfono y correo. Al recargar se restaura el paso y se avisa con un banner discreto. Se borra al confirmar el pedido.
+- Al restaurar, el borrador se sanea contra el catálogo vigente: quita cafés que ya no existen, mezcla duplicados y ajusta cantidades a los límites publicados.
+- Duplicados: el navegador genera un token por borrador y lo envía al guardar. El servidor busca `metadata->>'clientToken'` antes de insertar; si ya existe, devuelve el pedido y no reenvía correo. No se creó índice único: requiere autorización.
+- Los endpoints de cotización y pedido aplican los límites y exclusiones publicados del funnel (cantidad máxima, máximo por café, bolsas desactivadas o excluidas), no lo que envíe el navegador.
+- Con el pedido ya guardado, el resumen queda en solo lectura y la acción principal pasa a "Abrir WhatsApp"; se puede empezar un pedido nuevo sin duplicar el anterior.
+- Se corrigió el reinicio de estado al navegar entre pasos: antes permitía reenviar un pedido ya guardado.
+- Verificación: 336 pruebas, TypeScript sin errores, lint sin errores (10 avisos preexistentes) y build correcto. No se probó en navegador real: no hay entorno de pruebas de React en el repositorio.
+- Pendiente: revisar en local a 390 px y 1440 px, probar recarga a mitad del pedido y confirmar con el usuario antes de desplegar.
+
 ## Pedidos, panel y avisos de Gracia (10 de diciembre de 2026)
 
 Implementado en local y listo para producción. Migraciones `037_kit_orders_payments.sql` y `038_order_operations.sql` aplicadas en la base compartida.

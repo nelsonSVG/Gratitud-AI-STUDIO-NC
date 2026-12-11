@@ -1,6 +1,6 @@
 import { randomBytes } from 'node:crypto';
 import { database } from '@/lib/db';
-import { formatCopFromCents, type KitQuote } from '@/lib/funnel/kit-offer';
+import { CLIENT_TOKEN_PATTERN, formatCopFromCents, type KitQuote } from '@/lib/funnel/kit-offer';
 import { createNotification } from '@/lib/admin-notifications';
 
 /**
@@ -28,6 +28,8 @@ export type KitOrderInput = {
   address: string;
   grindLabel: string;
   upsellGrindLabel?: string;
+  upsellQuantity?: number;
+  clientToken?: string;
   note?: string;
   customerName: string;
   customerPhone: string;
@@ -71,7 +73,9 @@ export async function createKitOrder(input: KitOrderInput): Promise<KitOrderReco
     address: input.address,
     grind: input.grindLabel,
     upsellGrind: input.upsellGrindLabel ?? null,
+    upsellQuantity: input.upsellQuantity ?? null,
     upsellAccepted: input.upsellAccepted,
+    clientToken: input.clientToken ?? null,
     abVariant: input.abVariant ?? null,
     note: input.note?.trim() || null,
   };
@@ -127,6 +131,24 @@ export async function createKitOrder(input: KitOrderInput): Promise<KitOrderReco
   }
 
   return row;
+}
+
+/**
+ * Busca un pedido ya creado con el token del navegador. Sirve para que un
+ * reintento tras perder la respuesta no cree un duplicado.
+ */
+export async function findOrderByClientToken(clientToken: string): Promise<KitOrderRecord | null> {
+  if (!CLIENT_TOKEN_PATTERN.test(clientToken)) return null;
+  const { rows } = await database().query<{ id: string; code: string }>(
+    `select id, code
+       from shared.orders
+      where brand = 'gratitud'
+        and metadata->>'clientToken' = $1
+      order by created_at desc
+      limit 1`,
+    [clientToken],
+  );
+  return rows[0] ?? null;
 }
 
 export async function setOrderProviderReference(
