@@ -28,7 +28,7 @@ export function BrandCard({
   ariaLive,
 }: {
   id?: string;
-  icon: ReactNode;
+  icon?: ReactNode;
   eyebrow?: ReactNode;
   title: ReactNode;
   description?: ReactNode;
@@ -54,15 +54,15 @@ export function BrandCard({
         className={`relative overflow-hidden rounded-[18px] ${BRAND_WARM_SURFACE} ring-1 ring-[#EFE5D6] ${className}`}
       >
         <BrandWatermark className="-right-10 -top-24 h-44 w-36" />
-        <div className="relative flex items-start gap-3.5 p-4">
-          <BrandBadge className="h-11 w-11">{icon}</BrandBadge>
+        <div className="relative flex items-center gap-3.5 p-4">
+          {icon ? <BrandBadge className="h-14 w-14">{icon}</BrandBadge> : null}
           <div className="min-w-0 flex-1">
             {eyebrow ? <p className={BRAND_EYEBROW}>{eyebrow}</p> : null}
             <Title id={id} className="mt-1 text-base font-bold leading-tight text-[#20201D]">
               {title}
             </Title>
             {description ? (
-              <div className="mt-1 text-sm leading-snug text-[#56554E]">{description}</div>
+              <div className="mt-1 text-base leading-relaxed text-[#56554E]">{description}</div>
             ) : null}
             {children}
           </div>
@@ -87,7 +87,7 @@ export function BrandCard({
         <div className="relative flex items-start justify-between gap-3">
           <div className="min-w-0">
             <div className="flex items-center gap-2.5">
-              <BrandBadge>{icon}</BrandBadge>
+              {icon ? <BrandBadge>{icon}</BrandBadge> : null}
               {eyebrow ? <p className={BRAND_EYEBROW}>{eyebrow}</p> : null}
             </div>
             <Title
@@ -97,7 +97,7 @@ export function BrandCard({
               {title}
             </Title>
             {description ? (
-              <p className="mt-1.5 text-sm leading-snug text-[#56554E]">{description}</p>
+              <p className="mt-1.5 text-base leading-relaxed text-[#56554E]">{description}</p>
             ) : null}
           </div>
           {aside}

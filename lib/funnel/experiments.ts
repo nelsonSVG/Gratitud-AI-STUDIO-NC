@@ -21,9 +21,8 @@ export function readUpsellVariant(): UpsellCopyVariant {
   return assigned;
 }
 
-export function upsellTitle(variant: UpsellCopyVariant, name: string): string {
-  const clean = name.replace(' · ', ' ');
-  return variant === 'b' ? `Lleva ${clean} con tu kit` : `Súmale un ${clean} a tu kit`;
+export function upsellTitle(variant: UpsellCopyVariant, _name: string): string {
+  return variant === 'b' ? 'Un café más para tu ritual de la mañana' : 'Más café para estrenar la máquina';
 }
 
 /**

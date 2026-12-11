@@ -1,5 +1,14 @@
 # Handoff de la aplicación
 
+## Iteración del checkout, pendiente de publicación
+
+- En el paso 2, la sugerencia y los cafés adicionales comparten una tarjeta blanca. Se conserva la alternativa tras rechazar y el selector para agregar otros cafés. Las dos variantes existentes prueban nuevos titulares.
+- Los pictogramas de superficies compartidas dejan el círculo naranja; los sobretítulos pasan a naranja y mayor tamaño. Los modales tienen fondo blanco y cabecera cálida tenue. El selector de café usa textos y miniaturas más grandes, sin sobretítulo redundante.
+- El diálogo para retomar centra el regalo y el título, y reutiliza la lista del total para mostrar productos, imágenes, molienda y precios. Mantiene la entrega y la confirmación antes de vaciar.
+- La marca de agua Phi se extiende desde la cabecera hacia la descripción y se desvanece sobre blanco. En el paso 2, un separador y un botón con borde naranja distinguen la opción de agregar otro café. Se recuperó el texto sobre estrenar la máquina, descubrir sabores y guardar café.
+- Ajuste de lectura en local: descripciones principales de 16 px, detalles secundarios de 14 px y controles de molienda sin partir etiquetas. La introducción invita a estrenar la máquina espresso con nuevos sabores, guardar café o compartirlo.
+- Cambios en local, sin publicar. La versión anterior se publicó con el commit `94dff58`.
+
 ## Diálogos y tarjetas de marca, iconos de WhatsApp y entrega en la landing (10 de diciembre de 2026)
 
 Implementado en local y verificado en navegador a 390 y 1440 px. Commit local, sin push y sin despliegue al momento de escribir esta sección.

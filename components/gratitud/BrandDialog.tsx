@@ -2,7 +2,7 @@
 
 import { useRef, type ReactNode } from 'react';
 import { X } from 'lucide-react';
-import { BRAND_EYEBROW, BRAND_WARM_SURFACE, BrandBadge, BrandWatermark } from './BrandSurface';
+import { BRAND_EYEBROW, BrandBadge } from './BrandSurface';
 import { useModalBehavior } from './useModalBehavior';
 
 /**
@@ -26,6 +26,7 @@ export function BrandDialog({
   closeButton = false,
   closeLabel = 'Cerrar',
   size = 'sm',
+  centered = false,
   footer,
   children,
 }: {
@@ -42,6 +43,7 @@ export function BrandDialog({
   closeLabel?: string;
   /** `sm` para decisiones (440 px), `md` para listas (560 px). */
   size?: 'sm' | 'md';
+  centered?: boolean;
   footer?: ReactNode;
   /** Cuerpo desplazable. */
   children?: ReactNode;
@@ -62,15 +64,25 @@ export function BrandDialog({
       <div
         ref={panelRef}
         tabIndex={-1}
-        className={`dialog-in flex max-h-[92vh] w-full flex-col overflow-hidden rounded-t-[26px] bg-[#FFFDF9] shadow-[0_30px_70px_-24px_rgba(32,32,29,0.6)] outline-none sm:rounded-[26px] ${
+        className={`dialog-in flex max-h-[92vh] w-full flex-col overflow-hidden rounded-t-[26px] bg-white shadow-[0_30px_70px_-24px_rgba(32,32,29,0.6)] outline-none sm:rounded-[26px] ${
           size === 'md' ? 'max-w-[560px]' : 'max-w-[440px]'
         }`}
       >
-        <header className={`relative shrink-0 overflow-hidden ${BRAND_WARM_SURFACE} px-6 pb-5 pt-6`}>
-          <BrandWatermark />
-          <div className="relative flex items-center gap-2.5">
+        <div className="relative shrink-0 overflow-hidden bg-gradient-to-b from-[#FFF6EE] to-white">
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-6 top-1 h-44 w-36 rotate-[12deg] bg-contain bg-center bg-no-repeat opacity-[0.08] [mask-image:linear-gradient(to_bottom,black_45%,transparent_100%)]"
+            style={{ backgroundImage: 'url(/assets/gratitud/logos/SIMBOLO_3_585aa869.svg)' }}
+          />
+          <header className="relative px-6 pb-3 pt-6">
+          <div className={`relative flex gap-3 ${centered ? 'flex-col items-center text-center' : 'items-center'}`}>
             <BrandBadge>{icon}</BrandBadge>
-            <p className={BRAND_EYEBROW}>{eyebrow}</p>
+            <div className="min-w-0 flex-1">
+              {eyebrow ? <p className={BRAND_EYEBROW}>{eyebrow}</p> : null}
+              <h2 id={id} className={`${eyebrow ? 'mt-1' : ''} text-balance text-[22px] font-bold leading-tight text-[#20201D] sm:text-2xl`}>
+                {title}
+              </h2>
+            </div>
             {closeButton && onClose ? (
               <button
                 type="button"
@@ -82,17 +94,11 @@ export function BrandDialog({
               </button>
             ) : null}
           </div>
-          <h2
-            id={id}
-            className="relative mt-3 text-balance text-[22px] font-bold leading-[1.14] tracking-[-0.01em] text-[#20201D] sm:text-2xl"
-          >
-            {title}
-          </h2>
-        </header>
-
-        {description ? (
-          <p className="shrink-0 px-6 pt-4 text-[15px] leading-snug text-[#56554E]">{description}</p>
-        ) : null}
+          </header>
+          {description ? (
+            <p className={`relative px-6 pt-2 text-base leading-relaxed text-[#56554E] ${centered ? 'text-center' : ''}`}>{description}</p>
+          ) : null}
+        </div>
         {children ? (
           <div
             className={`brand-dialog-scroll min-h-0 flex-1 overflow-y-auto overscroll-contain px-6 pt-4 ${

@@ -643,9 +643,56 @@ export function KitFunnelCheckout({
     return <StudioBagMockup labelConfig={coffee.label} finish={coffee.finish} size="sm" className="w-full" />;
   }
 
+  function productSummary(readOnly = false) {
+    return (
+            <ul className="mt-4 space-y-3 border-t border-[#E4E2DC] pt-4 text-base text-[#45443F]">
+              {baseLine && (
+                <li className="flex items-center justify-between gap-3">
+                  <span className="flex min-w-0 items-center gap-2">
+                    <span className={`flex ${readOnly ? 'h-14 w-14' : 'h-8 w-8'} shrink-0 items-center justify-center overflow-hidden rounded-md bg-[#F3F1EA] p-0.5`}>
+                      {lineThumbnail(baseLine, readOnly ? 'md' : 'sm')}
+                    </span>
+                    <span className="min-w-0">
+                      <span className="block truncate">{kitLabel} × {baseLine.quantity}</span>
+                      <span className="block text-sm text-[#56554E]">{grindText}</span>
+                      {swapLine && <span className="block text-sm text-[#56554E]">antes <span className="tabular-nums line-through">{formatCopFromCents(kitBaseCents)}</span></span>}
+                      {swapLine && <span className="block text-xs font-semibold text-[#FF6100]">Cambio de café · diferencia {formatLineTotal(swapDeltaCents, 'swap')}</span>}
+                    </span>
+                  </span>
+                  <span className="shrink-0 font-semibold tabular-nums text-[#20201D]">{formatCopFromCents(kitFinalCents)}</span>
+                </li>
+              )}
+              {otherLines.map(line => (
+                <li key={line.key} className="flex items-center justify-between gap-3">
+                  <span className="flex min-w-0 items-center gap-2">
+                    <span className={`flex ${readOnly ? 'h-14 w-14' : 'h-8 w-8'} shrink-0 items-center justify-center overflow-hidden rounded-md bg-[#F3F1EA] p-0.5`}>
+                      {lineThumbnail(line, 'sm')}
+                    </span>
+                    <span className="min-w-0">
+                      <span className="block truncate">{line.label} × {line.quantity}</span>
+                      {line.grind && <span className="block text-sm text-[#56554E]">{grindLabel(line.grind)}</span>}
+                    </span>
+                  </span>
+                  <span className="flex shrink-0 items-center gap-1">
+                    <span className="tabular-nums">{formatCopFromCents(line.totalCents)}</span>
+                    {!readOnly && !orderLocked && (
+                      <button
+                        type="button"
+                        onClick={() => removeCartLine(line)}
+                        aria-label={`Quitar ${line.label} del pedido`}
+                        className="inline-flex h-9 w-9 items-center justify-center rounded-full text-[#8A857C] transition-colors hover:bg-[#FFF1EA] hover:text-[#8A4B00]"
+                      >
+                        <X className="h-3.5 w-3.5" strokeWidth={1.9} aria-hidden="true" />
+                      </button>
+                    )}
+                  </span>
+                </li>
+              ))}
+            </ul>
+    );
+  }
+
   const droppedNames = restore?.dropped.map(slug => coffees.find(coffee => coffee.slug === slug)?.name ?? slug) ?? [];
-  const extraBags = extraLines.reduce((sum, line) => sum + line.quantity, 0);
-  const includedCoffeeName = coffees.find(coffee => coffee.slug === includedSlug)?.name ?? 'Ancestros';
 
   return (
     <div className="mx-auto w-full max-w-[1180px] px-5 pb-36 pt-5 sm:px-8 lg:pb-16 lg:pt-8">
@@ -737,7 +784,7 @@ export function KitFunnelCheckout({
               <div className="grid gap-4 sm:grid-cols-2">
                 <section className="rounded-[22px] border border-[#E4E2DC] bg-white p-5">
                   <h2 className="text-lg font-semibold sm:text-xl">¿Cómo quieres el café?</h2>
-                  <p className="mt-1 text-sm text-[#5A5A56]">Así lo preparamos antes de despachar.</p>
+                  <p className="mt-1 text-base leading-relaxed text-[#56554E]">Así lo preparamos antes de despachar.</p>
                   <div className="mt-3 space-y-2">
                     {GRIND.map(option => (
                       <button
@@ -762,7 +809,7 @@ export function KitFunnelCheckout({
                         />
                         <span>
                           <span className="block text-base font-semibold">{option.label}</span>
-                          <span className="block text-sm text-[#5A5A56]">{option.detail}</span>
+                          <span className="block text-sm leading-relaxed text-[#56554E]">{option.detail}</span>
                         </span>
                       </button>
                     ))}
@@ -771,7 +818,7 @@ export function KitFunnelCheckout({
 
                 <section className="rounded-[22px] border border-[#E4E2DC] bg-white p-5">
                   <h2 className="text-lg font-semibold sm:text-xl">¿Cómo lo recibes?</h2>
-                  <p className="mt-1 text-sm text-[#5A5A56]">Elige una opción.</p>
+                  <p className="mt-1 text-base leading-relaxed text-[#56554E]">Elige una opción.</p>
                   <div className="mt-3 space-y-2">
                     {([['shipping', 'Envío a domicilio', 'Pagas el envío al recibir.', 'delivery'], ['pickup', 'Recoger en Gratitud', 'Cra. 82 #23D-23, Modelia, Bogotá. Sin costo.', 'pickup']] as const).map(([id, label, detail, pictogram]) => (
                       <button
@@ -786,7 +833,7 @@ export function KitFunnelCheckout({
                         <BrandPictogram name={pictogram} size={36} title="" />
                         <span>
                           <span className="block text-base font-semibold">{label}</span>
-                          <span className="block text-sm text-[#5A5A56]">{detail}</span>
+                          <span className="block text-sm leading-relaxed text-[#56554E]">{detail}</span>
                         </span>
                       </button>
                     ))}
@@ -799,11 +846,11 @@ export function KitFunnelCheckout({
                   <div className="grid gap-3 sm:grid-cols-2">
                     <label className="text-sm font-semibold">
                       Ciudad
-                      <input value={city} onChange={event => { setCity(event.target.value); invalidateOrder(); }} autoComplete="address-level2" className="mt-1 min-h-11 w-full rounded-xl border border-[#E4E2DC] px-3 text-sm font-normal" />
+                      <input value={city} onChange={event => { setCity(event.target.value); invalidateOrder(); }} autoComplete="address-level2" className="mt-1 min-h-11 w-full rounded-xl border border-[#E4E2DC] px-3 text-base font-normal" />
                     </label>
                     <label className="text-sm font-semibold">
                       Dirección
-                      <input value={address} onChange={event => { setAddress(event.target.value); invalidateOrder(); }} autoComplete="street-address" className="mt-1 min-h-11 w-full rounded-xl border border-[#E4E2DC] px-3 text-sm font-normal" />
+                      <input value={address} onChange={event => { setAddress(event.target.value); invalidateOrder(); }} autoComplete="street-address" className="mt-1 min-h-11 w-full rounded-xl border border-[#E4E2DC] px-3 text-base font-normal" />
                     </label>
                   </div>
                 </section>
@@ -811,7 +858,7 @@ export function KitFunnelCheckout({
 
               <section className="rounded-[22px] border border-[#E4E2DC] bg-white p-5">
                 <h2 className="text-lg font-semibold sm:text-xl">El café del kit</h2>
-                <p className="mt-1 text-sm text-[#5A5A56]">Incluye Ancestros de 250 g. Si prefieres otro, lo cambias aquí.</p>
+                <p className="mt-1 text-base leading-relaxed text-[#56554E]">Incluye Ancestros de 250 g. Si prefieres otro, lo cambias aquí.</p>
                 <div className="mt-3 flex items-center justify-between gap-3 rounded-xl border border-[#E4E2DC] p-3">
                   <div className="flex min-w-0 items-center gap-3">
                     <span className="h-16 w-16 shrink-0 overflow-hidden rounded-lg bg-[#F3F1EA] p-1.5">
@@ -849,29 +896,14 @@ export function KitFunnelCheckout({
 
           {step === 1 && (
             <>
-              <BrandCard
-                icon={<BrandBadgePictogram name="coffee-bag" />}
-                title="¿Sumamos algo a tu pedido?"
-                description="Más café para estrenar la máquina, o para tener de reserva."
-                titleAs="h2"
-                footer={
-                  config.extras.enabled ? (
-                    <button
-                      type="button"
-                      onClick={() => setModal('extras')}
-                      className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#FF6100] px-6 text-[15px] font-semibold text-white transition hover:brightness-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF6100]"
-                    >
-                      <Plus className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
-                      Agregar café
-                    </button>
-                  ) : undefined
-                }
-              />
+              <section className="rounded-[22px] border border-[#E4E2DC] bg-white p-5 sm:p-6">
+                <h2 className="text-xl font-bold sm:text-2xl">¿Sumamos algo a tu pedido?</h2>
+                <p className="mt-1 text-base leading-relaxed text-[#56554E]">Estrena tu máquina espresso con nuevos sabores, guarda una bolsa para después o comparte café con alguien especial.</p>
 
               {extraLines.length > 0 && (
-                <section className="rounded-[22px] border border-[#E4E2DC] bg-white p-5">
-                  <h2 className="text-lg font-semibold sm:text-xl">En tu pedido hasta ahora</h2>
-                  <p className="mt-1 text-sm text-[#5A5A56]">
+                <div className="mt-5 border-t border-[#E4E2DC] pt-4">
+                  <h3 className="text-lg font-semibold">En tu pedido hasta ahora</h3>
+                  <p className="mt-1 text-base leading-relaxed text-[#56554E]">
                     {extraCount === 1 ? 'Una bolsa adicional' : `${extraCount} bolsas adicionales`}. Ajusta la cantidad o quita lo que no quieras.
                   </p>
                   <ul className="mt-2 divide-y divide-[#E4E2DC]">
@@ -891,7 +923,7 @@ export function KitFunnelCheckout({
                       </li>
                     ))}
                   </ul>
-                </section>
+                </div>
               )}
 
               {acceptedCoffee ? (
@@ -925,6 +957,15 @@ export function KitFunnelCheckout({
                   onRemove={removeUpsell}
                 />
               ) : null}
+              {config.extras.enabled && (
+                <div className="mt-5 border-t border-[#E4E2DC] pt-4">
+                  <p className="mb-3 text-base text-[#56554E]">También puedes elegir otros cafés para tu pedido.</p>
+                  <button type="button" onClick={() => setModal('extras')} className="inline-flex min-h-12 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-[#FF6100] bg-white px-5 text-base font-semibold text-[#20201D] transition hover:bg-[#FFF6F0] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF6100]">
+                    <Plus className="h-4 w-4 text-[#FF6100]" aria-hidden="true" /> Agregar otro café
+                  </button>
+                </div>
+              )}
+              </section>
             </>
           )}
 
@@ -935,7 +976,7 @@ export function KitFunnelCheckout({
                 <button
                   type="button"
                   onClick={() => setModal('reset')}
-                  className="min-h-11 rounded-full px-2 text-sm font-semibold text-[#8A857C] underline underline-offset-4 transition hover:text-[#20201D]"
+                  className="min-h-11 rounded-full px-2 text-sm font-semibold text-[#56554E] underline underline-offset-4 transition hover:text-[#20201D]"
                 >
                   Empezar de nuevo
                 </button>
@@ -949,7 +990,7 @@ export function KitFunnelCheckout({
                       </span>
                       <div className="min-w-0 flex-1">
                         <p className="text-lg font-semibold leading-tight">{kitLabel}</p>
-                        <p className="mt-1 text-sm leading-snug text-[#56554E]">
+                        <p className="mt-1 text-base leading-relaxed text-[#56554E]">
                           {swapLine ? swapLine.detail : baseLine.detail}
                         </p>
                         <div className="mt-1 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
@@ -957,7 +998,7 @@ export function KitFunnelCheckout({
                         </div>
                         {swapLine && (
                           <div className="mt-1.5 flex flex-wrap items-baseline gap-x-2 gap-y-1">
-                            <span className="text-sm text-[#8A857C]">
+                            <span className="text-sm text-[#56554E]">
                               antes <span className="tabular-nums line-through">{formatCopFromCents(kitBaseCents)}</span>
                             </span>
                             <span className="text-xl font-bold tabular-nums">{formatCopFromCents(kitFinalCents)}</span>
@@ -1038,7 +1079,7 @@ export function KitFunnelCheckout({
               <BrandCard
                 layout="inline"
                 className="mt-4"
-                icon={<BrandBadgePictogram name={pickup ? 'pickup' : 'delivery'} size={38} />}
+                icon={<BrandBadgePictogram name={pickup ? 'pickup' : 'delivery'} size={56} />}
                 title={pickup ? 'Recoges en Gratitud' : 'Envío a domicilio'}
                 titleAs="h3"
                 description={
@@ -1094,7 +1135,7 @@ export function KitFunnelCheckout({
                 <BrandCard
                   layout="inline"
                   className="mt-5"
-                  icon={<BrandBadgePictogram name="whatsapp" size={40} />}
+                  icon={<BrandBadgePictogram name="whatsapp" size={56} />}
                   title="Confirmas por WhatsApp"
                   titleAs="h3"
                   description={`Guardamos tu pedido y te escribimos para coordinar la entrega. ${pickup ? 'Pagas al recoger.' : 'Pagas al recibir.'}`}
@@ -1112,7 +1153,7 @@ export function KitFunnelCheckout({
                 <BrandCard
                   layout="inline"
                   className="mt-5"
-                  icon={<BrandBadgePictogram name="order-confirmed" size={38} />}
+                  icon={<BrandBadgePictogram name="order-confirmed" size={56} />}
                   title={orderState.code ? `Pedido ${orderState.code} guardado` : 'Tu pedido quedó guardado'}
                   titleAs="h3"
                   description="Abrimos WhatsApp para confirmar la entrega y el pago. Si necesitas cambiar algo, empieza un pedido nuevo."
@@ -1168,12 +1209,12 @@ export function KitFunnelCheckout({
               </button>
             )}
           </div>
-          {step === 0 && !deliveryReady && <p className="text-sm text-[#8A857C]">Completa ciudad y dirección para continuar.</p>}
+          {step === 0 && !deliveryReady && <p className="text-sm text-[#56554E]">Completa ciudad y dirección para continuar.</p>}
         </div>
 
         <aside className="hidden lg:col-span-5 lg:block">
           <div className="sticky top-24 rounded-[22px] border border-[#E4E2DC] bg-white p-5 sm:p-6">
-            <p className="text-xs font-semibold uppercase tracking-[0.08em] text-[#5E5B54]">Total de productos</p>
+            <p className="text-sm font-semibold uppercase tracking-[0.08em] text-[#5E5B54]">Total de productos</p>
             <p className="mt-1 text-[2.125rem] font-extrabold leading-none tracking-[-0.03em] tabular-nums text-[#FF6100]">
               {formatCopFromCents(finalQuote.totalCents)}
             </p>
@@ -1182,50 +1223,7 @@ export function KitFunnelCheckout({
                 ? 'Recoger en Gratitud: Cra. 82 #23D-23, Modelia, Bogotá. Sin costo.'
                 : 'El envío se paga al recibir y depende de tu ciudad.'}
             </p>
-            <ul className="mt-4 space-y-2 border-t border-[#E4E2DC] pt-4 text-sm text-[#5A5A56]">
-              {baseLine && (
-                <li className="flex items-center justify-between gap-3">
-                  <span className="flex min-w-0 items-center gap-2">
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-md bg-[#F3F1EA] p-0.5">
-                      {lineThumbnail(baseLine, 'sm')}
-                    </span>
-                    <span className="min-w-0">
-                      <span className="block truncate">{kitLabel} × {baseLine.quantity}</span>
-                      <span className="block text-xs text-[#8A857C]">{grindText}</span>
-                      {swapLine && <span className="block text-xs text-[#8A857C]">antes <span className="tabular-nums line-through">{formatCopFromCents(kitBaseCents)}</span></span>}
-                      {swapLine && <span className="block text-xs font-semibold text-[#FF6100]">Cambio de café · diferencia {formatLineTotal(swapDeltaCents, 'swap')}</span>}
-                    </span>
-                  </span>
-                  <span className="shrink-0 font-semibold tabular-nums text-[#20201D]">{formatCopFromCents(kitFinalCents)}</span>
-                </li>
-              )}
-              {otherLines.map(line => (
-                <li key={line.key} className="flex items-center justify-between gap-3">
-                  <span className="flex min-w-0 items-center gap-2">
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-md bg-[#F3F1EA] p-0.5">
-                      {lineThumbnail(line, 'sm')}
-                    </span>
-                    <span className="min-w-0">
-                      <span className="block truncate">{line.label} × {line.quantity}</span>
-                      {line.grind && <span className="block text-xs text-[#8A857C]">{grindLabel(line.grind)}</span>}
-                    </span>
-                  </span>
-                  <span className="flex shrink-0 items-center gap-1">
-                    <span className="tabular-nums">{formatCopFromCents(line.totalCents)}</span>
-                    {!orderLocked && (
-                      <button
-                        type="button"
-                        onClick={() => removeCartLine(line)}
-                        aria-label={`Quitar ${line.label} del pedido`}
-                        className="inline-flex h-9 w-9 items-center justify-center rounded-full text-[#8A857C] transition-colors hover:bg-[#FFF1EA] hover:text-[#8A4B00]"
-                      >
-                        <X className="h-3.5 w-3.5" strokeWidth={1.9} aria-hidden="true" />
-                      </button>
-                    )}
-                  </span>
-                </li>
-              ))}
-            </ul>
+            {productSummary()}
             <div className="mt-5 border-t border-[#E4E2DC] pt-4">
               {step < 2 ? (
                 <button
@@ -1264,7 +1262,7 @@ export function KitFunnelCheckout({
                 <button
                   type="button"
                   onClick={() => setModal('reset')}
-                  className="mt-3 w-full rounded-full py-2 text-center text-sm font-semibold text-[#8A857C] underline underline-offset-4 transition hover:text-[#20201D]"
+                  className="mt-3 w-full rounded-full py-2 text-center text-sm font-semibold text-[#56554E] underline underline-offset-4 transition hover:text-[#20201D]"
                 >
                   Empezar de nuevo
                 </button>
@@ -1287,16 +1285,16 @@ export function KitFunnelCheckout({
             </button>
           )}
           <div className="min-w-0 flex-1">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.08em] text-[#5E5B54]">Total</p>
+            <p className="text-sm font-semibold uppercase tracking-[0.08em] text-[#5E5B54]">Total</p>
             <p className="text-lg font-extrabold leading-none tabular-nums text-[#FF6100]">{formatCopFromCents(finalQuote.totalCents)}</p>
           </div>
           {step === 0 ? (
-            <button type="button" onClick={advanceFromKit} className="inline-flex min-h-12 items-center gap-2 rounded-full bg-[#FF6100] px-5 text-[15px] font-semibold text-white">
+            <button type="button" onClick={advanceFromKit} className="inline-flex min-h-12 items-center gap-2 rounded-full bg-[#FF6100] px-5 text-base font-semibold text-white">
               Continuar
               <ArrowRight className="h-4 w-4" strokeWidth={1.6} aria-hidden="true" />
             </button>
           ) : step === 1 ? (
-            <button type="button" onClick={goToReview} className="inline-flex min-h-12 items-center gap-2 rounded-full bg-[#FF6100] px-5 text-[15px] font-semibold text-white">
+            <button type="button" onClick={goToReview} className="inline-flex min-h-12 items-center gap-2 rounded-full bg-[#FF6100] px-5 text-base font-semibold text-white">
               Revisar
               <ArrowRight className="h-4 w-4" strokeWidth={1.6} aria-hidden="true" />
             </button>
@@ -1305,7 +1303,7 @@ export function KitFunnelCheckout({
               href={orderState.whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-12 items-center gap-2 rounded-full bg-[#FF6100] px-4 text-[15px] font-semibold text-white"
+              className="inline-flex min-h-12 items-center gap-2 rounded-full bg-[#FF6100] px-4 text-base font-semibold text-white"
               aria-label="Abrir WhatsApp"
             >
               WhatsApp
@@ -1316,7 +1314,7 @@ export function KitFunnelCheckout({
               type="button"
               onClick={submitOrder}
               disabled={orderState.status === 'saving' || orderState.status === 'saved'}
-              className="inline-flex min-h-12 items-center gap-2 rounded-full bg-[#FF6100] px-4 text-[15px] font-semibold text-white disabled:opacity-60"
+              className="inline-flex min-h-12 items-center gap-2 rounded-full bg-[#FF6100] px-4 text-base font-semibold text-white disabled:opacity-60"
             >
               {orderState.status === 'saving' ? 'Guardando…' : 'Confirmar por WhatsApp'}
               <WhatsAppIcon className="h-[18px] w-[18px] shrink-0" />
@@ -1345,10 +1343,7 @@ export function KitFunnelCheckout({
 
       {restore && (
         <RestoreDraftDialog
-          kitCount={baseQuantity}
-          coffeeName={selectedCoffee?.name ?? includedCoffeeName}
-          bags={extraBags}
-          upsell={upsellLine ? { name: upsellLine.label, quantity: upsellLine.quantity } : null}
+          products={productSummary(true)}
           pickup={pickup}
           city={city}
           totalCents={finalQuote.totalCents}
@@ -1378,7 +1373,7 @@ export function KitFunnelCheckout({
             {alert.items.map(item => (
               <li
                 key={item}
-                className="flex items-center gap-3 rounded-xl border border-[#EDE6D9] bg-[#FBF8F1] px-3.5 py-2.5 text-[15px] font-medium text-[#3F3A2E]"
+                className="flex items-center gap-3 rounded-xl border border-[#EDE6D9] bg-[#FBF8F1] px-3.5 py-2.5 text-base font-medium text-[#3F3A2E]"
               >
                 <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#FF6100]" />
                 {item}
@@ -1414,7 +1409,7 @@ export function KitFunnelCheckout({
           id="coffee-dialog-title"
           size="md"
           icon={<BrandBadgePictogram name="coffee-bag" />}
-          eyebrow={modal === 'swap' ? 'El café del kit' : 'Café adicional'}
+          eyebrow=""
           title={modal === 'swap' ? 'Elige el café del kit' : 'Agrega café a tu pedido'}
           description={
             modal === 'swap'
@@ -1425,7 +1420,7 @@ export function KitFunnelCheckout({
           closeButton
           footer={
             modal === 'swap' ? (
-              <p className="text-sm leading-snug text-[#56554E]">
+              <p className="text-base leading-relaxed text-[#56554E]">
                 Esto no agrega una bolsa: cambia el café que ya viene en el kit. Si eliges uno más costoso, solo pagas la diferencia.
               </p>
             ) : (
@@ -1436,7 +1431,7 @@ export function KitFunnelCheckout({
                 <button
                   type="button"
                   onClick={() => setModal(null)}
-                  className="inline-flex min-h-12 shrink-0 items-center justify-center whitespace-nowrap rounded-full bg-[#FF6100] px-7 text-[15px] font-semibold text-white transition hover:brightness-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF6100]"
+                  className="inline-flex min-h-12 shrink-0 items-center justify-center whitespace-nowrap rounded-full bg-[#FF6100] px-7 text-base font-semibold text-white transition hover:brightness-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF6100]"
                 >
                   Listo
                 </button>
@@ -1458,17 +1453,17 @@ export function KitFunnelCheckout({
                     }`}
                   >
                     <span className="flex min-w-0 items-center gap-3">
-                      <span className="h-11 w-11 shrink-0 overflow-hidden rounded-lg bg-[#F3F1EA] p-1">
+                      <span className="h-16 w-16 shrink-0 overflow-hidden rounded-lg bg-[#F3F1EA] p-1">
                         <StudioBagMockup labelConfig={coffee.label} finish={coffee.finish} size="sm" className="w-full" />
                       </span>
                       <span className="min-w-0">
-                        <span className="block truncate text-sm font-semibold">{coffee.name}</span>
-                        <span className="block text-sm text-[#5A5A56]">{coffee.presentation}</span>
+                        <span className="block text-base font-semibold">{coffee.name}</span>
+                        <span className="block text-sm leading-relaxed text-[#56554E]">{coffee.presentation}</span>
                       </span>
                     </span>
                     <span className="shrink-0 text-right">
-                      <span className="block text-[11px] tabular-nums text-[#8A857C]">Precio {formatCopFromCents(coffee.priceCents)}</span>
-                      <span className={`block text-[13px] font-semibold tabular-nums ${coffee.slug === includedSlug ? 'text-[#56554E]' : 'text-[#FF6100]'}`}>
+                      <span className="block text-sm tabular-nums text-[#56554E]">Precio {formatCopFromCents(coffee.priceCents)}</span>
+                      <span className={`block text-sm font-semibold tabular-nums ${coffee.slug === includedSlug ? 'text-[#56554E]' : 'text-[#FF6100]'}`}>
                         {coffee.slug === includedSlug ? 'Incluido en el kit' : delta > 0 ? `Diferencia +${formatCopFromCents(delta)}` : 'Sin diferencia'}
                       </span>
                     </span>
@@ -1480,13 +1475,13 @@ export function KitFunnelCheckout({
               const current = extraQuantity(coffee.slug, lineGrind);
               return (
                 <li key={coffee.slug} className={`rounded-xl border p-3 ${current > 0 ? 'border-[#FF6100] bg-[#FFF6F0]' : 'border-[#E4E2DC]'}`}>
-                  <div className="flex items-center justify-between gap-3">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
                     <div className="flex min-w-0 items-center gap-3">
-                      <span className="h-11 w-11 shrink-0 overflow-hidden rounded-lg bg-[#F3F1EA] p-1">
+                      <span className="h-16 w-16 shrink-0 overflow-hidden rounded-lg bg-[#F3F1EA] p-1">
                         <StudioBagMockup labelConfig={coffee.label} finish={coffee.finish} size="sm" className="w-full" />
                       </span>
                       <div className="min-w-0">
-                        <p className="truncate text-sm font-semibold">{coffee.name}</p>
+                        <p className="text-base font-semibold">{coffee.name}</p>
                         <p className="text-sm text-[#5A5A56]">{coffee.presentation} · {formatCopFromCents(coffee.priceCents)}</p>
                       </div>
                     </div>

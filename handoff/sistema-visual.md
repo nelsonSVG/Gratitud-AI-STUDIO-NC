@@ -41,6 +41,8 @@ Las capturas no identifican fuentes tipográficas con certeza. No afirmar que un
 
 ## Diálogos y tarjetas de marca (Gratitud Coffee)
 
+Ajuste en local pendiente de publicación: el usuario pidió pictogramas naranjas sin círculo, sobretítulos más legibles y modales blancos con cabecera cálida que se desvanece a blanco. La cabecera usa el icono junto al título; retomar el pedido centra el regalo y el título. El selector de café elimina el sobretítulo redundante. Las reglas históricas de insignia circular y color de sobretítulo de esta sección quedan sustituidas por esta decisión.
+
 Aprobado por el usuario el 10 de diciembre de 2026 a partir de los diálogos del checkout del Kit Navidad. Es la regla para todo lo que interrumpe al visitante en Gratitud Coffee. Almas no la usa todavía.
 
 Piezas en `components/gratitud/`:

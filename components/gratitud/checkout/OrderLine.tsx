@@ -56,7 +56,7 @@ export function OrderLine({
             {formatCopFromCents(line.totalCents)}
           </p>
         </div>
-        <p className="mt-1 text-sm leading-snug text-[#56554E]">{detail}</p>
+        <p className="mt-1 text-sm leading-relaxed text-[#56554E]">{detail}</p>
 
         <div className="mt-2 flex flex-wrap items-center gap-2">
           {readOnly ? (

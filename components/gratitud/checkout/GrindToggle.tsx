@@ -30,7 +30,7 @@ export function GrindToggle({
           type="button"
           aria-pressed={value === option.id}
           onClick={() => onChange(option.id)}
-          className={`inline-flex min-h-10 items-center gap-1.5 rounded-full px-3 text-[13px] font-semibold transition-colors sm:min-h-9 ${
+          className={`inline-flex min-h-10 shrink-0 items-center gap-1 whitespace-nowrap rounded-full px-2 text-sm font-semibold transition-colors sm:min-h-9 sm:gap-1.5 sm:px-3 ${
             value === option.id
               ? 'bg-white text-[#20201D] shadow-sm'
               : 'text-[#56554E] hover:text-[#20201D]'

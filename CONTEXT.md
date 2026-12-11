@@ -23,7 +23,7 @@ Checkout dedicado en /pedido/kit-navidad sin menú, con pasos, modal de cambio d
 
 Carrito editable del Kit Navidad. El paso 2, el resumen y el total permiten subir, bajar y quitar cada línea; la sugerencia acepta cantidad y molienda antes y después de agregarse. Cada bolsa adicional lleva su propia molienda y el carrito se guarda en `localStorage` (`gratitud.kit-navidad.borrador.v1`, 7 días) para retomar el pedido tras una recarga. Un token por borrador evita pedidos duplicados si se pierde la respuesta.
 
-Diálogos y tarjetas de marca. El aviso de borrador pasó a un diálogo con resumen y los tres diálogos del checkout comparten marco (`BrandDialog`, `BrandCard`, `BrandSurface`), con la regla escrita en `handoff/sistema-visual.md`. WhatsApp usa el pictograma de la galería en tarjetas y su glifo oficial en botones. La landing nombra la recogida como "Recogida sin costo en Gratitud Coffee" y "Cómo llegar" abre el punto en Google Maps. La miniatura borrosa del paso 3 se corrigió con `sizes` por tamaño real. Commit local, sin push al cerrar esta nota.
+Diálogos y tarjetas de marca. La versión del commit `94dff58` está publicada. Hay una iteración en local pendiente de publicación: pictogramas sin círculo, modales blancos y más legibles, resumen detallado al retomar y tarjeta única para los cafés adicionales. La regla actualizada está en `handoff/sistema-visual.md`. WhatsApp usa el pictograma de la galería en tarjetas y su glifo oficial en botones. La landing nombra la recogida como "Recogida sin costo en Gratitud Coffee" y "Cómo llegar" abre el punto en Google Maps.
 
 ## Sesión 2026-12-09
 
