@@ -3,7 +3,8 @@
 import React, { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, CalendarDays, Info, MessageCircle, Users } from 'lucide-react';
+import { ArrowRight, CalendarDays, Info, Users } from 'lucide-react';
+import { WhatsAppIcon } from '@/components/shared/WhatsAppIcon';
 import { TASTING_MODALITIES } from '@/lib/data/shared';
 import { TastingModality } from '@/lib/types';
 import { ASSETS, ROUTES, buildWhatsAppUrl } from '@/lib/links';
@@ -250,7 +251,7 @@ export function TastingsView() {
                     rel="noopener noreferrer"
                     className="oryzo-pill-cta w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 text-sm"
                   >
-                    <MessageCircle className="w-4 h-4" strokeWidth={1.6} aria-hidden="true" />
+                    <WhatsAppIcon className="w-4 h-4" />
                     Consultar por WhatsApp
                   </a>
                 </div>

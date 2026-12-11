@@ -61,11 +61,18 @@ test('el mensaje de pedido no incluye campos vacíos', () => {
 
 test('la recogida no pide ciudad ni dirección y muestra el local', () => {
   const message = buildKitOrderMessage({ quantity: 1, grind: 'grano', fulfillment: 'pickup' });
-  assert.match(message, /Entrega: Recogida en Gratitud, Modelia/);
-  assert.match(message, /Cra\. 82 #23D-23/);
+  assert.match(message, /Entrega: Recogida en Gratitud Coffee/);
+  assert.doesNotMatch(message, /Recogida en Gratitud, Modelia/);
+  assert.match(message, /Lugar: Cra\. 82 #23D-23, Modelia, Bogotá/);
+  assert.match(message, /qué día y en qué horario puedo pasar por él/);
   assert.match(message, /al recoger el kit/);
   assert.doesNotMatch(message, /Ciudad:/);
   assert.doesNotMatch(message, /Dirección:/);
+});
+
+test('la nota de envío nombra el local y no solo el barrio', () => {
+  assert.match(KIT_NAVIDAD.shippingNote, /Recogida sin costo en Gratitud Coffee/);
+  assert.doesNotMatch(KIT_NAVIDAD.shippingNote, /Recogida sin costo en Modelia/);
 });
 
 test('cada opción de molienda tiene etiqueta y detalle', () => {

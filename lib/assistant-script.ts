@@ -49,13 +49,13 @@ const coffeeNames = INITIAL_COFFEES.slice(0, 5)
   .join(', ');
 
 const gratitudReplies = {
-  kit: `El Kit Navidad incluye ${kitContents}. Cuesta ${kitPrice} e incluye el café, no se cobra aparte. Se pide en ${KIT_URL}. El envío es contra entrega a toda Colombia y también puedes recogerlo en Modelia sin costo. La taza de la foto no está incluida.`,
+  kit: `El Kit Navidad incluye ${kitContents}. Cuesta ${kitPrice} e incluye el café, no se cobra aparte. Se pide en ${KIT_URL}. El envío es contra entrega a toda Colombia y también puedes recogerlo en Gratitud Coffee, en Modelia, sin costo. La taza de la foto no está incluida.`,
   kitPrice: `El Kit Navidad cuesta ${kitPrice} e incluye la máquina de espresso portátil y la bolsa de 250 g del blend Ancestros. Puedes pedirlo en ${KIT_URL} o resolver dudas por WhatsApp ${WHATSAPP_DISPLAY}.`,
-  shipping: `El envío es contra entrega a toda Colombia. El valor depende de tu ciudad y lo pagas al recibir. También puedes recoger en Modelia, Bogotá, sin costo. Confirmamos el costo por WhatsApp antes de despachar.`,
-  pickup: `Puedes recoger tu pedido en ${VENUE.address}, sin costo. Coordinamos día y hora por WhatsApp ${WHATSAPP_DISPLAY}.`,
+  shipping: `El envío es contra entrega a toda Colombia. El valor depende de tu ciudad y lo pagas al recibir. También puedes recoger en Gratitud Coffee, Cra. 82 #23D-23, Modelia, Bogotá, sin costo. Confirmamos el costo por WhatsApp antes de despachar.`,
+  pickup: `Puedes recoger tu pedido en Gratitud Coffee (${VENUE.address}), sin costo. Coordinamos día y hora por WhatsApp ${WHATSAPP_DISPLAY}.`,
   address: `Estamos en ${VENUE.address}. Puedes ver cómo llegar y los horarios en ${ESPACIO_URL}.`,
   hours: `Nuestros horarios son: ${VENUE_HOURS.map((item) => `${item.days}, ${cleanHours(item.hours)}`).join('; ')}. Estamos en ${VENUE.address}.`,
-  shippingCost: `El costo del envío depende de tu ciudad y se paga contra entrega. Te lo confirmamos por WhatsApp ${WHATSAPP_DISPLAY} antes de despachar. También puedes recoger en Modelia sin costo.`,
+  shippingCost: `El costo del envío depende de tu ciudad y se paga contra entrega. Te lo confirmamos por WhatsApp ${WHATSAPP_DISPLAY} antes de despachar. También puedes recoger en Gratitud Coffee, en Modelia, sin costo.`,
   warranty: `La garantía de la máquina está por confirmar con el proveedor. Te compartimos las condiciones por WhatsApp ${WHATSAPP_DISPLAY} antes de cerrar el pedido.`,
   coffees: `Tenemos microlotes de especialidad como ${coffeeNames} y más referencias. Puedes ver el catálogo completo en ${CAFES_URL}. Si me cuentas qué método usas, te ayudo a elegir.`,
   ancestros: `El blend Ancestros es Natural Pink Bourbon y Natural Caturra, con 60 horas de Mossto Anaerobic y Thermalshock. Sabe a cuerpo cremoso, cereza, uva y chocolate. Va incluido en el Kit Navidad.`,

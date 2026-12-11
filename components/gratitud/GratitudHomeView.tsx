@@ -3,7 +3,8 @@
 import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowRight, Globe, MessageCircle, Sparkles } from 'lucide-react';
+import { ArrowRight, Globe, Sparkles } from 'lucide-react';
+import { WhatsAppIcon } from '@/components/shared/WhatsAppIcon';
 import { ASSETS, ROUTES, buildWhatsAppUrl } from '@/lib/links';
 import { VISUAL_PHOTOS } from '@/lib/visual-assets';
 import { useCatalogStore } from '@/lib/catalog-store';
@@ -646,7 +647,7 @@ export function GratitudHomeView() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 text-sm font-medium text-[#56554E] hover:text-[#FF6100]"
                 >
-                  <MessageCircle className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
+                  <WhatsAppIcon className="w-4 h-4" />
                   Escribir a Felipe
                 </a>
               </div>

@@ -105,7 +105,7 @@ export const KIT_NAVIDAD = {
     {
       question: '¿El envío está incluido?',
       answer:
-        'No. El envío se paga contra entrega y el valor depende de tu ciudad. También puedes recoger en Modelia, Bogotá, sin costo.',
+        'No. El envío se paga contra entrega y el valor depende de tu ciudad. También puedes recoger en Gratitud Coffee, Cra. 82 #23D-23, Modelia, Bogotá, sin costo.',
     },
     {
       question: '¿Puedo pedirlo con otro café?',
@@ -134,7 +134,7 @@ export const KIT_NAVIDAD = {
     },
   ],
   shippingNote:
-    'Envío contra entrega a toda Colombia. El valor lo pagas al recibir y depende de tu ciudad. Recogida sin costo en Modelia, Bogotá.',
+    'Envío contra entrega a toda Colombia. El valor lo pagas al recibir y depende de tu ciudad. Recogida sin costo en Gratitud Coffee, Cra. 82 #23D-23, Modelia, Bogotá.',
   whatsappContext:
     'Hola, quiero pedir el Kit Navidad. Entiendo que incluye la máquina de espresso portátil y el Blend Ancestros de 250 g, y que la taza no está incluida.',
 } as const;
@@ -229,7 +229,7 @@ export function buildKitOrderMessage(draft: KitOrderDraft): string {
     '',
     `Cantidad: ${draft.quantity}`,
     `Café: ${grind}`,
-    `Entrega: ${pickup ? 'Recogida en Gratitud, Modelia' : 'Envío a domicilio'}`,
+    `Entrega: ${pickup ? 'Recogida en Gratitud Coffee' : 'Envío a domicilio'}`,
   ];
 
   if (draft.extraBag) {
@@ -248,7 +248,7 @@ export function buildKitOrderMessage(draft: KitOrderDraft): string {
   lines.push(
     '',
     pickup
-      ? 'Entiendo que el pago se acuerda al recoger el kit.'
+      ? '¿Me confirman qué día y en qué horario puedo pasar por él? Entiendo que el pago se acuerda al recoger el kit.'
       : 'Entiendo que el envío se paga contra entrega.',
   );
   return lines.join('\n');

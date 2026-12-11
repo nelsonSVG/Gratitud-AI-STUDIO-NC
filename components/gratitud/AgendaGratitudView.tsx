@@ -9,9 +9,9 @@ import {
   ChevronDown,
   ChevronUp,
   MapPin,
-  MessageCircle,
   UserCheck,
 } from 'lucide-react';
+import { WhatsAppIcon } from '@/components/shared/WhatsAppIcon';
 import { SHARED_EVENTS } from '@/lib/data/shared';
 import { ROUTES, buildWhatsAppUrl } from '@/lib/links';
 import { GsapScrollScope } from '@/components/shared/GsapParallaxLayer';
@@ -322,7 +322,7 @@ export function AgendaGratitudView({ initialEventId }: { initialEventId?: string
                         rel="noopener noreferrer"
                         className="oryzo-pill-cta inline-flex items-center gap-2 px-5 py-3 text-xs sm:text-sm whitespace-nowrap"
                       >
-                        <MessageCircle className="w-4 h-4" strokeWidth={1.6} aria-hidden="true" />
+                        <WhatsAppIcon className="w-4 h-4" />
                         {ev.ctaLabel}
                       </a>
 

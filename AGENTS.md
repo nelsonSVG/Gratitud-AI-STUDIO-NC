@@ -9,6 +9,7 @@ Antes de trabajar, lee `handoff/README.md` y `handoff/sistema-visual.md`. Contra
 - La autoridad visual es la aprobación del usuario y los originales de marca, no una composición generada completa. Consulta la jerarquía y las exclusiones de `handoff/sistema-visual.md`.
 - Conserva exactamente `StudioBagMockup`, sus fuentes, etiquetas y reglas actuales. No copies bolsas, colores de empaque, locales ni personas de las composiciones.
 - Gratitud y Almas comparten lenguaje gráfico, sin borrar ofertas ni sustituir fotografías reales por escenas inventadas.
+- Todo diálogo y tarjeta destacada de Gratitud Coffee usa la receta de `handoff/sistema-visual.md` (sección "Diálogos y tarjetas de marca"): `BrandDialog`, `BrandCard` y `BrandSurface`. No se improvisa otro modal. Almas, el visor de obras y el panel quedan fuera hasta que se toque su interfaz.
 - Las extracciones son PNG rasterizados con transparencia, nunca vectores originales. Las piezas nuevas y sus identificadores son propuestas hasta revisión e integración explícita.
 - Guarda referencias completas solo en `internal/design/references/`, nunca en `public/`. No publiques material interno.
 - No inventes tipografías aprobadas a partir de capturas. Conserva la base existente hasta validación.

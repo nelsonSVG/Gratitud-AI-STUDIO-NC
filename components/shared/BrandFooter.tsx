@@ -3,7 +3,8 @@
 import React from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Instagram, Lock, MapPin, MessageCircle } from 'lucide-react';
+import { Instagram, Lock, MapPin } from 'lucide-react';
+import { WhatsAppIcon } from '@/components/shared/WhatsAppIcon';
 import { BrandId } from '@/lib/types';
 import { VisualArtId } from '@/lib/visual-assets';
 import { VisualArtwork } from '@/components/shared/VisualArtwork';
@@ -195,7 +196,7 @@ export function BrandFooter({ brandName, brandId, variant = 'light' }: BrandFoot
                 aria-label={`WhatsApp de ${brandName}`}
                 className={`inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#DDD8CE] text-[#56554E] transition-colors ${copy.hoverRing}`}
               >
-                <MessageCircle className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
+                <WhatsAppIcon className="h-4 w-4" />
               </a>
             </div>
           </div>

@@ -9,7 +9,7 @@ import {
   useSyncExternalStore,
 } from 'react';
 import Image from 'next/image';
-import { ArrowLeft, ArrowRight, Check, MapPin, MessageCircle, Plus, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check, Plus, RotateCcw, TriangleAlert, X } from 'lucide-react';
 import {
   formatCopFromCents,
   grindLabel,
@@ -40,11 +40,15 @@ import {
 } from '@/lib/funnel/draft';
 import type { FunnelCoffee } from '@/lib/funnel/types';
 import { BrandPictogram } from '@/components/shared/BrandIcon';
+import { WhatsAppIcon } from '@/components/shared/WhatsAppIcon';
 import { StudioBagMockup } from '@/components/shared/StudioBagMockup';
-import { DraftNotice } from './checkout/DraftNotice';
+import { BrandDialog, BrandDialogActions } from '@/components/gratitud/BrandDialog';
+import { BrandCard } from '@/components/gratitud/BrandCard';
+import { BrandBadgePictogram, brandButtonPrimary, brandButtonSecondary } from '@/components/gratitud/BrandSurface';
 import { GrindToggle } from './checkout/GrindToggle';
 import { OrderLine } from './checkout/OrderLine';
 import { QuantityStepper } from './checkout/QuantityStepper';
+import { RestoreDraftDialog } from './checkout/RestoreDraftDialog';
 import { SuggestionCard } from './checkout/SuggestionCard';
 
 export type { FunnelCoffee };
@@ -96,7 +100,7 @@ export function KitFunnelCheckout({
   }>({ status: 'idle' });
   const [loading, setLoading] = useState(false);
   const [clientToken, setClientToken] = useState('');
-  const [draftNotice, setDraftNotice] = useState<{ dropped: string[] } | null>(null);
+  const [restore, setRestore] = useState<{ dropped: string[] } | null>(null);
   const [undo, setUndo] = useState<{ message: string; previous: KitSelection } | null>(null);
   const [modalGrind, setModalGrind] = useState<Record<string, GrindId>>({});
 
@@ -449,7 +453,7 @@ export function KitFunnelCheckout({
       setStep(draft.step);
       setClientToken(draft.clientToken || createClientToken());
       if (draftHasContent(draft, includedSlug) || normalized.dropped.length > 0) {
-        setDraftNotice({ dropped: normalized.dropped });
+        setRestore({ dropped: normalized.dropped });
       }
     } else {
       setClientToken(createClientToken());
@@ -592,6 +596,9 @@ export function KitFunnelCheckout({
     setLockedQuote(null);
     setQuoteError('');
     setModal(null);
+    setAlert(null);
+    setUndo(null);
+    setRestore(null);
     setClientToken(createClientToken());
     setOrderState({ status: 'idle' });
     if (storage) clearDraft(storage);
@@ -609,15 +616,23 @@ export function KitFunnelCheckout({
     return line.slug ? coffees.find(coffee => coffee.slug === line.slug) : undefined;
   }
 
-  function lineThumbnail(line: CartLine) {
+  /**
+   * Miniatura de una línea del carrito.
+   *
+   * `box` describe el tamaño real donde se pinta la imagen: la tarjeta del paso 3
+   * (96 px) o la lista lateral (32 px). Sin ese dato `next/image` elegía un
+   * archivo de 64 px para la tarjeta y se veía borroso al ampliarlo.
+   */
+  function lineThumbnail(line: CartLine, box: 'sm' | 'md' = 'md') {
     if (line.kind === 'base') {
       return (
         <Image
           src="/assets/gratitud/productos/kit-navidad/combo-completo.webp"
           alt=""
-          width={96}
-          height={76}
-          sizes="32px"
+          width={192}
+          height={152}
+          sizes={box === 'md' ? '80px' : '32px'}
+          quality={90}
           aria-hidden="true"
           className="h-full w-full object-contain"
         />
@@ -628,14 +643,12 @@ export function KitFunnelCheckout({
     return <StudioBagMockup labelConfig={coffee.label} finish={coffee.finish} size="sm" className="w-full" />;
   }
 
-  const droppedNames = draftNotice?.dropped.map(slug => coffees.find(coffee => coffee.slug === slug)?.name ?? slug) ?? [];
+  const droppedNames = restore?.dropped.map(slug => coffees.find(coffee => coffee.slug === slug)?.name ?? slug) ?? [];
+  const extraBags = extraLines.reduce((sum, line) => sum + line.quantity, 0);
+  const includedCoffeeName = coffees.find(coffee => coffee.slug === includedSlug)?.name ?? 'Ancestros';
 
   return (
     <div className="mx-auto w-full max-w-[1180px] px-5 pb-36 pt-5 sm:px-8 lg:pb-16 lg:pt-8">
-      {draftNotice && (
-        <DraftNotice dropped={droppedNames} onDismiss={() => setDraftNotice(null)} />
-      )}
-
       <div className="relative mx-auto flex w-full max-w-[320px] items-center justify-between sm:max-w-[420px]">
         <span aria-hidden="true" className="absolute left-[18px] right-[18px] top-1/2 h-0.5 -translate-y-1/2 bg-[#E4E2DC]" />
         <span
@@ -836,20 +849,24 @@ export function KitFunnelCheckout({
 
           {step === 1 && (
             <>
-              <section className="rounded-[22px] border border-[#FF6100] bg-[#FFF6F0] p-5 sm:p-6">
-                <h2 className="text-xl font-bold leading-tight sm:text-2xl">¿Sumamos algo a tu pedido?</h2>
-                <p className="mt-1 text-sm text-[#5A5A56]">Más café para estrenar la máquina, o para tener de reserva.</p>
-                {config.extras.enabled && (
-                  <button
-                    type="button"
-                    onClick={() => setModal('extras')}
-                    className="mt-4 inline-flex min-h-12 items-center gap-2 rounded-full bg-[#FF6100] px-6 text-[15px] font-semibold text-white transition hover:brightness-95"
-                  >
-                    <Plus className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
-                    Agregar café
-                  </button>
-                )}
-              </section>
+              <BrandCard
+                icon={<BrandBadgePictogram name="coffee-bag" />}
+                title="¿Sumamos algo a tu pedido?"
+                description="Más café para estrenar la máquina, o para tener de reserva."
+                titleAs="h2"
+                footer={
+                  config.extras.enabled ? (
+                    <button
+                      type="button"
+                      onClick={() => setModal('extras')}
+                      className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#FF6100] px-6 text-[15px] font-semibold text-white transition hover:brightness-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF6100]"
+                    >
+                      <Plus className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
+                      Agregar café
+                    </button>
+                  ) : undefined
+                }
+              />
 
               {extraLines.length > 0 && (
                 <section className="rounded-[22px] border border-[#E4E2DC] bg-white p-5">
@@ -928,7 +945,7 @@ export function KitFunnelCheckout({
                   <li className="py-4">
                     <div className="flex items-start gap-3">
                       <span className="flex h-24 w-24 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-[#F3F1EA] p-2">
-                        {lineThumbnail(baseLine)}
+                        {lineThumbnail(baseLine, 'md')}
                       </span>
                       <div className="min-w-0 flex-1">
                         <p className="text-lg font-semibold leading-tight">{kitLabel}</p>
@@ -1018,20 +1035,20 @@ export function KitFunnelCheckout({
                 </button>
               )}
 
-              <div className="mt-4 flex items-start gap-3 rounded-xl bg-[#F8F7F2] p-3">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#FF6100]" strokeWidth={1.7} aria-hidden="true" />
-                <div className="min-w-0 text-sm">
-                  <p className="font-semibold">{pickup ? 'Recoges en Gratitud' : 'Envío a domicilio'}</p>
-                  <p className="mt-0.5 text-[#56554E]">
-                    {pickup
-                      ? 'Cra. 82 #23D-23, Modelia, Bogotá. Sin costo.'
-                      : `${city.trim()} · ${address.trim()}`}
-                  </p>
-                  <p className="mt-1 text-[#56554E]">
+              <BrandCard
+                layout="inline"
+                className="mt-4"
+                icon={<BrandBadgePictogram name={pickup ? 'pickup' : 'delivery'} size={38} />}
+                title={pickup ? 'Recoges en Gratitud' : 'Envío a domicilio'}
+                titleAs="h3"
+                description={
+                  <>
+                    {pickup ? 'Cra. 82 #23D-23, Modelia, Bogotá. Sin costo.' : `${city.trim()} · ${address.trim()}`}
+                    <br />
                     Molienda del kit: <span className="font-semibold text-[#20201D]">{grindText}</span>
-                  </p>
-                </div>
-              </div>
+                  </>
+                }
+              />
 
               <div className="mt-5">
                 <h3 className="text-base font-semibold">Tus datos</h3>
@@ -1073,15 +1090,16 @@ export function KitFunnelCheckout({
                 </div>
               </div>
 
-              <div className="mt-5 flex items-start gap-3 rounded-xl bg-[#F8F7F2] p-3">
-                <MessageCircle className="mt-0.5 h-5 w-5 shrink-0 text-[#FF6100]" strokeWidth={1.7} aria-hidden="true" />
-                <div className="min-w-0">
-                  <p className="text-base font-semibold">Confirmas por WhatsApp</p>
-                  <p className="text-sm leading-snug text-[#56554E]">
-                    Guardamos tu pedido y te escribimos para coordinar la entrega. {pickup ? 'Pagas al recoger.' : 'Pagas al recibir.'}
-                  </p>
-                </div>
-              </div>
+              {orderState.status !== 'saved' && (
+                <BrandCard
+                  layout="inline"
+                  className="mt-5"
+                  icon={<BrandBadgePictogram name="whatsapp" size={40} />}
+                  title="Confirmas por WhatsApp"
+                  titleAs="h3"
+                  description={`Guardamos tu pedido y te escribimos para coordinar la entrega. ${pickup ? 'Pagas al recoger.' : 'Pagas al recibir.'}`}
+                />
+              )}
 
               <label className="mt-5 block text-sm font-semibold">
                 Nota para el pedido (opcional)
@@ -1091,32 +1109,36 @@ export function KitFunnelCheckout({
               {quoteError && <p role="alert" className="mt-3 text-sm font-semibold text-[#8A4B00]">{quoteError}</p>}
 
               {orderState.status === 'saved' && (
-                <div className="mt-4 rounded-xl bg-[#EDF3EC] p-3 text-sm text-[#2C5138]">
-                  <p className="font-semibold">Pedido {orderState.code} guardado.</p>
-                  <p className="mt-0.5">Abrimos WhatsApp para confirmar la entrega y el pago.</p>
-                  <p className="mt-1">
-                    El pedido ya quedó guardado. Si necesitas cambiar algo, empieza un pedido nuevo.
-                  </p>
-                  <div className="mt-2 flex flex-wrap gap-3">
-                    {orderState.whatsappUrl && (
-                      <a
-                        href={orderState.whatsappUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex min-h-10 items-center font-semibold underline underline-offset-4"
+                <BrandCard
+                  layout="inline"
+                  className="mt-5"
+                  icon={<BrandBadgePictogram name="order-confirmed" size={38} />}
+                  title={orderState.code ? `Pedido ${orderState.code} guardado` : 'Tu pedido quedó guardado'}
+                  titleAs="h3"
+                  description="Abrimos WhatsApp para confirmar la entrega y el pago. Si necesitas cambiar algo, empieza un pedido nuevo."
+                  footer={
+                    <div className="flex flex-wrap gap-x-5 gap-y-1">
+                      {orderState.whatsappUrl && (
+                        <a
+                          href={orderState.whatsappUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-[#FF6100] underline underline-offset-4"
+                        >
+                          <WhatsAppIcon className="h-4 w-4" />
+                          Abrir WhatsApp
+                        </a>
+                      )}
+                      <button
+                        type="button"
+                        onClick={startNewOrder}
+                        className="inline-flex min-h-11 items-center text-sm font-semibold text-[#56554E] underline underline-offset-4 transition hover:text-[#20201D]"
                       >
-                        Abrir WhatsApp
-                      </a>
-                    )}
-                    <button
-                      type="button"
-                      onClick={startNewOrder}
-                      className="inline-flex min-h-10 items-center font-semibold underline underline-offset-4"
-                    >
-                      Hacer un pedido nuevo
-                    </button>
-                  </div>
-                </div>
+                        Hacer un pedido nuevo
+                      </button>
+                    </div>
+                  }
+                />
               )}
 
               {orderState.status === 'error' && (
@@ -1165,7 +1187,7 @@ export function KitFunnelCheckout({
                 <li className="flex items-center justify-between gap-3">
                   <span className="flex min-w-0 items-center gap-2">
                     <span className="flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-md bg-[#F3F1EA] p-0.5">
-                      {lineThumbnail(baseLine)}
+                      {lineThumbnail(baseLine, 'sm')}
                     </span>
                     <span className="min-w-0">
                       <span className="block truncate">{kitLabel} × {baseLine.quantity}</span>
@@ -1181,7 +1203,7 @@ export function KitFunnelCheckout({
                 <li key={line.key} className="flex items-center justify-between gap-3">
                   <span className="flex min-w-0 items-center gap-2">
                     <span className="flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-md bg-[#F3F1EA] p-0.5">
-                      {lineThumbnail(line)}
+                      {lineThumbnail(line, 'sm')}
                     </span>
                     <span className="min-w-0">
                       <span className="block truncate">{line.label} × {line.quantity}</span>
@@ -1222,7 +1244,7 @@ export function KitFunnelCheckout({
                   className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[#FF6100] px-6 text-base font-semibold text-white transition hover:brightness-95"
                 >
                   Abrir WhatsApp
-                  <ArrowRight className="h-4 w-4" strokeWidth={1.6} aria-hidden="true" />
+                  <WhatsAppIcon className="h-[18px] w-[18px] shrink-0" />
                 </a>
               ) : (
                 <button
@@ -1232,7 +1254,7 @@ export function KitFunnelCheckout({
                   className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[#FF6100] px-6 text-base font-semibold text-white transition hover:brightness-95 disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   {orderState.status === 'saving' ? 'Guardando pedido…' : 'Confirmar por WhatsApp'}
-                  <ArrowRight className="h-4 w-4" strokeWidth={1.6} aria-hidden="true" />
+                  <WhatsAppIcon className="h-[18px] w-[18px] shrink-0" />
                 </button>
               )}
               <p className="mt-3 text-center text-sm leading-relaxed text-[#5E5B54]">
@@ -1284,9 +1306,10 @@ export function KitFunnelCheckout({
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex min-h-12 items-center gap-2 rounded-full bg-[#FF6100] px-4 text-[15px] font-semibold text-white"
+              aria-label="Abrir WhatsApp"
             >
               WhatsApp
-              <ArrowRight className="h-4 w-4" strokeWidth={1.6} aria-hidden="true" />
+              <WhatsAppIcon className="h-[18px] w-[18px] shrink-0" />
             </a>
           ) : (
             <button
@@ -1296,7 +1319,7 @@ export function KitFunnelCheckout({
               className="inline-flex min-h-12 items-center gap-2 rounded-full bg-[#FF6100] px-4 text-[15px] font-semibold text-white disabled:opacity-60"
             >
               {orderState.status === 'saving' ? 'Guardando…' : 'Confirmar por WhatsApp'}
-              <ArrowRight className="h-4 w-4" strokeWidth={1.6} aria-hidden="true" />
+              <WhatsAppIcon className="h-[18px] w-[18px] shrink-0" />
             </button>
           )}
         </div>
@@ -1320,160 +1343,175 @@ export function KitFunnelCheckout({
         </div>
       )}
 
+      {restore && (
+        <RestoreDraftDialog
+          kitCount={baseQuantity}
+          coffeeName={selectedCoffee?.name ?? includedCoffeeName}
+          bags={extraBags}
+          upsell={upsellLine ? { name: upsellLine.label, quantity: upsellLine.quantity } : null}
+          pickup={pickup}
+          city={city}
+          totalCents={finalQuote.totalCents}
+          dropped={droppedNames}
+          onResume={() => setRestore(null)}
+          onStartOver={() => setModal('reset')}
+        />
+      )}
+
       {alert && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#20201D]/50 p-6" role="dialog" aria-modal="true" aria-labelledby="checkout-alert-title">
-          <div className="w-full max-w-sm rounded-[22px] bg-white p-6">
-            <p className="text-xs font-bold uppercase tracking-[0.1em] text-[#FF6100]">Falta un dato</p>
-            <h2 id="checkout-alert-title" className="mt-1 text-xl font-bold">{alert.title}</h2>
-            <ul className="mt-3 list-disc space-y-1 pl-5 text-base text-[#56554E]">
-              {alert.items.map(item => <li key={item}>{item}</li>)}
-            </ul>
-            <button
-              type="button"
-              autoFocus
-              onClick={() => setAlert(null)}
-              className="mt-5 inline-flex min-h-12 w-full items-center justify-center rounded-full bg-[#FF6100] px-5 text-base font-semibold text-white transition hover:brightness-95"
-            >
-              Entendido
-            </button>
-          </div>
-        </div>
+        <BrandDialog
+          id="checkout-alert-title"
+          icon={<TriangleAlert className="h-5 w-5" strokeWidth={2.2} aria-hidden="true" />}
+          eyebrow={alert.items.length === 1 ? 'Falta un dato' : 'Faltan algunos datos'}
+          title={alert.title}
+          description="Necesitamos esto para seguir con tu pedido."
+          onClose={() => setAlert(null)}
+          footer={
+            <BrandDialogActions>
+              <button type="button" onClick={() => setAlert(null)} className={brandButtonPrimary}>
+                Entendido
+              </button>
+            </BrandDialogActions>
+          }
+        >
+          <ul className="space-y-2">
+            {alert.items.map(item => (
+              <li
+                key={item}
+                className="flex items-center gap-3 rounded-xl border border-[#EDE6D9] bg-[#FBF8F1] px-3.5 py-2.5 text-[15px] font-medium text-[#3F3A2E]"
+              >
+                <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#FF6100]" />
+                {item}
+              </li>
+            ))}
+          </ul>
+        </BrandDialog>
       )}
 
       {modal === 'reset' && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#20201D]/50 p-6" role="dialog" aria-modal="true" aria-labelledby="checkout-reset-title">
-          <div className="w-full max-w-sm rounded-[22px] bg-white p-6">
-            <p className="text-xs font-bold uppercase tracking-[0.1em] text-[#FF6100]">Empezar de nuevo</p>
-            <h2 id="checkout-reset-title" className="mt-1 text-xl font-bold">¿Vaciar este pedido?</h2>
-            <p className="mt-2 text-base leading-relaxed text-[#56554E]">
-              Se borra lo que llevas: café adicional, entrega y datos de contacto. El kit vuelve a su precio base.
-            </p>
-            <div className="mt-5 flex flex-col gap-2 sm:flex-row">
-              <button
-                type="button"
-                autoFocus
-                onClick={resetAll}
-                className="inline-flex min-h-12 flex-1 items-center justify-center rounded-full bg-[#FF6100] px-5 text-base font-semibold text-white transition hover:brightness-95"
-              >
-                Sí, empezar de nuevo
+        <BrandDialog
+          id="checkout-reset-title"
+          icon={<RotateCcw className="h-5 w-5" strokeWidth={2.2} aria-hidden="true" />}
+          eyebrow="Empezar de nuevo"
+          title="¿Vaciar este pedido?"
+          description="Se borra lo que llevas: café adicional, entrega y datos de contacto. El kit vuelve a su precio base."
+          onClose={() => setModal(null)}
+          footer={
+            <BrandDialogActions>
+              <button type="button" onClick={resetAll} className={brandButtonPrimary}>
+                Sí, vaciar el pedido
               </button>
-              <button
-                type="button"
-                onClick={() => setModal(null)}
-                className="inline-flex min-h-12 flex-1 items-center justify-center rounded-full border border-[#E4E2DC] px-5 text-base font-semibold text-[#56554E] transition hover:bg-[#FAF9F5]"
-              >
+              <button type="button" onClick={() => setModal(null)} className={brandButtonSecondary}>
                 Seguir con mi pedido
               </button>
-            </div>
-          </div>
-        </div>
+            </BrandDialogActions>
+          }
+        />
       )}
 
       {modal && modal !== 'reset' && (
-        <div className="fixed inset-0 z-50 flex items-end justify-center bg-[#20201D]/50 sm:items-center sm:p-6" role="dialog" aria-modal="true" aria-labelledby="coffee-dialog-title">
-          <div className="flex max-h-[85vh] w-full flex-col rounded-t-[22px] bg-white p-5 sm:max-w-lg sm:rounded-[22px]">
-            <div className="flex items-start justify-between gap-3">
-              <div>
-                <h2 id="coffee-dialog-title" className="text-lg font-semibold sm:text-xl">
-                  {modal === 'swap' ? 'Elige el café del kit' : 'Agrega café a tu pedido'}
-                </h2>
-                <p className="mt-1 text-sm text-[#5A5A56]">
-                  {modal === 'swap'
-                    ? `Ancestros (${formatCopFromCents(includedCents)}) viene incluido. Si eliges otro, restamos ese valor y pagas solo la diferencia.`
-                    : 'Elige la molienda y cuántas bolsas quieres de cada café.'}
-                </p>
-              </div>
-              <button type="button" onClick={() => setModal(null)} aria-label="Cerrar" className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#E4E2DC]">
-                <X className="h-4 w-4" strokeWidth={1.8} aria-hidden="true" />
-              </button>
-            </div>
-
-            <div className="mt-4 flex-1 overflow-y-auto overscroll-contain pr-1">
-              <ul className="space-y-2">
-                {modal === 'swap' ? purchasable.map(coffee => {
-                  const active = coffeeSlug === coffee.slug;
-                  const delta = coffee.priceCents - includedCents;
-                  return (
-                    <li key={coffee.slug}>
-                      <button
-                        type="button"
-                        onClick={() => { setCoffeeSlug(coffee.slug); setModal(null); invalidateOrder(); }}
-                        className={`flex w-full items-center justify-between gap-3 rounded-xl border p-3 text-left transition-colors ${
-                          active ? 'border-[#FF6100] bg-[#FFF6F0]' : 'border-[#E4E2DC] hover:bg-[#FAF9F5]'
-                        }`}
-                      >
-                        <span className="flex min-w-0 items-center gap-3">
-                          <span className="h-11 w-11 shrink-0 overflow-hidden rounded-lg bg-[#F3F1EA] p-1">
-                            <StudioBagMockup labelConfig={coffee.label} finish={coffee.finish} size="sm" className="w-full" />
-                          </span>
-                          <span className="min-w-0">
-                            <span className="block truncate text-sm font-semibold">{coffee.name}</span>
-                            <span className="block text-sm text-[#5A5A56]">{coffee.presentation}</span>
-                          </span>
-                        </span>
-                        <span className="shrink-0 text-right">
-                          <span className="block text-[11px] tabular-nums text-[#8A857C]">Precio {formatCopFromCents(coffee.priceCents)}</span>
-                          <span className={`block text-[13px] font-semibold tabular-nums ${coffee.slug === includedSlug ? 'text-[#56554E]' : 'text-[#FF6100]'}`}>
-                            {coffee.slug === includedSlug ? 'Incluido en el kit' : delta > 0 ? `Diferencia +${formatCopFromCents(delta)}` : 'Sin diferencia'}
-                          </span>
-                        </span>
-                      </button>
-                    </li>
-                  );
-                }) : extrasPool.map(coffee => {
-                  const lineGrind = modalGrind[coffee.slug] ?? grind;
-                  const current = extraQuantity(coffee.slug, lineGrind);
-                  return (
-                    <li key={coffee.slug} className={`rounded-xl border p-3 ${current > 0 ? 'border-[#FF6100] bg-[#FFF6F0]' : 'border-[#E4E2DC]'}`}>
-                      <div className="flex items-center justify-between gap-3">
-                        <div className="flex min-w-0 items-center gap-3">
-                          <span className="h-11 w-11 shrink-0 overflow-hidden rounded-lg bg-[#F3F1EA] p-1">
-                            <StudioBagMockup labelConfig={coffee.label} finish={coffee.finish} size="sm" className="w-full" />
-                          </span>
-                          <div className="min-w-0">
-                            <p className="truncate text-sm font-semibold">{coffee.name}</p>
-                            <p className="text-sm text-[#5A5A56]">{coffee.presentation} · {formatCopFromCents(coffee.priceCents)}</p>
-                          </div>
-                        </div>
-                        <QuantityStepper
-                          value={current}
-                          min={0}
-                          max={maxExtras}
-                          onDecrease={() => adjustExtra(coffee.slug, lineGrind, -1)}
-                          onIncrease={() => adjustExtra(coffee.slug, lineGrind, 1)}
-                          label={`${coffee.name} ${lineGrind === 'grano' ? 'en grano' : 'molido'}`}
-                          size="sm"
-                        />
-                      </div>
-                      <div className="mt-2">
-                        <GrindToggle
-                          value={lineGrind}
-                          onChange={next => setModalGrind(currentMap => ({ ...currentMap, [coffee.slug]: next }))}
-                          label={coffee.name}
-                        />
-                      </div>
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
-
-            {modal === 'swap' && (
-              <p className="mt-3 border-t border-[#E4E2DC] pt-3 text-base leading-relaxed text-[#56554E]">
+        <BrandDialog
+          id="coffee-dialog-title"
+          size="md"
+          icon={<BrandBadgePictogram name="coffee-bag" />}
+          eyebrow={modal === 'swap' ? 'El café del kit' : 'Café adicional'}
+          title={modal === 'swap' ? 'Elige el café del kit' : 'Agrega café a tu pedido'}
+          description={
+            modal === 'swap'
+              ? `Ancestros (${formatCopFromCents(includedCents)}) viene incluido. Si eliges otro, restamos ese valor y pagas solo la diferencia.`
+              : 'Elige la molienda y cuántas bolsas quieres de cada café.'
+          }
+          onClose={() => setModal(null)}
+          closeButton
+          footer={
+            modal === 'swap' ? (
+              <p className="text-sm leading-snug text-[#56554E]">
                 Esto no agrega una bolsa: cambia el café que ya viene en el kit. Si eliges uno más costoso, solo pagas la diferencia.
               </p>
-            )}
-
-            {modal === 'extras' && (
-              <div className="mt-3 flex items-center justify-between gap-3 border-t border-[#E4E2DC] pt-3">
-                <p className="text-sm text-[#5A5A56]">{extraCount === 0 ? 'Sin bolsas nuevas' : `${extraCount} bolsa${extraCount === 1 ? '' : 's'}`}</p>
-                <button type="button" onClick={() => setModal(null)} className="inline-flex min-h-11 items-center rounded-full bg-[#FF6100] px-5 text-sm font-semibold text-white">
+            ) : (
+              <div className="flex items-center justify-between gap-3">
+                <p className="text-sm text-[#56554E]">
+                  {extraCount === 0 ? 'Sin bolsas nuevas' : `${extraCount} bolsa${extraCount === 1 ? '' : 's'}`}
+                </p>
+                <button
+                  type="button"
+                  onClick={() => setModal(null)}
+                  className="inline-flex min-h-12 shrink-0 items-center justify-center whitespace-nowrap rounded-full bg-[#FF6100] px-7 text-[15px] font-semibold text-white transition hover:brightness-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF6100]"
+                >
                   Listo
                 </button>
               </div>
-            )}
-          </div>
-        </div>
+            )
+          }
+        >
+          <ul className="space-y-2">
+            {modal === 'swap' ? purchasable.map(coffee => {
+              const active = coffeeSlug === coffee.slug;
+              const delta = coffee.priceCents - includedCents;
+              return (
+                <li key={coffee.slug}>
+                  <button
+                    type="button"
+                    onClick={() => { setCoffeeSlug(coffee.slug); setModal(null); invalidateOrder(); }}
+                    className={`flex w-full items-center justify-between gap-3 rounded-xl border p-3 text-left transition-colors ${
+                      active ? 'border-[#FF6100] bg-[#FFF6F0]' : 'border-[#E4E2DC] hover:bg-[#FAF9F5]'
+                    }`}
+                  >
+                    <span className="flex min-w-0 items-center gap-3">
+                      <span className="h-11 w-11 shrink-0 overflow-hidden rounded-lg bg-[#F3F1EA] p-1">
+                        <StudioBagMockup labelConfig={coffee.label} finish={coffee.finish} size="sm" className="w-full" />
+                      </span>
+                      <span className="min-w-0">
+                        <span className="block truncate text-sm font-semibold">{coffee.name}</span>
+                        <span className="block text-sm text-[#5A5A56]">{coffee.presentation}</span>
+                      </span>
+                    </span>
+                    <span className="shrink-0 text-right">
+                      <span className="block text-[11px] tabular-nums text-[#8A857C]">Precio {formatCopFromCents(coffee.priceCents)}</span>
+                      <span className={`block text-[13px] font-semibold tabular-nums ${coffee.slug === includedSlug ? 'text-[#56554E]' : 'text-[#FF6100]'}`}>
+                        {coffee.slug === includedSlug ? 'Incluido en el kit' : delta > 0 ? `Diferencia +${formatCopFromCents(delta)}` : 'Sin diferencia'}
+                      </span>
+                    </span>
+                  </button>
+                </li>
+              );
+            }) : extrasPool.map(coffee => {
+              const lineGrind = modalGrind[coffee.slug] ?? grind;
+              const current = extraQuantity(coffee.slug, lineGrind);
+              return (
+                <li key={coffee.slug} className={`rounded-xl border p-3 ${current > 0 ? 'border-[#FF6100] bg-[#FFF6F0]' : 'border-[#E4E2DC]'}`}>
+                  <div className="flex items-center justify-between gap-3">
+                    <div className="flex min-w-0 items-center gap-3">
+                      <span className="h-11 w-11 shrink-0 overflow-hidden rounded-lg bg-[#F3F1EA] p-1">
+                        <StudioBagMockup labelConfig={coffee.label} finish={coffee.finish} size="sm" className="w-full" />
+                      </span>
+                      <div className="min-w-0">
+                        <p className="truncate text-sm font-semibold">{coffee.name}</p>
+                        <p className="text-sm text-[#5A5A56]">{coffee.presentation} · {formatCopFromCents(coffee.priceCents)}</p>
+                      </div>
+                    </div>
+                    <QuantityStepper
+                      value={current}
+                      min={0}
+                      max={maxExtras}
+                      onDecrease={() => adjustExtra(coffee.slug, lineGrind, -1)}
+                      onIncrease={() => adjustExtra(coffee.slug, lineGrind, 1)}
+                      label={`${coffee.name} ${lineGrind === 'grano' ? 'en grano' : 'molido'}`}
+                      size="sm"
+                    />
+                  </div>
+                  <div className="mt-2">
+                    <GrindToggle
+                      value={lineGrind}
+                      onChange={next => setModalGrind(currentMap => ({ ...currentMap, [coffee.slug]: next }))}
+                      label={coffee.name}
+                    />
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        </BrandDialog>
       )}
     </div>
   );

@@ -1,13 +1,14 @@
 import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, Check, Clock, MapPin, MessageCircle, Plus } from 'lucide-react';
+import { ArrowRight, Check, Clock, MapPin, Plus } from 'lucide-react';
 import {
   EditorialHeadline,
   EditorialSection,
   SectionKicker,
 } from '@/components/shared/EditorialSystem';
 import { BrandIcon, BrandPictogram } from '@/components/shared/BrandIcon';
+import { WhatsAppIcon } from '@/components/shared/WhatsAppIcon';
 import { EngravedDivider } from '@/components/shared/EngravedDivider';
 import { KitHeroComposition } from '@/components/gratitud/KitHeroComposition';
 import {
@@ -101,7 +102,7 @@ export function KitNavidadView() {
                 rel="noopener noreferrer"
                 className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-[#CFC9BD] px-6 py-3.5 text-sm font-semibold text-[#444444] transition-colors hover:bg-[#F6F5F0]"
               >
-                <MessageCircle className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
+                <WhatsAppIcon className="h-4 w-4" />
                 Pedir con otro café
               </a>
             </div>
@@ -111,7 +112,7 @@ export function KitNavidadView() {
               <li aria-hidden="true">·</li>
               <li>Envío a toda Colombia</li>
               <li aria-hidden="true">·</li>
-              <li>Recogida en Modelia</li>
+              <li>Recogida en Gratitud Coffee</li>
             </ul>
 
           </div>
@@ -413,24 +414,24 @@ export function KitNavidadView() {
               <p className="mt-2 text-sm leading-relaxed text-white/80">{VENUE.address}</p>
               <div className="mt-3 flex flex-wrap justify-center gap-x-4 gap-y-2 md:justify-start">
                 <a
-                  href={VENUE.mapsDirections}
+                  href={VENUE.mapsSearch}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-9 items-center gap-1.5 text-sm font-semibold text-white underline decoration-white/40 underline-offset-4 transition-colors hover:decoration-white"
+                  className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-white underline decoration-white/40 underline-offset-4 transition-colors hover:decoration-white"
                 >
-                  <MapPin className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
+                  <MapPin className="h-4 w-4" strokeWidth={1.8} aria-hidden="true" />
                   Cómo llegar
                 </a>
                 <a
                   href={buildWhatsAppUrl(
-                    'Hola, quiero recoger mi Kit Navidad en el espacio de Gratitud en Modelia. ¿Me confirman horario?',
+                    'Hola, quiero recoger mi Kit Navidad en Gratitud Coffee, Cra. 82 #23D-23, Modelia, Bogotá. ¿Me confirman qué día y en qué horario puedo pasar por él?',
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-9 items-center gap-1.5 text-sm font-semibold text-white underline decoration-white/40 underline-offset-4 transition-colors hover:decoration-white"
+                  className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-white underline decoration-white/40 underline-offset-4 transition-colors hover:decoration-white"
                 >
-                  <MessageCircle className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
-                  Coordinar recogida
+                  <WhatsAppIcon className="h-4 w-4" />
+                  Quiero recoger mi kit en Gratitud
                 </a>
               </div>
             </div>
@@ -483,9 +484,35 @@ export function KitNavidadView() {
               />
             </div>
 
-            <p className="mt-6 rounded-xl border border-[#E4E2DC] bg-white p-4 text-sm leading-relaxed text-[#5A5A56]">
-              {KIT_NAVIDAD.shippingNote}
-            </p>
+            <dl className="mt-8 grid gap-6 border-t border-[#E4E2DC] pt-6 sm:grid-cols-2 sm:gap-8">
+              <div className="flex gap-3.5">
+                <BrandPictogram name="delivery" size={44} title="" className="h-11 w-11 shrink-0 self-start" />
+                <div>
+                  <dt className="text-sm font-bold text-[#20201D]">Envío contra entrega</dt>
+                  <dd className="mt-1 text-sm leading-relaxed text-[#56554E]">
+                    A toda Colombia. Pagas el envío al recibir, según tu ciudad.
+                  </dd>
+                </div>
+              </div>
+              <div className="flex gap-3.5">
+                <BrandPictogram name="pickup" size={44} title="" className="h-11 w-11 shrink-0 self-start" />
+                <div>
+                  <dt className="text-sm font-bold text-[#20201D]">Recogida sin costo en Gratitud Coffee</dt>
+                  <dd className="mt-1 text-sm leading-relaxed text-[#56554E]">
+                    {VENUE.shortAddress}, Bogotá.
+                  </dd>
+                  <a
+                    href={VENUE.mapsSearch}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-1 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-[#FF6100] underline underline-offset-4 transition-colors hover:no-underline"
+                  >
+                    <MapPin className="h-4 w-4" strokeWidth={1.8} aria-hidden="true" />
+                    Cómo llegar
+                  </a>
+                </div>
+              </div>
+            </dl>
           </div>
 
           <div className="lg:col-span-7">

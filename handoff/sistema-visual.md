@@ -39,6 +39,45 @@ El Buda meditando con taza Phi dirige la apertura de Gratitud (`buddhaCoffee`), 
 
 Las capturas no identifican fuentes tipográficas con certeza. No afirmar que una familia está aprobada ni instalar una fuente por parecido. Revisar el código actual y validar cualquier cambio tipográfico por separado. Las piezas gráficas no contienen textos, logos ni interfaces.
 
+## Diálogos y tarjetas de marca (Gratitud Coffee)
+
+Aprobado por el usuario el 10 de diciembre de 2026 a partir de los diálogos del checkout del Kit Navidad. Es la regla para todo lo que interrumpe al visitante en Gratitud Coffee. Almas no la usa todavía.
+
+Piezas en `components/gratitud/`:
+
+- `BrandSurface.tsx`: insignia, marca de agua, sobretítulo y clases de botón. Valores únicos; nadie los reescribe.
+- `BrandDialog.tsx`: diálogos, con o sin botón de cerrar y con cuerpo desplazable.
+- `BrandCard.tsx`: la misma receta en tarjetas. `stacked` para bloques que abren un paso, `inline` para datos del pedido.
+- `useModalBehavior.ts`: foco, Escape, Tab y bloqueo de desplazamiento. Lo comparten el diálogo y la bolsa del catálogo.
+
+Receta:
+
+- Papel `#FFFDF9`. Cabecera con degradado radial muy tenue (`#FFF0E2` a `#FDF7ED`, fundido al papel).
+- Insignia circular naranja `#FF6100` de 40 px con el pictograma de la galería en blanco. Si no existe un pictograma con ese significado (aviso, reiniciar), icono de Lucide en blanco con trazo 2.2.
+- Marca de agua con el símbolo Phi oficial (`SIMBOLO_3_585aa869.svg`), esquina superior derecha, rotado 12 grados, opacidad 0.08. Siempre decorativa.
+- Sobretítulo de 10 px en `#8A4B00`. Solo cuando nombra un estado (pedido guardado, falta un dato, en tu pedido). Nunca como adorno sobre un título.
+- Título de 22 a 24 px, peso 700. Botones apilados, ancho completo, altura mínima 48 px y texto de una sola línea.
+- Profundidad declarada una vez: el diálogo lleva sombra, la tarjeta lleva borde fino `#E8E1D3` y ninguna de las dos lleva ambos.
+- Movimiento: una sola entrada de 200 ms (`dialog-in`), desactivada con `prefers-reduced-motion`.
+
+Reglas:
+
+- Iconos: pictograma de la galería a 32 px o más; icono de línea de marca (`BrandIcon`) de 16 a 20 px; Lucide para acciones (cerrar, flechas, más, menos). El pictograma de línea se pierde por debajo de 32 px.
+- WhatsApp usa el pictograma `whatsapp` de la galería en bloques expresivos y su glifo oficial (`WhatsAppIcon`) en botones y enlaces pequeños.
+- Solo el último diálogo abierto responde al teclado. Escape cierra, Tab circula dentro y el foco vuelve a lo que abrió el diálogo.
+- Un botón por línea. Si la etiqueta no cabe, se ensancha el diálogo (440 o 560 px); el texto no se parte.
+- Vaciar un pedido siempre pide confirmación, también desde el diálogo de retomar.
+
+Dónde está aplicado (verificado en local a 390 y 1440 px, pendiente de producción):
+
+- `/pedido/kit-navidad`: aviso de datos faltantes, confirmación de vaciar, retomar el pedido (ahora es un diálogo con resumen), selector de café, tarjeta "¿Sumamos algo a tu pedido?", tarjeta de sugerencia, resumen de entrega, "Confirmas por WhatsApp" y aviso de pedido guardado.
+- `/regalos/kit-navidad`: envío y recogida bajo la foto de "Pide tu kit", sin tarjeta. "Cómo llegar" abre el punto de Gratitud Coffee en Google Maps (`VENUE.mapsSearch`), no la ruta.
+- Bolsa del catálogo (`OrderBagDrawer`): cabecera y comportamiento del diálogo.
+
+Criterio de copy sobre la recogida: se nombra el local ("Recogida sin costo en Gratitud Coffee") y debajo la dirección. El mensaje de WhatsApp pide día y horario. No se usa "Modelia" como nombre del lugar.
+
+Fuera de alcance por ahora: diálogos de Almas Magia, visor de obras (`VisualArtwork`) y panel de administración. Heredan la regla cuando se toque su interfaz; Almas necesita la variante dorada.
+
 ## Fuentes protegidas: conservar exactamente
 
 No editar, regenerar, recolorear, reemplazar ni sobrescribir en esta integración:

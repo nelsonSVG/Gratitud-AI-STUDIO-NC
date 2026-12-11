@@ -211,7 +211,7 @@ export function buildQuoteMessage(quote: KitQuote, delivery: QuoteDelivery): str
     'Hola, quiero pedir el Kit Navidad. Entiendo que incluye la máquina de espresso portátil y el café de 250 g, y que la taza no está incluida.',
     '',
     `Molienda del kit: ${delivery.grindLabel}`,
-    `Entrega: ${pickup ? 'Recogida en Gratitud, Modelia' : 'Envío a domicilio'}`,
+    `Entrega: ${pickup ? 'Recogida en Gratitud Coffee' : 'Envío a domicilio'}`,
   ];
 
   if (delivery.orderCode) {
@@ -258,7 +258,7 @@ export function buildQuoteMessage(quote: KitQuote, delivery: QuoteDelivery): str
   lines.push(
     '',
     pickup
-      ? 'Entiendo que el pago se acuerda al recoger el kit.'
+      ? '¿Me confirman qué día y en qué horario puedo pasar por él? Entiendo que el pago se acuerda al recoger el kit.'
       : 'Entiendo que el envío se paga contra entrega.',
   );
 

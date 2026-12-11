@@ -120,7 +120,37 @@ test('el mensaje incluye el total y aclara que la taza no está incluida', () =>
   });
   assert.match(message, /taza no está incluida/);
   assert.match(message, /199\.900/);
-  assert.match(message, /Recogida en Gratitud/);
+  assert.match(message, /Recogida en Gratitud Coffee/);
+});
+
+test('la recogida nombra el local y pide día y horario', () => {
+  const quote = quoteKit(
+    { quantity: 1, coffeeSlug: null, extras: [], upsellSlug: null },
+    context,
+  );
+  const message = buildQuoteMessage(quote, {
+    fulfillment: 'pickup',
+    grindLabel: 'En grano',
+  });
+  assert.doesNotMatch(message, /Recogida en Gratitud, Modelia/);
+  assert.match(message, /Lugar: Cra\. 82 #23D-23, Modelia, Bogotá/);
+  assert.match(message, /qué día y en qué horario puedo pasar por él/);
+  assert.match(message, /al recoger el kit/);
+});
+
+test('el envío a domicilio no habla de recogida ni de horario', () => {
+  const quote = quoteKit(
+    { quantity: 1, coffeeSlug: null, extras: [], upsellSlug: null },
+    context,
+  );
+  const message = buildQuoteMessage(quote, {
+    fulfillment: 'shipping',
+    city: 'Bogotá',
+    address: 'Cra. 1 # 2-3',
+    grindLabel: 'Molido',
+  });
+  assert.doesNotMatch(message, /Recogida|horario|Lugar:/);
+  assert.match(message, /Envío a domicilio/);
 });
 
 test('el mensaje incluye la molienda de cada bolsa adicional', () => {

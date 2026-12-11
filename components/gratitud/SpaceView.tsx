@@ -1,7 +1,8 @@
 import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, Clock, MapPin, MessageCircle, Star } from 'lucide-react';
+import { ArrowRight, Clock, MapPin, Star } from 'lucide-react';
+import { WhatsAppIcon } from '@/components/shared/WhatsAppIcon';
 import { ASSETS, ROUTES, buildWhatsAppUrl } from '@/lib/links';
 import { VENUE_HOURS } from '@/lib/data/shared';
 import { VENUE } from '@/lib/venue';
@@ -216,7 +217,7 @@ export function SpaceView() {
                 rel="noopener noreferrer"
                 className="oryzo-pill-cta inline-flex items-center gap-2 px-5 py-3 text-xs sm:text-sm whitespace-nowrap"
               >
-                <MessageCircle className="w-4 h-4" strokeWidth={1.6} aria-hidden="true" />
+                <WhatsAppIcon className="w-4 h-4" />
                 Consultar visita por WhatsApp
               </a>
             </div>

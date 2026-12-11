@@ -3,7 +3,8 @@
 import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, Check, Info, MessageCircle, ShoppingBag } from 'lucide-react';
+import { ArrowRight, Check, Info, ShoppingBag } from 'lucide-react';
+import { WhatsAppIcon } from '@/components/shared/WhatsAppIcon';
 import { ASSETS, ROUTES, buildWhatsAppUrl } from '@/lib/links';
 import type { MeditationKitRuntime } from '@/lib/kit-client';
 import { KitCoffeeSelection, useKitOrder } from '@/components/shared/KitOrderConfigurator';
@@ -115,7 +116,7 @@ export function MeditationKitPdpView({ kit }: { kit: MeditationKitRuntime }) {
                   rel="noopener noreferrer"
                   className="oryzo-pill-cta flex-1 inline-flex items-center justify-center gap-2 px-5 py-3.5 text-sm whitespace-nowrap"
                 >
-                  <MessageCircle className="w-4 h-4" strokeWidth={1.6} aria-hidden="true" />
+                  <WhatsAppIcon className="w-4 h-4" />
                   {MEDITATION_KIT.ctaLabel}
                 </a>
                 <button

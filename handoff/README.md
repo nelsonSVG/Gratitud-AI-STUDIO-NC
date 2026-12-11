@@ -1,21 +1,36 @@
 # Handoff de la aplicación
 
+## Diálogos y tarjetas de marca, iconos de WhatsApp y entrega en la landing (10 de diciembre de 2026)
+
+Implementado en local y verificado en navegador a 390 y 1440 px. Commit local, sin push y sin despliegue al momento de escribir esta sección.
+
+- Imagen borrosa en "Revisa tu pedido": la miniatura del kit pedía un archivo de 64 px (`sizes="32px"`) para una caja de 80 px. Ahora cada miniatura declara su tamaño real (80 px en la tarjeta, 32 px en el total); a densidad 3 el navegador elige el archivo de 256 px.
+- Retomar el pedido deja de ser un aviso pegado al stepper y pasa a un diálogo con el resumen: kits, bolsas, oferta, entrega y total. "Retomar mi pedido" cierra; "Empezar de nuevo" abre la confirmación de vaciar encima.
+- Los diálogos de decisión (falta un dato, vaciar, retomar) comparten marco: insignia naranja con pictograma, símbolo Phi de marca de agua y botones de una sola línea. La especificación quedó como regla en `handoff/sistema-visual.md`, sección "Diálogos y tarjetas de marca".
+- La misma receta llegó al selector de café, a "¿Sumamos algo a tu pedido?", a la tarjeta de sugerencia, al resumen de entrega, a "Confirmas por WhatsApp", al aviso de pedido guardado y a la cabecera de la bolsa del catálogo.
+- Iconos: pictogramas de la galería (`BrandPictogram`) en las insignias, iconos de línea de marca (`BrandIcon`) en las filas del resumen y Lucide solo para acciones. WhatsApp usa el pictograma `whatsapp` de la galería en la tarjeta "Confirmas por WhatsApp" y el glifo oficial (`WhatsAppIcon`) en los botones "Confirmar por WhatsApp" y "Abrir WhatsApp". El resto de enlaces de WhatsApp de Gratitud y del footer dejaron el globo de chat genérico.
+- Landing `/regalos/kit-navidad`: el envío y la recogida de "Pide tu kit" ya no van en una tarjeta, son dos columnas bajo la foto. Dice "Recogida sin costo en Gratitud Coffee" con la dirección. "Cómo llegar" (ahí y en "Tu café, a tu manera") abre el punto de Gratitud Coffee en Google Maps (`VENUE.mapsSearch`), no la ruta. El enlace de recogida dice "Quiero recoger mi kit en Gratitud" y su mensaje pide día y horario.
+- Mensajes de pedido por WhatsApp: "Entrega: Recogida en Gratitud Coffee" con el lugar y la pregunta por día y horario. La nota de envío, la pregunta frecuente, el listado del hero, la sección del home y las respuestas de Gracia nombran el local en vez de solo el barrio.
+- Componentes nuevos en `components/gratitud/`: `BrandSurface.tsx`, `BrandDialog.tsx`, `BrandCard.tsx`, `useModalBehavior.ts` y `checkout/RestoreDraftDialog.tsx`. Se eliminaron `checkout/DraftNotice.tsx` y el marco provisional `checkout/CheckoutDialog.tsx`.
+- Verificación: 339 pruebas, TypeScript sin errores, lint sin errores (10 avisos preexistentes de `<img>`), build correcto y detector de diseño sin hallazgos. Navegador local: 10 rutas de Gratitud a 390 y 1440 px sin errores de consola, sin desplazamiento horizontal ni imágenes rotas. Diálogos con foco, Escape y Tab comprobados; el botón "Confirmar por WhatsApp" cabe hasta 320 px.
+- Pendiente: si existe el enlace de compartir del perfil de Google Business, reemplaza `VENUE.mapsSearch` para abrir el punto exacto. Almas Magia, el visor de obras y el panel no usan la regla todavía.
+
 ## Carrito editable y borrador del Kit Navidad (10 de diciembre de 2026)
 
-Implementado en local. Sin push, sin despliegue y sin migraciones.
+Publicado en `main` con el commit `7c0848a` y servido en producción: el remoto apunta a ese commit y `/pedido/kit-navidad` responde 200 con ese código. Sin migraciones.
 
 - El carrito deja de ser una lista fija: el paso "Súmale", el resumen "Revisa tu pedido" y el panel "Total de productos" permiten subir, bajar y quitar líneas. Quitar muestra un aviso con "Deshacer" durante 7 segundos; el modal de confirmación queda solo para "Empezar de nuevo".
 - El kit base nunca baja de 1. La acción secundaria "Empezar de nuevo" pide confirmación y devuelve el pedido al paso 1.
 - La sugerencia de café ahora pregunta cuántas bolsas antes de aceptar y deja elegir molienda. Después de aceptada se queda en pantalla para subir, bajar, cambiar la molienda o quitarla.
 - Cada bolsa adicional lleva su propia molienda. La línea del pedido, el mensaje de WhatsApp, el correo y el panel usan la molienda de cada bolsa; el kit conserva una molienda propia. Cambiar una bolsa a una molienda que ya existe suma cantidades en una sola línea.
-- Borrador en `localStorage` con clave `gratitud.kit-navidad.borrador.v1`, esquema 1 y vencimiento a 7 días: carrito, molienda, entrega, ciudad, dirección, nota, nombre, teléfono y correo. Al recargar se restaura el paso y se avisa con un banner discreto. Se borra al confirmar el pedido.
+- Borrador en `localStorage` con clave `gratitud.kit-navidad.borrador.v1`, esquema 1 y vencimiento a 7 días: carrito, molienda, entrega, ciudad, dirección, nota, nombre, teléfono y correo. Al recargar se restaura el paso y se abre un diálogo con el resumen (antes un aviso discreto, reemplazado en la sección anterior). Se borra al confirmar el pedido.
 - Al restaurar, el borrador se sanea contra el catálogo vigente: quita cafés que ya no existen, mezcla duplicados y ajusta cantidades a los límites publicados.
 - Duplicados: el navegador genera un token por borrador y lo envía al guardar. El servidor busca `metadata->>'clientToken'` antes de insertar; si ya existe, devuelve el pedido y no reenvía correo. No se creó índice único: requiere autorización.
 - Los endpoints de cotización y pedido aplican los límites y exclusiones publicados del funnel (cantidad máxima, máximo por café, bolsas desactivadas o excluidas), no lo que envíe el navegador.
 - Con el pedido ya guardado, el resumen queda en solo lectura y la acción principal pasa a "Abrir WhatsApp"; se puede empezar un pedido nuevo sin duplicar el anterior.
 - Se corrigió el reinicio de estado al navegar entre pasos: antes permitía reenviar un pedido ya guardado.
 - Verificación: 336 pruebas, TypeScript sin errores, lint sin errores (10 avisos preexistentes) y build correcto. No se probó en navegador real: no hay entorno de pruebas de React en el repositorio.
-- Pendiente: revisar en local a 390 px y 1440 px, probar recarga a mitad del pedido y confirmar con el usuario antes de desplegar.
+- Revisado a 390 y 1440 px y publicado. El aviso de borrador y la miniatura del kit se reemplazaron en la sesión de diálogos y tarjetas (sección anterior).
 
 ## Pedidos, panel y avisos de Gracia (10 de diciembre de 2026)
 

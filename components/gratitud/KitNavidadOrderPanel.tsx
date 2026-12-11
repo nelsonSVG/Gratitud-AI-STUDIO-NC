@@ -33,7 +33,7 @@ const FULFILLMENT_OPTIONS: {
   {
     id: 'pickup',
     label: 'Recogida en Gratitud',
-    detail: 'Modelia, Bogotá. Sin costo.',
+    detail: 'Cra. 82 #23D-23, Modelia, Bogotá. Sin costo.',
     pictogram: 'pickup',
   },
 ];
@@ -215,7 +215,7 @@ export function KitNavidadOrderPanel() {
               Coordinamos día y hora por WhatsApp. El pago se acuerda al recoger el kit.
             </p>
             <a
-              href={VENUE.mapsDirections}
+              href={VENUE.mapsSearch}
               target="_blank"
               rel="noopener noreferrer"
               className="mt-2 inline-flex min-h-9 items-center gap-1.5 text-sm font-semibold text-[#FF6100] hover:underline"
@@ -277,7 +277,7 @@ export function KitNavidadOrderPanel() {
       <p className="mt-3 flex items-start gap-2 text-xs leading-relaxed text-[#5A5A56]">
         <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#FF6100]" strokeWidth={1.5} aria-hidden="true" />
         {pickup
-          ? 'Recoges en Modelia sin costo. Confirmamos el horario por WhatsApp.'
+          ? 'Recoges en Gratitud Coffee sin costo. Confirmamos el día y el horario por WhatsApp.'
           : ready
             ? 'No se cobra en línea. Confirmamos el costo del envío y la forma de pago por WhatsApp.'
             : 'Completa ciudad y dirección para continuar.'}

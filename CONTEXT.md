@@ -23,6 +23,8 @@ Checkout dedicado en /pedido/kit-navidad sin menú, con pasos, modal de cambio d
 
 Carrito editable del Kit Navidad. El paso 2, el resumen y el total permiten subir, bajar y quitar cada línea; la sugerencia acepta cantidad y molienda antes y después de agregarse. Cada bolsa adicional lleva su propia molienda y el carrito se guarda en `localStorage` (`gratitud.kit-navidad.borrador.v1`, 7 días) para retomar el pedido tras una recarga. Un token por borrador evita pedidos duplicados si se pierde la respuesta.
 
+Diálogos y tarjetas de marca. El aviso de borrador pasó a un diálogo con resumen y los tres diálogos del checkout comparten marco (`BrandDialog`, `BrandCard`, `BrandSurface`), con la regla escrita en `handoff/sistema-visual.md`. WhatsApp usa el pictograma de la galería en tarjetas y su glifo oficial en botones. La landing nombra la recogida como "Recogida sin costo en Gratitud Coffee" y "Cómo llegar" abre el punto en Google Maps. La miniatura borrosa del paso 3 se corrigió con `sizes` por tamaño real. Commit local, sin push al cerrar esta nota.
+
 ## Sesión 2026-12-09
 
 Se construyó la oferta de temporada y el sistema de iconografía.
@@ -52,6 +54,8 @@ Se construyó la oferta de temporada y el sistema de iconografía.
 8. El producto ocupa siete de doce columnas en el hero y es el elemento de mayor peso visual después del titular.
 9. El botón del encabezado lo controla el equipo, no el código. Destino interno validado, visible y editable sin desplegar.
 10. El precio público del kit sale de `lib/data/kit-navidad.ts`. La base guarda el mismo valor para el panel; si cambia, actualizar ambos.
+11. Todo diálogo y tarjeta destacada de Gratitud Coffee sigue la receta de `handoff/sistema-visual.md`: un botón por línea, pictogramas de la galería desde 32 px, Lucide solo para acciones y el glifo oficial de WhatsApp en botones y enlaces pequeños.
+12. La recogida se nombra por el local ("Recogida en Gratitud Coffee") y debajo la dirección. Los enlaces de ubicación abren el punto en Google Maps (`VENUE.mapsSearch`), no la ruta.
 
 ## Pendientes que bloquean
 

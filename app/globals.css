@@ -479,3 +479,61 @@ html {
     scroll-snap-align: none;
   }
 }
+
+/* Entrada de los diálogos del checkout: un desplazamiento corto y opacidad.
+   Se desactiva con prefers-reduced-motion para no marear. */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes dialog-in {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 14px, 0) scale(0.985);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+  }
+
+  .dialog-in {
+    animation: dialog-in 200ms cubic-bezier(0.23, 1, 0.32, 1) both;
+  }
+}
+
+/* Barra de desplazamiento del cuerpo de los diálogos de marca: fina y del
+   tono de la regla, para que no entre una barra de sistema sobre el papel. */
+.brand-dialog-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #d9cdb8 transparent;
+}
+
+.brand-dialog-scroll::-webkit-scrollbar {
+  width: 8px;
+}
+
+.brand-dialog-scroll::-webkit-scrollbar-thumb {
+  border: 2px solid #fffdf9;
+  border-radius: 999px;
+  background: #d9cdb8;
+}
+
+.brand-dialog-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Entrada del panel lateral del pedido: entra desde la derecha. */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes drawer-in {
+    from {
+      opacity: 0;
+      transform: translate3d(28px, 0, 0);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
+  .drawer-in {
+    animation: drawer-in 240ms cubic-bezier(0.23, 1, 0.32, 1) both;
+  }
+}

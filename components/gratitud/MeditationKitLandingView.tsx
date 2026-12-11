@@ -3,7 +3,8 @@
 import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, Check, HelpCircle, MessageCircle, ShoppingBag } from 'lucide-react';
+import { ArrowRight, Check, HelpCircle, ShoppingBag } from 'lucide-react';
+import { WhatsAppIcon } from '@/components/shared/WhatsAppIcon';
 import { ASSETS, ROUTES, buildWhatsAppUrl } from '@/lib/links';
 import type { MeditationKitRuntime } from '@/lib/kit-client';
 import { KitCoffeeSelection, useKitOrder } from '@/components/shared/KitOrderConfigurator';
@@ -56,7 +57,7 @@ export function MeditationKitLandingView({ kit }: { kit: MeditationKitRuntime })
                   rel="noopener noreferrer"
                   className="oryzo-ghost-btn inline-flex items-center gap-2 px-5 py-3.5 text-sm whitespace-nowrap"
                 >
-                  <MessageCircle className="w-4 h-4" strokeWidth={1.6} aria-hidden="true" />
+                  <WhatsAppIcon className="w-4 h-4" />
                   Consultar por WhatsApp
                 </a>
               </div>
@@ -260,7 +261,7 @@ export function MeditationKitLandingView({ kit }: { kit: MeditationKitRuntime })
                   rel="noopener noreferrer"
                   className="oryzo-ghost-btn inline-flex flex-1 items-center justify-center gap-2 px-6 py-3.5 text-sm"
                 >
-                  <MessageCircle className="h-4 w-4" strokeWidth={1.6} aria-hidden="true" />
+                  <WhatsAppIcon className="h-4 w-4" />
                   Pedir por WhatsApp
                 </a>
               </div>
@@ -315,7 +316,7 @@ export function MeditationKitLandingView({ kit }: { kit: MeditationKitRuntime })
                   rel="noopener noreferrer"
                   className="oryzo-pill-cta inline-flex w-full items-center justify-center gap-2 px-6 py-3.5 text-sm"
                 >
-                  <MessageCircle className="w-4 h-4" strokeWidth={1.6} aria-hidden="true" />
+                  <WhatsAppIcon className="w-4 h-4" />
                   {MEDITATION_KIT.ctaLabel}
                 </a>
                 <button

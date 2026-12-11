@@ -1,7 +1,8 @@
 import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, Clock, MessageCircle } from 'lucide-react';
+import { ArrowRight, Clock } from 'lucide-react';
+import { WhatsAppIcon } from '@/components/shared/WhatsAppIcon';
 import { EditorialSection } from '@/components/shared/EditorialSystem';
 import {
   KIT_NAVIDAD,
@@ -99,13 +100,13 @@ export function HomeKitNavidadSection() {
               rel="noopener noreferrer"
               className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-[#CFC9BD] px-6 py-3.5 text-sm font-semibold text-[#444444] transition-colors hover:bg-white"
             >
-              <MessageCircle className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
+              <WhatsAppIcon className="h-4 w-4" />
               Pedir con otro café
             </a>
           </div>
 
           <p className="mt-4 text-[11px] leading-relaxed text-[#8A857C]">
-            Pago contra entrega · Envío a toda Colombia · Recogida en Modelia
+            Pago contra entrega · Envío a toda Colombia · Recogida en Gratitud Coffee
           </p>
         </div>
       </div>

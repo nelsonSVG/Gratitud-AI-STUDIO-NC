@@ -1,26 +1,43 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import Image from 'next/image';
-import { Check, Copy, Minus, Plus, ShoppingBag, Trash2, X } from 'lucide-react';
+import { Check, Copy, Minus, Plus, Trash2, X } from 'lucide-react';
 import { useCatalogStore } from '@/lib/catalog-store';
 import { WhatsAppIcon } from '@/components/shared/WhatsAppIcon';
+import { BrandPictogram } from '@/components/shared/BrandIcon';
+import {
+  BRAND_WARM_SURFACE,
+  BrandBadge,
+  BrandBadgePictogram,
+  BrandWatermark,
+} from '@/components/gratitud/BrandSurface';
+import { useModalBehavior } from '@/components/gratitud/useModalBehavior';
 import { COFFEE_PAYMENT, hasCoffeePaymentDetails } from '@/lib/payment-info';
 import {
   buildBagOrderWhatsAppUrl,
   formatCoffeeFormatSummary,
 } from '@/lib/commerce';
 
-export function OrderBagDrawer() {
-  const {
-    orderBag,
-    totalBagCount,
-    isBagOpen,
-    setIsBagOpen,
-    updateBagItemQuantity,
-    removeFromOrderBag,
-    clearOrderBag,
-  } = useCatalogStore();
+/** Panel abierto. Se monta solo con el pedido visible, así el foco y el bloqueo de desplazamiento no actúan cerrado. */
+function OrderBagDrawerPanel({
+  orderBag,
+  totalBagCount,
+  updateBagItemQuantity,
+  removeFromOrderBag,
+  clearOrderBag,
+  onClose,
+}: {
+  orderBag: ReturnType<typeof useCatalogStore>['orderBag'];
+  totalBagCount: number;
+  updateBagItemQuantity: ReturnType<typeof useCatalogStore>['updateBagItemQuantity'];
+  removeFromOrderBag: ReturnType<typeof useCatalogStore>['removeFromOrderBag'];
+  clearOrderBag: ReturnType<typeof useCatalogStore>['clearOrderBag'];
+  onClose: () => void;
+}) {
+  const overlayRef = useRef<HTMLDivElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
+  useModalBehavior({ overlayRef, panelRef, onClose });
   const [customerNote, setCustomerNote] = useState('');
   const [copiedKey, setCopiedKey] = useState(false);
 
@@ -35,23 +52,31 @@ export function OrderBagDrawer() {
     }
   };
 
-  if (!isBagOpen) return null;
-
   const whatsappUrl = buildBagOrderWhatsAppUrl(orderBag, customerNote);
 
   return (
     <div
+      ref={overlayRef}
       className="fixed inset-0 z-50 flex justify-end bg-[#20201D]/45 backdrop-blur-xs no-print"
       role="dialog"
       aria-modal="true"
       aria-label="Tu pedido de Gratitud Coffee"
     >
-      <div className="w-full max-w-md bg-white h-full flex flex-col border-l border-[#DDD8CE] shadow-2xl">
-        <div className="px-6 py-5 border-b border-[#DDD8CE] flex items-center justify-between gap-4 bg-[#F8F7F2]">
-          <div className="flex items-center gap-2.5">
-            <ShoppingBag className="w-5 h-5 text-[#FF6100]" strokeWidth={1.6} aria-hidden="true" />
+      <div
+        ref={panelRef}
+        tabIndex={-1}
+        className="drawer-in flex h-full w-full max-w-md flex-col border-l border-[#E8E1D3] bg-[#FFFDF9] shadow-2xl outline-none"
+      >
+        <header
+          className={`flex shrink-0 items-center justify-between gap-4 overflow-hidden border-b border-[#EDE6D9] px-6 py-5 ${BRAND_WARM_SURFACE}`}
+        >
+          <BrandWatermark />
+          <div className="relative flex items-center gap-3">
+            <BrandBadge>
+              <BrandBadgePictogram name="coffee-bag" />
+            </BrandBadge>
             <div>
-              <h2 className="editorial-subheading text-base text-[#20201D]">
+              <h2 className="editorial-subheading text-xl text-[#20201D]">
                 Tu pedido de ritual
               </h2>
               <p className="text-xs text-[#56554E]">
@@ -63,17 +88,18 @@ export function OrderBagDrawer() {
           </div>
           <button
             type="button"
-            onClick={() => setIsBagOpen(false)}
+            onClick={onClose}
             aria-label="Cerrar pedido"
-            className="w-9 h-9 rounded-full border border-[#DDD8CE] inline-flex items-center justify-center text-[#56554E] hover:text-[#20201D] hover:bg-white transition-colors"
+            className="relative inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#EADFCF] bg-white/70 text-[#56554E] transition-colors hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF6100]"
           >
-            <X className="w-4 h-4" strokeWidth={1.6} aria-hidden="true" />
+            <X className="w-4 h-4" strokeWidth={1.8} aria-hidden="true" />
           </button>
-        </div>
+        </header>
 
-        <div className="flex-1 overflow-y-auto px-6 py-5 space-y-4">
+        <div className="brand-dialog-scroll flex-1 overflow-y-auto px-6 py-5 space-y-4">
           {orderBag.length === 0 ? (
             <div className="py-12 text-center space-y-3">
+              <BrandPictogram name="coffee-bag" size={88} title="" className="mx-auto" />
               <p className="editorial-subheading text-lg text-[#20201D]">
                 Tu selección está vacía
               </p>
@@ -216,7 +242,7 @@ export function OrderBagDrawer() {
           )}
         </div>
 
-        <div className="p-6 border-t border-[#DDD8CE] bg-[#F8F7F2] space-y-3">
+        <div className="shrink-0 space-y-3 border-t border-[#EDE6D9] bg-[#FBF8F1] p-6">
           <a
             href={whatsappUrl}
             target="_blank"
@@ -244,5 +270,30 @@ export function OrderBagDrawer() {
         </div>
       </div>
     </div>
+  );
+}
+
+export function OrderBagDrawer() {
+  const {
+    orderBag,
+    totalBagCount,
+    isBagOpen,
+    setIsBagOpen,
+    updateBagItemQuantity,
+    removeFromOrderBag,
+    clearOrderBag,
+  } = useCatalogStore();
+
+  if (!isBagOpen) return null;
+
+  return (
+    <OrderBagDrawerPanel
+      orderBag={orderBag}
+      totalBagCount={totalBagCount}
+      updateBagItemQuantity={updateBagItemQuantity}
+      removeFromOrderBag={removeFromOrderBag}
+      clearOrderBag={clearOrderBag}
+      onClose={() => setIsBagOpen(false)}
+    />
   );
 }
