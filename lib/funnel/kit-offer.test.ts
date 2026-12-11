@@ -1,0 +1,149 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import {
+  buildQuoteMessage,
+  quoteKit,
+  type CatalogPrice,
+  type QuoteContext,
+} from './kit-offer';
+
+const price = (slug: string, name: string, priceCents: number): CatalogPrice => ({
+  slug,
+  name,
+  presentation: '250 g',
+  priceCents,
+});
+
+const prices = new Map<string, CatalogPrice>([
+  ['ancestros-blend', price('ancestros-blend', 'Ancestros', 4_500_000)],
+  ['golden-blend', price('golden-blend', 'Golden', 6_000_000)],
+  ['asis-blend', price('asis-blend', 'Asis', 6_000_000)],
+  ['samsara-ombligon', price('samsara-ombligon', 'Samsara', 7_500_000)],
+  ['competencia-geisha', price('competencia-geisha', 'Geisha', 17_500_000)],
+]);
+
+const context: QuoteContext = {
+  kitPriceCents: 19_990_000,
+  includedCoffeeCents: 4_500_000,
+  includedCoffeeSlug: 'ancestros-blend',
+  prices,
+};
+
+test('el kit solo cuesta el precio base por la cantidad', () => {
+  const quote = quoteKit(
+    { quantity: 1, coffeeSlug: null, extras: [], upsellSlug: null },
+    context,
+  );
+  assert.equal(quote.totalCents, 19_990_000);
+  assert.equal(quote.lines.length, 1);
+});
+
+test('cambiar a un café más caro cobra solo la diferencia', () => {
+  const quote = quoteKit(
+    { quantity: 1, coffeeSlug: 'golden-blend', extras: [], upsellSlug: null },
+    context,
+  );
+  assert.equal(quote.totalCents, 19_990_000 + 1_500_000);
+  assert.equal(quote.lines[1].kind, 'swap');
+});
+
+test('elegir Ancestros no genera línea de cambio', () => {
+  const quote = quoteKit(
+    { quantity: 1, coffeeSlug: 'ancestros-blend', extras: [], upsellSlug: null },
+    context,
+  );
+  assert.equal(quote.lines.length, 1);
+  assert.equal(quote.totalCents, 19_990_000);
+});
+
+test('la diferencia de cambio se multiplica por la cantidad de kits', () => {
+  const quote = quoteKit(
+    { quantity: 2, coffeeSlug: 'samsara-ombligon', extras: [], upsellSlug: null },
+    context,
+  );
+  assert.equal(quote.totalCents, 19_990_000 * 2 + 3_000_000 * 2);
+});
+
+test('las bolsas extra suman por cantidad y se pueden combinar', () => {
+  const quote = quoteKit(
+    {
+      quantity: 1,
+      coffeeSlug: null,
+      extras: [
+        { slug: 'golden-blend', name: 'Golden', quantity: 2 },
+        { slug: 'asis-blend', name: 'Asis', quantity: 1 },
+      ],
+      upsellSlug: null,
+    },
+    context,
+  );
+  assert.equal(quote.totalCents, 19_990_000 + 12_000_000 + 6_000_000);
+});
+
+test('una bolsa extra en cero no aparece', () => {
+  const quote = quoteKit(
+    { quantity: 1, coffeeSlug: null, extras: [{ slug: 'golden-blend', name: 'Golden', quantity: 0 }], upsellSlug: null },
+    context,
+  );
+  assert.equal(quote.lines.length, 1);
+});
+
+test('el upsell suma una unidad y rechazarlo no toca el resto', () => {
+  const accepted = quoteKit(
+    { quantity: 1, coffeeSlug: null, extras: [{ slug: 'golden-blend', name: 'Golden', quantity: 1 }], upsellSlug: 'competencia-geisha' },
+    context,
+  );
+  const declined = quoteKit(
+    { quantity: 1, coffeeSlug: null, extras: [{ slug: 'golden-blend', name: 'Golden', quantity: 1 }], upsellSlug: null },
+    context,
+  );
+  assert.equal(accepted.totalCents - declined.totalCents, 17_500_000);
+  assert.equal(declined.totalCents, 19_990_000 + 6_000_000);
+});
+
+test('un café desconocido no rompe la cotización', () => {
+  const quote = quoteKit(
+    { quantity: 1, coffeeSlug: 'no-existe', extras: [{ slug: 'tampoco', name: 'X', quantity: 3 }], upsellSlug: 'nada' },
+    context,
+  );
+  assert.equal(quote.totalCents, 19_990_000);
+});
+
+test('el mensaje incluye el total y aclara que la taza no está incluida', () => {
+  const quote = quoteKit(
+    { quantity: 1, coffeeSlug: null, extras: [], upsellSlug: null },
+    context,
+  );
+  const message = buildQuoteMessage(quote, {
+    fulfillment: 'pickup',
+    grindLabel: 'En grano',
+  });
+  assert.match(message, /taza no está incluida/);
+  assert.match(message, /199\.900/);
+  assert.match(message, /Recogida en Gratitud/);
+});
+
+test('el mensaje incluye la preparación del café adicional', () => {
+  const quote = quoteKit(
+    { quantity: 1, coffeeSlug: null, extras: [], upsellSlug: 'competencia-geisha' },
+    context,
+  );
+  const message = buildQuoteMessage(quote, {
+    fulfillment: 'pickup',
+    grindLabel: 'En grano',
+    extraGrindLabel: 'Molido',
+  });
+  assert.match(message, /Preparación del café adicional: Molido/);
+  assert.match(message, /Geisha/);
+});
+
+test('el mensaje presenta el kit cambiado como un solo ítem con su precio final', () => {
+  const quote = quoteKit(
+    { quantity: 1, coffeeSlug: 'golden-blend', extras: [], upsellSlug: null },
+    context,
+  );
+  const message = buildQuoteMessage(quote, { fulfillment: 'pickup', grindLabel: 'En grano' });
+  assert.match(message, /Kit Navidad con café Golden · 1 × \$\s214\.900/);
+  assert.match(message, /antes \$\s199\.900, diferencia \+\$\s15\.000/);
+  assert.doesNotMatch(message, /Cambio de café a Golden/);
+});

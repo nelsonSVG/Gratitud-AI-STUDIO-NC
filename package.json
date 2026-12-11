@@ -8,7 +8,7 @@
     "start": "next start",
     "lint": "eslint .",
     "clean": "next clean",
-    "test": "tsx --test lib/*.test.ts lib/almas/*.test.ts",
+    "test": "tsx --test lib/*.test.ts lib/funnel/*.test.ts lib/almas/*.test.ts lib/email/*.test.ts",
     "db:migrate": "node ops/db-migrate.mjs",
     "db:seed": "tsx ops/seed-foundation.ts"
   },

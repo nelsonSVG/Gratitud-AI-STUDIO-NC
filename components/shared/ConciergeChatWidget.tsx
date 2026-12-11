@@ -48,7 +48,8 @@ export function ConciergeChatWidget({ brand }: { brand?: 'gratitud' | 'almas' })
   const feedRef = useRef<HTMLDivElement>(null);
   const nextIdRef = useRef(messages.length + 1);
 
-  const isHidden = pathname?.startsWith('/admin');
+  // En el checkout no hay menú flotante: el total y la acción mandan.
+  const isHidden = pathname?.startsWith('/admin') || pathname?.startsWith('/pedido');
 
   useEffect(() => {
     try {

@@ -1,13 +1,13 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { Bot, Boxes, CalendarClock, CalendarDays, GraduationCap, Home, LogOut, Settings, Sparkles, UserRound } from 'lucide-react';
+import { Bell, Bot, Boxes, CalendarClock, CalendarDays, GraduationCap, Home, LogOut, Settings, ShoppingBag, Sparkles, UserRound, Users } from 'lucide-react';
 import { ASSETS } from '@/lib/links';
 import { ADMIN_NAV_GROUPS, isAdminNavActive } from '@/lib/admin-navigation';
 
-const NAV_ICONS = { home: Home, copilot: Sparkles, products: Boxes, events: CalendarDays, programs: GraduationCap, sessions: Sparkles, appointments: CalendarClock, assistants: Bot, settings: Settings };
+const NAV_ICONS = { home: Home, copilot: Sparkles, notifications: Bell, bell: Bell, products: Boxes, orders: ShoppingBag, events: CalendarDays, programs: GraduationCap, sessions: Sparkles, appointments: CalendarClock, leads: Users, assistants: Bot, settings: Settings };
 
 interface AdminShellProps {
   title: string;
@@ -19,6 +19,27 @@ export function AdminShell({ title, subtitle, children }: AdminShellProps) {
   const pathname = usePathname();
   const router = useRouter();
   const [loggingOut, setLoggingOut] = useState(false);
+  const [unread, setUnread] = useState(0);
+
+  useEffect(() => {
+    let active = true;
+    async function load() {
+      try {
+        const response = await fetch('/api/admin/notifications', { cache: 'no-store' });
+        if (!response.ok) return;
+        const data = await response.json() as { unread?: number };
+        if (active) setUnread(Number(data.unread) || 0);
+      } catch {
+        // Si falla, el panel sigue funcionando sin badge.
+      }
+    }
+    void load();
+    const timer = window.setInterval(load, 60_000);
+    return () => {
+      active = false;
+      window.clearInterval(timer);
+    };
+  }, [pathname]);
 
   async function handleLogout() {
     setLoggingOut(true);
@@ -70,6 +91,11 @@ export function AdminShell({ title, subtitle, children }: AdminShellProps) {
                       >
                         <Icon className="w-4 h-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
                         <span>{item.label}</span>
+                        {item.href === '/admin/notificaciones' && unread > 0 && (
+                          <span className="ml-auto rounded-full bg-[#FF6100] px-1.5 py-0.5 text-[10px] font-bold leading-none text-white">
+                            {unread > 99 ? '99+' : unread}
+                          </span>
+                        )}
                       </Link>
                     );
                   })}

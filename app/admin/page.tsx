@@ -6,8 +6,10 @@ import {
   CalendarDays,
   GraduationCap,
   Image as ImageIcon,
+  Bell,
   Plus,
   Settings,
+  ShoppingBag,
   Sparkles,
 } from 'lucide-react';
 import { AdminShell } from '@/components/admin/AdminShell';
@@ -24,7 +26,16 @@ type Counts = {
   events_draft: number;
   programs_published: number;
   media_total: number;
-  orders_draft: number;
+  orders_new: number;
+  orders_today: number;
+};
+
+type NewOrder = {
+  code: string;
+  customer_name: string | null;
+  city: string | null;
+  total_cents: number | null;
+  created_at: string;
 };
 
 type Activity = {
@@ -54,13 +65,16 @@ export default async function AdminHomePage() {
     events_draft: 0,
     programs_published: 0,
     media_total: 0,
-    orders_draft: 0,
+    orders_new: 0,
+    orders_today: 0,
   };
   let activity: Activity[] = [];
+  let latestOrders: NewOrder[] = [];
+  let unread = 0;
   let unavailable = false;
 
   try {
-    const [countResult, activityResult] = await Promise.all([
+    const [countResult, activityResult, ordersResult, unreadResult] = await Promise.all([
       database().query<Counts>(`select
         (select count(*) from gratitud.products where status <> 'archived')::int as products_active,
         (select count(*) from gratitud.products where status = 'published')::int as products_published,
@@ -69,15 +83,29 @@ export default async function AdminHomePage() {
         (select count(*) from shared.events where not is_published)::int as events_draft,
         (select count(*) from shared.programs where is_published)::int as programs_published,
         (select count(*) from shared.media_assets)::int as media_total,
-        (select count(*) from shared.orders where status = 'draft')::int as orders_draft`),
+        (select count(*) from shared.orders where brand = 'gratitud' and status = 'sent')::int as orders_new,
+        (select count(*) from shared.orders
+          where brand = 'gratitud'
+            and created_at >= date_trunc('day', now() at time zone 'America/Bogota') at time zone 'America/Bogota')::int as orders_today`),
       database().query<Activity>(
         `select actor, action, entity, entity_id,
                 to_char(created_at at time zone 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS"Z"') as created_at
          from shared.audit_log order by created_at desc limit 6`
       ),
+      database().query<NewOrder>(
+        `select code, customer_name, city, total_cents, created_at::text
+           from shared.orders
+          where brand = 'gratitud' and status = 'sent'
+          order by created_at desc limit 3`
+      ),
+      database().query<{ count: number }>(
+        `select count(*)::int as count from shared.admin_notifications where read_at is null`
+      ),
     ]);
     counts = countResult.rows[0] ?? counts;
     activity = activityResult.rows;
+    latestOrders = ordersResult.rows;
+    unread = unreadResult.rows[0]?.count ?? 0;
   } catch {
     unavailable = true;
   }
@@ -117,11 +145,11 @@ export default async function AdminHomePage() {
       span: 'md:col-span-4',
     },
     {
-      label: 'Pedidos en borrador',
-      value: counts.orders_draft,
-      detail: 'Solicitudes pendientes de confirmar',
-      href: null,
-      icon: Sparkles,
+      label: 'Pedidos nuevos',
+      value: counts.orders_new,
+      detail: `${counts.orders_today} hoy · por confirmar`,
+      href: '/admin/pedidos',
+      icon: ShoppingBag,
       span: 'md:col-span-4',
     },
     {
@@ -144,6 +172,50 @@ export default async function AdminHomePage() {
           No se pudieron cargar los datos del panel en este momento. Las secciones siguen disponibles.
         </p>
       )}
+
+      <section aria-labelledby="gracia-brief" className="overflow-hidden rounded-xl border border-[#0D3A52] bg-[#0D3A52] p-5 text-white sm:p-6">
+        <div className="flex items-start gap-4">
+          <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white text-lg font-bold text-[#0D3A52]">
+            G
+          </span>
+          <div className="min-w-0 flex-1">
+            <p id="gracia-brief" className="text-xs font-semibold uppercase tracking-[0.12em] text-white/60">
+              Gracia · asistente interno
+            </p>
+            <p className="mt-1 text-lg font-semibold leading-snug">
+              {counts.orders_new > 0
+                ? `Hola, ${user.name || user.username}. Tienes ${counts.orders_new} ${counts.orders_new === 1 ? 'pedido nuevo' : 'pedidos nuevos'} por confirmar.`
+                : `Hola, ${user.name || user.username}. Todo al día: no hay pedidos nuevos por confirmar.`}
+            </p>
+            {latestOrders[0] && (
+              <p className="mt-1 text-sm text-white/70">
+                El más reciente: {latestOrders[0].code} · {latestOrders[0].customer_name ?? 'Sin nombre'} ·{' '}
+                {new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP', maximumFractionDigits: 0 }).format((latestOrders[0].total_cents ?? 0) / 100)}
+                {latestOrders[0].city ? ` · ${latestOrders[0].city}` : ''}
+              </p>
+            )}
+            {unread > 0 && (
+              <p className="mt-1 text-sm text-white/70">
+                También tienes {unread} {unread === 1 ? 'notificación sin leer' : 'notificaciones sin leer'}.
+              </p>
+            )}
+            <div className="mt-3 flex flex-wrap gap-2">
+              <Link href="/admin/pedidos" className="inline-flex min-h-10 items-center gap-2 rounded-full bg-[#FF6100] px-4 text-sm font-semibold text-white transition hover:brightness-95">
+                <ShoppingBag className="h-4 w-4" strokeWidth={1.7} aria-hidden="true" />
+                Ver pedidos
+              </Link>
+              <Link href="/admin/notificaciones" className="inline-flex min-h-10 items-center gap-2 rounded-full border border-white/25 px-4 text-sm font-semibold text-white transition hover:bg-white/10">
+                <Bell className="h-4 w-4" strokeWidth={1.7} aria-hidden="true" />
+                Notificaciones
+              </Link>
+              <Link href="/admin/copilot" className="inline-flex min-h-10 items-center gap-2 rounded-full border border-white/25 px-4 text-sm font-semibold text-white transition hover:bg-white/10">
+                <Sparkles className="h-4 w-4" strokeWidth={1.7} aria-hidden="true" />
+                Hablar con Gracia
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
 
       <section aria-labelledby="admin-shortcuts" className="space-y-4">
         <div className="flex items-end justify-between gap-4">

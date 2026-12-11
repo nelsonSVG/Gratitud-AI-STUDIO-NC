@@ -19,7 +19,7 @@ export function BackToTop() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  if (pathname?.startsWith('/admin')) return null;
+  if (pathname?.startsWith('/admin') || pathname?.startsWith('/pedido')) return null;
 
   const handleClick = () => {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

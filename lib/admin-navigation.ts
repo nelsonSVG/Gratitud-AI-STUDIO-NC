@@ -4,11 +4,16 @@ export const ADMIN_NAV_GROUPS = [
     items: [
       { label: 'Inicio', href: '/admin', icon: 'home' },
       { label: 'Copilot', href: '/admin/copilot', icon: 'copilot' },
+      { label: 'Notificaciones', href: '/admin/notificaciones', icon: 'bell' },
     ],
   },
   {
     label: 'Gratitud Coffee',
-    items: [{ label: 'Productos', href: '/admin/productos', icon: 'products' }],
+    items: [
+      { label: 'Productos', href: '/admin/productos', icon: 'products' },
+      { label: 'Pedidos', href: '/admin/pedidos', icon: 'orders' },
+      { label: 'Funnels', href: '/admin/funnels', icon: 'events' },
+    ],
   },
   {
     label: 'Eventos',
@@ -20,6 +25,7 @@ export const ADMIN_NAV_GROUPS = [
       { label: 'Programas', href: '/admin/programas', icon: 'programs' },
       { label: 'Sesiones', href: '/admin/sesiones', icon: 'sessions' },
       { label: 'Citas', href: '/admin/citas', icon: 'appointments' },
+      { label: 'Leads del Arcano', href: '/admin/leads', icon: 'leads' },
     ],
   },
   {

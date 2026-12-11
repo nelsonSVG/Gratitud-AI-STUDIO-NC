@@ -10,7 +10,6 @@ import {
 import { BrandIcon, BrandPictogram } from '@/components/shared/BrandIcon';
 import { EngravedDivider } from '@/components/shared/EngravedDivider';
 import { KitHeroComposition } from '@/components/gratitud/KitHeroComposition';
-import { KitNavidadOrderPanel } from '@/components/gratitud/KitNavidadOrderPanel';
 import {
   KIT_NAVIDAD,
   formatCop,
@@ -81,11 +80,14 @@ export function KitNavidadView() {
                 <Clock className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
                 {getScarcityLine()}
               </p>
+              <p className="mt-2 text-[11px] leading-relaxed text-[#5A5A56] sm:text-xs sm:whitespace-nowrap">
+                La taza de la foto no está incluida. El kit trae la máquina y el café.
+              </p>
             </div>
 
-            <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <div className="mt-7 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:justify-center xl:justify-start">
               <a
-                href="#pedido"
+                href="/pedido/kit-navidad"
                 className="oryzo-pill-cta inline-flex min-h-12 items-center justify-center gap-2.5 px-7 py-3.5 text-sm"
               >
                 Pedir mi kit
@@ -112,9 +114,6 @@ export function KitNavidadView() {
               <li>Recogida en Modelia</li>
             </ul>
 
-            <p className="mx-auto mt-4 max-w-[42ch] text-[11px] leading-relaxed text-[#8A857C] xl:mx-0">
-              La taza de la foto no está incluida. El kit trae la máquina y el café.
-            </p>
           </div>
         </div>
       </section>
@@ -183,7 +182,7 @@ export function KitNavidadView() {
             Navidad
           </p>
           <a
-            href="#pedido"
+            href="/pedido/kit-navidad"
             className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[#FF6100] px-5 py-2.5 text-sm font-semibold text-[#FF6100] transition-colors hover:bg-[#FFF6F0]"
           >
             Pedir mi kit
@@ -241,7 +240,7 @@ export function KitNavidadView() {
           <p className="mt-1 text-xs text-white/80">{getScarcityLine()}</p>
 
           <a
-            href="#pedido"
+            href="/pedido/kit-navidad"
             className="mt-8 inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full bg-white px-7 py-3.5 text-sm font-semibold text-[#FF6100] transition-colors hover:bg-[#FFF6F0]"
           >
             Pedir mi kit
@@ -490,7 +489,27 @@ export function KitNavidadView() {
           </div>
 
           <div className="lg:col-span-7">
-            <KitNavidadOrderPanel />
+            <div className="rounded-[26px] border border-[#E4E2DC] bg-white p-6 shadow-[0_18px_50px_rgba(32,32,29,0.06)] sm:p-8">
+              <p className="text-xs font-semibold uppercase tracking-[0.08em] text-[#8A857C]">Pedido en tres pasos</p>
+              <p className="mt-2 font-gratitud-display text-[2.6rem] leading-[0.95] font-extrabold tracking-[-0.04em] tabular-nums text-[#FF6100] sm:text-[3.2rem]">
+                {formatCop(KIT_NAVIDAD.priceCents)}
+              </p>
+              <ol className="mt-5 space-y-2 text-sm text-[#56554E]">
+                <li>1. Elige cantidad, molienda, café y entrega.</li>
+                <li>2. Suma más café si quieres.</li>
+                <li>3. Confirma por WhatsApp con el pedido armado.</li>
+              </ol>
+              <Link
+                href="/pedido/kit-navidad"
+                className="oryzo-pill-cta mt-6 inline-flex min-h-12 w-full items-center justify-center gap-2.5 px-6 py-3.5 text-sm"
+              >
+                Pedir mi kit
+                <ArrowRight className="h-4 w-4" strokeWidth={1.6} aria-hidden="true" />
+              </Link>
+              <p className="mt-3 text-xs leading-relaxed text-[#5A5A56]">
+                No se cobra en línea. Confirmamos el envío y la forma de pago por WhatsApp.
+              </p>
+            </div>
           </div>
         </div>
       </EditorialSection>
@@ -557,7 +576,7 @@ export function KitNavidadView() {
             </p>
             <div className="mt-7 flex flex-col gap-3 sm:flex-row">
               <a
-                href="#pedido"
+                href="/pedido/kit-navidad"
                 className="oryzo-pill-cta inline-flex min-h-12 items-center justify-center gap-2.5 px-7 py-3.5 text-sm"
               >
                 Pedir mi kit

@@ -98,6 +98,11 @@ export const KIT_NAVIDAD = {
   ],
   faqs: [
     {
+      question: '¿La taza está incluida?',
+      answer:
+        'No. La taza de las fotos es de ambientación. El kit trae la máquina de espresso portátil y la bolsa de 250 g. Tampoco incluye cuchara, molino ni balanza.',
+    },
+    {
       question: '¿El envío está incluido?',
       answer:
         'No. El envío se paga contra entrega y el valor depende de tu ciudad. También puedes recoger en Modelia, Bogotá, sin costo.',
@@ -131,7 +136,7 @@ export const KIT_NAVIDAD = {
   shippingNote:
     'Envío contra entrega a toda Colombia. El valor lo pagas al recibir y depende de tu ciudad. Recogida sin costo en Modelia, Bogotá.',
   whatsappContext:
-    'Hola, quiero pedir el Kit Navidad. Entiendo que incluye la máquina de espresso portátil y el Blend Ancestros de 250 g.',
+    'Hola, quiero pedir el Kit Navidad. Entiendo que incluye la máquina de espresso portátil y el Blend Ancestros de 250 g, y que la taza no está incluida.',
 } as const;
 
 export type KitNavidad = typeof KIT_NAVIDAD;
@@ -187,12 +192,33 @@ export type GrindOptionId = (typeof GRIND_OPTIONS)[number]['id'];
 
 export type FulfillmentMethod = 'shipping' | 'pickup';
 
+/**
+ * Order bump de la oferta de temporada.
+ *
+ * El precio debe coincidir con la variante publicada de Ancestros 250 g en el
+ * catálogo. Si cambia el precio del café, actualizar ambos.
+ */
+export const KIT_BUMP = {
+  id: 'ancestros-extra',
+  label: 'Otra bolsa de Ancestros 250 g',
+  detail: 'La misma que viene en el kit, para que no se acabe tan rápido. No cambia la molienda del kit.',
+  priceCents: 4_500_000,
+  maxPerOrder: 1,
+} as const;
+
 export interface KitOrderDraft {
   quantity: number;
   grind: GrindOptionId;
   fulfillment: FulfillmentMethod;
   city?: string;
   address?: string;
+  /** Order bump aceptado explícitamente. Nunca viene activo por defecto. */
+  extraBag?: boolean;
+}
+
+export function kitOrderTotalCents(draft: Pick<KitOrderDraft, 'quantity' | 'extraBag'>): number {
+  const quantity = Math.max(1, Math.min(10, Math.round(draft.quantity || 1)));
+  return KIT_NAVIDAD.priceCents * quantity + (draft.extraBag ? KIT_BUMP.priceCents : 0);
 }
 
 export function buildKitOrderMessage(draft: KitOrderDraft): string {
@@ -205,6 +231,12 @@ export function buildKitOrderMessage(draft: KitOrderDraft): string {
     `Café: ${grind}`,
     `Entrega: ${pickup ? 'Recogida en Gratitud, Modelia' : 'Envío a domicilio'}`,
   ];
+
+  if (draft.extraBag) {
+    lines.push(`Adicional: ${KIT_BUMP.label} (+${formatCop(KIT_BUMP.priceCents)})`);
+  }
+
+  lines.push(`Total de productos: ${formatCop(kitOrderTotalCents(draft))}`);
 
   if (pickup) {
     lines.push('Lugar: Cra. 82 #23D-23, Modelia, Bogotá');

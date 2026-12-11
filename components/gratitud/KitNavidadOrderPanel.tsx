@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useMemo, useState } from 'react';
+import React, { useState } from 'react';
 import Image from 'next/image';
 import { ArrowRight, Info, MapPin, Minus, Plus } from 'lucide-react';
 import { BrandPictogram } from '@/components/shared/BrandIcon';
@@ -8,10 +8,12 @@ import { buildWhatsAppUrl } from '@/lib/links';
 import { VENUE } from '@/lib/venue';
 import {
   GRIND_OPTIONS,
+  KIT_BUMP,
   KIT_NAVIDAD,
   buildKitOrderMessage,
   formatCop,
   formatCopSpoken,
+  kitOrderTotalCents,
   type FulfillmentMethod,
   type GrindOptionId,
 } from '@/lib/data/kit-navidad';
@@ -42,23 +44,21 @@ export function KitNavidadOrderPanel() {
   const [fulfillment, setFulfillment] = useState<FulfillmentMethod>('shipping');
   const [city, setCity] = useState('');
   const [address, setAddress] = useState('');
+  const [extraBag, setExtraBag] = useState(false);
 
-  const totalCents = KIT_NAVIDAD.priceCents * quantity;
+  const totalCents = kitOrderTotalCents({ quantity, extraBag });
   const pickup = fulfillment === 'pickup';
   const ready = pickup || (city.trim().length > 1 && address.trim().length > 5);
 
-  const whatsappUrl = useMemo(
-    () =>
-      buildWhatsAppUrl(
-        buildKitOrderMessage({
-          quantity,
-          grind,
-          fulfillment,
-          city,
-          address,
-        }),
-      ),
-    [quantity, grind, fulfillment, city, address],
+  const whatsappUrl = buildWhatsAppUrl(
+    buildKitOrderMessage({
+      quantity,
+      grind,
+      fulfillment,
+      city,
+      address,
+      extraBag,
+    }),
   );
 
   return (
@@ -74,6 +74,7 @@ export function KitNavidadOrderPanel() {
       </p>
       <p className="mt-2 text-sm text-[#5A5A56]">
         Incluye: {KIT_NAVIDAD.includes[0].title} y {KIT_NAVIDAD.includes[1].title}
+        {extraBag ? ` · ${KIT_BUMP.label.toLowerCase()}` : ''}
       </p>
 
       <div className="mt-6 space-y-5">
@@ -154,6 +155,24 @@ export function KitNavidadOrderPanel() {
               );
             })}
           </div>
+        </fieldset>
+
+        <fieldset className="rounded-xl border border-[#E4E2DC] bg-[#FAF9F5] p-3">
+          <legend className="px-1 text-sm font-semibold text-[#20201D]">¿Le sumas otra bolsa?</legend>
+          <label className="flex cursor-pointer items-start gap-3">
+            <input
+              type="checkbox"
+              checked={extraBag}
+              onChange={(event) => setExtraBag(event.target.checked)}
+              className="mt-1 h-4 w-4 accent-[#FF6100]"
+            />
+            <span>
+              <span className="block text-sm font-medium text-[#20201D]">
+                {KIT_BUMP.label} · +{formatCop(KIT_BUMP.priceCents)}
+              </span>
+              <span className="block text-xs leading-relaxed text-[#5A5A56]">{KIT_BUMP.detail}</span>
+            </span>
+          </label>
         </fieldset>
 
         <fieldset>

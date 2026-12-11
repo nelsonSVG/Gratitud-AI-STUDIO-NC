@@ -134,6 +134,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   return (
     <html
       lang="es"
+      suppressHydrationWarning
       className={`${poppins.variable} ${adventPro.variable} ${archivo.variable} ${bodoniModa.variable} ${sourceSans3.variable} ${dancingScript.variable} ${fredoka.variable} ${jetbrainsMono.variable}`}
     >
       <body suppressHydrationWarning className="min-h-screen flex flex-col antialiased">

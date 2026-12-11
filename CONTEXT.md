@@ -17,7 +17,9 @@ Precios de Felipe cargados (16 variantes) y visibles en las tarjetas del catálo
 
 Iconografía original integrada: 33 notas, 7 métodos de preparación y 2 estados, con originales en internal/design/iconografia. Precio de PAPAYO Christmas en $50.000, agotado y visible. Pentacle apagado.
 
-Pendiente de decisiones: persistir solicitudes de WhatsApp como leads, historial de pedidos y analítica (Pixel, CAPI, GA4) con su vista en el panel.
+Order bump del Kit Navidad activo en local: otra bolsa de Ancestros por $45.000, desmarcada. Aviso de taza no incluida en hero, sección, preguntas y mensaje de WhatsApp. Biblioteca de skills unificada en ~/.agents con 116 skills y 72 enlaces.
+
+Checkout dedicado en /pedido/kit-navidad sin menú, con pasos, modal de cambio de café y total fijo en móvil. Pendiente: canvas visual, persistir solicitudes y medición, persistir solicitudes de WhatsApp, historial de pedidos y analítica (Pixel, CAPI, GA4) con su vista en el panel.
 
 ## Sesión 2026-12-09
 

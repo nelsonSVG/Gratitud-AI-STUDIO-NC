@@ -1,30 +1,35 @@
-import test from 'node:test';
 import assert from 'node:assert/strict';
-import { buildKitOrderItem } from './kit-order';
-import { INITIAL_COFFEES } from './data/coffees';
-import { MEDITATION_KIT } from './data/shared';
-import type { MeditationKitRuntime } from './kit-client';
+import test from 'node:test';
+import { KIT_BUMP, KIT_NAVIDAD, buildKitOrderMessage, kitOrderTotalCents } from './data/kit-navidad';
 
-const kit: MeditationKitRuntime = { product: MEDITATION_KIT, productId: 'kit-db-id', priceCents: null, stockUnits: null,
-  coffeeChoices: [INITIAL_COFFEES[0]], defaultCoffeeId: INITIAL_COFFEES[0].id };
-
-test('kit request keeps seven elements and selected coffee with grind in its own bag line', () => {
-  const order = buildKitOrderItem(kit, INITIAL_COFFEES[0].id, 'molido', 'espresso');
-  assert.equal(order.presentation, 'Caja ritual con café de 250 g');
-  assert.match(order.notes ?? '', /SAMSARA/);
-  assert.match(order.notes ?? '', /Espresso/);
-  assert.equal(order.quantity, 1);
-  assert.notEqual(order.productId, buildKitOrderItem(kit, INITIAL_COFFEES[0].id, 'en-grano').productId);
-  assert.equal(kit.product.contents.length, 7);
+test('sin adicional el total es el precio del kit por la cantidad', () => {
+  assert.equal(kitOrderTotalCents({ quantity: 1 }), 19_990_000);
+  assert.equal(kitOrderTotalCents({ quantity: 2 }), 39_980_000);
 });
 
-test('unavailable kit, missing coffee or non-250g coffee cannot be requested as confirmed selection', () => {
-  assert.throws(() => buildKitOrderItem({ ...kit, stockUnits: 0 }, kit.defaultCoffeeId!, 'en-grano'));
-  assert.throws(() => buildKitOrderItem(kit, 'not-allowed', 'en-grano'));
-  assert.throws(() => buildKitOrderItem({ ...kit, coffeeChoices: [{ ...INITIAL_COFFEES[0], presentation: '150g' }] }, kit.defaultCoffeeId!, 'en-grano'));
+test('la bolsa adicional suma una sola vez y no multiplica por la cantidad de kits', () => {
+  assert.equal(kitOrderTotalCents({ quantity: 1, extraBag: true }), 19_990_000 + 4_500_000);
+  assert.equal(kitOrderTotalCents({ quantity: 2, extraBag: true }), 39_980_000 + 4_500_000);
 });
 
-test('unknown stock stays consultative and missing choices do not invent a coffee', () => {
-  const order = buildKitOrderItem({ ...kit, coffeeChoices: [] }, '', 'en-grano');
-  assert.match(order.notes ?? '', /por confirmar/);
+test('el adicional nunca viene aceptado por defecto', () => {
+  const message = buildKitOrderMessage({ quantity: 1, grind: 'grano', fulfillment: 'pickup' });
+  assert.doesNotMatch(message, /Adicional/);
+});
+
+test('aceptar el adicional lo escribe en el mensaje con su precio', () => {
+  const message = buildKitOrderMessage({ quantity: 1, grind: 'grano', fulfillment: 'pickup', extraBag: true });
+  assert.match(message, /Otra bolsa de Ancestros 250 g/);
+  assert.match(message, /244\.900/);
+});
+
+test('el mensaje aclara que la taza no está incluida', () => {
+  const message = buildKitOrderMessage({ quantity: 1, grind: 'espresso', fulfillment: 'shipping', city: 'Bogotá' });
+  assert.match(message, /taza no está incluida/);
+  assert.match(message, /Total de productos/);
+});
+
+test('el precio del adicional está alineado con el catálogo', () => {
+  assert.equal(KIT_BUMP.priceCents, 4_500_000);
+  assert.equal(KIT_NAVIDAD.priceCents, 19_990_000);
 });

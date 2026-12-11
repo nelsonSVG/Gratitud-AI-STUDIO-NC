@@ -1,64 +1,89 @@
 # Pendientes de Gratitud Coffee
 
 Actualizado: 10 de diciembre de 2026.
-Estado del sitio: cambios aprobados en local (`localhost:3010`), sin desplegar.
+Estado: cambios en local (`localhost:3010`), sin desplegar la última tanda.
 
-Cada punto indica qué falta y por qué importa. No hay credenciales en este archivo.
+## A. Skills compartidas
 
-## A. Skills compartidas entre agentes
+Completado:
+- Biblioteca canónica en `~/.agents/skills` con 116 skills.
+- Instaladas ocho comerciales de Marketing Skills y tres marcos de Wondelai, con commit fijado y licencia.
+- `direct-response-commerce` recuperada al canónico.
+- 72 enlaces a OpenCode, Claude, Hermes, OpenClaw, ZCode y Antigravity.
+- Manifiesto en `~/.agents/SKILLS-LIBRARY-MANIFEST.md` y respaldo en `~/.agents/backups/2026-12-10/`.
 
-1. **Elegir una biblioteca canónica.** `~/.agents/skills` tiene 104 skills y OpenCode mantiene 105 copias propias. `direct-response-commerce` solo existe en OpenCode. Falta respaldo, comparación y un destino único.
-2. **Instalar las skills comerciales.** `offers`, `customer-research`, `cro`, `reverse-engineer-marketing`, `conversion-tracking`, `ab-testing`, `emails` y `lead-magnets`, con versión fijada.
-3. **Instalar los marcos de oferta.** `hundred-million-offers`, `cro-methodology` y `scorecard-marketing`, como segunda revisión.
-4. **Ampliar `direct-response-commerce`.** Complementarios, agregar contra reemplazar, físico y digital, requisitos del motor de funnels.
-5. **Crear `funnel-research`.** Investigación de ofertas competidoras con fuente y fecha, separando lo observado de lo inferido.
-6. **Probar el descubrimiento real.** Que cada agente cargue la versión correcta sin nombrar la skill, y no la active en tareas ajenas.
+Pendiente:
+1. **Probar la carga en cada cliente.** Abrir sesión nueva en OpenCode, Claude Code, Hermes, OpenClaw, ZCode, Antigravity y Codex, y confirmar que la skill aparece y se activa sin nombrarla.
+2. **Crear `funnel-research`.** Investigación de ofertas competidoras con evidencia, fuente y fecha.
+3. **Ampliar `direct-response-commerce`.** Complementarios, agregar contra reemplazar, físico y digital.
+4. **Resolver la copia duplicada de `direct-response-commerce`** en OpenCode: hoy conviven la carpeta física y el enlace.
 
 ## B. Pedidos y clientes
 
-7. **Persistir solicitudes de WhatsApp.** Guardar qué se pidió, con un código, antes de abrir el chat.
-8. **Historial con estados.** Enviada, contactada, confirmada, entregada, descartada. Un pedido enviado no es una venta.
-9. **Inventario con cantidades.** El campo existe por presentación y puede quedar vacío. Falta decidir si Felipe llevará conteo real y con qué frecuencia.
-10. **Panel de pedidos.** Listado, detalle y cambio de estado para el equipo.
+5. **Persistir solicitudes de WhatsApp.** Guardar qué se pidió, con un código, antes de abrir el chat.
+6. **Historial con estados.** Enviada, contactada, confirmada, entregada, descartada.
+7. **Inventario con cantidades.**
+8. **Panel de pedidos.**
 
 ## C. Medición
 
-11. **Meta Pixel de Gratitud.** Falta el ID y la decisión de conjunto de datos.
-12. **Conversions API.** Requiere token y consentimiento verificable en servidor.
-13. **Google Analytics 4.** Falta el ID de medición.
-14. **Eventos propios.** Vista de producto, apertura de pedido, solicitud enviada, pedido confirmado y compra aprobada.
-15. **Vista de métricas en el panel.** Visitas, fichas vistas, solicitudes y confirmaciones, con fecha y origen de cada cifra.
-16. **Consentimiento.** Texto, versiones y forma de retirarlo antes de encender cualquier medición.
+9. **Meta Pixel de Gratitud.**
+10. **Conversions API.**
+11. **Google Analytics 4.**
+12. **Eventos propios.**
+13. **Vista de métricas en el panel.**
+14. **Consentimiento y su retiro.**
 
 ## D. Catálogo y presentación
 
-17. **Ilustraciones con transparencia real.** El Buda y la mayoría de grabados son JPG sin canal alfa; el blanco se disuelve con `mix-blend-mode: multiply`. Ya no parpadean porque esas secciones dejaron de animarse. Convertirlos a WebP con transparencia permitiría devolverles la animación sin riesgo.
-18. **Traducir las notas de cata.** Varias están en inglés y se muestran así en los badges.
-19. **Precio de PAPAYO Christmas Edition.** Resuelto: $50.000, agotado y visible.
+15. **Ilustraciones con transparencia real.** El Buda y los grabados son JPG sin alfa.
+16. **Traducir las notas que están en inglés.**
+17. **Cambiar disponibilidad desde el listado del panel.**
 
 ## E. Oferta y funnels
 
-20. **Bumps del Kit Navidad.** Bolsa adicional de Ancestros a `$45.000` y la diferencia por cambiar el café incluido. Falta validar margen y stock.
-21. **Motor de funnels versionado.** Borrador, publicación y rollback, con las conexiones del canvas gobernando el recorrido real.
-22. **Disponibilidad desde el listado.** Hoy se cambia entrando a la ficha del producto.
+Completado:
+- Flujo dedicado en `/pedido/kit-navidad`, en tres pasos: kit, súmale, confirma. Los CTA del kit llevan ahí y la ruta anterior redirige.
+- Cambio de café con diferencia de precio: resta el valor de Ancestros y suma el elegido.
+- Bolsas extra de cualquier café con cantidad, más upsell de café de competencia y downsell de un café más barato.
+- Precio en servidor: `POST /api/funnel/kit-navidad/quote`. El mensaje de WhatsApp se arma desde esa cotización.
+- Motor versionado: tablas `gratitud.funnels` y `gratitud.funnel_versions`, con publicación, rollback y auditoría.
+- Panel en `/admin/funnels` para editar ofertas, guardar borrador, publicar y revertir.
+- Checkout con layout propio, estado persistente entre pasos y stepper que permite volver y avanzar a pasos completados. Si falta un dato, modal con la lista exacta.
+- Persistencia del pedido en `shared.orders` antes de abrir WhatsApp, solo con este canal por ahora.
+- Panel `/admin/pedidos` con detalle, estados, pago aparte y ficha de despacho para la transportadora.
+- Notificaciones internas con campana y tarjeta de Gracia en el inicio.
+- Regla nueva en la skill `direct-response-commerce`: todo funnel se construye así.
+
+Pendiente:
+18. **Canvas visual del funnel.** Hoy el panel edita las reglas con un formulario, no con nodos.
+19. **Wompi.** Integrar la pasarela reutilizando `lib/wompi.ts`, con webhook y conciliación. Hoy no hay pago en línea.
+20. **Resend.** Cargar llaves, remitente y correo del equipo para que Gracia avise por correo.
+21. **Guía automática de la transportadora.** Hoy la ficha se copia o se imprime; falta generar guía y sticker desde el panel.
+22. **Captura de leads de Gratitud.** La pestaña existe y lee `shared.leads`; falta el primer formulario de captura (por ejemplo, aviso de reposición).
 
 ## F. Operación del Kit Navidad
 
-23. **Garantía y marca de la máquina.** A cargo de Felipe.
-24. **Transportadora y recaudo.** Confirmar cobertura real y si se cobra solo el envío o también el pedido al recibir.
-25. **Fecha límite de despacho de diciembre.**
-26. **Taza del hero.** No está incluida y debe seguir dicho con claridad.
+Completado:
+- Aviso explícito de que la taza no está incluida, en el hero, en "Qué incluye", en las preguntas y en el mensaje de WhatsApp.
+
+Pendiente:
+23. **Garantía y marca de la máquina.**
+24. **Transportadora y recaudo.** Confirmar si al recibir se paga solo el envío o también el pedido.
+25. **Costo del envío.** Definir tarifa por ciudad y si entra en el pago en línea cuando se active Wompi.
+26. **Tiempos de entrega.** No publicar plazos hasta acordarlos con Felipe y la transportadora.
+27. **Fecha límite de despacho de diciembre.**
 
 ## G. Cursos y Almas
 
-27. **Cohorte vigente de Magia I.** Quedan fechas estáticas de noviembre de 2026.
-28. **Entrega digital protegida.** Hoy la bienvenida comparte un enlace de grupo, no un acceso individual.
-29. **Reintento de correo.** Si falla después de aprobar el pago, no se reintenta.
+28. **Cohorte vigente de Magia I.**
+29. **Entrega digital protegida.**
+30. **Reintento de correo tras un pago aprobado.**
+31. **Unificar leads del Arcano en `shared.leads`.** Hoy viven en `leads_arcano` y se ven en `/admin/leads`.
 
 ## Notas de estado
 
-- Precios cargados: 16 variantes.
-- Pentacle: apagado, conserva historial.
+- Precios cargados: 17 variantes, incluida PAPAYO Christmas en `$50.000`.
+- Pentacle: apagado.
 - Meditation Kit: Próximamente.
-- PAPAYO Christmas Edition: Agotado, visible, $50.000.
-- Pentacle: apagado por pedido de Felipe; el Decaf vive en OMBLIGÓN Decaf.
+- PAPAYO Christmas Edition: Agotado, visible.

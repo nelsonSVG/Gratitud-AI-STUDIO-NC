@@ -28,18 +28,28 @@ export function parseCopilotMessage(value: unknown): string {
 
 export async function adminContext() {
   const pool = database();
-  const [counts, products, events, programs, sessions] = await Promise.all([
+  const [counts, products, events, programs, sessions, orders, notifications] = await Promise.all([
     pool.query(`select
       (select count(*) from gratitud.products where status <> 'archived')::int as products,
       (select count(*) from gratitud.products where status = 'published')::int as products_published,
       (select count(*) from shared.events where is_published)::int as events_published,
       (select count(*) from shared.programs where is_published)::int as programs_published,
       (select count(*) from shared.media_assets)::int as media,
-      (select count(*) from shared.session_offerings where is_published)::int as sessions_published`),
+      (select count(*) from shared.session_offerings where is_published)::int as sessions_published,
+      (select count(*) from shared.orders where brand = 'gratitud' and status = 'sent')::int as orders_new,
+      (select count(*) from shared.orders where brand = 'gratitud')::int as orders_total,
+      (select coalesce(sum(total_cents), 0) from shared.orders
+        where brand = 'gratitud'
+          and created_at >= date_trunc('day', now() at time zone 'America/Bogota') at time zone 'America/Bogota')::bigint as revenue_today,
+      (select count(*) from shared.admin_notifications where read_at is null)::int as notifications_unread`),
     pool.query(`select name, slug, type, status from gratitud.products where status <> 'archived' order by sort_order, name limit 30`),
     pool.query(`select title, status, is_published, starts_at from shared.events order by starts_at nulls last limit 20`),
     pool.query(`select title, slug, status from shared.programs order by sort_order, title limit 20`),
     pool.query(`select name, slug, is_published from shared.session_offerings order by sort_order, name limit 20`),
+    pool.query(`select code, customer_name, city, total_cents, status, payment_status, payment_method, created_at::text
+                  from shared.orders where brand = 'gratitud' order by created_at desc limit 8`),
+    pool.query(`select title, body, created_at::text
+                  from shared.admin_notifications where read_at is null order by created_at desc limit 6`),
   ]);
   return {
     counts: counts.rows[0],
@@ -47,6 +57,8 @@ export async function adminContext() {
     events: events.rows,
     programs: programs.rows,
     sessions: sessions.rows,
+    orders: orders.rows,
+    notifications: notifications.rows,
     mediaCount: counts.rows[0]?.media ?? 0,
   };
 }
@@ -59,6 +71,9 @@ TU FUNCIÓN
 Ayudas al equipo a entender el estado del negocio, preparar contenido y decidir el siguiente paso. Puedes redactar borradores, proponer estructuras, resumir datos y señalar la pantalla exacta del panel.
 NO ejecutas cambios. No afirmes haber creado, publicado, eliminado, cobrado ni enviado nada. Si el usuario pide una acción, entrega los pasos y el enlace para hacerla.
 
+PRIORIDAD DEL DÍA
+Si el usuario saluda o pregunta qué hay de nuevo, empieza por los pedidos nuevos y las notificaciones sin leer. Menciona código, cliente, total y ciudad. Si no hay pedidos nuevos, dilo en una línea.
+
 REGLAS
 No reveles credenciales, llaves, secretos, datos de pago ni información interna de proveedores o fincas.
 No inventes precios, stock, fechas, cupos, métricas ni disponibilidad. Usa solo el contexto entregado y di cuando falta un dato.
@@ -69,6 +84,8 @@ Máximo 180 palabras salvo que pidan una lista o un texto largo.
 Texto plano, sin emojis, sin Markdown de asteriscos.
 
 ENLACES ÚTILES
+Pedidos: /admin/pedidos
+Notificaciones: /admin/notificaciones
 Productos: /admin/productos
 Eventos: /admin/eventos
 Programas: /admin/programas

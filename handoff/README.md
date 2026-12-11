@@ -1,5 +1,33 @@
 # Handoff de la aplicación
 
+## Pedidos, panel y avisos de Gracia (10 de diciembre de 2026)
+
+Implementado en local y listo para producción. Migraciones `037_kit_orders_payments.sql` y `038_order_operations.sql` aplicadas en la base compartida.
+
+- El checkout funciona solo por WhatsApp. Cada confirmación guarda un pedido en `shared.orders` con código `KIT-AAAAMMDD-XXXX`, líneas exactas, total, contacto, entrega, molienda y metadata. El precio se recalcula en el servidor.
+- El panel tiene `/admin/pedidos` con dos pestañas: Pedidos y Leads. Cada pedido se abre en detalle con cliente, entrega, pedido exacto, nota y ficha de despacho.
+- Estados del pedido: Nuevo, Confirmado, Enviado, Entregado y Cancelado. El pago va aparte: pendiente, pagado, fallido o reembolsado.
+- La ficha de despacho permite completar cédula, departamento, barrio, referencia, transportadora, guía y URL. Se puede copiar o imprimir en `/admin/pedidos/[id]/imprimir`.
+- Cada pedido nuevo crea una notificación en `shared.admin_notifications`. El nav tiene campana con contador y la página `/admin/notificaciones` permite marcarlas leídas.
+- El inicio del panel muestra una tarjeta de Gracia con los pedidos nuevos, el más reciente y las notificaciones sin leer. El copilot recibe pedidos y notificaciones en su contexto.
+- Leads: `shared.leads` para Gratitud y el conteo de `leads_arcano` con enlace a `/admin/leads`. La captura propia de Gratitud queda pendiente.
+- Wompi queda pendiente. No hay pasarela activa ni variables de OnePay. El aviso por correo con Resend también queda pendiente de llaves.
+- Verificación: 311 pruebas, TypeScript y lint sin errores, build correcto. Las rutas del panel se revisaron con sesión autenticada y los endpoints de pedidos y notificaciones con datos de prueba eliminados después.
+
+## Checkout del Kit Navidad como funnel propio (10 de diciembre de 2026)
+
+Trabajo en local, pendiente de aprobación del usuario antes de desplegar.
+
+- Ruta dedicada `/pedido/kit-navidad` con su propio encabezado, sin navegación, footer ni chat. La ruta anterior redirige allí.
+- Tres pasos: tu kit, súmale, confirma. Se avanza solo con la acción principal; el stepper solo permite volver a pasos completados.
+- El total vive siempre a la vista: tarjeta fija en escritorio y barra inferior fija en móvil. La acción principal está dentro de la tarjeta del total, junto al número.
+- El cambio de café se presenta como un solo ítem: "Kit Navidad con café X", precio anterior tachado, precio final y "Diferencia +$X". La cotización, el mensaje de WhatsApp y el resumen usan la misma regla. No se suma el precio completo del café nuevo.
+- La sugerencia de café adicional aclara que se suma al kit y no lo reemplaza, muestra notas de cata y permite elegir grano o molido.
+- La cotización se confirma en `POST /api/funnel/kit-navidad/quote`; el navegador nunca calcula precios.
+- Se corrigió un desbordamiento horizontal del paso 1 en móvil: la columna del funnel tomaba el ancho mínimo del contenido y la tarjeta del kit se salía de la pantalla.
+- Verificación: 306 pruebas correctas, TypeScript y lint sin errores, build correcto. Revisado en 390 px y 1440 px.
+- Pendiente: aprobación del usuario para desplegar, guardar la solicitud como lead antes de abrir WhatsApp y medición.
+
 ## Ficha de café, estados de producto y pedidos (10 de diciembre de 2026)
 
 Trabajo en local, sin desplegar. Verificación: 289 pruebas, TypeScript sin errores, lint con 0 errores (10 avisos preexistentes) y build correcto.
