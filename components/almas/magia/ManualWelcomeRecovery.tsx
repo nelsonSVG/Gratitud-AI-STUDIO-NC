@@ -1,6 +1,7 @@
 'use client';
 
 import {useState} from 'react';
+import {copyTextToClipboard} from '@/lib/clipboard';
 
 export default function ManualWelcomeRecovery({id}: {id: string}) {
   const [pending, setPending] = useState(false);
@@ -36,8 +37,7 @@ export default function ManualWelcomeRecovery({id}: {id: string}) {
     <button type="button" onClick={recover} disabled={pending} className="min-h-11 rounded-lg border border-[#D8D0C4] px-3 font-semibold hover:bg-[#F8F8F6] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF6100] disabled:opacity-60">{pending ? 'Procesando…' : 'Regenerar enlace'}</button>
     {message && <p role="status">{message}</p>}
     {text && <><p className="max-w-sm whitespace-pre-wrap break-all">{text}</p><button type="button" onClick={async () => {
-      try { await navigator.clipboard.writeText(text); setMessage('Mensaje copiado. No se ha enviado.'); }
-      catch { setMessage('Selecciona y copia el mensaje manualmente.'); }
+      setMessage(await copyTextToClipboard(text) ? 'Mensaje copiado. No se ha enviado.' : 'Selecciona y copia el mensaje manualmente.');
     }} className="min-h-11 rounded-lg border border-[#D8D0C4] px-3 font-semibold">Copiar mensaje</button></>}
   </div>;
 }

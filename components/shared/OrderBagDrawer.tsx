@@ -4,6 +4,7 @@ import React, { useRef, useState } from 'react';
 import Image from 'next/image';
 import { Check, Copy, Minus, Plus, Trash2, X } from 'lucide-react';
 import { useCatalogStore } from '@/lib/catalog-store';
+import { copyTextToClipboard } from '@/lib/clipboard';
 import { WhatsAppIcon } from '@/components/shared/WhatsAppIcon';
 import { BrandPictogram } from '@/components/shared/BrandIcon';
 import {
@@ -43,12 +44,10 @@ function OrderBagDrawerPanel({
 
   const copyBreBKey = async () => {
     if (!COFFEE_PAYMENT.breBKey) return;
-    try {
-      await navigator.clipboard.writeText(COFFEE_PAYMENT.breBKey);
+    // copyTextToClipboard nunca lanza: si el navegador niega el permiso, la llave sigue visible para copiar a mano.
+    if (await copyTextToClipboard(COFFEE_PAYMENT.breBKey)) {
       setCopiedKey(true);
       setTimeout(() => setCopiedKey(false), 2000);
-    } catch {
-      // Sin permiso de portapapeles, la llave sigue visible para copiar a mano.
     }
   };
 

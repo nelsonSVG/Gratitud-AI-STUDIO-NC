@@ -19,6 +19,7 @@ import {
   X,
 } from 'lucide-react';
 import type { AdminLead, AdminOrder, OrderCounts } from '@/lib/admin-orders';
+import { copyTextToClipboard } from '@/lib/clipboard';
 
 const STATUS_LABEL: Record<string, string> = {
   draft: 'Borrador',
@@ -209,11 +210,10 @@ export function AdminOrdersView({
 
   async function copyDispatch() {
     if (!selected || !fields) return;
-    try {
-      await navigator.clipboard.writeText(dispatchText(selected, fields));
+    if (await copyTextToClipboard(dispatchText(selected, fields))) {
       setCopied(true);
       window.setTimeout(() => setCopied(false), 2000);
-    } catch {
+    } else {
       setError('No se pudo copiar. Selecciona el texto a mano.');
     }
   }

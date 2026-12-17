@@ -2,6 +2,7 @@
 
 import {useState} from 'react';
 import {AlertCircle, ExternalLink, Mail} from 'lucide-react';
+import {copyTextToClipboard} from '@/lib/clipboard';
 
 type Result = {welcomeUrl?: string | null; emailStatus?: string; expiresDays?: number; message?: string; replay?: boolean};
 
@@ -12,6 +13,7 @@ export default function TestWelcomeForm() {
   const [key, setKey] = useState('');
   const [includeGroup, setIncludeGroup] = useState(false);
   const [confirmed, setConfirmed] = useState(false);
+  const [copyStatus, setCopyStatus] = useState('');
   const input = 'mt-1 block min-h-11 w-full rounded-lg border border-[#D8D0C4] bg-white px-3 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF6100]';
   const label = 'block text-sm font-semibold text-[#3B3A37]';
 
@@ -126,11 +128,15 @@ export default function TestWelcomeForm() {
                     <a href={result.welcomeUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center rounded-lg bg-[#FF6100] px-4 text-sm font-semibold text-white hover:bg-[#A83B00]">Abrir página</a>
                     <button
                       type="button"
-                      onClick={() => navigator.clipboard?.writeText(result.welcomeUrl ?? '')}
+                      onClick={async () => {
+                        const copied = await copyTextToClipboard(result.welcomeUrl ?? '');
+                        setCopyStatus(copied ? 'Enlace copiado.' : 'No se pudo copiar. Abre el enlace y cópialo desde la barra de direcciones.');
+                      }}
                       className="inline-flex min-h-11 items-center rounded-lg border border-[#D7D0C5] bg-white px-4 text-sm font-semibold text-[#20201D] hover:border-[#FF6100] hover:text-[#FF6100]"
                     >
                       Copiar enlace
                     </button>
+                    {copyStatus && <p role="status" className="text-xs font-medium text-[#56554E]">{copyStatus}</p>}
                   </div>
                 ) : (
                   <p className="text-sm text-[#56554E]">El enlace no está disponible en esta respuesta.</p>

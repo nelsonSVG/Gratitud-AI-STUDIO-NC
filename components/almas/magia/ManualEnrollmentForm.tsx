@@ -3,6 +3,7 @@
 import {useState} from 'react';
 import {AlertCircle, ClipboardList, Mail, MessageCircle} from 'lucide-react';
 import ManualWelcomeRecovery from './ManualWelcomeRecovery';
+import {copyTextToClipboard} from '@/lib/clipboard';
 
 type Result = Record<string, unknown>;
 const REQUEST_KEY = 'manual-enrollment-idempotency-v1';
@@ -64,10 +65,9 @@ export default function ManualEnrollmentForm({canPreview}: {canPreview: boolean}
   }
 
   async function copyText(text: string) {
-    try {
-      await navigator.clipboard.writeText(text);
+    if (await copyTextToClipboard(text)) {
       setCopyStatus('Copiado. Aún no se ha enviado.');
-    } catch {
+    } else {
       setCopyStatus('No se pudo copiar. Selecciona el texto y cópialo manualmente.');
     }
   }

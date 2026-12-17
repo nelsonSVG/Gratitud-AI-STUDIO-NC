@@ -8,6 +8,7 @@ import type {Pricing} from '@/lib/almas/settings';
 import {computeCheckout} from '@/lib/almas/checkout-pricing';
 import {trackEvent} from '@/lib/almas/meta-pixel';
 import {trackOwnEvent} from '@/lib/almas/own-analytics';
+import {copyTextToClipboard} from '@/lib/clipboard';
 
 export type PaymentMode = 'wompi' | 'breb' | null;
 
@@ -80,11 +81,10 @@ export default function PaymentDialog({
   }
 
   async function copyKey() {
-    try {
-      await navigator.clipboard.writeText(breBKey);
+    if (await copyTextToClipboard(breBKey)) {
       setCopied(true);
       setTimeout(() => setCopied(false), 2500);
-    } catch {
+    } else {
       setCopied(false);
     }
   }

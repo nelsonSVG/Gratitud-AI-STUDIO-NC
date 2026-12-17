@@ -3,6 +3,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import { Check, Copy, Image as ImageIcon, Loader2, Search, Trash2, Upload } from 'lucide-react';
+import { copyTextToClipboard } from '@/lib/clipboard';
 
 interface MediaAsset {
   id: string;
@@ -124,12 +125,11 @@ export function MediaLibraryView() {
   };
 
   const handleCopy = async (asset: MediaAsset) => {
-    try {
-      await navigator.clipboard.writeText(asset.url);
+    if (await copyTextToClipboard(asset.url)) {
       setCopiedId(asset.id);
       window.setTimeout(() => setCopiedId(null), 1800);
-    } catch {
-      setError('No se pudo copiar la URL.');
+    } else {
+      setError('No se pudo copiar la URL. Copiala a mano desde el campo del activo.');
     }
   };
 

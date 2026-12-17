@@ -13,6 +13,7 @@ Implementado en local, sin push ni publicación. Fuente: `Prompt_actualizacion_w
 - Almas aliadas: presentación nueva del prompt, tres líneas de colaboración (salió "Círculos, sonido y talleres temáticos" de `ALMAS_ALIADAS_PILLARS`), oficios artesanales como tienda virtual y llamado "Comparte tu proyecto" hacia el formulario de WhatsApp existente.
 - Verificación: 341 pruebas, TypeScript sin errores, lint sin errores (10 avisos preexistentes), build correcto. Navegador local en `almas.localhost:3010` a 1440 y 390 px: rutas 200, redirecciones comprobadas, sin scroll horizontal, sin errores de consola, embed de Spotify presente, visor de galería abierto, avanzado con el botón siguiente y cerrado con Escape.
 - Pendiente: información académica de Felipe, archivo de audio directo del podcast si se quiere reproductor propio, pies de foto con nombre y fecha para la galería, y autorización para publicar.
+- Corrección de portapapeles: `lib/clipboard.ts` (`copyTextToClipboard`) nunca lanza; si el navegador niega `writeText` (NotAllowedError, frecuente en vista previa embebida), intenta el respaldo con textarea y devuelve false para que la interfaz pida copiar a mano. Lo usan la bolsa de Gratitud, el panel (medios y pedidos) y los diálogos de pago y recuperación de Almas. Antes, `TestWelcomeForm` llamaba `writeText` sin capturar el rechazo y el overlay de desarrollo mostraba el Runtime Error. Prueba nueva en `lib/clipboard.test.ts`; total 342 pruebas en verde.
 
 ## Iteración del checkout, pendiente de publicación
 
