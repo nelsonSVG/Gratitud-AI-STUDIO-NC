@@ -7,31 +7,29 @@ import { ESPACIO_PHOTOS } from '@/lib/data/espacio-photos';
 import { PhotoLightbox } from '@/components/shared/PhotoLightbox';
 
 /**
- * Collage asimétrico del Espacio de Gratitud Coffee en la home: tres fotos
- * enmarcadas como polaroids, levemente giradas. Cualquiera abre el visor,
- * que recorre con flechas y miniaturas todas las fotos del espacio.
+ * Retícula editorial del Espacio de Gratitud Coffee en la home: la foto
+ * vertical de Felipe con guitarra ocupa dos filas completa (9:16) a la
+ * izquierda, y a su derecha van el salón y la mesa de trabajo, la segunda
+ * un poco más abajo. Cualquiera abre el visor con todas las fotos.
  */
-const COLLAGE = [
-  {
-    index: 0,
-    caption: 'El salón de encuentro',
-    frameClassName: 'col-span-2 -rotate-[0.6deg] hover:rotate-0',
-    imageClassName: 'object-cover object-center',
-    aspectClassName: 'aspect-[16/10]',
-  },
+const GRID = [
   {
     index: 1,
     caption: 'Encuentros con música',
-    frameClassName: '-rotate-2 hover:rotate-0 sm:translate-y-1',
-    imageClassName: 'object-cover object-top',
-    aspectClassName: 'aspect-[3/4]',
+    frameClassName: 'col-span-5 row-span-2',
+    imageClassName: 'object-cover object-center',
+  },
+  {
+    index: 0,
+    caption: 'El salón de encuentro',
+    frameClassName: 'col-span-7 sm:translate-y-0',
+    imageClassName: 'object-cover object-center',
   },
   {
     index: 2,
     caption: 'La mesa de trabajo',
-    frameClassName: 'rotate-[1.6deg] hover:rotate-0 sm:translate-y-5',
+    frameClassName: 'col-span-7 sm:translate-y-3',
     imageClassName: 'object-cover object-center',
-    aspectClassName: 'aspect-[4/3]',
   },
 ];
 
@@ -40,32 +38,35 @@ export function EspacioGallery() {
 
   return (
     <>
-      <div className="grid grid-cols-2 gap-4 sm:gap-5 pb-3">
-        {COLLAGE.map((entry) => {
+      <div className="grid grid-cols-12 gap-3 sm:gap-4 pb-3">
+        {GRID.map((entry) => {
           const item = ESPACIO_PHOTOS[entry.index];
+          const isTall = entry.frameClassName.includes('row-span-2');
           return (
             <button
               key={item.src}
               type="button"
               onClick={() => setActiveIndex(entry.index)}
               aria-label={`Ampliar fotografía: ${item.alt}`}
-              className={`group relative bg-white p-2 pb-3 shadow-[0_2px_10px_rgba(38,34,28,0.10)] border border-[#E9E2D2] transition-transform duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#856632] ${entry.frameClassName}`}
+              title={entry.caption}
+              className={`group relative overflow-hidden rounded-[16px] border border-[#DFD8CC] bg-[#EFECE3] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#856632] ${entry.frameClassName} ${
+                isTall ? '' : 'aspect-[16/10]'
+              }`}
             >
-              <div className={`relative w-full overflow-hidden bg-[#EFECE3] ${entry.aspectClassName}`}>
-                <Image
-                  src={item.src}
-                  alt={item.alt}
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 620px"
-                  className={`${entry.imageClassName} transition-transform duration-500 group-hover:scale-[1.03]`}
-                  referrerPolicy="no-referrer"
-                />
-                <span className="absolute bottom-2 right-2 inline-flex h-8 w-8 items-center justify-center rounded-full bg-white/90 text-[#26221C] opacity-0 shadow-sm transition-opacity duration-300 group-hover:opacity-100">
-                  <Expand className="h-4 w-4" strokeWidth={1.8} aria-hidden="true" />
-                </span>
-              </div>
-              <span className="block pt-2 text-center text-xs font-medium text-[#56554E]">
+              <Image
+                src={item.src}
+                alt={item.alt}
+                fill
+                sizes="(max-width: 1024px) 50vw, 340px"
+                className={`${entry.imageClassName} transition-transform duration-500 group-hover:scale-[1.03]`}
+                referrerPolicy="no-referrer"
+              />
+              <span className="absolute inset-0 bg-gradient-to-t from-[#221E19]/45 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" aria-hidden="true" />
+              <span className="absolute bottom-3 left-3 text-xs font-medium text-white opacity-0 transition-opacity duration-300 group-hover:opacity-100">
                 {entry.caption}
+              </span>
+              <span className="absolute bottom-3 right-3 inline-flex h-8 w-8 items-center justify-center rounded-full bg-white/90 text-[#26221C] opacity-0 shadow-sm transition-opacity duration-300 group-hover:opacity-100">
+                <Expand className="h-4 w-4" strokeWidth={1.8} aria-hidden="true" />
               </span>
             </button>
           );

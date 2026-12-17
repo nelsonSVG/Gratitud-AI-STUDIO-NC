@@ -440,16 +440,21 @@ test('Almas en Gratitud: podcast en modo claro y servicios como atajos con ilust
   assert.ok(podcastPlayer.includes('togglePlay'));
   assert.ok(podcastPlayer.includes('Episodio siguiente'));
   assert.ok(podcastPlayer.includes('Episodio anterior'));
+  assert.ok(podcastPlayer.includes('Cargando episodio'));
+  assert.ok(podcastPlayer.includes('LoaderCircle'));
+  assert.equal(podcastPlayer.includes('1DB954'), false);
+  assert.ok(podcastEmbed.includes('LoaderCircle'));
   assert.ok(almasLayout.includes('PodcastPlayerProvider'));
 });
 
-test('Almas en Gratitud: espacio en collage asimétrico con visor y miniaturas', () => {
+test('Almas en Gratitud: espacio en retícula editorial con visor y miniaturas', () => {
   const espacioGallery = readFileSync('components/almas/EspacioGallery.tsx', 'utf8');
   const espacioData = readFileSync('lib/data/espacio-photos.ts', 'utf8');
   const lightbox = readFileSync('components/shared/PhotoLightbox.tsx', 'utf8');
   const almasHome = readFileSync('components/almas/AlmasHomeView.tsx', 'utf8');
   assert.ok(espacioGallery.includes('PhotoLightbox'));
-  assert.ok(espacioGallery.includes('rotate'));
+  assert.ok(espacioGallery.includes('row-span-2'));
+  assert.equal(espacioGallery.includes('rotate'), false);
   assert.ok(almasHome.includes('EspacioGallery'));
   assert.ok(lightbox.includes('Miniaturas de fotografías'));
   assert.ok(lightbox.includes('ChevronRight'));
