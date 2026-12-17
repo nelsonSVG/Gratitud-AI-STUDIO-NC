@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { ArrowRight, BookOpen, MessageCircle, Video } from 'lucide-react';
 import { ASSETS, ROUTES, buildWhatsAppUrl } from '@/lib/links';
 import { FELIPE_PROFILE } from '@/lib/data/brands';
+import { AlmasServicesShortcuts } from './AlmasServicesShortcuts';
 import { GsapScrollScope } from '@/components/shared/GsapParallaxLayer';
 import {
   CelestialDivider,
@@ -139,6 +140,25 @@ export function FelipeBioView() {
               </div>
             </div>
           </div>
+        </EditorialSection>
+
+        {/* SERVICIOS (ATAJOS) */}
+        <EditorialSection tone="white" borderBottom={false} containerClassName="py-16">
+          <div className="mb-10 max-w-2xl space-y-4">
+            <SectionKicker brand="almas">Servicios · Siete líneas de acompañamiento</SectionKicker>
+            <EditorialHeadline
+              size="section"
+              before="Los servicios"
+              accent="de Felipe"
+              accentStyle="italic"
+              accentColorClass="text-[#856632]"
+            />
+            <p className="editorial-body text-sm sm:text-base text-[#56554E]">
+              Cada tarjeta describe un servicio y abre la conversación directa por WhatsApp.
+              Modalidad virtual y presencial.
+            </p>
+          </div>
+          <AlmasServicesShortcuts />
         </EditorialSection>
       </main>
     </GsapScrollScope>

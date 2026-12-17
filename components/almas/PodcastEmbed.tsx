@@ -13,11 +13,11 @@ export function PodcastEmbed({ compact = false }: { compact?: boolean }) {
         title={`Spotify: ${ALMAS_PODCAST.title} con ${ALMAS_PODCAST.host}`}
         src={ALMAS_PODCAST.embedUrl}
         width="100%"
-        height={compact ? 152 : 352}
+        height={compact ? 420 : 600}
         loading="lazy"
         allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
         allowFullScreen
-        className="w-full rounded-[16px] border border-[#DFD8CC] bg-[#221E19]"
+        className="w-full rounded-[16px] border border-[#DFD8CC] bg-white"
       />
       {ALMAS_PODCAST.directAudioUrl && (
         <audio controls preload="none" src={ALMAS_PODCAST.directAudioUrl} className="w-full">

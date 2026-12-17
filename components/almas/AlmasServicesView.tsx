@@ -1,6 +1,6 @@
 import React from 'react';
 import Image from 'next/image';
-import { MessageCircle, ShieldAlert } from 'lucide-react';
+import { MapPin, MessageCircle, ShieldAlert, Video } from 'lucide-react';
 import { ALMAS_SERVICES } from '@/lib/data/shared';
 import { FELIPE_PROFILE } from '@/lib/data/brands';
 import { ASSETS, buildWhatsAppUrl } from '@/lib/links';
@@ -72,7 +72,7 @@ export function AlmasServicesView() {
                   className="rounded-[16px] border border-[#DFD8CC] bg-white p-6 sm:p-8 grid md:grid-cols-12 gap-6 items-center hover:border-[#856632] transition-colors"
                 >
                   <div className="md:col-span-8 flex flex-col sm:flex-row items-start gap-6">
-                    <div className="relative w-full h-44 sm:w-40 sm:h-40 rounded-[16px] bg-[#FAF7F2] border border-[#856632]/25 shrink-0 overflow-hidden">
+                    <div className="relative aspect-square w-full max-w-56 sm:w-40 sm:h-40 sm:max-w-none rounded-[16px] bg-[#FAF7F2] border border-[#856632]/25 shrink-0 overflow-hidden">
                       <Image
                         src={artwork.src}
                         alt={artwork.alt}
@@ -124,39 +124,44 @@ export function AlmasServicesView() {
             })}
           </div>
 
-          <div className="rounded-[16px] border border-[#DFD8CC] bg-white p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
-            <div className="flex flex-col sm:flex-row items-start sm:items-center gap-5">
-              <div className="relative w-32 h-32 rounded-[14px] bg-[#FAF7F2] border border-[#856632]/25 shrink-0 overflow-hidden">
-                <Image
-                  src={ASSETS.editorial.almasTrabajosEspiritualesGold}
-                  alt="Grabado en dorado #856632 de llama ceremonial en mandala de triple luna para orientación sobre sesiones"
-                  fill
-                  loading="eager"
-                  sizes="128px"
-                  className="object-contain p-2 engraving-knockout"
-                  referrerPolicy="no-referrer"
-                />
-              </div>
-              <div className="space-y-1.5">
-                <h2 className="editorial-subheading text-2xl text-[#26221C]">
-                  Modalidad virtual y presencial
-                </h2>
-                <p className="editorial-body text-sm sm:text-base text-[#56554E] max-w-xl">
-                  Escríbenos con una breve descripción de lo que atraviesas para orientar la sesión
-                  más adecuada.
-                </p>
-              </div>
+        </EditorialSection>
+
+        {/* MODALIDAD: banda separada, fuera del sistema de tarjetas de servicios */}
+        <EditorialSection tone="white" borderBottom={false} containerClassName="py-14 lg:py-20">
+          <div data-gsap-reveal className="mx-auto max-w-3xl space-y-6 text-center">
+            <div className="flex items-center justify-center gap-3">
+              <span aria-hidden="true" className="h-px w-12 bg-[#856632]/60" />
+              <span className="inline-flex items-center gap-2 rounded-full border border-[#856632]/40 bg-[#FAF7F2] px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.06em] text-[#856632]">
+                <Video className="w-3.5 h-3.5" strokeWidth={1.6} aria-hidden="true" />
+                Virtual
+              </span>
+              <span className="inline-flex items-center gap-2 rounded-full border border-[#856632]/40 bg-[#FAF7F2] px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.06em] text-[#856632]">
+                <MapPin className="w-3.5 h-3.5" strokeWidth={1.6} aria-hidden="true" />
+                Presencial
+              </span>
+              <span aria-hidden="true" className="h-px w-12 bg-[#856632]/60" />
             </div>
-            <a
-              href={buildWhatsAppUrl(
-                'Hola Felipe, quisiera orientación para saber qué sesión de Almas en Gratitud se ajusta mejor a mi momento.'
-              )}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="almas-pill-cta inline-flex items-center gap-2 px-6 py-3.5 text-sm whitespace-nowrap shrink-0"
-            >
-              Consultar una sesión
-            </a>
+            <h2 className="editorial-subheading text-3xl sm:text-4xl text-[#26221C]">
+              Modalidad virtual y presencial
+            </h2>
+            <p className="editorial-body text-sm sm:text-base text-[#56554E] max-w-xl mx-auto">
+              Las sesiones se coordinan directamente con Felipe según tu momento y necesidad.
+              Escríbenos con una breve descripción de lo que atraviesas para orientar la sesión
+              más adecuada.
+            </p>
+            <div className="pt-1">
+              <a
+                href={buildWhatsAppUrl(
+                  'Hola Felipe, quisiera orientación para saber qué sesión de Almas en Gratitud se ajusta mejor a mi momento.'
+                )}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="almas-pill-cta inline-flex items-center gap-2 px-7 py-3.5 text-sm whitespace-nowrap"
+              >
+                <MessageCircle className="w-4 h-4 text-[#C6A56D]" strokeWidth={1.6} aria-hidden="true" />
+                Consultar una sesión
+              </a>
+            </div>
           </div>
         </EditorialSection>
       </main>

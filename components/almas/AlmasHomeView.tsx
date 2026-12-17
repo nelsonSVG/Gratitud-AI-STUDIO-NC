@@ -17,7 +17,8 @@ import {
   Users,
 } from 'lucide-react';
 import { ASSETS, CROSS_SITE, ROUTES } from '@/lib/links';
-import { ALMAS_PODCAST } from '@/lib/data/almas-podcast';
+import { ALMAS_PODCAST, ALMAS_PODCAST_EPISODES } from '@/lib/data/almas-podcast';
+import { AlmasServicesShortcuts } from './AlmasServicesShortcuts';
 import { VENUE_HOURS } from '@/lib/data/shared';
 import { VENUE } from '@/lib/venue';
 import { PodcastEmbed } from './PodcastEmbed';
@@ -104,42 +105,116 @@ export function AlmasHomeView() {
           </div>
         </EditorialSection>
 
-        {/* 2. PODCAST INTERIORMENTE */}
-        <EditorialSection tone="night" containerClassName="py-16 lg:py-20">
-          <div data-gsap-reveal className="grid lg:grid-cols-12 gap-10 items-center">
-            <div className="lg:col-span-5 space-y-5">
-              <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[18px] border border-[#C6A56D]/35 bg-[#1B1814]">
+        {/* 2. PODCAST INTERIORMENTE (modo claro) */}
+        <EditorialSection tone="white" containerClassName="py-16 lg:py-20">
+          <div data-gsap-reveal className="space-y-10">
+            <div className="flex flex-wrap items-center gap-5">
+              <div className="relative h-20 w-20 sm:h-24 sm:w-24 shrink-0 overflow-hidden rounded-[16px] border border-[#856632]/30 bg-[#FAF7F2] p-2">
                 <Image
-                  src={ASSETS.photos.podcastCard}
-                  alt="Felipe Trujillo sosteniendo la carta de tarot El Juicio frente a su rostro"
+                  src={ASSETS.editorial.lineartPodcastSoulGold}
+                  alt="Ilustración en dorado de micrófono con ondas acústicas y luna creciente, símbolo del podcast Interiormente"
                   fill
-                  priority
-                  sizes="(max-width: 1024px) 100vw, 520px"
-                  className="object-cover"
+                  sizes="96px"
+                  className="object-contain p-2 engraving-knockout"
                   referrerPolicy="no-referrer"
                 />
               </div>
               <div className="space-y-2">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#C6A56D]">
+                <p className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.06em] text-[#856632]">
+                  <Headphones className="w-4 h-4" strokeWidth={1.6} aria-hidden="true" />
                   Podcast · {ALMAS_PODCAST.host}
                 </p>
-                <h2 className="editorial-subheading text-3xl text-[#FAF7F2]">
-                  {ALMAS_PODCAST.title}
-                </h2>
-                <p className="editorial-body text-sm sm:text-base text-[#FAF7F2]/85 max-w-[52ch]">
-                  {ALMAS_PODCAST.description}
-                </p>
+                <EditorialHeadline
+                  size="section"
+                  before="Podcast"
+                  accent="Interiormente"
+                  accentStyle="italic"
+                  accentColorClass="text-[#856632]"
+                />
               </div>
             </div>
-            <div className="lg:col-span-7">
-              <PodcastEmbed compact />
-              <Link
-                href={ROUTES.almas.podcast}
-                className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-[#C6A56D] border-b border-[#C6A56D]/60 pb-1 hover:text-white transition-colors"
-              >
-                Ir a la página del podcast
-                <ArrowRight className="w-4 h-4" strokeWidth={1.6} aria-hidden="true" />
-              </Link>
+
+            <div className="grid lg:grid-cols-12 gap-10 items-start">
+              <div className="lg:col-span-5 space-y-5">
+                <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[18px] border border-[#DFD8CC] bg-white">
+                  <Image
+                    src={ASSETS.photos.podcastCard}
+                    alt="Felipe Trujillo sosteniendo la carta de tarot El Juicio frente a su rostro"
+                    fill
+                    priority
+                    sizes="(max-width: 1024px) 100vw, 520px"
+                    className="object-cover"
+                    referrerPolicy="no-referrer"
+                  />
+                </div>
+                <p className="editorial-body text-sm sm:text-base text-[#56554E] max-w-[52ch]">
+                  {ALMAS_PODCAST.description}
+                </p>
+                <div className="flex flex-wrap items-center gap-4">
+                  <a
+                    href={ALMAS_PODCAST.showUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="almas-pill-cta inline-flex items-center gap-2 px-6 py-3.5 text-sm whitespace-nowrap"
+                  >
+                    <Headphones className="w-4 h-4 text-[#C6A56D]" strokeWidth={1.6} aria-hidden="true" />
+                    Escuchar en Spotify
+                    <ArrowUpRight className="w-4 h-4" strokeWidth={1.6} aria-hidden="true" />
+                  </a>
+                  <Link
+                    href={ROUTES.almas.podcast}
+                    className="almas-ghost-btn inline-flex items-center gap-2 px-5 py-3.5 text-sm whitespace-nowrap"
+                  >
+                    Ir a la página del podcast
+                    <ArrowRight className="w-4 h-4" strokeWidth={1.6} aria-hidden="true" />
+                  </Link>
+                </div>
+
+                <div className="border-t border-[#DFD8CC] pt-5">
+                  <h3 className="editorial-subheading text-lg text-[#26221C]">
+                    Últimos episodios
+                  </h3>
+                  <ul className="mt-3 divide-y divide-[#EFE9DC]">
+                    {ALMAS_PODCAST_EPISODES.map((episode) => (
+                      <li key={episode.url}>
+                        <a
+                          href={episode.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="group flex items-center justify-between gap-4 py-3"
+                        >
+                          <span>
+                            <span className="block text-sm font-semibold text-[#26221C] group-hover:text-[#856632] transition-colors">
+                              {episode.title}
+                            </span>
+                            <span className="mt-0.5 block text-xs text-[#56554E]">
+                              {episode.dateLabel} · {episode.durationLabel}
+                            </span>
+                          </span>
+                          <ArrowUpRight className="w-4 h-4 shrink-0 text-[#856632]" strokeWidth={1.6} aria-hidden="true" />
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                  <a
+                    href={ALMAS_PODCAST.showUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-2 inline-flex items-center gap-1.5 text-sm font-semibold text-[#856632] border-b border-[#856632]/50 pb-1 hover:text-[#26221C] transition-colors"
+                  >
+                    Ver todos los episodios en Spotify
+                    <ArrowUpRight className="w-4 h-4" strokeWidth={1.6} aria-hidden="true" />
+                  </a>
+                </div>
+              </div>
+
+              <div className="lg:col-span-7">
+                <PodcastEmbed />
+                <p className="mt-3 text-xs text-[#56554E]">
+                  Reproductor de Spotify con los episodios más recientes. El catálogo completo vive
+                  en el perfil oficial de Interiormente.
+                </p>
+              </div>
             </div>
           </div>
         </EditorialSection>
@@ -247,6 +322,34 @@ export function AlmasHomeView() {
               </div>
             </div>
           </div>
+        </EditorialSection>
+
+        {/* 3B. SERVICIOS (ATAJOS) */}
+        <EditorialSection tone="ivory" containerClassName="py-16 lg:py-20">
+          <div data-gsap-reveal className="mb-10 flex flex-wrap items-end justify-between gap-6">
+            <div className="max-w-2xl space-y-4">
+              <SectionKicker brand="almas">Acompañamiento individual y sistémico</SectionKicker>
+              <EditorialHeadline
+                size="section"
+                before="Siete servicios,"
+                accent="siete caminos"
+                accentStyle="italic"
+                accentColorClass="text-[#856632]"
+              />
+              <p className="editorial-body text-sm sm:text-base text-[#56554E] max-w-2xl">
+                Cada tarjeta describe una línea de trabajo y abre la conversación directa con
+                Felipe. Modalidad virtual y presencial.
+              </p>
+            </div>
+            <Link
+              href={ROUTES.almas.servicios}
+              className="inline-flex items-center gap-2 text-sm font-semibold text-[#26221C] border-b border-[#856632]/50 pb-1 hover:text-[#856632] transition-colors"
+            >
+              Ver los siete servicios en detalle
+              <ArrowRight className="w-4 h-4" strokeWidth={1.6} aria-hidden="true" />
+            </Link>
+          </div>
+          <AlmasServicesShortcuts />
         </EditorialSection>
 
         {/* 4. ACCESOS A LAS SECCIONES */}

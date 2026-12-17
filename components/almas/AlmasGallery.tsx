@@ -78,10 +78,10 @@ export function AlmasGallery() {
           role="dialog"
           aria-modal="true"
           aria-label="Visor de fotografía de la galería"
-          className="fixed inset-0 z-50 flex flex-col bg-[#14110D]/97 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex flex-col bg-[#FAF7F2]/98 backdrop-blur-sm"
           onClick={close}
         >
-          <div className="flex items-center justify-between px-4 sm:px-8 py-4 text-[#FAF7F2]">
+          <div className="flex items-center justify-between px-4 sm:px-8 py-4 text-[#26221C]">
             <p className="text-xs font-semibold uppercase tracking-[0.08em]">
               Galería · {activeIndex + 1} de {ALMAS_GALLERY.length}
             </p>
@@ -89,7 +89,7 @@ export function AlmasGallery() {
               type="button"
               onClick={close}
               aria-label="Cerrar visor"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-white/10 transition hover:bg-white/20"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#DFD8CC] bg-white text-[#26221C] transition hover:border-[#856632]"
             >
               <X className="h-5 w-5" strokeWidth={1.8} aria-hidden="true" />
             </button>
@@ -110,7 +110,7 @@ export function AlmasGallery() {
               type="button"
               onClick={() => step(-1)}
               aria-label="Fotografía anterior"
-              className="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/25 bg-white/10 text-white transition hover:bg-white/20"
+              className="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#DFD8CC] bg-white text-[#26221C] shadow-sm transition hover:border-[#856632]"
             >
               <ChevronLeft className="h-6 w-6" strokeWidth={1.8} aria-hidden="true" />
             </button>
@@ -118,13 +118,13 @@ export function AlmasGallery() {
               type="button"
               onClick={() => step(1)}
               aria-label="Fotografía siguiente"
-              className="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/25 bg-white/10 text-white transition hover:bg-white/20"
+              className="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#DFD8CC] bg-white text-[#26221C] shadow-sm transition hover:border-[#856632]"
             >
               <ChevronRight className="h-6 w-6" strokeWidth={1.8} aria-hidden="true" />
             </button>
           </div>
 
-          <p className="px-6 pb-6 text-center text-sm text-white/85">
+          <p className="px-6 pb-6 text-center text-sm text-[#56554E]">
             {active.caption ?? active.alt}
           </p>
         </div>

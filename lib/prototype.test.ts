@@ -403,10 +403,34 @@ test('Almas en Gratitud: podcast con embed de Spotify y galería con visor', () 
   const experiences = readFileSync('components/almas/AlmasExperiencesView.tsx', 'utf8');
   assert.ok(podcastData.includes('63kFRY3r9w4KNoZRu8jXSm'));
   assert.ok(podcastData.includes('open.spotify.com/embed/show/'));
+  assert.ok(podcastData.includes('theme=0'));
+  assert.equal((podcastData.match(/open\.spotify\.com\/episode\//g) ?? []).length, 7);
   assert.ok(podcastView.includes('PodcastEmbed'));
   assert.ok(gallery.includes('activeIndex'));
   assert.ok(gallery.includes('ArrowRight') || gallery.includes('ChevronRight'));
   assert.ok(galleryData.includes('/assets/almas/galeria/'));
   assert.ok(experiences.includes("organizerBrand === 'almas'"));
   assert.ok(experiences.includes('AlmasGallery'));
+});
+
+test('Almas en Gratitud: podcast en modo claro y servicios como atajos con ilustraciones 1:1', () => {
+  const almasHome = readFileSync('components/almas/AlmasHomeView.tsx', 'utf8');
+  const bio = readFileSync('components/almas/FelipeBioView.tsx', 'utf8');
+  const shortcuts = readFileSync('components/almas/AlmasServicesShortcuts.tsx', 'utf8');
+  const podcastEmbed = readFileSync('components/almas/PodcastEmbed.tsx', 'utf8');
+  const services = readFileSync('components/almas/AlmasServicesView.tsx', 'utf8');
+  assert.equal(almasHome.includes('tone="night"'), false);
+  assert.ok(almasHome.includes('lineartPodcastSoulGold'));
+  assert.ok(almasHome.includes('Últimos episodios'));
+  assert.ok(almasHome.includes('ALMAS_PODCAST_EPISODES'));
+  assert.ok(almasHome.includes('AlmasServicesShortcuts'));
+  assert.ok(bio.includes('AlmasServicesShortcuts'));
+  assert.ok(shortcuts.includes('aspect-square'));
+  assert.ok(shortcuts.includes('getAlmasServiceArtwork'));
+  assert.ok(shortcuts.includes('Consultar una sesión'));
+  assert.ok(podcastEmbed.includes('bg-white'));
+  assert.equal(podcastEmbed.includes('bg-[#221E19]'), false);
+  assert.ok(services.includes('Modalidad virtual y presencial'));
+  assert.ok(services.includes('Video'));
+  assert.ok(services.includes('MapPin'));
 });
