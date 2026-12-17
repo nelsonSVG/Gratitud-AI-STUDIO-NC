@@ -17,8 +17,9 @@ import {
   Users,
 } from 'lucide-react';
 import { ASSETS, CROSS_SITE, ROUTES } from '@/lib/links';
-import { ALMAS_PODCAST, ALMAS_PODCAST_EPISODES } from '@/lib/data/almas-podcast';
+import { ALMAS_PODCAST } from '@/lib/data/almas-podcast';
 import { AlmasServicesShortcuts } from './AlmasServicesShortcuts';
+import { EspacioGallery } from './EspacioGallery';
 import { VENUE_HOURS } from '@/lib/data/shared';
 import { VENUE } from '@/lib/venue';
 import { PodcastEmbed } from './PodcastEmbed';
@@ -136,14 +137,14 @@ export function AlmasHomeView() {
 
             <div className="grid lg:grid-cols-12 gap-10 items-start">
               <div className="lg:col-span-5 space-y-5">
-                <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[18px] border border-[#DFD8CC] bg-white">
+                <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[18px] border border-[#DFD8CC] bg-white">
                   <Image
                     src={ASSETS.photos.podcastCard}
                     alt="Felipe Trujillo sosteniendo la carta de tarot El Juicio frente a su rostro"
                     fill
                     priority
                     sizes="(max-width: 1024px) 100vw, 520px"
-                    className="object-cover"
+                    className="object-cover object-top"
                     referrerPolicy="no-referrer"
                   />
                 </div>
@@ -170,49 +171,16 @@ export function AlmasHomeView() {
                   </Link>
                 </div>
 
-                <div className="border-t border-[#DFD8CC] pt-5">
-                  <h3 className="editorial-subheading text-lg text-[#26221C]">
-                    Últimos episodios
-                  </h3>
-                  <ul className="mt-3 divide-y divide-[#EFE9DC]">
-                    {ALMAS_PODCAST_EPISODES.map((episode) => (
-                      <li key={episode.url}>
-                        <a
-                          href={episode.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="group flex items-center justify-between gap-4 py-3"
-                        >
-                          <span>
-                            <span className="block text-sm font-semibold text-[#26221C] group-hover:text-[#856632] transition-colors">
-                              {episode.title}
-                            </span>
-                            <span className="mt-0.5 block text-xs text-[#56554E]">
-                              {episode.dateLabel} · {episode.durationLabel}
-                            </span>
-                          </span>
-                          <ArrowUpRight className="w-4 h-4 shrink-0 text-[#856632]" strokeWidth={1.6} aria-hidden="true" />
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                  <a
-                    href={ALMAS_PODCAST.showUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-2 inline-flex items-center gap-1.5 text-sm font-semibold text-[#856632] border-b border-[#856632]/50 pb-1 hover:text-[#26221C] transition-colors"
-                  >
-                    Ver todos los episodios en Spotify
-                    <ArrowUpRight className="w-4 h-4" strokeWidth={1.6} aria-hidden="true" />
-                  </a>
-                </div>
+                <p className="text-xs font-semibold text-[#56554E]">
+                  {ALMAS_PODCAST.ratingLabel} · Episodios nuevos en el perfil oficial de Spotify
+                </p>
               </div>
 
               <div className="lg:col-span-7">
                 <PodcastEmbed />
                 <p className="mt-3 text-xs text-[#56554E]">
-                  Reproductor de Spotify con los episodios más recientes. El catálogo completo vive
-                  en el perfil oficial de Interiormente.
+                  Los cinco episodios más recientes, todos en formato delgado con su play a la
+                  vista. Se escuchan aquí mismo con el reproductor de Spotify.
                 </p>
               </div>
             </div>
@@ -287,39 +255,11 @@ export function AlmasHomeView() {
               </div>
             </div>
 
-            <div className="lg:col-span-6 grid grid-cols-2 gap-4">
-              <div className="relative col-span-2 aspect-[16/10] overflow-hidden rounded-[16px] border border-[#DFD8CC] bg-[#EFECE3]">
-                <div data-gsap-parallax="10" className="absolute inset-0 scale-105">
-                  <Image
-                    src="/assets/almas/galeria/salon-encuentro-3.jpg"
-                    alt="Salón de encuentro de Almas en Gratitud con altar, velas, flores y banderines bajo luz morada"
-                    fill
-                    sizes="(max-width: 1024px) 100vw, 620px"
-                    className="object-cover object-center"
-                    referrerPolicy="no-referrer"
-                  />
-                </div>
-              </div>
-              <div className="relative aspect-[4/3] overflow-hidden rounded-[16px] border border-[#DFD8CC] bg-[#EFECE3]">
-                <Image
-                  src="/assets/almas/galeria/encuentro-guitarra.jpg"
-                  alt="Felipe Trujillo tocando guitarra en un encuentro de Almas en Gratitud"
-                  fill
-                  sizes="(max-width: 1024px) 50vw, 300px"
-                  className="object-cover object-top"
-                  referrerPolicy="no-referrer"
-                />
-              </div>
-              <div className="relative aspect-[4/3] overflow-hidden rounded-[16px] border border-[#DFD8CC] bg-[#EFECE3]">
-                <Image
-                  src="/assets/almas/galeria/salon-encuentro-1.jpg"
-                  alt="Mesa de trabajo del salón de Almas en Gratitud con velas y banderines de oración"
-                  fill
-                  sizes="(max-width: 1024px) 50vw, 300px"
-                  className="object-cover object-center"
-                  referrerPolicy="no-referrer"
-                />
-              </div>
+            <div className="lg:col-span-6">
+              <EspacioGallery />
+              <p className="mt-1 text-xs text-[#56554E]">
+                Toca una foto para abrir el visor con todas las imágenes del espacio.
+              </p>
             </div>
           </div>
         </EditorialSection>

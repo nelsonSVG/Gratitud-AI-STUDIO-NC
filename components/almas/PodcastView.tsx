@@ -90,8 +90,8 @@ export function PodcastView() {
               El podcast, directamente en esta página
             </h2>
             <p className="editorial-body text-sm sm:text-base text-[#56554E] max-w-2xl">
-              El reproductor de Spotify permite escuchar el episodio más reciente sin salir del
-              sitio. El catálogo completo vive en el perfil oficial de Interiormente.
+              Los cinco episodios más recientes en formato delgado, todos con su play a la vista,
+              para escuchar aquí mismo. El catálogo completo vive en el perfil oficial de Spotify.
             </p>
             <PodcastEmbed />
             {ALMAS_PODCAST.directAudioUrl === null && (

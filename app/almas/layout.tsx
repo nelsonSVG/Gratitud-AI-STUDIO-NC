@@ -1,6 +1,7 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import { AlmasHeader } from '@/components/almas/AlmasHeader';
+import { PodcastPlayerProvider } from '@/components/almas/PodcastPlayer';
 import { BrandFooter } from '@/components/shared/BrandFooter';
 import { headers } from 'next/headers';
 
@@ -29,7 +30,7 @@ export default function AlmasLayout({ children }: { children: React.ReactNode })
   return (
     <div data-brand="almas" className="min-h-screen flex flex-col bg-[#FAF7F2]">
       <AlmasHeader />
-      {children}
+      <PodcastPlayerProvider>{children}</PodcastPlayerProvider>
       <BrandFooter brandName="Almas en Gratitud" brandId="almas" variant="light" />
     </div>
   );

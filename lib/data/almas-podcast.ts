@@ -18,8 +18,9 @@ export const ALMAS_PODCAST = {
   title: 'Interiormente',
   host: 'Felipe Trujillo',
   showUrl: 'https://open.spotify.com/show/63kFRY3r9w4KNoZRu8jXSm',
-  // theme=0 fuerza el reproductor claro de Spotify, acorde con el modo claro del sitio.
-  embedUrl: 'https://open.spotify.com/embed/show/63kFRY3r9w4KNoZRu8jXSm?utm_source=generator&theme=0',
+  showId: '63kFRY3r9w4KNoZRu8jXSm',
+  // El embebido de show solo muestra el episodio más reciente; la lista de la
+  // página usa el reproductor oficial por episodio (embed/episode).
   latestEpisodeTitle: 'Comprendiendo la locura',
   ratingLabel: '4.9 en Spotify',
   description:
