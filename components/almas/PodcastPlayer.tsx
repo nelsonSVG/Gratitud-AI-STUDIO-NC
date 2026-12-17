@@ -97,22 +97,21 @@ export function PodcastPlayerProvider({ children }: { children: React.ReactNode 
   const [isLoading, setIsLoading] = useState(false);
   const [isOpen, setIsOpen] = useState(true);
   const loadingTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const playRequestRef = useRef(0);
+
+  const [scrubMs, setScrubMs] = useState<number | null>(null);
+  const scrubbingRef = useRef(false);
+  const scrubMsRef = useRef(0);
+  const seekTargetRef = useRef(0);
+  const seekGuardUntilRef = useRef(0);
 
   const startLoading = useCallback(() => {
     setIsLoading(true);
     setIsPlaying(false);
     if (loadingTimeoutRef.current) clearTimeout(loadingTimeoutRef.current);
     // Si el audio nunca confirma reproducción, la animación se apaga sola.
+    // Nada vuelve a dar play por su cuenta: solo el gesto del usuario.
     loadingTimeoutRef.current = setTimeout(() => setIsLoading(false), 7000);
-    // Segundo intento de play por si la carga del episodio tarda en resolver.
-    setTimeout(() => {
-      if (!controllerRef.current) return;
-      try {
-        controllerRef.current.play();
-      } catch {
-        // El botón de play queda disponible para intentar de nuevo.
-      }
-    }, 2500);
   }, []);
   const [positionMs, setPositionMs] = useState(0);
   const [durationMs, setDurationMs] = useState(0);
@@ -140,8 +139,15 @@ export function PodcastPlayerProvider({ children }: { children: React.ReactNode 
               setIsLoading(false);
               if (loadingTimeoutRef.current) clearTimeout(loadingTimeoutRef.current);
             }
-            if (typeof event.data.position === 'number') setPositionMs(event.data.position);
             if (typeof event.data.duration === 'number') setDurationMs(event.data.duration);
+            if (typeof event.data.position === 'number') {
+              // Mientras el usuario arrastra o recién buscó, los reportes viejos
+              // no jalan la barra de vuelta: se ignoran hasta llegar al destino.
+              if (scrubbingRef.current) return;
+              const guardActive = seekGuardUntilRef.current > Date.now();
+              if (guardActive && Math.abs(event.data.position - seekTargetRef.current) > 1500) return;
+              setPositionMs(event.data.position);
+            }
           });
         }
       );
@@ -185,6 +191,7 @@ export function PodcastPlayerProvider({ children }: { children: React.ReactNode 
     }
     setCurrentIndex(index);
     setPositionMs(0);
+    setDurationMs(0);
     setIsOpen(true);
     startLoading();
     const controller = controllerRef.current;
@@ -192,17 +199,30 @@ export function PodcastPlayerProvider({ children }: { children: React.ReactNode 
       window.open(episode.url, '_blank', 'noopener,noreferrer');
       return;
     }
+    const request = ++playRequestRef.current;
+    const confirmPlay = () => {
+      // Solo confirma el play si nadie pausó ni cambió de episodio entretanto.
+      if (playRequestRef.current !== request || isPlayingRef.current) return;
+      try {
+        controller.play();
+      } catch {
+        // El botón de play queda disponible para intentar de nuevo.
+      }
+    };
     try {
       const loaded = controller.loadUri(episodeUri(index), 0, true);
       if (loaded && typeof (loaded as Promise<void>).then === 'function') {
-        (loaded as Promise<void>).then(() => controller.play()).catch(() => controller.play());
+        (loaded as Promise<void>).then(confirmPlay).catch(confirmPlay);
       }
+      setTimeout(confirmPlay, 3000);
     } catch {
-      controller.play();
+      confirmPlay();
     }
   }, [startLoading]);
 
   const togglePlay = useCallback(() => {
+    // Cualquier play confirmado en camino queda anulado: manda el gesto actual.
+    playRequestRef.current += 1;
     const controller = controllerRef.current;
     if (!controller) {
       playEpisode(currentIndexRef.current);
@@ -221,20 +241,60 @@ export function PodcastPlayerProvider({ children }: { children: React.ReactNode 
     playEpisode(Math.max(currentIndexRef.current - 1, 0));
   }, [playEpisode]);
 
-  const handleSeek = useCallback(
-    (event: React.MouseEvent<HTMLButtonElement>) => {
-      const controller = controllerRef.current;
-      if (!controller?.seek || durationMs <= 0) return;
-      const rect = event.currentTarget.getBoundingClientRect();
-      const ratio = Math.min(1, Math.max(0, (event.clientX - rect.left) / rect.width));
-      controller.seek(Math.round(ratio * durationMs));
-      setPositionMs(Math.round(ratio * durationMs));
+  const scrubMsFromClientX = useCallback(
+    (clientX: number, rect: DOMRect) => {
+      const ratio = Math.min(1, Math.max(0, (clientX - rect.left) / rect.width));
+      return Math.round(ratio * durationMs);
     },
     [durationMs]
   );
 
+  const handleScrubStart = useCallback(
+    (event: React.PointerEvent<HTMLButtonElement>) => {
+      if (durationMs <= 0) return;
+      try {
+        event.currentTarget.setPointerCapture(event.pointerId);
+      } catch {
+        // Sin captura activa el arrastre sigue con los eventos del botón.
+      }
+      scrubbingRef.current = true;
+      const startMs = scrubMsFromClientX(event.clientX, event.currentTarget.getBoundingClientRect());
+      scrubMsRef.current = startMs;
+      setScrubMs(startMs);
+    },
+    [durationMs, scrubMsFromClientX]
+  );
+
+  const handleScrubMove = useCallback(
+    (event: React.PointerEvent<HTMLButtonElement>) => {
+      if (!scrubbingRef.current) return;
+      const nextMs = scrubMsFromClientX(event.clientX, event.currentTarget.getBoundingClientRect());
+      scrubMsRef.current = nextMs;
+      setScrubMs(nextMs);
+    },
+    [scrubMsFromClientX]
+  );
+
+  const handleScrubEnd = useCallback(() => {
+    if (!scrubbingRef.current) return;
+    scrubbingRef.current = false;
+    // El destino es el valor del arrastre, sin recalcularlo al soltar.
+    const target = Math.max(0, Math.min(scrubMsRef.current, durationMs - 500));
+    setScrubMs(null);
+    seekTargetRef.current = target;
+    seekGuardUntilRef.current = Date.now() + 2000;
+    setPositionMs(target);
+    try {
+      // El IFrame API recibe la posición de búsqueda en segundos.
+      controllerRef.current?.seek?.(Math.round(target / 1000));
+    } catch {
+      // La barra conserva la posición pedida; el siguiente reporte la ajusta.
+    }
+  }, [durationMs]);
+
   const currentEpisode = ALMAS_PODCAST_EPISODES[currentIndex];
-  const progress = durationMs > 0 ? Math.min(100, (positionMs / durationMs) * 100) : 0;
+  const displayPositionMs = scrubMs ?? positionMs;
+  const progress = durationMs > 0 ? Math.min(100, (displayPositionMs / durationMs) * 100) : 0;
   const controlButton =
     'inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[#26221C] transition hover:bg-[#FAF7F2] disabled:opacity-30';
 
@@ -337,12 +397,15 @@ export function PodcastPlayerProvider({ children }: { children: React.ReactNode 
 
           <div className="mt-1.5 flex justify-center sm:mt-2.5">
           <div className="flex w-[64%] items-center gap-2.5 sm:w-full">
-            <span className="hidden font-data text-[11px] tabular-nums text-[#56554E] sm:block">{formatTime(positionMs)}</span>
+            <span className="hidden font-data text-[11px] tabular-nums text-[#56554E] sm:block">{formatTime(displayPositionMs)}</span>
             <button
               type="button"
-              onClick={handleSeek}
+              onPointerDown={handleScrubStart}
+              onPointerMove={handleScrubMove}
+              onPointerUp={handleScrubEnd}
+              onPointerCancel={handleScrubEnd}
               aria-label="Buscar en el episodio"
-              className="group relative h-4 flex-1"
+              className="group relative h-4 flex-1 touch-none"
             >
               <span className="absolute inset-x-0 top-1/2 h-1.5 -translate-y-1/2 overflow-hidden rounded-full bg-[#EFE9DC]">
                 {isLoading && <span className="podcast-loading-bar block h-full w-1/3 rounded-full bg-[#C6A56D]" />}

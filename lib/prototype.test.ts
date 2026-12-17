@@ -442,6 +442,8 @@ test('Almas en Gratitud: podcast en modo claro y servicios como atajos con ilust
   assert.ok(podcastPlayer.includes('Episodio anterior'));
   assert.ok(podcastPlayer.includes('Cargando episodio'));
   assert.ok(podcastPlayer.includes('LoaderCircle'));
+  assert.ok(podcastPlayer.includes('onPointerDown'));
+  assert.ok(podcastPlayer.includes('seekGuardUntilRef'));
   assert.equal(podcastPlayer.includes('1DB954'), false);
   assert.ok(podcastEmbed.includes('LoaderCircle'));
   assert.ok(almasLayout.includes('PodcastPlayerProvider'));

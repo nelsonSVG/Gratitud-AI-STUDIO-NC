@@ -190,7 +190,7 @@ export function AlmasHomeView() {
         {/* 3. ESPACIO DE GRATITUD */}
         <EditorialSection tone="white" containerClassName="py-16 lg:py-20">
           <div data-gsap-reveal className="grid lg:grid-cols-12 gap-10 items-start">
-            <div className="lg:col-span-6 space-y-5">
+            <div className="lg:col-span-4 space-y-5">
               <SectionKicker brand="almas">El lugar de encuentro</SectionKicker>
               <EditorialHeadline
                 size="section"
@@ -255,7 +255,7 @@ export function AlmasHomeView() {
               </div>
             </div>
 
-            <div className="lg:col-span-6">
+            <div className="lg:col-span-8">
               <EspacioGallery />
               <p className="mt-1 text-xs text-[#56554E]">
                 Toca una foto para abrir el visor con todas las imágenes del espacio.

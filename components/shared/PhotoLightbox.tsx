@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useCallback, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import Image from 'next/image';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 
@@ -50,17 +51,19 @@ export function PhotoLightbox({
   if (!active) return null;
 
   const navButton =
-    'inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#DFD8CC] bg-white text-[#26221C] shadow-sm transition hover:border-[#856632]';
+    'inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/25 bg-white/10 text-white shadow-sm transition hover:bg-white/20';
 
-  return (
+  // Portal al body: las animaciones con transform de la página encierran a los
+  // elementos fixed, y el visor debe tapizar toda la ventana.
+  return createPortal(
     <div
       role="dialog"
       aria-modal="true"
       aria-label={label}
-      className="fixed inset-0 z-50 flex flex-col bg-[#FAF7F2]/98 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex flex-col bg-[#14110D]/92 backdrop-blur-md"
       onClick={onClose}
     >
-      <div className="flex items-center justify-between px-4 sm:px-8 py-4 text-[#26221C]">
+      <div className="flex items-center justify-between px-4 sm:px-8 py-4 text-white">
         <p className="text-xs font-semibold uppercase tracking-[0.08em]">
           {label} · {index + 1} de {items.length}
         </p>
@@ -68,7 +71,7 @@ export function PhotoLightbox({
           type="button"
           onClick={onClose}
           aria-label="Cerrar visor"
-          className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#DFD8CC] bg-white text-[#26221C] transition hover:border-[#856632]"
+          className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-white/10 text-white transition hover:bg-white/20"
         >
           <X className="h-5 w-5" strokeWidth={1.8} aria-hidden="true" />
         </button>
@@ -96,7 +99,7 @@ export function PhotoLightbox({
         </button>
       </div>
 
-      <p className="px-6 pt-3 text-center text-sm text-[#56554E]">
+      <p className="px-6 pt-3 text-center text-sm text-white/85">
         {active.caption ?? active.alt}
       </p>
 
@@ -115,13 +118,14 @@ export function PhotoLightbox({
             className={`relative h-14 w-20 shrink-0 overflow-hidden rounded-[8px] border bg-white transition ${
               itemIndex === index
                 ? 'border-[#856632] ring-2 ring-[#856632]/50'
-                : 'border-[#DFD8CC] opacity-70 hover:opacity-100'
+                : 'border-white/20 opacity-60 hover:opacity-100'
             }`}
           >
             <Image src={item.src} alt="" fill sizes="80px" className="object-cover" />
           </button>
         ))}
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }
