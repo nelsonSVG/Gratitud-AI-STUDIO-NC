@@ -1,5 +1,19 @@
 # Handoff de la aplicación
 
+## Actualización web de Almas en Gratitud desde el prompt de Felipe (16 de diciembre de 2026)
+
+Implementado en local, sin push ni publicación. Fuente: `Prompt_actualizacion_web_Almas_en_Gratitud.docx` y cinco fotos entregadas por Felipe, con correcciones del usuario en la sesión: el bloque de portada era el de siete caminos, Experiencias conserva solo el Ritual de Solsticio de Invierno (Inauguración de Armonía sigue en la agenda de Gratitud Coffee), la sección se sigue llamando Almas aliadas y la foto con la carta de tarot es la imagen del podcast.
+
+- Rutas: `/sobre-mi` reemplaza a `/felipe`. En producción, `/felipe` y los enlaces `/almas/felipe` redirigen 308 a `/sobre-mi`; en local, la página `/felipe` redirige relativa. `/aliadas` no cambia. Formación sigue enlazando directo a `/magia-i`.
+- Portada nueva en cuatro bloques: hero con "Un espacio para sanarte y expandir tu conciencia", la frase "El autoconocimiento genera soberanía interior" y el emblema dorado; sección propia del podcast Interiormente con foto, descripción oficial de Spotify y reproductor embebido; sección propia del Espacio de Gratitud con las fotos de la galería, dirección, horarios, Cómo llegar y Waze desde `lib/venue.ts`; y seis tarjetas de acceso (Sobre mí, Servicios, Experiencias, Formación, Podcast, Almas aliadas) en tres columnas. Salieron de la portada la banda 2027, trayectoria, servicios, Almas Aliadas, Magia I, solsticio y Meditation Kit.
+- Podcast: show verificado en Spotify, `https://open.spotify.com/show/63kFRY3r9w4KNoZRu8jXSm`, embed `open.spotify.com/embed/show/63kFRY3r9w4KNoZRu8jXSm`. Datos en `lib/data/almas-podcast.ts`, con `directAudioUrl` en null hasta que Felipe entregue un archivo de audio. La foto del podcast es `public/assets/almas/fotos/podcast-felipe-carta.jpg`, reencodificada sin metadatos.
+- Experiencias: solo eventos de Almas (`organizerBrand === 'almas'`), sin filtro ni calendario rápido. Galería nueva con mosaico editorial y visor (`components/almas/AlmasGallery.tsx`), alimentada por `lib/data/almas-gallery.ts`; las cuatro fotos nuevas quedaron sin EXIF ni GPS en `public/assets/almas/galeria/` y son las mismas que usa la sección del Espacio en la home.
+- Sobre mí: textos nuevos del prompt, "Pedir una consulta" como acción principal y "Ver servicios" como secundaria. Salieron "Acompañamiento contemplativo, no clínico" y las tarjetas de Teología, Filosofía y Oficio. Queda una sección Formación académica con espacio reservado hasta que Felipe entregue su información.
+- Servicios: título "Servicios", línea "Siete líneas de acompañamiento guiadas por Felipe Trujillo", las siete fichas intactas y el llamado final "Modalidad virtual y presencial".
+- Almas aliadas: presentación nueva del prompt, tres líneas de colaboración (salió "Círculos, sonido y talleres temáticos" de `ALMAS_ALIADAS_PILLARS`), oficios artesanales como tienda virtual y llamado "Comparte tu proyecto" hacia el formulario de WhatsApp existente.
+- Verificación: 341 pruebas, TypeScript sin errores, lint sin errores (10 avisos preexistentes), build correcto. Navegador local en `almas.localhost:3010` a 1440 y 390 px: rutas 200, redirecciones comprobadas, sin scroll horizontal, sin errores de consola, embed de Spotify presente, visor de galería abierto, avanzado con el botón siguiente y cerrado con Escape.
+- Pendiente: información académica de Felipe, archivo de audio directo del podcast si se quiere reproductor propio, pies de foto con nombre y fecha para la galería, y autorización para publicar.
+
 ## Iteración del checkout, pendiente de publicación
 
 - En el paso 2, la sugerencia y los cafés adicionales comparten una tarjeta blanca. Se conserva la alternativa tras rechazar y el selector para agregar otros cafés. Las dos variantes existentes prueban nuevos titulares.

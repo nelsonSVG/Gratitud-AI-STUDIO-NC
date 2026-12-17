@@ -43,7 +43,7 @@ test('Every public media file belongs to a brand and a permitted category', () =
   for (const file of files) {
     assert.match(
       file,
-      /^public\/(?:assets\/(?:gratitud\/(?:ilustraciones|logos|fotos|empaques|conceptos|videos|productos|iconos)\/.+|almas\/(?:ilustraciones\/arcanos|ilustraciones|logos|fotos|afiches|conceptos)\/.+)|descargas\/[^/]+\.zip)$/
+      /^public\/(?:assets\/(?:gratitud\/(?:ilustraciones|logos|fotos|empaques|conceptos|videos|productos|iconos)\/.+|almas\/(?:ilustraciones\/arcanos|ilustraciones|logos|fotos|galeria|afiches|conceptos)\/.+)|descargas\/[^/]+\.zip)$/
     );
   }
 });

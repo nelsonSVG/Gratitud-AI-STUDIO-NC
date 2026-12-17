@@ -7,7 +7,7 @@ import { ArrowUpRight, Lock, Menu, X } from 'lucide-react';
 import { ASSETS, CROSS_SITE, ROUTES, buildWhatsAppUrl } from '@/lib/links';
 
 const NAV_ITEMS = [
-  { label: 'Felipe', href: ROUTES.almas.felipe },
+  { label: 'Sobre mí', href: ROUTES.almas.sobreMi },
   { label: 'Servicios', href: ROUTES.almas.servicios },
   { label: 'Experiencias', href: ROUTES.almas.experiencias },
   { label: 'Formación', href: ROUTES.almas.formacion },

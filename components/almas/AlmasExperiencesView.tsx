@@ -1,51 +1,25 @@
 'use client';
 
-import React, { useState } from 'react';
+import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import {
-  Calendar,
-  CalendarDays,
-  ChevronDown,
-  ChevronUp,
-  Coffee,
-  MapPin,
-  MessageCircle,
-  Sun,
-  UserCheck,
-} from 'lucide-react';
+import { Calendar, Coffee, Images, MapPin, MessageCircle, Sun, UserCheck } from 'lucide-react';
 import { SHARED_EVENTS } from '@/lib/data/shared';
-import { ASSETS, CROSS_SITE, ROUTES, buildWhatsAppUrl } from '@/lib/links';
+import { CROSS_SITE, buildWhatsAppUrl } from '@/lib/links';
 import { GsapScrollScope } from '@/components/shared/GsapParallaxLayer';
 import { VisualArtwork } from '@/components/shared/VisualArtwork';
+import { AlmasGallery } from './AlmasGallery';
 import {
+  CelestialDivider,
   EditorialHeadline,
   EditorialSection,
   SectionKicker,
 } from '@/components/shared/EditorialSystem';
 
-type ExperienceFilter = 'all' | 'por_confirmar' | 'proximamente';
-
 export function AlmasExperiencesView() {
-  const [filter, setFilter] = useState<ExperienceFilter>('all');
-  const [selectedQuickId, setSelectedQuickId] = useState<string>('ritual-solsticio-invierno');
-  const [expandedId, setExpandedId] = useState<string | null>('ritual-solsticio-invierno');
-
-  const visibleEvents = SHARED_EVENTS.filter((ev) => {
-    if (filter === 'por_confirmar') return ev.status === 'por_confirmar';
-    if (filter === 'proximamente') return ev.status === 'proximamente';
-    return true;
-  });
-
-  const handleQuickJump = (targetId: string) => {
-    setSelectedQuickId(targetId);
-    setFilter('all');
-    setExpandedId(targetId);
-    setTimeout(() => {
-      const el = document.getElementById(`exp-${targetId}`);
-      el?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    }, 40);
-  };
+  // En Experiencias (Almas) vive solo el Ritual de Solsticio de Invierno.
+  // La Inauguración de Armonía es un evento de Gratitud Coffee y sigue en su agenda.
+  const visibleEvents = SHARED_EVENTS.filter((ev) => ev.organizerBrand === 'almas');
 
   return (
     <GsapScrollScope>
@@ -66,38 +40,6 @@ export function AlmasExperiencesView() {
                 Cada actividad distingue explícitamente qué marca organiza y el lugar previsto. No se
                 venden entradas en línea ni se muestran contadores de cupos restantes.
               </p>
-
-              <div
-                role="tablist"
-                aria-label="Filtrar experiencias"
-                className="flex flex-wrap items-center gap-2 pt-2"
-              >
-                {(
-                  [
-                    { id: 'all', label: `Todas (${SHARED_EVENTS.length})` },
-                    { id: 'por_confirmar', label: 'Por confirmar' },
-                    { id: 'proximamente', label: 'Próximamente' },
-                  ] as const
-                ).map((tab) => {
-                  const active = filter === tab.id;
-                  return (
-                    <button
-                      key={tab.id}
-                      type="button"
-                      role="tab"
-                      aria-selected={active}
-                      onClick={() => setFilter(tab.id)}
-                      className={
-                        active
-                          ? 'almas-pill-cta px-4 py-2 text-xs whitespace-nowrap'
-                          : 'almas-ghost-btn px-4 py-2 text-xs whitespace-nowrap'
-                      }
-                    >
-                      {tab.label}
-                    </button>
-                  );
-                })}
-              </div>
             </div>
 
             <div className="lg:col-span-5 flex justify-center lg:justify-end">
@@ -113,79 +55,16 @@ export function AlmasExperiencesView() {
           </div>
         </EditorialSection>
 
-        {/* CALENDARIO RÁPIDO */}
-        <EditorialSection tone="ivory" containerClassName="py-5">
-          <div className="space-y-3">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#856632] inline-flex items-center gap-1.5">
-              <CalendarDays className="w-3.5 h-3.5" strokeWidth={1.6} aria-hidden="true" />
-              Calendario rápido · Selecciona una fecha para ir al detalle
-            </p>
-            <div className="flex md:grid md:grid-cols-3 gap-3 overflow-x-auto no-scrollbar snap-x snap-mandatory pb-1">
-              {SHARED_EVENTS.map((ev) => {
-                const isSelected = selectedQuickId === ev.id;
-                return (
-                  <button
-                    key={ev.id}
-                    type="button"
-                    onClick={() => handleQuickJump(ev.id)}
-                    className={`snap-start shrink-0 min-w-[230px] md:min-w-0 text-left rounded-[14px] px-3.5 py-2.5 border transition-all flex items-center gap-3 ${
-                      isSelected
-                        ? 'bg-[#221E19] text-[#FAF7F2] border-[#221E19]'
-                        : 'bg-white text-[#26221C] border-[#DFD8CC] hover:border-[#856632]'
-                    }`}
-                  >
-                    <div
-                      className={`w-12 h-11 rounded-[10px] flex flex-col items-center justify-center shrink-0 border ${
-                        isSelected
-                          ? 'bg-white/15 border-white/25 text-white'
-                          : 'bg-[#FAF7F2] border-[#DFD8CC] text-[#26221C]'
-                      }`}
-                    >
-                      <span className="font-data text-sm font-semibold leading-none">
-                        {ev.dateShortDay}
-                      </span>
-                      <span
-                        className={`text-[9px] font-semibold uppercase mt-0.5 ${
-                          isSelected ? 'text-[#C6A56D]' : 'text-[#856632]'
-                        }`}
-                      >
-                        {ev.dateShortMonth}
-                      </span>
-                    </div>
-                    <div className="min-w-0">
-                      <p
-                        className={`text-[10px] font-semibold uppercase truncate ${
-                          isSelected ? 'text-[#C6A56D]' : 'text-[#856632]'
-                        }`}
-                      >
-                        {ev.organizerLabel}
-                      </p>
-                      <p className="editorial-subheading text-xs truncate mt-0.5">{ev.title}</p>
-                    </div>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-        </EditorialSection>
-
-        <EditorialSection tone="ivory" borderBottom={false} containerClassName="py-12 lg:py-16">
+        <EditorialSection tone="ivory" containerClassName="py-12 lg:py-16">
           <div className="space-y-6">
             {visibleEvents.map((ev, idx) => {
               const isComingSoon = ev.status === 'proximamente';
-              const isExpanded = expandedId === ev.id;
-              const isFocused = selectedQuickId === ev.id;
-
               return (
                 <article
                   key={ev.id}
                   id={`exp-${ev.id}`}
                   data-gsap-reveal
-                  className={`rounded-[16px] border bg-white overflow-hidden grid lg:grid-cols-12 items-stretch transition-colors ${
-                    isFocused
-                      ? 'border-[#856632] ring-1 ring-[#856632]/25'
-                      : 'border-[#DFD8CC]'
-                  }`}
+                  className="rounded-[16px] border border-[#DFD8CC] bg-white overflow-hidden grid lg:grid-cols-12 items-stretch"
                 >
                   <div className="lg:col-span-4 relative min-h-[240px] bg-[#EFECE3] overflow-hidden">
                     {ev.imagePath && (
@@ -225,23 +104,7 @@ export function AlmasExperiencesView() {
 
                   <div className="lg:col-span-8 p-6 sm:p-8 flex flex-col justify-between space-y-6">
                     <div className="space-y-4">
-                      <div className="flex flex-wrap items-center justify-between gap-3">
-                        <span className="text-xs font-semibold text-[#856632]">{ev.dateTimeLabel}</span>
-                        <button
-                          type="button"
-                          onClick={() => setExpandedId(isExpanded ? null : ev.id)}
-                          aria-expanded={isExpanded}
-                          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#26221C] border-b border-[#856632]/45 pb-0.5 hover:text-[#856632] transition-colors"
-                        >
-                          {isExpanded ? 'Ocultar condiciones' : 'Ver condiciones y detalles'}
-                          {isExpanded ? (
-                            <ChevronUp className="w-3.5 h-3.5" strokeWidth={1.6} aria-hidden="true" />
-                          ) : (
-                            <ChevronDown className="w-3.5 h-3.5" strokeWidth={1.6} aria-hidden="true" />
-                          )}
-                        </button>
-                      </div>
-
+                      <span className="text-xs font-semibold text-[#856632]">{ev.dateTimeLabel}</span>
                       <div className="space-y-2">
                         <h2 className="editorial-subheading text-2xl sm:text-3xl text-[#26221C]">
                           {ev.title}
@@ -273,19 +136,17 @@ export function AlmasExperiencesView() {
                         </div>
                       </dl>
 
-                      {isExpanded && (
-                        <div className="p-5 rounded-[12px] bg-[#FAF7F2] border border-[#DFD8CC] space-y-2">
-                          <p className="text-xs font-semibold text-[#26221C] flex items-center gap-1.5">
-                            <Calendar className="w-3.5 h-3.5 text-[#856632]" strokeWidth={1.6} aria-hidden="true" />
-                            Detalles anunciados y alcance
-                          </p>
-                          <p className="editorial-body text-xs sm:text-sm text-[#56554E]">{ev.yearStatus}</p>
-                          <p className="text-xs font-semibold text-[#26221C]">
-                            {ev.priceLabel} · {ev.capacityLabel}
-                          </p>
-                          <p className="editorial-body text-xs text-[#56554E]">{ev.conditionsNote}</p>
-                        </div>
-                      )}
+                      <div className="p-5 rounded-[12px] bg-[#FAF7F2] border border-[#DFD8CC] space-y-2">
+                        <p className="text-xs font-semibold text-[#26221C] flex items-center gap-1.5">
+                          <Calendar className="w-3.5 h-3.5 text-[#856632]" strokeWidth={1.6} aria-hidden="true" />
+                          Detalles anunciados y alcance
+                        </p>
+                        <p className="editorial-body text-xs sm:text-sm text-[#56554E]">{ev.yearStatus}</p>
+                        <p className="text-xs font-semibold text-[#26221C]">
+                          {ev.priceLabel} · {ev.capacityLabel}
+                        </p>
+                        <p className="text-xs text-[#56554E]">{ev.conditionsNote}</p>
+                      </div>
                     </div>
 
                     <div className="pt-4 border-t border-[#DFD8CC] flex flex-wrap items-center justify-between gap-4">
@@ -316,6 +177,31 @@ export function AlmasExperiencesView() {
               );
             })}
           </div>
+        </EditorialSection>
+
+        {/* GALERÍA */}
+        <EditorialSection tone="white" borderBottom={false} containerClassName="py-12 lg:py-16">
+          <div className="mb-10">
+            <CelestialDivider brand="almas" symbol="star" />
+          </div>
+          <div className="mb-10 max-w-2xl space-y-4">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#856632] inline-flex items-center gap-1.5">
+              <Images className="w-3.5 h-3.5" strokeWidth={1.6} aria-hidden="true" />
+              Galería · Registros de encuentros
+            </p>
+            <EditorialHeadline
+              size="section"
+              before="Momentos que ya"
+              accent="vivimos juntos"
+              accentStyle="italic"
+              accentColorClass="text-[#856632]"
+            />
+            <p className="editorial-body text-sm sm:text-base text-[#56554E]">
+              Fotografías y registros visuales de las experiencias, rituales y encuentros realizados
+              en el espacio de Gratitud Coffee. Toca cualquier imagen para verla en grande.
+            </p>
+          </div>
+          <AlmasGallery />
         </EditorialSection>
       </main>
     </GsapScrollScope>

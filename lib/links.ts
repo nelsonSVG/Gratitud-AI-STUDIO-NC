@@ -40,7 +40,7 @@ export const ROUTES = {
   },
   almas: {
     home: '/almas',
-    felipe: '/almas/felipe',
+    sobreMi: '/almas/sobre-mi',
     servicios: '/almas/servicios',
     experiencias: '/almas/experiencias',
     formacion: '/almas/formacion',
@@ -85,6 +85,7 @@ export const ASSETS = {
   photos: {
     felipeTarot: '/assets/almas/fotos/FELIPE_TRUJILLO_08614275.jpeg',
     felipePortrait: '/assets/almas/fotos/Felipe_Trujillo_a8cd5d0a.png',
+    podcastCard: '/assets/almas/fotos/podcast-felipe-carta.jpg',
     espacioInterior: '/assets/gratitud/fotos/ESPACIO_DE_ESPERIENCIAS_HOLISTICAS_GRATITUD_2bb07f2a.jpeg',
     barraOrigamiWide: '/assets/gratitud/fotos/IMG_1292_e65b1f7b.jpeg',
     estanteriaPosters: '/assets/gratitud/fotos/IMG_1294_f9a02a3e.jpeg',

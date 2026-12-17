@@ -80,6 +80,9 @@ Pendiente:
 29. **Entrega digital protegida.**
 30. **Reintento de correo tras un pago aprobado.**
 31. **Unificar leads del Arcano en `shared.leads`.** Hoy viven en `leads_arcano` y se ven en `/admin/leads`.
+32. **Formación académica de Felipe (Almas).** La página `/sobre-mi` quedó con un espacio reservado. Falta que Felipe entregue títulos, fechas y detalle para publicar esa sección sin inventar datos.
+33. **Audio directo del podcast Interiormente.** La web ya embebe Spotify (show `63kFRY3r9w4KNoZRu8jXSm`). Si Felipe entrega un archivo .mp3, se carga en `directAudioUrl` de `lib/data/almas-podcast.ts` y aparece el reproductor propio.
+34. **Pies de foto de la galería de Experiencias.** Las cuatro fotos actuales describen el salón y el encuentro; faltan nombres y fechas que Felipe pueda dictar para cada registro.
 
 ## Notas de estado
 

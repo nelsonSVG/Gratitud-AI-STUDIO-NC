@@ -9,17 +9,17 @@ export async function generateMetadata(): Promise<Metadata> {
   const path = requestHeaders.get('x-gratitud-path') ?? '/';
   return {
   metadataBase: new URL('https://www.almasengratitud.com'),
-  title: { absolute: 'Almas en Gratitud · Felipe Trujillo' },
+  title: { absolute: 'Almas en Gratitud' },
   description:
-    'Espacio de reflexión, acompañamiento espiritual, tarot evolutivo, constelaciones y formación Magia I.',
+    'Un espacio para sanarte y expandir tu conciencia. Acompañamiento espiritual, podcast Interiormente y formación Magia I con Felipe Trujillo.',
   alternates: { canonical: `https://www.almasengratitud.com${path.startsWith('/almas') ? path.slice(6) || '/' : path}` },
   openGraph: {
-    title: 'Almas en Gratitud · Felipe Trujillo',
-    description: 'Reflexión, acompañamiento espiritual y formación con Felipe Trujillo.',
+    title: 'Almas en Gratitud',
+    description: 'Un espacio para sanarte y expandir tu conciencia.',
     siteName: 'Almas en Gratitud',
     url: 'https://www.almasengratitud.com',
   },
-  twitter: { card: 'summary_large_image', title: 'Almas en Gratitud · Felipe Trujillo' },
+  twitter: { card: 'summary_large_image', title: 'Almas en Gratitud' },
   verification: { other: { 'facebook-domain-verification': 'ql5fpwq174svrmyi7s1odqcq54vv28' } },
   robots: { index: process.env.ALMAS_SITE_ENABLED === 'true', follow: process.env.ALMAS_SITE_ENABLED === 'true' },
 };

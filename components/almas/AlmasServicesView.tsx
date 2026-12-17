@@ -24,15 +24,13 @@ export function AlmasServicesView() {
               <EditorialHeadline
                 as="h1"
                 size="hero"
-                before="Servicios para"
-                accent="revisión y consulta"
+                before="Servicios"
+                accent=""
                 accentStyle="italic"
                 accentColorClass="text-[#856632]"
               />
               <p className="editorial-lead text-base sm:text-xl text-[#56554E] max-w-2xl">
-                Siete líneas de acompañamiento guiadas por Felipe Trujillo. No se publican tarifas
-                fijas, duraciones ni promesas de resultados en esta etapa; cada consulta se acuerda
-                directamente según tu momento y necesidad.
+                Siete líneas de acompañamiento guiadas por Felipe Trujillo.
               </p>
 
               <div className="p-5 rounded-[14px] bg-[#FAF7F2] border border-[#DFD8CC] flex items-start gap-3 max-w-2xl">
@@ -141,7 +139,7 @@ export function AlmasServicesView() {
               </div>
               <div className="space-y-1.5">
                 <h2 className="editorial-subheading text-2xl text-[#26221C]">
-                  ¿No sabes qué modalidad elegir?
+                  Modalidad virtual y presencial
                 </h2>
                 <p className="editorial-body text-sm sm:text-base text-[#56554E] max-w-xl">
                   Escríbenos con una breve descripción de lo que atraviesas para orientar la sesión

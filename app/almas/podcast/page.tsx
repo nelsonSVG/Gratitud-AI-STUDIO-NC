@@ -1,6 +1,6 @@
 import React from 'react';
-import { PodcastEmptyView } from '@/components/almas/PodcastEmptyView';
+import { PodcastView } from '@/components/almas/PodcastView';
 
 export default function AlmasPodcastPage() {
-  return <PodcastEmptyView />;
+  return <PodcastView />;
 }

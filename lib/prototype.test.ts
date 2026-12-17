@@ -358,7 +358,8 @@ test('Footer y headers mantienen el credit SVG, acceso sutil y navegación limpi
 });
 
 test('Importador de lista de precios normaliza COP, empareja referencias y respeta datos privados', () => {
-  assert.equal(ALMAS_ALIADAS_PILLARS.length, 4);
+  assert.equal(ALMAS_ALIADAS_PILLARS.length, 3);
+  assert.equal(ALMAS_ALIADAS_PILLARS.some((p) => p.id === 'circulos-y-talleres'), false);
   const parsed = parsePriceListText(
     'SAMSARA: 54000\nAncestros | $42.000 COP\nReferencia Desconocida: $99.000'
   );
@@ -374,7 +375,7 @@ test('Importador de lista de precios normaliza COP, empareja referencias y respe
   assert.equal(ancestros?.priceLabel, '$42.000 COP');
 });
 
-test('Almas en Gratitud: 7 caminos con ilustraciones #856632 únicas y hero separado de la foto de Felipe', () => {
+test('Almas en Gratitud: portada despejada, podcast destacado y accesos a las seis secciones', () => {
   const artworkFile = readFileSync('components/almas/almas-artwork.ts', 'utf8');
   const almasHome = readFileSync('components/almas/AlmasHomeView.tsx', 'utf8');
   assert.ok(artworkFile.includes('almasSanacionLotusGold'));
@@ -385,5 +386,27 @@ test('Almas en Gratitud: 7 caminos con ilustraciones #856632 únicas y hero sepa
   assert.ok(artworkFile.includes('almasTrabajosEspiritualesGold'));
   assert.ok(artworkFile.includes('almasSomaticBreathGold'));
   assert.ok(almasHome.includes('name="almasHolisticEmblem"'));
-  assert.ok(almasHome.includes('Quién acompaña'));
+  assert.ok(almasHome.includes('Un espacio para sanarte'));
+  assert.ok(almasHome.includes('El autoconocimiento genera soberanía interior'));
+  assert.ok(almasHome.includes('PodcastEmbed'));
+  assert.ok(almasHome.includes('El espacio de'));
+  assert.equal(almasHome.includes('Quién acompaña'), false);
+  assert.equal(almasHome.includes('Siete caminos de'), false);
+  assert.equal(almasHome.includes('Consultar una sesión'), false);
+});
+
+test('Almas en Gratitud: podcast con embed de Spotify y galería con visor', () => {
+  const podcastView = readFileSync('components/almas/PodcastView.tsx', 'utf8');
+  const podcastData = readFileSync('lib/data/almas-podcast.ts', 'utf8');
+  const gallery = readFileSync('components/almas/AlmasGallery.tsx', 'utf8');
+  const galleryData = readFileSync('lib/data/almas-gallery.ts', 'utf8');
+  const experiences = readFileSync('components/almas/AlmasExperiencesView.tsx', 'utf8');
+  assert.ok(podcastData.includes('63kFRY3r9w4KNoZRu8jXSm'));
+  assert.ok(podcastData.includes('open.spotify.com/embed/show/'));
+  assert.ok(podcastView.includes('PodcastEmbed'));
+  assert.ok(gallery.includes('activeIndex'));
+  assert.ok(gallery.includes('ArrowRight') || gallery.includes('ChevronRight'));
+  assert.ok(galleryData.includes('/assets/almas/galeria/'));
+  assert.ok(experiences.includes("organizerBrand === 'almas'"));
+  assert.ok(experiences.includes('AlmasGallery'));
 });

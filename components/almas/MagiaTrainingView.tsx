@@ -62,7 +62,7 @@ export function MagiaTrainingView() {
                   {MAGIA_I_TRAINING.ctaLabel}
                 </a>
                 <Link
-                  href={ROUTES.almas.felipe}
+                  href={ROUTES.almas.sobreMi}
                   className="almas-ghost-btn inline-flex items-center gap-2 px-5 py-3.5 text-sm whitespace-nowrap"
                 >
                   Conocer al docente

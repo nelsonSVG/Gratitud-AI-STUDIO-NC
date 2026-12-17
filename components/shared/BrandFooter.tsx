@@ -33,7 +33,7 @@ const GRATITUD_LINKS = [
 ];
 
 const ALMAS_LINKS = [
-  { label: 'Felipe', href: ROUTES.almas.felipe },
+  { label: 'Sobre mí', href: ROUTES.almas.sobreMi },
   { label: 'Servicios', href: ROUTES.almas.servicios },
   { label: 'Experiencias', href: ROUTES.almas.experiencias },
   { label: 'Formación', href: ROUTES.almas.formacion },
@@ -81,7 +81,7 @@ function resolveFooterArtworkForRoute(pathname: string | null, brandId: BrandId)
     if (path.startsWith('/almas/servicios')) return 'footerTarotConstellationGold';
     if (path.startsWith('/almas/experiencias')) return 'lunarMountainsGold';
     if (path.startsWith('/almas/formacion')) return 'footerTarotConstellationGold';
-    if (path.startsWith('/almas/felipe')) return 'footerAlmasBowlGold';
+    if (path.startsWith('/almas/sobre-mi') || path.startsWith('/sobre-mi')) return 'footerAlmasBowlGold';
     if (path.startsWith('/almas/podcast')) return 'footerAlmasBowlGold';
     if (path.startsWith('/almas/aliadas')) return 'footerAliadasCircleGold';
     return 'holisticHorizonGold';

@@ -30,6 +30,21 @@ test('Cross-domain legacy links retain the destination page', () => {
   });
 });
 
+test('Sobre mí reemplaza a Felipe con redirección permanente', () => {
+  assert.deepEqual(resolveSiteRoute('www.almasengratitud.com', '/sobre-mi'), {
+    kind: 'rewrite', path: '/almas/sobre-mi', site: 'almas',
+  });
+  assert.deepEqual(resolveSiteRoute('www.almasengratitud.com', '/felipe'), {
+    kind: 'redirect', url: 'https://www.almasengratitud.com/sobre-mi',
+  });
+  assert.deepEqual(resolveSiteRoute('gratitud.shop', '/almas/felipe'), {
+    kind: 'redirect', url: 'https://www.almasengratitud.com/sobre-mi',
+  });
+  assert.deepEqual(resolveSiteRoute('www.almasengratitud.com', '/almas/felipe'), {
+    kind: 'redirect', url: 'https://www.almasengratitud.com/sobre-mi',
+  });
+});
+
 test('Unknown hosts cannot select an Almas operational tenant', () => {
   assert.deepEqual(resolveSiteRoute('almasengratitud.com.evil.example', '/api/pagos/iniciar'), { kind: 'next', site: 'gratitud' });
 });

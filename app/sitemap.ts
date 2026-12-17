@@ -16,7 +16,7 @@ const STATIC_PATHS = [
   { path: '/meditation-kit', priority: 0.8, changeFrequency: 'monthly' as const },
   { path: '/productos/meditation-kit', priority: 0.7, changeFrequency: 'monthly' as const },
   { path: '/almas', priority: 0.8, changeFrequency: 'weekly' as const },
-  { path: '/almas/felipe', priority: 0.7, changeFrequency: 'monthly' as const },
+  { path: '/almas/sobre-mi', priority: 0.7, changeFrequency: 'monthly' as const },
   { path: '/almas/servicios', priority: 0.8, changeFrequency: 'monthly' as const },
   { path: '/almas/experiencias', priority: 0.7, changeFrequency: 'weekly' as const },
   { path: '/almas/formacion', priority: 0.7, changeFrequency: 'monthly' as const },
@@ -25,7 +25,7 @@ const STATIC_PATHS = [
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   if ((await headers()).get('x-gratitud-site') === 'almas') {
-    return ['', '/felipe', '/servicios', '/experiencias', '/formacion', '/podcast', '/aliadas', '/magia-i', '/arcano-2027']
+    return ['', '/sobre-mi', '/servicios', '/experiencias', '/formacion', '/podcast', '/aliadas', '/magia-i', '/arcano-2027']
       .map((path) => ({ url: `https://www.almasengratitud.com${path}`, changeFrequency: 'monthly' as const }));
   }
   const now = new Date();

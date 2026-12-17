@@ -1,6 +1,6 @@
-import React from 'react';
-import { FelipeBioView } from '@/components/almas/FelipeBioView';
+import { redirect } from 'next/navigation';
 
-export default function AlmasFelipePage() {
-  return <FelipeBioView />;
+/** La página de trayectoria ahora vive en /sobre-mi. */
+export default function AlmasFelipeRedirectPage() {
+  redirect('/sobre-mi');
 }

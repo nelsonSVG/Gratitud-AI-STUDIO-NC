@@ -41,7 +41,7 @@ export const BRANDS: Record<BrandId, BrandConfig> = {
 export const FELIPE_PROFILE = {
   name: 'Felipe Trujillo',
   credential:
-    'Teólogo, Magíster en Filosofía Contemporánea con Estudios Doctorales en Filosofía',
+    'Teólogo y magíster en filosofía contemporánea, con estudios doctorales en filosofía',
   roleSummary:
     'Anfitrión de un espacio de reflexión, acompañamiento espiritual y diálogo simbólico en Almas en Gratitud.',
   disclaimer:

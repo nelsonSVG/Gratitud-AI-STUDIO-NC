@@ -71,16 +71,16 @@ export function AlmasAliadasView() {
                 accentColorClass="text-[#856632]"
               />
               <p className="editorial-lead text-base sm:text-xl text-[#56554E] max-w-xl">
-                Una comunidad de terapeutas, facilitadores, practicantes y proyectos afines que
-                comparten una visión serena del bienestar, el autoconocimiento y el encuentro en el
-                espacio de Gratitud Coffee.
+                Un espacio para que proyectos afines compartan una visión serena del bienestar y se
+                encuentren en torno al cuidado, el conocimiento y el acompañamiento, también de
+                manera virtual.
               </p>
               <div className="flex flex-wrap items-center gap-4 pt-1">
                 <a
                   href="#postular-alianza"
                   className="almas-pill-cta inline-flex items-center gap-2 px-6 py-3.5 text-sm whitespace-nowrap"
                 >
-                  Proponer una alianza
+                  Comparte tu proyecto
                   <ArrowRight className="w-4 h-4" strokeWidth={1.6} aria-hidden="true" />
                 </a>
                 <Link
@@ -120,8 +120,8 @@ export function AlmasAliadasView() {
             />
             <p className="editorial-body text-sm sm:text-base text-[#56554E]">
               El directorio público de aliados se irá integrando conforme confirmemos colaboraciones
-              vigentes con Felipe Trujillo. Mientras tanto, estas son las cuatro puertas abiertas
-              para conectar.
+              vigentes con Felipe Trujillo. Mientras tanto, estas son las tres puertas abiertas para
+              conectar.
             </p>
           </div>
 

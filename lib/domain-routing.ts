@@ -6,7 +6,16 @@ type SiteRoute =
 
 const ALMAS_HOSTS = new Set(['almasengratitud.com', 'www.almasengratitud.com']);
 const COFFEE_HOSTS = new Set(['gratitud.shop', 'www.gratitud.shop']);
-const BRAND_PAGES = new Set(['/', '/felipe', '/servicios', '/experiencias', '/formacion', '/podcast', '/aliadas']);
+const BRAND_PAGES = new Set([
+  '/',
+  '/sobre-mi',
+  '/felipe',
+  '/servicios',
+  '/experiencias',
+  '/formacion',
+  '/podcast',
+  '/aliadas',
+]);
 
 /** Pure tenant dispatch. Never derives a trusted origin from forwarding headers. */
 export function resolveSiteRoute(host: string, pathname: string, development = false): SiteRoute {
@@ -15,9 +24,16 @@ export function resolveSiteRoute(host: string, pathname: string, development = f
   if (pathname === '/sites' || pathname.startsWith('/sites/')) return { kind: 'not-found' };
   const legacyAlmas = pathname === '/almas' || pathname.startsWith('/almas/');
   if (legacyAlmas && (ALMAS_HOSTS.has(hostname) || COFFEE_HOSTS.has(hostname))) {
-    return { kind: 'redirect', url: `https://www.almasengratitud.com${pathname.slice(6) || '/'}` };
+    const rest = pathname.slice(6) || '/';
+    const target = rest === '/felipe' ? '/sobre-mi' : rest;
+    return { kind: 'redirect', url: `https://www.almasengratitud.com${target}` };
   }
   if (!isAlmas) return { kind: 'next', site: 'gratitud' };
+  // La antigua dirección /felipe quedó reemplazada por /sobre-mi (308 en producción).
+  // En desarrollo local almas.localhost lo resuelve la página /felipe con redirect relativo.
+  if (pathname === '/felipe' && ALMAS_HOSTS.has(hostname)) {
+    return { kind: 'redirect', url: 'https://www.almasengratitud.com/sobre-mi' };
+  }
   if (pathname === '/api/chat') return { kind: 'next', site: 'almas' };
   if (BRAND_PAGES.has(pathname)) {
     return { kind: 'rewrite', path: pathname === '/' ? '/almas' : `/almas${pathname}`, site: 'almas' };

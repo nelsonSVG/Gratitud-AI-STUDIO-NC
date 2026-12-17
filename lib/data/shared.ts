@@ -375,20 +375,10 @@ export const ALMAS_ALIADAS_PILLARS: AlmasAllyPillar[] = [
     title: 'Oficios artesanales y objetos de altar',
     discipline: 'Cerámica, sahumerios y botánica',
     description:
-      'Creadores de cuencos, piezas de cerámica, salvia, resinas y herramientas hechas con intención que dialogan con el Meditation Kit y el espacio en Modelia.',
+      'Creadores de cuencos, piezas de cerámica, salvia, resinas y herramientas hechas con intención, presentadas como una tienda virtual para conocer y descubrir sus propuestas en el espacio de Gratitud Coffee.',
     statusLabel: 'Curaduría compartida',
     whatsappContext:
       'Hola Felipe, elaboro piezas artesanales o botánicas y quiero presentar una propuesta para Almas Aliadas.',
-  },
-  {
-    id: 'circulos-y-talleres',
-    title: 'Círculos, sonido y talleres temáticos',
-    discipline: 'Meditación, sonido y filosofía',
-    description:
-      'Espacios de aprendizaje, baños de sonido, escritura contemplativa o charlas convocadas en la sala de experiencias de Gratitud Coffee en Modelia.',
-    statusLabel: 'Programación por coordinar',
-    whatsappContext:
-      'Hola Felipe, quiero proponer un taller, charla o círculo dentro de la programación de Almas Aliadas.',
   },
   {
     id: 'saberes-ancestrales-y-cafe',
