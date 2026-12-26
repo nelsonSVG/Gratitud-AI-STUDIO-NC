@@ -627,7 +627,7 @@ export function KitFunnelCheckout({
     if (line.kind === 'base') {
       return (
         <Image
-          src="/assets/gratitud/productos/kit-navidad/combo-completo.webp"
+          src="https://9fdrzz9xg44cqkxu.public.blob.vercel-storage.com/assets/gratitud/productos/kit-navidad/combo-completo.webp"
           alt=""
           width={192}
           height={152}
@@ -751,7 +751,7 @@ export function KitFunnelCheckout({
                 <div className="flex gap-4 p-4 sm:gap-6 sm:p-5">
                   <div className="flex w-[38%] max-w-[220px] shrink-0 items-center justify-center rounded-[14px] bg-[#F3F1EA] p-3">
                     <Image
-                      src="/assets/gratitud/productos/kit-navidad/combo-completo.webp"
+                      src="https://9fdrzz9xg44cqkxu.public.blob.vercel-storage.com/assets/gratitud/productos/kit-navidad/combo-completo.webp"
                       alt="Kit Navidad: máquina de espresso portátil y bolsa de Ancestros de 250 g"
                       width={680}
                       height={540}

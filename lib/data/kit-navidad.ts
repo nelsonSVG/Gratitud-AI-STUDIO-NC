@@ -45,7 +45,7 @@ export const KIT_NAVIDAD = {
       title: '1 máquina de espresso portátil',
       detail:
         'Cuerpo negro mate, depósito transparente y carga por USB-C. Extrae espresso donde estés.',
-      image: '/assets/gratitud/productos/kit-navidad/espresso-portatil.webp',
+      image: 'https://9fdrzz9xg44cqkxu.public.blob.vercel-storage.com/assets/gratitud/productos/kit-navidad/espresso-portatil.webp',
       alt: 'Máquina de espresso portátil negra con depósito transparente y puerto USB-C',
     },
     {
@@ -53,7 +53,7 @@ export const KIT_NAVIDAD = {
       title: '1 bolsa de café de 250 g',
       detail:
         'Blend Ancestros: Natural Pink Bourbon y Natural Caturra, 60 h Mossto Anaerobic y Thermalshock. Va incluido en el precio del kit, no se cobra aparte.',
-      image: '/assets/gratitud/productos/kit-navidad/ancestros-250g.webp',
+      image: 'https://9fdrzz9xg44cqkxu.public.blob.vercel-storage.com/assets/gratitud/productos/kit-navidad/ancestros-250g.webp',
       alt: 'Bolsa transparente de 250 gramos del blend Ancestros con etiqueta de Gratitud Coffee',
     },
   ],

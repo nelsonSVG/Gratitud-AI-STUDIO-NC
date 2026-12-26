@@ -15,24 +15,24 @@ export interface AlmasGalleryItem {
 
 export const ALMAS_GALLERY: AlmasGalleryItem[] = [
   {
-    src: '/assets/almas/galeria/salon-encuentro-3.jpg',
+    src: 'https://9fdrzz9xg44cqkxu.public.blob.vercel-storage.com/assets/almas/galeria/salon-encuentro-3.jpg',
     alt: 'Salón de encuentro en Gratitud Coffee con altar, velas, flores y banderines de oración bajo luz morada',
     caption: 'Encuentros y rituales en el espacio de Gratitud Coffee',
     wide: true,
   },
   {
-    src: '/assets/almas/galeria/encuentro-guitarra.jpg',
+    src: 'https://9fdrzz9xg44cqkxu.public.blob.vercel-storage.com/assets/almas/galeria/encuentro-guitarra.jpg',
     alt: 'Felipe Trujillo tocando guitarra acústica junto a un altar con flores, velas y humo de sahumerio',
     caption: 'Música y palabra en los encuentros de Almas en Gratitud',
     tall: true,
   },
   {
-    src: '/assets/almas/galeria/salon-encuentro-1.jpg',
+    src: 'https://9fdrzz9xg44cqkxu.public.blob.vercel-storage.com/assets/almas/galeria/salon-encuentro-1.jpg',
     alt: 'Mesa de trabajo del salón con velas, libros, una figura de Buda y banderines de oración',
     wideMd: true,
   },
   {
-    src: '/assets/almas/galeria/salon-encuentro-2.jpg',
+    src: 'https://9fdrzz9xg44cqkxu.public.blob.vercel-storage.com/assets/almas/galeria/salon-encuentro-2.jpg',
     alt: 'Detalle del altar del salón con velas, un cuenco tibetano y una figura de Buda',
   },
 ];

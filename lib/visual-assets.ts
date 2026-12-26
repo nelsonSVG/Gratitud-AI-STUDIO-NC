@@ -281,8 +281,8 @@ export const VISUAL_ARTWORK = {
 export type VisualArtId = keyof typeof VISUAL_ARTWORK;
 
 export const VISUAL_PHOTOS = {
-  venue: { src: '/assets/gratitud/fotos/venue-bar.webp', kind: 'real' },
-  room: { src: '/assets/gratitud/fotos/venue-room.webp', kind: 'real' },
+  venue: { src: 'https://9fdrzz9xg44cqkxu.public.blob.vercel-storage.com/assets/gratitud/fotos/venue-bar.webp', kind: 'real' },
+  room: { src: 'https://9fdrzz9xg44cqkxu.public.blob.vercel-storage.com/assets/gratitud/fotos/venue-room.webp', kind: 'real' },
   pour: { src: '/assets/gratitud/conceptos/coffee-pour.webp', kind: 'conceptual' },
   kit: { src: '/assets/gratitud/conceptos/ritual-still-life.webp', kind: 'conceptual' },
 } as const;

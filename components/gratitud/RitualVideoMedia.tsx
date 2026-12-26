@@ -34,7 +34,7 @@ export function RitualVideoMedia({ className = '' }: { className?: string }) {
     return (
       // eslint-disable-next-line @next/next/no-img-element
       <img
-        src="/assets/gratitud/videos/ritual-poster.jpg"
+        src="https://9fdrzz9xg44cqkxu.public.blob.vercel-storage.com/assets/gratitud/videos/ritual-poster.jpg"
         alt=""
         aria-hidden="true"
         className={`absolute inset-0 h-full w-full object-cover ${className}`}
@@ -52,7 +52,7 @@ export function RitualVideoMedia({ className = '' }: { className?: string }) {
       muted
       playsInline
       preload="metadata"
-      poster="/assets/gratitud/videos/ritual-poster.jpg"
+      poster="https://9fdrzz9xg44cqkxu.public.blob.vercel-storage.com/assets/gratitud/videos/ritual-poster.jpg"
       aria-hidden="true"
       tabIndex={-1}
     />

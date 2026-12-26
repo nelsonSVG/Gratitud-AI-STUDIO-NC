@@ -9,32 +9,32 @@ import type { LightboxItem } from '@/components/shared/PhotoLightbox';
  */
 export const ESPACIO_PHOTOS: LightboxItem[] = [
   {
-    src: '/assets/almas/galeria/salon-encuentro-3.jpg',
+    src: 'https://9fdrzz9xg44cqkxu.public.blob.vercel-storage.com/assets/almas/galeria/salon-encuentro-3.jpg',
     alt: 'Salón de encuentro de Almas en Gratitud con altar, velas, flores y banderines bajo luz morada',
     caption: 'El salón de encuentro, con su altar y sus velas',
   },
   {
-    src: '/assets/almas/galeria/encuentro-guitarra.jpg',
+    src: 'https://9fdrzz9xg44cqkxu.public.blob.vercel-storage.com/assets/almas/galeria/encuentro-guitarra.jpg',
     alt: 'Felipe Trujillo tocando guitarra acústica junto a un altar con flores, velas y humo de sahumerio',
     caption: 'Encuentros con música y palabra',
   },
   {
-    src: '/assets/almas/galeria/salon-encuentro-1.jpg',
+    src: 'https://9fdrzz9xg44cqkxu.public.blob.vercel-storage.com/assets/almas/galeria/salon-encuentro-1.jpg',
     alt: 'Mesa de trabajo del salón con velas, libros, una figura de Buda y banderines de oración',
     caption: 'La mesa de trabajo del salón',
   },
   {
-    src: '/assets/almas/galeria/salon-encuentro-2.jpg',
+    src: 'https://9fdrzz9xg44cqkxu.public.blob.vercel-storage.com/assets/almas/galeria/salon-encuentro-2.jpg',
     alt: 'Detalle del altar del salón con velas, un cuenco tibetano y una figura de Buda',
     caption: 'Detalle del altar',
   },
   {
-    src: '/assets/gratitud/fotos/venue-room.webp',
+    src: 'https://9fdrzz9xg44cqkxu.public.blob.vercel-storage.com/assets/gratitud/fotos/venue-room.webp',
     alt: 'Sala real de Gratitud Coffee en Modelia con mesas y luz cálida',
     caption: 'La sala de Gratitud Coffee en Modelia',
   },
   {
-    src: '/assets/gratitud/fotos/venue-bar.webp',
+    src: 'https://9fdrzz9xg44cqkxu.public.blob.vercel-storage.com/assets/gratitud/fotos/venue-bar.webp',
     alt: 'Barra real de Gratitud Coffee en Modelia',
     caption: 'La barra de Gratitud Coffee',
   },

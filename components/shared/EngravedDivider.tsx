@@ -22,7 +22,7 @@ export function EngravedDivider({
   return (
     <div className={`flex justify-center ${className}`} aria-hidden="true">
       <Image
-        src="/assets/gratitud/ilustraciones/campana-navidad/banner-cafe-estrellas.webp"
+        src="https://9fdrzz9xg44cqkxu.public.blob.vercel-storage.com/assets/gratitud/ilustraciones/campana-navidad/banner-cafe-estrellas.webp"
         alt=""
         width={2172}
         height={724}

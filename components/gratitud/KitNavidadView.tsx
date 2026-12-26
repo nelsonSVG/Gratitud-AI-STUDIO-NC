@@ -124,7 +124,7 @@ export function KitNavidadView() {
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-6">
             <Image
-              src="/assets/gratitud/productos/kit-navidad/combo-completo.webp"
+              src="https://9fdrzz9xg44cqkxu.public.blob.vercel-storage.com/assets/gratitud/productos/kit-navidad/combo-completo.webp"
               alt="Kit Navidad completo: máquina de espresso portátil y bolsa de 250 gramos del blend Ancestros"
               width={1700}
               height={1350}
@@ -254,7 +254,7 @@ export function KitNavidadView() {
           <div className="lg:col-span-5">
             <div className="relative mx-auto w-full max-w-[460px]">
               <Image
-                src="/assets/gratitud/ilustraciones/campana-navidad/taza-notas-ancestros.webp"
+                src="https://9fdrzz9xg44cqkxu.public.blob.vercel-storage.com/assets/gratitud/ilustraciones/campana-navidad/taza-notas-ancestros.webp"
                 alt="Grabado de una taza con el símbolo Phi rodeada de cerezas, uvas, cacao y ramas de cafeto"
                 width={1000}
                 height={1000}
@@ -359,7 +359,7 @@ export function KitNavidadView() {
 
           <div className="lg:col-span-5">
             <Image
-              src="/assets/gratitud/ilustraciones/campana-navidad/orbita-cafe-artesanal.webp"
+              src="https://9fdrzz9xg44cqkxu.public.blob.vercel-storage.com/assets/gratitud/ilustraciones/campana-navidad/orbita-cafe-artesanal.webp"
               alt="Grabado del Kit Navidad: la máquina de espresso portátil y la bolsa de café entre ramas de cafeto, el sol y la luna"
               width={1000}
               height={1000}
@@ -475,7 +475,7 @@ export function KitNavidadView() {
             </p>
             <div className="mx-auto mt-7 w-full max-w-[520px] lg:mx-0 lg:max-w-none">
               <Image
-                src="/assets/gratitud/productos/kit-navidad/combo-completo.webp"
+                src="https://9fdrzz9xg44cqkxu.public.blob.vercel-storage.com/assets/gratitud/productos/kit-navidad/combo-completo.webp"
                 alt="Kit Navidad completo: máquina de espresso portátil y bolsa de 250 gramos del blend Ancestros"
                 width={1700}
                 height={1350}
@@ -582,7 +582,7 @@ export function KitNavidadView() {
         <div className="grid items-center gap-10 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <Image
-              src="/assets/gratitud/ilustraciones/campana-navidad/brujula-cafe.webp"
+              src="https://9fdrzz9xg44cqkxu.public.blob.vercel-storage.com/assets/gratitud/ilustraciones/campana-navidad/brujula-cafe.webp"
               alt="Grabado de una brújula frente a montañas de café con una taza y el símbolo Phi"
               width={1000}
               height={1000}

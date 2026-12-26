@@ -32,7 +32,7 @@ export function HomeKitNavidadSection() {
         <div className="order-1 lg:order-2 lg:col-span-7">
           <div className="relative mx-auto w-full max-w-[460px] sm:max-w-[560px] lg:ml-auto lg:max-w-[760px]">
             <Image
-              src="/assets/gratitud/productos/kit-navidad/combo-completo.webp"
+              src="https://9fdrzz9xg44cqkxu.public.blob.vercel-storage.com/assets/gratitud/productos/kit-navidad/combo-completo.webp"
               alt="Kit Navidad: máquina de espresso portátil y bolsa de 250 gramos del blend Ancestros"
               width={1700}
               height={1350}

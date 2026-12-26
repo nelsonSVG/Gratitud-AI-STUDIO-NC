@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     type: 'website',
     images: [
       {
-        url: '/assets/gratitud/productos/kit-navidad/combo-completo.webp',
+        url: 'https://9fdrzz9xg44cqkxu.public.blob.vercel-storage.com/assets/gratitud/productos/kit-navidad/combo-completo.webp',
         width: 1700,
         height: 1350,
         alt: 'Máquina de espresso portátil y bolsa de café Ancestros de 250 gramos',
@@ -37,7 +37,7 @@ export default function KitNavidadPage() {
       'Máquina de espresso portátil y una bolsa de 250 g del blend Ancestros de Gratitud Coffee.',
     brand: { '@type': 'Brand', name: 'Gratitud Coffee' },
     image: [
-      'https://www.gratitud.shop/assets/gratitud/productos/kit-navidad/combo-completo.webp',
+      'https://www.gratitud.shophttps://9fdrzz9xg44cqkxu.public.blob.vercel-storage.com/assets/gratitud/productos/kit-navidad/combo-completo.webp',
     ],
     offers: {
       '@type': 'Offer',

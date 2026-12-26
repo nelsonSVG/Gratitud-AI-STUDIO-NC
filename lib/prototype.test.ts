@@ -460,7 +460,7 @@ test('Almas en Gratitud: espacio en retícula editorial con visor y miniaturas',
   assert.ok(almasHome.includes('EspacioGallery'));
   assert.ok(lightbox.includes('Miniaturas de fotografías'));
   assert.ok(lightbox.includes('ChevronRight'));
-  assert.ok(espacioData.includes('/assets/almas/galeria/encuentro-guitarra.jpg'));
+  assert.ok(espacioData.includes('https://9fdrzz9xg44cqkxu.public.blob.vercel-storage.com/assets/almas/galeria/encuentro-guitarra.jpg'));
   assert.ok(espacioData.includes('venue-room.webp'));
   assert.ok(espacioData.includes('ASSETS.photos.barraOrigamiWide'));
   assert.ok(espacioData.includes('ASSETS.photos.espacioInterior'));
