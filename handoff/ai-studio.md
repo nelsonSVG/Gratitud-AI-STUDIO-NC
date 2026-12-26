@@ -52,6 +52,22 @@ Procedimiento obligatorio, cualquiera sea la vía:
 6. Al publicar, verificar la URL impresa por el job de Deploy y el commit del job de Backup, nunca solo la palabra "Production".
 7. Registrar en `handoff/README.md`: revisión base, commits entrantes, gates corridos y qué se rechazó. Sin ese registro, el cambio no se da por integrado.
 
+### 4.1 Solución de problemas del pull de Studio (2026-12-25)
+
+Síntoma reportado por Nelson al hacer pull del repositorio desde AI Studio: toast "Failed to create snapshot: Request contains an invalid argument" y, en consola, `CreateUserSnapshot` respondiendo 400. Los avisos de Content Security Policy de esa consola son report-only y ruido de la propia página de Studio: no son la causa.
+
+Descartado del lado del repositorio (verificado el 2026-12-25 sobre `nelsonSVG/Gratitud`, rama `main`): árbol de trabajo rastreado de 651 archivos y 4.7 MB; pack total de 48.68 MB; ningún nombre con espacios ni caracteres no ASCII; sin colisiones por mayúsculas y minúsculas; sin symlinks ni submódulos; ningún `.env` rastreado. El contenido y el tamaño no disparan ese error.
+
+Causas probables, en este orden:
+
+1. Acceso de la app de GitHub de Studio al repositorio privado. En github.com, Settings, Applications, Installed GitHub Apps: la app de AI Studio debe tener acceso explícito a `nelsonSVG/Gratitud`. Sin ese permiso, el pull falla del lado de Google.
+2. Pull sobre una app vieja de Studio. Si la app donde se hace pull nació de otro proyecto (por ejemplo el export del curso), su estado puede impedir el snapshot. Probar importando el repositorio en una app nueva de Studio, no en una existente.
+3. URL o repositorio equivocado al conectar. Debe ser `https://github.com/nelsonSVG/Gratitud` (HTTPS). No el repositorio de respaldo `Gratitud-AI-STUDIO-NC` ni una URL SSH.
+4. Doble lockfile: el repo tiene `package-lock.json` y `bun.lock`. El proyecto trabaja con npm (scripts, CI con `npm ci`). Quitar `bun.lock` del rastreo es una mejora candidata si las causas anteriores no resuelven, pendiente de autorización.
+5. Si todo lo anterior falla, el 400 es del servicio de Studio y se reporta a Google con la consola como evidencia. Mientras tanto, el camino probado sigue siendo iterar con prompt o exportación e integrar en local, según esta misma sección.
+
+Probar en orden 1, 2 y 3 con la sesión de Nelson; registrar aquí el resultado de cada intento.
+
 ## 5. Datos sintéticos: estado real y propuesta
 
 Hoy Gratitud no tiene puente de datos sintéticos: no existe `NEXT_PUBLIC_SYNTHETIC` ni un módulo equivalente verificado. Por eso, hasta nuevo aviso, la iteración en Studio se limita a componentes, textos y datos ya versionados en el repo.
