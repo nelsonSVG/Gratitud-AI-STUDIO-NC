@@ -7,7 +7,7 @@ export const contentType = 'image/png';
 export const alt = 'Curso de Magia I — Almas en Gratitud';
 
 export default async function Image() {
-  const poster = readFileSync(join(process.cwd(), 'public/assets/almas/afiches/magia-og-poster.png'));
+  const poster = readFileSync(join(process.cwd(), 'publichttps://9fdrzz9xg44cqkxu.public.blob.vercel-storage.com/assets/almas/afiches/magia-og-poster.png'));
   const posterSrc = `data:image/png;base64,${poster.toString('base64')}`;
 
   return new ImageResponse(

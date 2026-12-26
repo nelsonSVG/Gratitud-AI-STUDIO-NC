@@ -4,7 +4,7 @@ import Image from 'next/image';
 import {useEffect, useState} from 'react';
 import {X, ZoomIn} from 'lucide-react';
 
-const POSTER = '/assets/almas/afiches/Cartel_mi_stico_del_curso_Magia_I_f6984f72.png';
+const POSTER = 'https://9fdrzz9xg44cqkxu.public.blob.vercel-storage.com/assets/almas/afiches/Cartel_mi_stico_del_curso_Magia_I_f6984f72.png';
 
 export default function PosterLightbox() {
   const [open, setOpen] = useState(false);

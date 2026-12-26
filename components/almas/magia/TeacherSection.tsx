@@ -20,7 +20,7 @@ export default function TeacherSection() {
             <div className="flex justify-center p-6 pb-0 lg:block lg:p-0">
               <div className="relative h-44 w-44 overflow-hidden rounded-full shadow-[0_16px_40px_rgba(48,37,30,0.18)] ring-4 ring-white ring-offset-2 ring-offset-[#F7F2EA] lg:h-full lg:w-full lg:rounded-none lg:shadow-none lg:ring-0 lg:ring-offset-0">
                 <Image
-                  src="/assets/almas/fotos/Felipe_Trujillo_a8cd5d0a.png"
+                  src="https://9fdrzz9xg44cqkxu.public.blob.vercel-storage.com/assets/almas/fotos/Felipe_Trujillo_a8cd5d0a.png"
                   alt="Felipe Trujillo, docente de Magia I"
                   fill
                   sizes="(max-width: 1024px) 176px, 340px"

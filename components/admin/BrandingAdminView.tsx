@@ -184,7 +184,7 @@ export function BrandingAdminView() {
               </p>
             </div>
             <a
-              href="/descargas/marca-gratitud-almas.zip"
+              href="https://9fdrzz9xg44cqkxu.public.blob.vercel-storage.com/descargas/marca-gratitud-almas.zip"
               download
               className="inline-flex min-h-11 w-fit items-center gap-2 rounded-lg bg-[#FF6100] px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-[#E65600]"
             >
@@ -201,7 +201,7 @@ export function BrandingAdminView() {
               </p>
             </div>
             <a
-              href="/descargas/iconografia-gratitud.zip"
+              href="https://9fdrzz9xg44cqkxu.public.blob.vercel-storage.com/descargas/iconografia-gratitud.zip"
               download
               className="inline-flex min-h-11 w-fit items-center gap-2 rounded-lg border border-[#CFC9BD] bg-white px-4 py-2.5 text-xs font-semibold text-[#444444] transition-colors hover:bg-[#F6F5F0]"
             >

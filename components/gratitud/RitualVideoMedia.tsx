@@ -27,8 +27,8 @@ export function RitualVideoMedia({ className = '' }: { className?: string }) {
   const small = useMediaQuery('(max-width: 767px)', false);
 
   const videoSrc = small
-    ? '/assets/gratitud/videos/ritual-720.mp4'
-    : '/assets/gratitud/videos/ritual-1080.mp4';
+    ? 'https://9fdrzz9xg44cqkxu.public.blob.vercel-storage.com/assets/gratitud/videos/ritual-720.mp4'
+    : 'https://9fdrzz9xg44cqkxu.public.blob.vercel-storage.com/assets/gratitud/videos/ritual-1080.mp4';
 
   if (reduceMotion) {
     return (

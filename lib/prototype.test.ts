@@ -286,7 +286,7 @@ test('Fixtures compartidos: Meditation Kit, 7 servicios de Almas, Magia I y even
     ASSETS.photos.puertaMesas,
   ];
   assert.equal(venuePhotos.length, 5);
-  assert.ok(venuePhotos.every((src) => src.startsWith('/assets/gratitud/fotos/IMG_129')));
+  assert.ok(venuePhotos.every((src) => src.includes('/assets/gratitud/fotos/IMG_129')));
   assert.equal(Object.values(ASSETS.photos).some((src) => src.includes('IMG_1293')), false);
   const filtered = filterPublicCoffees(sanitizeCatalogForPublic(INITIAL_COFFEES), 'Christmas', 'christmas');
   assert.equal(filtered.length, 1);
