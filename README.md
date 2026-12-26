@@ -4,18 +4,23 @@ Base de trabajo en Next.js (App Router), React, TypeScript y Tailwind CSS para d
 
 ## Estado de despliegue
 
-- Proyecto Vercel: `gratitud`.
-- Base de datos: Neon `gratitud-db`, provisionada y conectada al proyecto; el catálogo todavía no lee ni escribe en ella.
-- Rutas actuales: `/demo/gratitud/*` y `/demo/almas/*`. La separación por dominio está pendiente.
+Verificado el 2026-12-25 contra el repositorio `0a31ec5`, GitHub Actions y los sitios en vivo.
+
+- Proyecto Vercel: `gratitud`. Despliegue solo por push a `main` con token (`.github/workflows/deploy.yml`); la integración Git de Vercel está desactivada en `vercel.json`.
+- Base de datos: Neon unificada. El catálogo, los pedidos y el panel leen y escriben ahí. Migraciones en `db/almas/` y `db/unified/`. La conexión vigente usa `UNIFIED_DATABASE_URL`, luego `ALMAS_DATABASE_URL`, luego `DATABASE_URL` (`lib/db.ts`).
+- Rutas: definitivas por dominio, sin rutas `/demo` (las antiguas redirigen 308). Gratitud en `www.gratitud.shop`; Almas en `www.almasengratitud.com`, reescrito desde esta misma aplicación (`app/sites/almas/`). Un solo panel central: `/admin` en el dominio de Gratitud.
+- Respaldo: cada push a `main` se replica en `nelsonSVG/Gratitud-AI-STUDIO-NC` (`.github/workflows/backup.yml`).
 - Material interno: `internal/`, fuera de `public/`. No se sirve y no debe publicarse.
 - El catálogo público no contiene nombres de finca ni de caficultor. Una prueba lo verifica.
+- Continuidad con Google AI Studio: ver `handoff/ai-studio.md` antes de iterar en Studio.
 
 ## Comandos reales del proyecto
 
 ```bash
 npm install       # Instala dependencias
 npm run dev       # Inicia el servidor de desarrollo en el puerto 3000
-npm test          # Ejecuta las pruebas de lógica y privacidad del catálogo
+npm test          # 344 pruebas de lógica, privacidad, checkout, panel y Almas
+npx tsc --noEmit  # Revisión de tipos sin emitir
 npm run build     # Compila la aplicación Next.js para producción
 npm run lint      # Ejecuta ESLint sobre el proyecto
 ```
@@ -32,26 +37,28 @@ npm run lint      # Ejecuta ESLint sobre el proyecto
 ## Rutas públicas
 
 - `/` Home de Gratitud Coffee
-- `/cafes` Catálogo de cafés
+- `/cafes` y `/tienda` Catálogo y tienda, con ficha por producto
 - `/catas` Catas para personas, regalos, familias y empresas
 - `/espacio` El espacio en Modelia, Bogotá
 - `/agenda` Agenda de catas y experiencias
 - `/productos/meditation-kit` Ficha del Meditation Kit
 - `/meditation-kit` Landing del Meditation Kit
-- `/regalos/kit-navidad` Oferta de temporada: Kit Navidad
+- `/regalos/kit-navidad` Landing del Kit Navidad y `/pedido/kit-navidad` su checkout por WhatsApp
 - `/api/health/db` Verificación de conexión a Neon
+
+Rutas de Almas (en `www.almasengratitud.com`): `/sobre-mi`, `/servicios`, `/experiencias`, `/podcast`, `/aliadas`, `/formacion`, `/magia-i` y `/arcano-2027`. En `gratitud.shop`, `/almas` redirige 308 a ese dominio.
 
 Rutas internas:
 
-- `/almas/*` Sitio de Almas en revisión. No se indexa y, en `gratitud.shop`, redirige a `almasengratitud.com`.
-- `/admin/*` Administración. El middleware responde 404 salvo `ADMIN_ENABLED=true` o acceso local.
+- `/admin/*` Administración unificada en el dominio de Gratitud, con login por usuario y contraseña. Sin `ADMIN_ENABLED=true` y fuera de desarrollo, el middleware responde 404.
 
 ## Estado actual
 
 - La web pública de Gratitud Coffee navega con rutas definitivas y enlaces reales a WhatsApp.
-- El catálogo se lee de datos locales. Todavía no hay precios, existencias ni persistencia en Neon.
-- El panel de administración funciona en memoria y está bloqueado en producción.
-- Almas en Gratitud se mantiene en revisión protegida hasta preparar su dominio y la migración de Magia I.
+- El catálogo se lee y se guarda en Neon, con precios y estados de disponibilidad editables desde el panel. Los pedidos del checkout se guardan y aparecen en `/admin/pedidos`.
+- El panel de administración opera con sesión real y roles. En producción exige `ADMIN_ENABLED=true`; sin sesión redirige al login.
+- Almas en Gratitud ya tiene dominio propio y se sirve desde esta aplicación con su portada nueva, el podcast con reproductor propio y el curso Magia I integrado.
+- Estado detallado y verificado: sección "Estado vigente" de `handoff/README.md`.
 
 ## Acceso local
 
@@ -59,7 +66,7 @@ Rutas internas:
 - Panel: `http://localhost:3000/admin`
 - Usuario local: `salvaje`
 - La contraseña se guarda como hash en `.env.local` y no se versiona.
-- El panel solo se habilita con `ADMIN_ENABLED=true`. En producción responde 404 hasta configurar credenciales.
+- El panel solo se habilita con `ADMIN_ENABLED=true`. En producción está habilitado: `/admin` redirige al login (verificado el 2026-12-25). En desarrollo, `almas.localhost` sirve la superficie de Almas.
 
 ## Datos pendientes de confirmar
 

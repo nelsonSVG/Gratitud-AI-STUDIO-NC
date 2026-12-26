@@ -4,10 +4,21 @@ Bitácora corta del proyecto para agentes. El detalle vive en `handoff/`. Este a
 
 ## Estado actual
 
-- Aplicación: Next.js 15 App Router en `web/`. Rama `main`. Un solo proyecto Vercel `gratitud`.
-- Catálogo de cafés persistido en Neon. Los productos físicos no tienen checkout transaccional: el pedido se cierra por WhatsApp.
+Verificado el 2026-12-25 contra el repositorio y en vivo. Si una sesión fechada más abajo contradice esta sección, manda esta sección.
+
+- Aplicación: Next.js 15 App Router en `web/`. Rama `main`, única que publica. Un solo proyecto Vercel `gratitud`. Último commit funcional `0a31ec5` (2026-12-16), verificado igual en local, en `nelsonSVG/Gratitud` y en el respaldo `nelsonSVG/Gratitud-AI-STUDIO-NC`; árbol limpio. Los commits posteriores de solo documentación no cambian la aplicación ni el despliegue.
+- Publicación: Deploy y Backup de `0a31ec5` en verde. En vivo: Gratitud responde 200 con panel activo tras login, y Almas vive en `www.almasengratitud.com` desde esta misma aplicación.
+- Catálogo de cafés persistido en Neon (base unificada). Los productos físicos no tienen checkout transaccional: el pedido se cierra por WhatsApp y queda en el panel.
 - Curso Magia I tiene su propio flujo Wompi, separado del comercio de café.
 - Meta Pixel y CAPI del curso están suspendidos en código. No hay GA4 activo.
+- Google AI Studio: flujo documentado en `handoff/ai-studio.md`. Probado: prompt o exportación desde Studio con integración en local. Pendiente de confirmar: repositorio vinculado en Studio e ida y vuelta real por Settings > GitHub. Sin puente de datos sintéticos por ahora.
+
+## Sesión 2026-12-16 y verificación 2026-12-25
+
+- Almas en Gratitud: portada nueva en cuatro bloques, podcast Interiormente con reproductor propio, sección Espacio con retícula y visor, `/sobre-mi` en lugar de `/felipe`, servicios y aliadas con los textos del prompt de Felipe. Integrado en `8f16809` y publicado.
+- Reproductor de Spotify: barra flotante única con lista de episodios, interfaz propia clara y correcciones de búsqueda y pausa (`82bc708`, `559a69d`, `2398e78`, `0a31ec5`).
+- Checkout del Kit Navidad: la iteración que estaba en local quedó publicada con `f8e7916`. Nada del checkout sigue "solo en local".
+- Verificación 2026-12-25: `git status` limpio y `main` igual a `origin/main` y a `backup/main` en `0a31ec5`; `npm test` con 344 pruebas en verde; Deploy y Backup de ese commit en verde; dominios de ambas marcas en 200.
 
 ## Sesión 2026-12-10
 
@@ -23,7 +34,7 @@ Checkout dedicado en /pedido/kit-navidad sin menú, con pasos, modal de cambio d
 
 Carrito editable del Kit Navidad. El paso 2, el resumen y el total permiten subir, bajar y quitar cada línea; la sugerencia acepta cantidad y molienda antes y después de agregarse. Cada bolsa adicional lleva su propia molienda y el carrito se guarda en `localStorage` (`gratitud.kit-navidad.borrador.v1`, 7 días) para retomar el pedido tras una recarga. Un token por borrador evita pedidos duplicados si se pierde la respuesta.
 
-Diálogos y tarjetas de marca. La versión del commit `94dff58` está publicada. Hay una iteración en local pendiente de publicación: pictogramas sin círculo, modales blancos y más legibles, resumen detallado al retomar y tarjeta única para los cafés adicionales. La regla actualizada está en `handoff/sistema-visual.md`. WhatsApp usa el pictograma de la galería en tarjetas y su glifo oficial en botones. La landing nombra la recogida como "Recogida sin costo en Gratitud Coffee" y "Cómo llegar" abre el punto en Google Maps.
+Diálogos y tarjetas de marca. La iteración con pictogramas sin círculo, modales blancos, resumen al retomar y tarjeta única quedó publicada con el commit `f8e7916` (la nota de "en local" de esta sesión ya no aplica). La regla actualizada está en `handoff/sistema-visual.md`. WhatsApp usa el pictograma de la galería en tarjetas y su glifo oficial en botones. La landing nombra la recogida como "Recogida sin costo en Gratitud Coffee" y "Cómo llegar" abre el punto en Google Maps.
 
 ## Sesión 2026-12-09
 

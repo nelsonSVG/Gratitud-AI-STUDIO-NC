@@ -1,6 +1,8 @@
 # Contexto obligatorio
 
-Antes de trabajar, lee `handoff/README.md` y `handoff/sistema-visual.md`. Contrasta sus afirmaciones con los archivos actuales. `main` es la rama de trabajo y la única que publica producción. El estado vigente está en el handoff, no se deduce de la existencia de componentes.
+Antes de trabajar, lee `handoff/README.md` (sección "Estado vigente"), `CONTEXT.md`, `handoff/ai-studio.md` y `handoff/sistema-visual.md`. Contrasta sus afirmaciones con los archivos actuales y con `git status` y `git log`. `main` es la rama de trabajo y la única que publica producción. El estado vigente está en el handoff, no se deduce de la existencia de componentes.
+
+- Google AI Studio: sigue el flujo de `handoff/ai-studio.md`. Revisión base anotada antes y después, secretos solo por nombre, gates en local e integración a `main` solo desde local. Ninguna rama de Studio se empuja a este repositorio sin revisión, porque `deploy.yml` despliega vista previa de cualquier rama distinta de `main`.
 
 - Rama de trabajo vigente: `main`, por instrucción del usuario. Por ahora no crear nuevas ramas de desarrollo. `feat/produccion` es histórica; sus cambios ya se integraron en `main`. No borrar ramas existentes sin autorización.
 

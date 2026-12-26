@@ -6,17 +6,20 @@ Documento de entrada para cualquier agente, incluido Google AI Studio. Léelo an
 
 1. `AGENTS.md`: reglas obligatorias del repositorio.
 2. `CONTEXT.md`: estado actual y decisiones vigentes.
-3. `handoff/README.md`: historial y estado operativo.
-4. `handoff/sistema-visual.md`: autoridad visual, fuentes protegidas.
-5. `handoff/recursos-visuales.md`: iconografía, pictogramas y campaña.
-6. `ASSETS.md`: acceso rápido a recursos.
+3. `handoff/README.md`: historial y estado operativo. Su sección "Estado vigente" manda sobre las notas locales fechadas de secciones anteriores.
+4. `handoff/ai-studio.md`: flujo con Google AI Studio, revisión base, secretos y límites de sincronización.
+5. `handoff/sistema-visual.md`: autoridad visual, fuentes protegidas.
+6. `handoff/recursos-visuales.md`: iconografía, pictogramas y campaña.
+7. `ASSETS.md`: acceso rápido a recursos.
+
+Antes de afirmar el estado del proyecto, contrasta estos documentos con `git status` y `git log`: si un documento contradice al repositorio, manda el repositorio y se corrige el documento en la misma sesión.
 
 ## Comandos reales
 
 ```bash
 npm install
 npm run dev      # localhost:3000
-npm test         # tsx --test lib/*.test.ts lib/almas/*.test.ts
+npm test         # 344 pruebas en el commit 0a31ec5 (verificado el 2026-12-25)
 npx tsc --noEmit
 npm run lint
 npm run build
