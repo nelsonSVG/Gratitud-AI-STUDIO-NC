@@ -52,21 +52,21 @@ Procedimiento obligatorio, cualquiera sea la vía:
 6. Al publicar, verificar la URL impresa por el job de Deploy y el commit del job de Backup, nunca solo la palabra "Production".
 7. Registrar en `handoff/README.md`: revisión base, commits entrantes, gates corridos y qué se rechazó. Sin ese registro, el cambio no se da por integrado.
 
-### 4.1 Solución de problemas del pull de Studio (2026-12-25)
+### 4.1 Estado del pull de Studio y del repositorio (verificado 2026-12-25/26)
 
 Síntoma reportado por Nelson al hacer pull del repositorio desde AI Studio: toast "Failed to create snapshot: Request contains an invalid argument" y, en consola, `CreateUserSnapshot` respondiendo 400. Los avisos de Content Security Policy de esa consola son report-only y ruido de la propia página de Studio: no son la causa.
 
-Descartado del lado del repositorio (verificado el 2026-12-25 sobre `nelsonSVG/Gratitud`, rama `main`): árbol de trabajo rastreado de 651 archivos y 4.7 MB; pack total de 48.68 MB; ningún nombre con espacios ni caracteres no ASCII; sin colisiones por mayúsculas y minúsculas; sin symlinks ni submódulos; ningún `.env` rastreado. El contenido y el tamaño no disparan ese error.
+Secuencia verificada:
 
-Causas probables, en este orden:
+1. Entre las 22:25 y las 23:15 del 25 de diciembre entraron tres commits con autor `nelsonbranding@gmail.com`, hechos fuera de esta sesión: `255339f` (saca `internal/` del rastreo), `16455e0` (descarga a Vercel Blob los activos públicos de más de 500 KB) y `8719393` (los de más de 50 KB). Objetivo declarado en los mensajes: dejar `main` ligero para la sincronización de Studio. El registro de movimientos quedó en `internal/design/asset-moves.json` (97 activos) y el código quedó con 91 URLs de Blob.
+2. Efecto probado en un clon limpio (simulando CI y Studio, sin `internal/` en disco): tres pruebas de `lib/visual-assets.test.ts` fallan porque leen `internal/design/asset-moves.json`, `internal/design/references/upstream/` y `internal/design/packaging-baseline.json`. `npm test` queda rojo en cualquier checkout que no sea este Mac.
+3. Consecuencia directa: `.github/workflows/deploy.yml` corre `npm test` antes de desplegar, así que los despliegues de esos commits fallan en CI. Comprobado en vivo: producción sigue en el despliegue de `0a31ec5` (la página `/espacio` sirve imágenes locales, cero referencias a Blob) y funciona con normalidad. Mientras el pipeline siga así, ningún cambio funcional posterior puede publicarse.
+4. El árbol rastreado quedó en 651 archivos y 4.7 MB; el pack con historia completa, en 48.68 MB. Las fuentes de las etiquetas nunca viajaron como `.woff` o `.ttf` ni en `0a31ec5` ni en HEAD: el slimming no las tocó. Las 344 pruebas pasan en este Mac porque `internal/` (66 MB) existe en disco, no porque viaje en Git.
+5. Nada se perdió: la historia conserva `internal/` y los activos previos a cada movimiento, y el respaldo de `nelsonSVG/Gratitud-AI-STUDIO-NC` replica esa historia completa. `internal/` sigue intacto en disco local.
 
-1. Acceso de la app de GitHub de Studio al repositorio privado. En github.com, Settings, Applications, Installed GitHub Apps: la app de AI Studio debe tener acceso explícito a `nelsonSVG/Gratitud`. Sin ese permiso, el pull falla del lado de Google.
-2. Pull sobre una app vieja de Studio. Si la app donde se hace pull nació de otro proyecto (por ejemplo el export del curso), su estado puede impedir el snapshot. Probar importando el repositorio en una app nueva de Studio, no en una existente.
-3. URL o repositorio equivocado al conectar. Debe ser `https://github.com/nelsonSVG/Gratitud` (HTTPS). No el repositorio de respaldo `Gratitud-AI-STUDIO-NC` ni una URL SSH.
-4. Doble lockfile: el repo tiene `package-lock.json` y `bun.lock`. El proyecto trabaja con npm (scripts, CI con `npm ci`). Quitar `bun.lock` del rastreo es una mejora candidata si las causas anteriores no resuelven, pendiente de autorización.
-5. Si todo lo anterior falla, el 400 es del servicio de Studio y se reporta a Google con la consola como evidencia. Mientras tanto, el camino probado sigue siendo iterar con prompt o exportación e integrar en local, según esta misma sección.
+Decisión pendiente del dueño, con el pipeline en rojo para todo commit posterior al slimming: revertir los tres commits y devolver `main` a un estado entero (tubería sana, Studio por otra vía), o mantener el slimming y reparar las tres pruebas para que funcionen en clon limpio. Mientras se decide, no desplegar cambios funcionales.
 
-Probar en orden 1, 2 y 3 con la sesión de Nelson; registrar aquí el resultado de cada intento.
+Pasos que siguen vigentes para el pull de Studio, cualquiera sea el camino: acceso explícito de la app de GitHub de Studio a `nelsonSVG/Gratitud` privado, importar en una app nueva de Studio (no sobre una app vieja del curso) y conectar `https://github.com/nelsonSVG/Gratitud` por HTTPS, nunca el respaldo ni una URL SSH. Registrar aquí el resultado de cada intento.
 
 ## 5. Datos sintéticos: estado real y propuesta
 
